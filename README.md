@@ -13,9 +13,13 @@ PowerLib follows the direct-reuse principles of [Mathlib](https://github.com/lea
 
 ## Structure
 
-Agda provides foundational scaffolds for structures and connections. Lean 4 is the public theorem layer, and every admitted result ends in a kernel-checked Lean theorem. Formal sources live in `theorem/`, public consumers in `example/`, and dependency interfaces, integration profiles, and necessary verification consumers in `dependencies/`. The formalization, classification, provenance, and admission requirements are defined in [Rules.md](Rules.md).
+Agda provides foundational scaffolds for structures and connections. Lean 4 is the public theorem layer, and every admitted result ends in a kernel-checked Lean theorem. Formal sources live in `PowerLib/` (Lean library `PowerLib`, umbrella module `PowerLib.lean`), with the upstream import interfaces in `PowerLib/Upstream/`; necessary verification consumers live in `PowerLibTest/`, public consumers in `PowerLibExample/`, and integration profiles in `integrations/`. Declarations live in the namespace `PowerLib`. The formalization, classification, provenance, and admission requirements are defined in [Rules.md](Rules.md).
 
 The project pins Lean 4.34.1, Mathlib v4.34.1, Agda 2.8.0, and Cubical 0.9.
+
+## License
+
+PowerLib is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution and prior licensing information. Third-party material retains its own licensing terms.
 
 ## Dependencies
 
@@ -28,7 +32,7 @@ Lake resolves pinned Mathlib and LeanForControl checkouts as repository siblings
   LeanForControl/
 ```
 
-The import interfaces are in `dependencies/`; first-party proofs remain in `theorem/`. Upstream sources and caches remain outside this repository. From the repository root, prepare the pinned clean LeanForControl checkout, download Mathlib's precompiled cache, and build serially:
+The import interfaces are in `PowerLib/Upstream/`; first-party proofs remain in `PowerLib/`. The LeanForControl compatibility patch is in `dependencies/`. Upstream sources and caches remain outside this repository. From the repository root, prepare the pinned clean LeanForControl checkout, download Mathlib's precompiled cache, and build serially:
 
 ```sh
 patch="$PWD/dependencies/LeanForControl-4.34.1.patch"
@@ -36,5 +40,5 @@ git -C ../LeanForControl apply --check "$patch"
 git -C ../LeanForControl apply "$patch"
 lake exe cache get
 lake build
-(cd dependencies/integrations/leanforcontrol && lake build)
+(cd integrations/leanforcontrol && lake build)
 ```

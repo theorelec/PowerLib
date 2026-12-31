@@ -1,0 +1,275 @@
+import PowerLib.Upstream.Mathlib
+import PowerLib.Attributes
+import Mathlib.MeasureTheory.Integral.Prod
+import PowerLib.GridTiedConverter.PLL.PIPLL
+import PowerLib.GridTiedConverter.PLL.Linear
+import PowerLib.Stochastic.FokkerPlanck
+import PowerLib.Stochastic.KleinKramers
+
+/-! # Escape analysis of the reduced 2D GFL–PLL model: algebraic and calculus facts
+
+Model boundary.
+Same 2D slow model as `PowerLib/GridTiedConverter/GFL/Noise/Embedding.lean`: state
+`(θ_e, η)`, drift `(K_p h(θ_e) + K_i η, h(θ_e))`, `h : ℝ → ℝ` the reduced phase-detector
+characteristic (assumed differentiable where stated), `𝒱' = −h`.  Only the frequency noise channel
+`(−ε, 0)ᵀ` is used for the stationary density.  Continuous time.  Foundation results and domain
+model identities (Rules §3):
+* the trajectory statement is about the deterministic ODE;
+* the stationary statement is that `e^{−𝓗/T}` solves the stationary Fokker–Planck **equation**
+  pointwise (a PDE identity); that it is the law of the SDE solution is not claimed;
+* the Langer statement is an eigenvalue computation of the saddle Jacobian;
+* the truncated-mean statement is a calculus identity for the exponential density.
+
+Source: internal notes
+§0 (Lyapunov erratum: `𝓗 = ½ K_i η² + 𝒱`, `𝒱 = −∫h`, `𝓗̇ = −K_p h²`; the old pairing
+`𝒱 = −K_i ∫h` fails), §2 (frequency channel: `B Bᵀ = 2 T_eff R`, `ρ∞ = e^{−𝓗/T_eff}`),
+§5b–§5c (Langer factor `λ_b/ω_b = √(1 + ζ_b²) + ζ_b`, saddle Jacobian), §5b (right-truncated
+exponential mean `E[X | X < T] = μ − T e^{−T/μ}/(1 − e^{−T/μ})`).
+
+Results.
+* The corrected pairing `𝓗 = ½ K_i η² + 𝒱(θ)` decreases at rate `K_p h²` (§0): the energy rate
+  of the PI-PLL, `PLL.piPLL_energy_rate` (`PowerLib/GridTiedConverter/PLL/PIPLL.lean`);
+  `Hold_hasDerivAt_along`, `Hold_deriv_pos_somewhere`: the old pairing (Corrections).
+* `fpFreq_gibbs` (with `gibbs2_hasDerivAt_θ`, `gibbs2_hasDerivAt_η`): if `ε² = 2 K_p T`
+  (`B Bᵀ = 2 T R`, `T = T_eff`), then `e^{−𝓗/T}` solves the stationary Fokker–Planck equation
+  pointwise; `gibbs2_not_integrable`: it is not normalizable in general (Corrections).
+* The saddle Jacobian is the PI-PLL Jacobian `PLL.piPLLJacobian K_p K_i c` at the slope
+  `c = h'(θ_s)` (the derivative of the drift, `PLL.hasFDerivAt_piPLLField`; characteristic
+  polynomial `λ² − K_p c λ − K_i c` by `Criteria.det_characteristicMatrix_fin_two` with
+  `NormalForm.BogdanovTakens.trace_proportionalMatrix`, `det_proportionalMatrix`); its barrier
+  frequency and damping ratio are the PI-PLL's `ω_b = PLL.omegaN c K_i = √(c K_i)` and
+  `ζ_b = PLL.zeta c K_p K_i` (`= (K_p/2)√(c/K_i)`, `PLL.zeta_eq`). `lambdaB_eigen`,
+  `saddle_stable_eigen_neg`, `langer_factor`, `langer_factor_gt_one`, `langer_factor_mul_textbook`:
+  its eigenvalues and the Langer factor `λ_b/ω_b = √(1 + ζ_b²) + ζ_b`.
+* `truncExp_mean`, `truncExp_mean_lt`: `E[X | X < T] = μ − T e^{−T/μ}/(1 − e^{−T/μ}) < μ` for
+  the exponential density with mean `μ`.
+
+Corrections.
+* (§0, recorded in the note) The old pairing `𝓗_old = ½ K_i η² − K_i ∫h` does **not** satisfy
+  `𝓗̇_old = −K_p K_i h²`: along trajectories `𝓗̇_old = −K_p K_i h² + K_i (1 − K_i) η h`
+  (`Hold_hasDerivAt_along`), which is positive at some states whenever `K_i ∉ {0, 1}`
+  (`Hold_deriv_pos_somewhere`).
+* (§2) `e^{−𝓗/T}` is a pointwise stationary solution, but it is **not normalizable** on the
+  whole plane as soon as `𝒱` stays bounded above on a set of infinite length (periodic or tilted
+  washboard potentials) (`gibbs2_not_integrable`); a probability density needs a bounded domain
+  or a confining potential.
+* (§5b–§5c) In this pH structure the dissipation sits on the position-like coordinate, so the
+  Langer factor is `√(1 + ζ_b²) + ζ_b > 1`, the reciprocal of the textbook (momentum-damping)
+  value `√(1 + ζ_b²) − ζ_b < 1` (`langer_factor_mul_textbook`).
+-/
+
+noncomputable section
+namespace PowerLib.GFL.Noise.Escape
+
+open Real MeasureTheory Set Matrix
+open scoped ENNReal
+open PowerLib.NormalForm.BogdanovTakens (proportionalMatrix)
+open PowerLib.Stochastic.KleinKramers (dq dp)
+
+/-! ## Lyapunov pairing along trajectories (§0) -/
+
+/-- The old pairing `𝓗_old = ½ K_i η² + K_i 𝒱(θ)`: along trajectories
+`𝓗̇_old = −K_p K_i h² + K_i (1 − K_i) η h`. -/
+@[tmio T, powerlib_foundation] theorem Hold_hasDerivAt_along {Kp Ki : ℝ} {h V : ℝ → ℝ}
+    (hV : ∀ x, HasDerivAt V (-h x) x) {θ η : ℝ → ℝ} {t : ℝ}
+    (hθ : HasDerivAt θ (Kp * h (θ t) + Ki * η t) t) (hη : HasDerivAt η (h (θ t)) t) :
+    HasDerivAt (fun s => Ki / 2 * η s ^ 2 + Ki * V (θ s))
+      (-(Kp * Ki * h (θ t) ^ 2) + Ki * (1 - Ki) * η t * h (θ t)) t := by
+  have h1 := (hη.pow 2).const_mul (Ki / 2)
+  have h2 := ((hV (θ t)).comp t hθ).const_mul Ki
+  convert! h1.add h2 using 1
+  push_cast
+  ring
+
+/-- **Erratum witness**: for `K_i > 0`, `K_i ≠ 1` the old energy increases at some state
+(`h = 1`, `η = (K_p + 1)/(1 − K_i)`), so it is not a Lyapunov function. -/
+@[tmio T, powerlib_foundation] theorem Hold_deriv_pos_somewhere {Kp Ki : ℝ} (hKi : 0 < Ki) (hKi1 : Ki ≠ 1) :
+    ∃ hθ η : ℝ, 0 < -(Kp * Ki * hθ ^ 2) + Ki * (1 - Ki) * η * hθ := by
+  refine ⟨1, (Kp + 1) / (1 - Ki), ?_⟩
+  have h1 : (1 - Ki) ≠ 0 := sub_ne_zero.mpr (Ne.symm hKi1)
+  have : -(Kp * Ki * 1 ^ 2) + Ki * (1 - Ki) * ((Kp + 1) / (1 - Ki)) * 1 = Ki := by
+    field_simp; ring
+  rw [this]; exact hKi
+
+/-! ## Stationary Fokker–Planck equation, frequency channel (§2) -/
+
+/-- Stationary Fokker–Planck operator `L*ρ = −∂_θ(f₁ρ) − ∂_η(f₂ρ) + ½ ε² ∂²_θ ρ` of the 2D slow
+model with the frequency channel `(−ε, 0)ᵀ` (diffusion matrix `diag(ε², 0)`); `∂_θ`, `∂_η` are the
+partial derivatives in the first and second argument, `Stochastic.KleinKramers.dq`, `dp`. -/
+def fpFreq (Kp Ki ε : ℝ) (h : ℝ → ℝ) (ρ : ℝ → ℝ → ℝ) (θ η : ℝ) : ℝ :=
+  -dq (fun x y => (Kp * h x + Ki * y) * ρ x y) θ η - dp (fun x y => h x * ρ x y) θ η +
+    ε ^ 2 / 2 * dq (dq ρ) θ η
+
+/-- Gibbs function `e^{−𝓗/T}`, `𝓗 = 𝒱(θ) + ½ K_i η²`: in `θ`, the Gibbs weight
+`Stochastic.FP.gibbs` of the potential `𝒱 + ½ K_i η²` at intensity `T`. -/
+def gibbs2 (V : ℝ → ℝ) (Ki T θ η : ℝ) : ℝ :=
+  Stochastic.FP.gibbs (fun x => V x + Ki / 2 * η ^ 2) T θ
+
+@[tmio M, powerlib_domain] theorem gibbs2_hasDerivAt_θ {V h : ℝ → ℝ}
+    (hV : ∀ x, HasDerivAt V (-h x) x)
+    (Ki T η x : ℝ) :
+    HasDerivAt (fun x => gibbs2 V Ki T x η) (h x / T * gibbs2 V Ki T x η) x := by
+  have := Stochastic.FP.hasDerivAt_gibbs (D := T) ((hV x).add_const (Ki / 2 * η ^ 2))
+  rwa [neg_div, neg_neg] at this
+
+@[tmio M, powerlib_domain] theorem gibbs2_hasDerivAt_η (V : ℝ → ℝ) (Ki T θ y : ℝ) :
+    HasDerivAt (fun y => gibbs2 V Ki T θ y) (-(Ki * y) / T * gibbs2 V Ki T θ y) y := by
+  have hq : HasDerivAt (fun y : ℝ => V θ + Ki / 2 * y ^ 2) (Ki * y) y := by
+    convert! ((hasDerivAt_pow 2 y).const_mul (Ki / 2)).const_add (V θ) using 1; push_cast; ring
+  have := Stochastic.FP.hasDerivAt_gibbs (D := T) hq
+  rwa [← neg_div] at this
+
+/-- **Frequency-channel Gibbs law (§2)**: if `ε² = 2 K_p T` (i.e. `B Bᵀ = 2 T R`,
+`T = T_eff`), then `e^{−𝓗/T}` solves the stationary Fokker–Planck equation pointwise, for any
+damping and any `C¹` characteristic `h`. -/
+@[tmio M, powerlib_domain] theorem fpFreq_gibbs {Kp Ki ε T : ℝ} {h h' V : ℝ → ℝ}
+    (hV : ∀ x, HasDerivAt V (-h x) x) (hh : ∀ x, HasDerivAt h (h' x) x) (hT : T ≠ 0)
+    (hε : ε ^ 2 = 2 * Kp * T) (θ η : ℝ) :
+    fpFreq Kp Ki ε h (gibbs2 V Ki T) θ η = 0 := by
+  set ρ := gibbs2 V Ki T with hρ
+  have hdθρ : dq ρ = fun x y => h x / T * ρ x y := by
+    funext x y; exact (gibbs2_hasDerivAt_θ hV Ki T y x).deriv
+  have e1 : dq (fun x y => (Kp * h x + Ki * y) * ρ x y) θ η =
+      Kp * h' θ * ρ θ η + (Kp * h θ + Ki * η) * (h θ / T * ρ θ η) := by
+    have := (((hh θ).const_mul Kp).add_const (Ki * η)).mul (gibbs2_hasDerivAt_θ hV Ki T η θ)
+    exact this.deriv
+  have e2 : dp (fun x y => h x * ρ x y) θ η = h θ * (-(Ki * η) / T * ρ θ η) := by
+    have := (gibbs2_hasDerivAt_η V Ki T θ η).const_mul (h θ)
+    exact this.deriv
+  have e3 : dq (dq ρ) θ η = h' θ / T * ρ θ η + h θ / T * (h θ / T * ρ θ η) := by
+    rw [hdθρ]
+    have := ((hh θ).div_const T).mul (gibbs2_hasDerivAt_θ hV Ki T η θ)
+    exact this.deriv
+  unfold fpFreq
+  rw [e1, e2, e3, hε]
+  field_simp
+  ring
+
+/-- **Not normalizable**: if `𝒱 ≤ C` on a measurable set of infinite length, `e^{−𝓗/T}` is not
+integrable on the plane: for a fixed `η` it is the one-dimensional Gibbs density of the potential
+`𝒱 + K_i η²/2` (`Stochastic.FP.gibbs_not_integrable`). -/
+@[tmio M, powerlib_domain] theorem gibbs2_not_integrable {V : ℝ → ℝ} {Ki T C : ℝ} (hT : 0 < T)
+    {S : Set ℝ} (hSm : MeasurableSet S) (hS : volume S = ∞) (hVS : ∀ x ∈ S, V x ≤ C) :
+    ¬ Integrable (fun p : ℝ × ℝ => gibbs2 V Ki T p.1 p.2) (volume.prod volume) := by
+  intro hint
+  obtain ⟨y, hy⟩ := hint.prod_left_ae.exists
+  exact Stochastic.FP.gibbs_not_integrable (V := fun x => V x + Ki / 2 * y ^ 2)
+    (C := C + Ki / 2 * y ^ 2) hT hSm hS (fun x hx => by linarith [hVS x hx]) hy
+
+/-! ## Langer factor at the saddle (§5b–§5c) -/
+
+/-- Unstable eigenvalue `λ_b = K_p c/2 + √(K_p² c²/4 + K_i c)` of the saddle Jacobian
+`PLL.piPLLJacobian K_p K_i c` of the drift `(K_p h + K_i η, h)` at `(θ_s, 0)` with `h(θ_s) = 0`,
+`h'(θ_s) = c` (`c > 0` on the saddle side, `𝒱''(θ_s) = −c`). -/
+def lambdaB (Kp Ki c : ℝ) : ℝ := Kp * c / 2 + √(Kp ^ 2 * c ^ 2 / 4 + Ki * c)
+
+/-- `λ_b` is an eigenvalue of the saddle Jacobian with eigenvector `(λ_b, c)`. -/
+@[tmio M, powerlib_domain] theorem lambdaB_eigen {Kp Ki c : ℝ} (hKi : 0 ≤ Ki) (hc : 0 ≤ c) :
+    PLL.piPLLJacobian Kp Ki c *ᵥ ![lambdaB Kp Ki c, c] =
+      lambdaB Kp Ki c • ![lambdaB Kp Ki c, c] := by
+  have hs : 0 ≤ Kp ^ 2 * c ^ 2 / 4 + Ki * c := by positivity
+  have hsq := Real.sq_sqrt hs
+  ext i; fin_cases i <;>
+    simp [proportionalMatrix, lambdaB, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;>
+    nlinarith [hsq]
+
+/-- The other eigenvalue `K_p c/2 − √(K_p² c²/4 + K_i c)` is negative (`K_i, c > 0`): the
+equilibrium is a saddle. -/
+@[tmio T, powerlib_foundation] theorem saddle_stable_eigen_neg {Kp Ki c : ℝ} (hKi : 0 < Ki) (hc : 0 < c) :
+    Kp * c / 2 - √(Kp ^ 2 * c ^ 2 / 4 + Ki * c) < 0 := by
+  have h1 : √(Kp ^ 2 * c ^ 2 / 4) < √(Kp ^ 2 * c ^ 2 / 4 + Ki * c) :=
+    Real.sqrt_lt_sqrt (by positivity) (by nlinarith [mul_pos hKi hc])
+  have h2 : √(Kp ^ 2 * c ^ 2 / 4) = |Kp * c / 2| := by
+    rw [← Real.sqrt_sq_eq_abs]; congr 1; ring
+  rw [h2] at h1
+  linarith [le_abs_self (Kp * c / 2)]
+
+/-- **Langer factor (§5b boxed)**: `λ_b / ω_b = √(1 + ζ_b²) + ζ_b`, with the barrier frequency
+`ω_b = PLL.omegaN c K_i` and damping ratio `ζ_b = PLL.zeta c K_p K_i` of the saddle Jacobian. -/
+@[tmio M, powerlib_domain] theorem langer_factor {Kp Ki c : ℝ} (hKi : 0 < Ki) (hc : 0 < c) :
+    lambdaB Kp Ki c / PLL.omegaN c Ki =
+      √(1 + PLL.zeta c Kp Ki ^ 2) + PLL.zeta c Kp Ki := by
+  have hω : 0 < PLL.omegaN c Ki := Real.sqrt_pos.mpr (mul_pos hc hKi)
+  rw [div_eq_iff hω.ne', PLL.zeta_eq hc hKi]
+  have hωζ : Kp / 2 * √(c / Ki) * PLL.omegaN c Ki = Kp * c / 2 := by
+    unfold PLL.omegaN
+    rw [mul_assoc, ← Real.sqrt_mul (div_pos hc hKi).le]
+    rw [show c / Ki * (c * Ki) = c ^ 2 by field_simp, Real.sqrt_sq hc.le]
+    ring
+  have hsq : √(1 + (Kp / 2 * √(c / Ki)) ^ 2) * PLL.omegaN c Ki =
+      √(Kp ^ 2 * c ^ 2 / 4 + Ki * c) := by
+    unfold PLL.omegaN
+    rw [← Real.sqrt_mul (by positivity)]
+    congr 1
+    rw [mul_pow, Real.sq_sqrt (div_pos hc hKi).le]
+    field_simp
+    ring
+  rw [add_mul, hsq, hωζ, lambdaB]
+  ring
+
+/-- With `K_p > 0` the factor exceeds one: escape is **accelerated** relative to the undamped
+barrier frequency. -/
+@[tmio M, powerlib_domain] theorem langer_factor_gt_one {Kp Ki c : ℝ} (hKp : 0 < Kp)
+    (hKi : 0 < Ki) (hc : 0 < c) : 1 < √(1 + PLL.zeta c Kp Ki ^ 2) + PLL.zeta c Kp Ki := by
+  have hz : 0 < PLL.zeta c Kp Ki := by
+    rw [PLL.zeta_eq hc hKi]; exact mul_pos (by positivity) (Real.sqrt_pos.mpr (div_pos hc hKi))
+  have : 1 ≤ √(1 + PLL.zeta c Kp Ki ^ 2) := Real.one_le_sqrt.mpr (by nlinarith)
+  linarith
+
+/-- **Correction (sign of the Langer factor)**: the pH value is the reciprocal of the textbook
+momentum-damping value `√(1 + ζ²) − ζ`. -/
+@[tmio T, powerlib_foundation] theorem langer_factor_mul_textbook (ζ : ℝ) :
+    (√(1 + ζ ^ 2) + ζ) * (√(1 + ζ ^ 2) - ζ) = 1 := by
+  have := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + ζ ^ 2 by positivity)
+  nlinarith
+
+/-! ## Right-truncated exponential mean (§5b) -/
+
+/-- **Truncated exponential mean**: for the exponential density with mean `μ`,
+`E[X | X < T] = (∫₀ᵀ x e^{−x/μ} dx)/(∫₀ᵀ e^{−x/μ} dx) = μ − T e^{−T/μ}/(1 − e^{−T/μ})`
+(the normalizing `1/μ` of the density cancels). -/
+@[tmio T, powerlib_foundation] theorem truncExp_mean {μ T : ℝ} (hμ : 0 < μ) (hT : 0 < T) :
+    (∫ x in (0 : ℝ)..T, x * exp (-x / μ)) / (∫ x in (0 : ℝ)..T, exp (-x / μ)) =
+      μ - T * exp (-T / μ) / (1 - exp (-T / μ)) := by
+  have hd : ∀ x : ℝ, HasDerivAt (fun x => exp (-x / μ)) (exp (-x / μ) * (-1 / μ)) x := by
+    intro x
+    have := ((hasDerivAt_id' x).neg.div_const μ).exp
+    convert! this using 1
+  have h1 : ∀ x ∈ uIcc (0 : ℝ) T,
+      HasDerivAt (fun x => -μ * (x + μ) * exp (-x / μ)) (x * exp (-x / μ)) x := by
+    intro x _
+    have := (((hasDerivAt_id' x).add_const μ).const_mul (-μ)).mul (hd x)
+    convert! this using 1
+    field_simp
+    ring
+  have h2 : ∀ x ∈ uIcc (0 : ℝ) T, HasDerivAt (fun x => -μ * exp (-x / μ)) (exp (-x / μ)) x := by
+    intro x _
+    have := (hd x).const_mul (-μ)
+    convert! this using 1
+    field_simp
+  have hi1 : IntervalIntegrable (fun x => x * exp (-x / μ)) volume 0 T := by
+    apply Continuous.intervalIntegrable; fun_prop
+  have hi2 : IntervalIntegrable (fun x => exp (-x / μ)) volume 0 T := by
+    apply Continuous.intervalIntegrable; fun_prop
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h1 hi1,
+    intervalIntegral.integral_eq_sub_of_hasDerivAt h2 hi2]
+  have hE : exp (-T / μ) < 1 := by
+    rw [Real.exp_lt_one_iff]; exact div_neg_of_neg_of_pos (neg_lt_zero.mpr hT) hμ
+  have hE' : 1 - exp (-T / μ) ≠ 0 := by linarith
+  have hden : -μ * exp (-T / μ) - -μ * exp (-(0 : ℝ) / μ) = μ * (1 - exp (-T / μ)) := by
+    rw [neg_zero, zero_div, exp_zero]; ring
+  have hnum : -μ * (T + μ) * exp (-T / μ) - -μ * (0 + μ) * exp (-(0 : ℝ) / μ) =
+      μ * (μ * (1 - exp (-T / μ)) - T * exp (-T / μ)) := by
+    rw [neg_zero, zero_div, exp_zero]; ring
+  rw [hden, hnum, mul_div_mul_left _ _ hμ.ne', sub_div, mul_div_cancel_right₀ _ hE']
+
+/-- The truncation biases the mean downwards: `E[X | X < T] < μ`. -/
+@[tmio T, powerlib_foundation] theorem truncExp_mean_lt {μ T : ℝ} (hμ : 0 < μ) (hT : 0 < T) :
+    μ - T * exp (-T / μ) / (1 - exp (-T / μ)) < μ := by
+  have hE : exp (-T / μ) < 1 := by
+    rw [Real.exp_lt_one_iff]; exact div_neg_of_neg_of_pos (neg_lt_zero.mpr hT) hμ
+  have : 0 < T * exp (-T / μ) / (1 - exp (-T / μ)) :=
+    div_pos (mul_pos hT (exp_pos _)) (by linarith)
+  linarith
+
+end PowerLib.GFL.Noise.Escape

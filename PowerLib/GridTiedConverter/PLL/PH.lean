@@ -1,0 +1,665 @@
+import PowerLib.GridTiedConverter.PLL.Invariant
+import PowerLib.GridTiedConverter.PLL.PIPLLPH
+import PowerLib.Dynamics.ConverseLinearization
+import PowerLib.PH.Nonlinear
+import PowerLib.TMIO.ClaimElab
+import PowerLib.Dynamics.Lyapunov
+import PowerLib.Dynamics.Instability
+import PowerLib.Spectral.Family
+import PowerLib.Dynamics.Calculus
+import PowerLib.Family.Reading
+import PowerLib.Spectral.Equilibrium
+
+/-! # SRF-PLL as a nonlinear port-Hamiltonian system
+
+Model boundary.
+* System: the canonical SRF-PLL error model of `PowerLib/GridTiedConverter/PLL/Model.lean` (ideal
+  balanced grid of amplitude `V`, PI loop filter, VCO; no pre-filter, delay, PWM, saturation),
+  continuous time, state `x = (θ_e, η)` in this order (`θ_e = θ̂ − θ_g`, `η = ∫ V_q dt`), with the
+  frequency offset `δω_g = ω_g − ω_s` as the single port input `u` (constant or time-varying).
+* Port-Hamiltonian structure (T-pll-ph (1.2)–(1.4)), `PowerLib.PH.NonlinearModel 2 1`: the pH
+  model of the general PI-PLL (`gflPHModel`, `PowerLib/GridTiedConverter/PLL/PIPLLPH.lean`) with the
+  SRF detector `h = srfPD V = −V sin` and its potential `srfPotential V = V(1 − cos)`:
+  `J = [[0, 1], [−1, 0]]`, `R = diag(K_p, 0)` (needs `K_p ≥ 0`), input matrix `B = (−1, 0)ᵀ`,
+  Hamiltonian `H(θ, η) = V(1 − cos θ) + ½ K_i (η − η*)²` (`pllHamiltonian`, `η* = 0` is
+  T-pll-ph (1.2); a shifted `η* = δω/K_i` is used for a constant offset), gradient
+  `(V sin θ, K_i (η − η*))`, output `y = Bᵀ∇H = −V sin θ = h(θ)`. Power sign: `u y` is power into
+  the system (IN-positive, the project conventions §D6).
+* The field `(J − R)∇H + B u` is literally `srfField V K_p K_i (K_i η* + u)` (`gflPH_field`).
+* Level: power balance and passivity (trajectory / dissipation level), Lyapunov function and
+  Lyapunov stability of the locked equilibrium, local exponential stability / instability of
+  `(2kπ, 0)` / `(π + 2kπ, 0)` under zero input (equilibrium level, via `Model.lean`).
+* The reduced 2-state GFL-PLL (`pHModel` of `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`,
+  detector `h(θ) = c₀ − A sin(θ + φ)`) is the same general model with another detector.
+
+Scaffold of the reading through the PI-PLL family:
+`PowerLib/GridTiedConverter/PLL/PortHamiltonianPLL.agda`.
+
+Source: internal notes §1.0–§1.2.
+
+Results.
+* `Ḣ = u·h(θ) − K_p h(θ)²` (T-pll-ph §1.2: `PLL.piPLL_energy_rate` at `η* = 0`); `H ≥ 0` for
+  `V, K_i ≥ 0` (`pllHamiltonian_nonneg`), hence passivity (`PLLPH.mem_den_passive`).
+* Constant offset `δω`: the unshifted `H` is not a Lyapunov function; after the shift
+  `η* = δω/K_i` the closed loop is the zero-input pH system with `H_s`, and
+  `Ḣ_s = −K_p h² ≤ 0`, `H_s ≥ 0`, `H_s(0, δω/K_i) = 0`; the equilibrium `(0, δω/K_i)` is a strict
+  local minimum of `H_s`, hence Lyapunov stable.
+* Zero input: `(2kπ, 0)` locally exponentially stable (`V K_p > 0`, `V K_i > 0`);
+  `(π + 2kπ, 0)` unstable (`V K_i > 0`).
+* PLL-specific structure (T-pll-ph §1.2 (a), (b)): `rank R = 1` (`K_p ≠ 0`); `B` does not depend
+  on the state.
+
+Family and connection conclusions.
+`PLLPH.family` follows the pattern of `PowerLib/PH/Nonlinear.lean`: a complete system
+`PLLPH.Model` consists of `V`, `K_p ≥ 0`, `K_i`, an integrator set point `η*` (the constant
+frequency offset is `δω = K_i η*`) and a selected phase `θ*`; its pH system
+`pllPH V K_p K_i η*` is read with ports (input: the deviation of the frequency offset from
+`K_i η*`; output `h(θ)`) in coordinates centred at `(θ*, η*)` (`PH.NonlinearModel.shift`), so
+the flow sentences speak about `(θ*, η*)` and the zero-input field is
+`srfField V K_p K_i (K_i η*)` (`gflPH_zeroInputField`). This is a different system from the
+autonomous PI-PLL family `PLL.PIPLL.family` (it has a port); on flow sentences the two agree
+(`mem_den_flow_iff_srf`, a comparison of the two semantics connections). Requirements are
+static: `V, K_i ≥ 0`; a well bottom (`V, K_i > 0`, `cos θ* = 1`); positive loop gains at a well
+bottom; or `V K_i > 0` at an anti-phase point (`cos θ* = −1`). Connection conclusions: soundness
+(`chain_le_semantics`; local exponential stability and instability from the PI-PLL's soundness
+through the hub, `Spectral.realize_subset_den_of_hub`), passivity from nonnegative energy
+(`mem_den_passive`), Lyapunov
+stability of a well bottom through the hub (`mem_den_lyapunovStable`, at every well bottom and
+every `K_p ≥ 0`: the PI-PLL's energy at a negative slope, `PIPLL.mem_den_lyapunovStable_of_slope`,
+is the shifted Hamiltonian), and the zero-input linearization results
+(`mem_den_locallyExponentiallyStable`, `mem_den_unstable_antiPhase`). Within nonnegative energy
+the local exponential translation is exact (`exactUnder_locallyExponentiallyStable`: the PI-PLL's
+exactness `PIPLL.exact_locallyExponentiallyStable`, by the converse linearization theorem, carried
+through the hub with `Spectral.exactUnder_of_hub`); without it
+the translation is not exact (`not_exact_locallyExponentiallyStable`: with `V = −1`,
+`K_p = K_i = 1` the anti-phase point `θ* = π` is locally exponentially stable). The instability
+translation is not exact (`not_exact_unstable`): instability is the failure of Lyapunov
+stability, so the non-equilibrium phase `θ* = π/2` (`offEquilibrium`) is unstable
+(`offEquilibrium_mem_den_unstable`, `Dynamics.unstable_of_ne_zero`). Within nonnegative energy the
+local asymptotic translation is exact (`exactUnder_locallyAsymptoticallyStable`, from the
+equilibrium guard `Spectral.exactUnder_of_equilibrium`): with positive gains an equilibrium is a
+well bottom or a saddle (`mem_den_unstable_antiPhase`), while the degenerate gains are decided
+here by the model's structure: a dead grid (`V = 0`) or a missing integrator (`K_i = 0`) has a
+continuum of equilibria through `(θ*, η*)`, and a lossless loop (`K_p = 0`) conserves its
+Hamiltonian; without that context it is not exact
+(`not_exact_locallyAsymptoticallyStable`, the reversed amplitude). The Lyapunov translation is not
+exact (`not_exact_lyapunovStable`, the reversed amplitude), not even within nonnegative energy
+(`not_exactUnder_lyapunovStable`: the dead-grid loop `deadGrid`, `V = K_i = 0`, is Lyapunov stable,
+`deadGrid_mem_den_lyapunovStable`). The Lyapunov-function facts are static
+(`pllHamiltonian_nonneg`, `pllHamiltonian_shifted_eq_zero`, `pllHamiltonian_shifted_lie_nonpos`);
+the first integral of the lossless loop along solution segments (`pllPH_lossless_firstIntegral`)
+is private implementation evidence (a trajectory statement; the shifted energy is periodic in
+`θ`, so it is not a conservation sentence with a strict global minimum).
+
+Sign note: T-pll-ph writes the integrator equilibrium as `η_eq = Δω/K_i`; with its input
+`δω_g` entering through `B = (−1, 0)ᵀ` this is `δω_g/K_i`, `δω_g = ω_g − ω_s`
+(the opposite sign of the `Δω = ω_s − ω_g` of T-invariant-coordinates).
+-/
+
+noncomputable section
+namespace PowerLib.PLL
+open Matrix
+open PowerLib.Dynamics (State)
+open PowerLib.PLL.PIPLL (srf)
+open PowerLib.PhasePlane.Conservative (separableEnergy)
+
+/-- Shifted PLL Hamiltonian `V(1 − cos θ) + ½ K_i (η − η*)²`: the PI-PLL energy of the SRF
+potential. -/
+abbrev pllHamiltonian (V Ki ηs : ℝ) : State 2 → ℝ := piPLLEnergy (srfPotential V) Ki ηs
+
+/-- The SRF-PLL as a nonlinear port-Hamiltonian model (`K_p ≥ 0`): the pH model of the PI-PLL
+(`gflPHModel`) with the SRF detector `srfPD V` and its potential `srfPotential V`. Its field with
+input `u` is `srfField V K_p K_i (K_i η* + u)` (`gflPH_field`), its zero-input field
+`srfField V K_p K_i (K_i η*)` (`gflPH_zeroInputField`), its output `srfPD V θ` (`gflPH_output`) and
+its damping power `K_p (srfPD V θ)²` (`gflPH_dampingPower`); its energy rate is
+`piPLL_energy_rate`. -/
+abbrev pllPH (V Kp Ki ηs : ℝ) (hKp : 0 ≤ Kp) : PH.NonlinearModel 2 1 :=
+  gflPHModel (srfPD V) (srfPotential V) (hasDerivAt_srfPotential V) Kp Ki ηs hKp
+
+@[tmio M, powerlib_domain] theorem pllHamiltonian_nonneg {V Ki : ℝ} (hV : 0 ≤ V) (hKi : 0 ≤ Ki)
+    (ηs : ℝ) (x : State 2) : 0 ≤ pllHamiltonian V Ki ηs x := by
+  simp only [pllHamiltonian, piPLLEnergy, separableEnergy, srfPotential]
+  have h1 : 0 ≤ 1 - Real.cos (x 0) := by linarith [Real.cos_le_one (x 0)]
+  positivity
+
+/-! ## Constant frequency offset: the shifted Hamiltonian -/
+
+/-- The shifted Hamiltonian vanishes at the locked equilibrium `(0, δω/K_i)`. For `V, K_i > 0`,
+with `pllHamiltonian_nonneg` and `pllHamiltonian_shifted_lie_nonpos` it is a Lyapunov function
+there; static evidence on the model, not a connection conclusion (Lyapunov stability itself is
+`PLLPH.mem_den_lyapunovStable`). -/
+@[tmio M, powerlib_domain] theorem pllHamiltonian_shifted_eq_zero {V Ki : ℝ} (δω : ℝ) :
+    pllHamiltonian V Ki (δω / Ki) (PhasePlane.mk 0 (δω / Ki)) = 0 := by
+  simp [pllHamiltonian, piPLLEnergy, separableEnergy, srfPotential, PhasePlane.mk]
+
+/-- The shifted Hamiltonian is nonincreasing along the SRF-PLL with constant offset `δω`
+(`K_p ≥ 0`, `K_i > 0`): `Ḣ = −K_p h(θ)² ≤ 0`. -/
+@[tmio M, powerlib_domain] theorem pllHamiltonian_shifted_lie_nonpos {V Kp Ki : ℝ}
+    (hKp : 0 ≤ Kp) (hKi : 0 < Ki) (δω : ℝ) :
+    ∀ x, fderiv ℝ (pllHamiltonian V Ki (δω / Ki)) x (srfField V Kp Ki δω x) ≤ 0 := by
+  intro x
+  rw [srfField, piPLL_energy_rate (h := srfPD V) Kp Ki δω _ (hasDerivAt_srfPotential V (x 0)),
+    mul_div_cancel₀ δω hKi.ne', sub_self, mul_zero, add_zero]
+  nlinarith [sq_nonneg (srfPD V (x 0))]
+
+/-- At a well bottom `cos θ* = 1` (`V, K_i > 0`) the Hamiltonian with set point `η*` has a strict
+local minimum at `(θ*, η*)`: `θ*` is a strict local minimum of the potential `V(1 − cos θ)`
+(`cos θ < 1` for `0 < |θ − θ*| < π`), so of the separable energy
+(`PhasePlane.Conservative.eventually_separableEnergy_lt`). -/
+@[tmio M, powerlib_domain] theorem pllPH_isStrictLocalMin {V Kp Ki ηs θ : ℝ} (hKp : 0 ≤ Kp)
+    (hV : 0 < V) (hKi : 0 < Ki) (hθ : Real.cos θ = 1) :
+    (pllPH V Kp Ki ηs hKp).IsStrictLocalMin (PhasePlane.mk θ ηs) := by
+  refine PhasePlane.Conservative.eventually_separableEnergy_lt hKi ?_
+  have hsθ : Real.sin θ = 0 := Real.sin_eq_zero_iff_cos_eq.mpr (.inl hθ)
+  rw [eventually_nhdsWithin_iff]
+  filter_upwards [Metric.ball_mem_nhds θ Real.pi_pos] with x hx hne
+  have hx' := abs_lt.mp (show |x - θ| < Real.pi by rwa [Metric.mem_ball, Real.dist_eq] at hx)
+  have hne1 : Real.cos (x - θ) ≠ 1 := fun h1 => sub_ne_zero.mpr hne
+    ((Real.cos_eq_one_iff_of_lt_of_lt (by linarith [Real.pi_pos])
+      (by linarith [Real.pi_pos])).mp h1)
+  have hcos : Real.cos x = Real.cos (x - θ) := by rw [Real.cos_sub, hθ, hsθ]; ring
+  rw [srfPotential, srfPotential, hθ, sub_self, mul_zero, hcos]
+  exact mul_pos hV (sub_pos.mpr (lt_of_le_of_ne (Real.cos_le_one _) hne1))
+
+/-- Lossless loop (`K_p = 0`, constant offset, `K_i ≠ 0`): the shifted Hamiltonian is a first
+integral, constant along every solution segment (T-invariant-coordinates §1.1 / §1.4: a strict
+invariant exactly when the dissipation vanishes).
+Implementation evidence: trajectory-level result outside the sentence language (Rules §3a). -/
+@[tmio TM, powerlib_domain] private theorem pllPH_lossless_firstIntegral {V Ki : ℝ} (hKi : Ki ≠ 0) (δω : ℝ)
+    {φ : ℝ → State 2} {a b : ℝ} (hφ : IsTrajectoryOn φ (srfField V 0 Ki δω) a b) :
+    ∀ t ∈ Set.Icc a b,
+      pllHamiltonian V Ki (δω / Ki) (φ t) = pllHamiltonian V Ki (δω / Ki) (φ a) :=
+  Dynamics.firstIntegral_const (I := pllHamiltonian V Ki (δω / Ki))
+    (pllPH V 0 Ki (δω / Ki) le_rfl).differentiable_H
+    (fun x => by
+      rw [srfField, piPLL_energy_rate (h := srfPD V) 0 Ki δω _ (hasDerivAt_srfPotential V (x 0)),
+        mul_div_cancel₀ δω hKi, sub_self]
+      simp) hφ
+
+/-! ## Structure -/
+
+/-- The dissipation acts on one channel only: `rank R = 1` for `K_p ≠ 0`. -/
+@[tmio M, powerlib_domain] theorem pllR_rank {Kp : ℝ} (hKp : Kp ≠ 0) : (pllR Kp).rank = 1 := by
+  rw [pllR, Matrix.rank_diagonal]
+  rw [Fintype.card_eq_one_iff]
+  refine ⟨⟨0, by simpa using hKp⟩, ?_⟩
+  rintro ⟨i, hi⟩
+  fin_cases i
+  · rfl
+  · simp at hi
+
+/-- The input matrix does not depend on the state. -/
+@[tmio M, powerlib_domain] theorem pllPH_input_const {V Kp Ki ηs : ℝ} (hKp : 0 ≤ Kp) (x y : State 2) :
+    (pllPH V Kp Ki ηs hKp).g x = (pllPH V Kp Ki ηs hKp).g y := rfl
+
+
+/-! ## The SRF-PLL pH family -/
+
+namespace PLLPH
+
+/-- The SRF-PLL with its frequency-offset port, read about a selected phase `θ*` and integrator
+set point `η*` (constant frequency offset `K_i η*`). -/
+structure Model where
+  /-- Grid voltage amplitude. -/
+  V : ℝ
+  /-- Proportional gain (the dissipation `K_p ≥ 0`). -/
+  Kp : ℝ
+  /-- Integral gain. -/
+  Ki : ℝ
+  /-- Integrator set point `η*`; the constant frequency offset is `K_i η*`. -/
+  ηs : ℝ
+  /-- Selected phase `θ*`. -/
+  θ : ℝ
+  /-- The dissipation matrix `diag(K_p, 0)` is positive semidefinite. -/
+  damping : 0 ≤ Kp
+
+/-- The selected point `(θ*, η*)`. -/
+def Model.point (m : Model) : State 2 := PhasePlane.mk m.θ m.ηs
+
+/-- The pH system of a model. -/
+def Model.toPH (m : Model) : PH.NonlinearModel 2 1 := pllPH m.V m.Kp m.Ki m.ηs m.damping
+
+/-- Requirements on the SRF-PLL pH models, all static. -/
+inductive Requirement
+  /-- Nonnegative energy: `V ≥ 0`, `K_i ≥ 0`. -/
+  | nonnegativeEnergy
+  /-- A well bottom: `V > 0`, `K_i > 0`, `cos θ* = 1`. -/
+  | wellBottom
+  /-- Positive loop gains at a well bottom: `V K_p > 0`, `V K_i > 0`, `cos θ* = 1`. -/
+  | slopeStable
+  /-- A saddle: `V K_i > 0` at an anti-phase point `cos θ* = −1`. -/
+  | saddle
+
+/-- Satisfaction of a requirement by a model. -/
+def Meets (m : Model) : Requirement → Prop
+  | .nonnegativeEnergy => 0 ≤ m.V ∧ 0 ≤ m.Ki
+  | .wellBottom => 0 < m.V ∧ 0 < m.Ki ∧ Real.cos m.θ = 1
+  | .slopeStable => 0 < m.V * m.Kp ∧ 0 < m.V * m.Ki ∧ Real.cos m.θ = 1
+  | .saddle => 0 < m.V * m.Ki ∧ Real.cos m.θ = -1
+
+/-- The translation of the sentences: Lyapunov stability into a well bottom, local asymptotic and
+exponential stability into positive loop gains at a well bottom, instability into a saddle,
+passivity into nonnegative energy. The global sentences, decay rates, sampled contraction and
+conservation are translated into the whole (inconsistent) language: unavailable coverage. -/
+def translate : Sentence → Set Requirement
+  | .flow .lyapunovStable => {.wellBottom}
+  | .flow .locallyAsymptoticallyStable | .flow .locallyExponentiallyStable => {.slopeStable}
+  | .flow .unstable => {.saddle}
+  | .flow _ => Set.univ
+  | .passive => {.nonnegativeEnergy}
+  | .envelope _ => Set.univ
+
+/-- The SRF-PLL pH family: every model read as its pH system centred at the selected point. -/
+def family : Family Model Requirement 2 1 :=
+  ⟨fun m => (m.toPH.shift m.point).system, Meets, translate⟩
+
+@[tmio M, powerlib_domain] theorem family_isNonlinearPH :
+    family.IsNonlinearPH (fun m => m.toPH.shift m.point) := fun _ => rfl
+
+/-- No model is at a well bottom and at an anti-phase point: the whole requirement language is
+inconsistent. -/
+@[tmio M, powerlib_domain] theorem realize_univ :
+    connection% (TMIO.realize Meets Set.univ = ∅) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.realize_univ_eq_empty_of_forall fun m h => ?_
+  have h1 : Real.cos m.θ = 1 := (h .wellBottom : Meets m .wellBottom).2.2
+  have h2 : Real.cos m.θ = -1 := (h .saddle : Meets m .saddle).2
+  linarith
+
+/-- A flow sentence of a model is the sentence of the SRF-PLL with offset `K_i η*` at `(θ*, η*)`. -/
+@[tmio TM, powerlib_domain] private theorem mem_den_flow_iff {m : Model} {P : Flow.Property} :
+    m ∈ family.den (.flow P) ↔ P.Holds (srfField m.V m.Kp m.Ki (m.Ki * m.ηs)) m.point := by
+  rw [(connection_proof% family_isNonlinearPH.mem_den_flow_shift)]
+  change P.Holds (pllPH m.V m.Kp m.Ki m.ηs m.damping).zeroInputField m.point ↔ _
+  rw [gflPH_zeroInputField]
+  rfl
+
+/-- On flow sentences the pH family agrees with the PI-PLL family: a model satisfies a flow
+sentence exactly when the SRF member of the PI-PLL family with offset `K_i η*` about the same
+phase does. A comparison of the two semantics connections at the two members. For `K_i = 0`
+both fields ignore the integrator state, so the selected points `(θ*, η*)` and `(θ*, 0)` satisfy
+the same flow sentences. -/
+@[tmio TM, powerlib_domain] theorem mem_den_flow_iff_srf (m : Model) (P : Flow.Property) :
+    connection% (m ∈ family.den (.flow P) ↔
+      srf m.V m.Kp m.Ki (m.Ki * m.ηs) m.θ ∈ PIPLL.family.den (.flow P)) := by
+  unfold PowerLib.TMIO.Statement
+  rcases ne_or_eq m.Ki 0 with hKi | hKi
+  · rw [mem_den_flow_iff, (connection_proof% PIPLL.family_isAutonomous.mem_den_flow)]
+    change _ ↔ P.Holds (fun z => piPLLField (srf m.V m.Kp m.Ki (m.Ki * m.ηs) m.θ).h m.Kp m.Ki
+      (m.Ki * m.ηs) (z + PhasePlane.mk m.θ (m.Ki * m.ηs / m.Ki))) 0
+    rw [Flow.Property.holds_shift_iff, srf_piPLLField, mul_div_cancel_left₀ _ hKi]
+    rfl
+  rw [mem_den_flow_iff, (connection_proof% PIPLL.family_isAutonomous.mem_den_flow),
+    ← Flow.Property.holds_shift_iff]
+  congr! 1
+  funext z
+  ext i
+  fin_cases i <;>
+    simp [srf, srfPD, PIPLL.Model.field, PIPLL.Model.point, Model.point, hKi, mul_assoc]
+
+/-! ### Reading through the PI-PLL hub -/
+
+/-- The hub model of a pH model: the SRF member of the PI-PLL family with offset `K_i η*` about the
+same phase. -/
+private def toSRF (m : Model) : PIPLL.Model := srf m.V m.Kp m.Ki (m.Ki * m.ηs) m.θ
+
+/-- With `V K_i > 0` at a well bottom or an anti-phase point (`cos θ* = ±1`) the SRF member is
+phase-locked. -/
+@[tmio M, powerlib_domain] private theorem toSRF_phaseLocked {m : Model} (hVKi : 0 < m.V * m.Ki)
+    (hθ : Real.cos m.θ = 1 ∨ Real.cos m.θ = -1) :
+    connection% (toSRF m ∈ TMIO.realize PIPLL.Meets {.phaseLocked}) := by
+  unfold TMIO.Statement
+  simp only [TMIO.mem_realize, Set.mem_singleton_iff, forall_eq]
+  refine ⟨show srfPD m.V m.θ = 0 from srfPD_eq_zero_of_cos_eq hθ, Or.inl ?_⟩
+  show m.Ki ≠ 0
+  rintro h0
+  rw [h0, mul_zero] at hVKi
+  exact lt_irrefl 0 hVKi
+
+/-- Positive loop gains at a well bottom give the PI-PLL's requirements of local exponential
+stability for the SRF member: phase-locked, with both slope-gain products `K_p (−V cos θ*)` and
+`K_i (−V cos θ*)` negative. -/
+@[tmio M, powerlib_domain] private theorem toSRF_of_slopeStable {m : Model} (h : m ∈ TMIO.realize Meets {.slopeStable}) :
+    connection% (toSRF m ∈ TMIO.realize PIPLL.Meets {.phaseLocked, .slopeStable}) := by
+  change toSRF m ∈ TMIO.realize PIPLL.Meets {.phaseLocked, .slopeStable}
+  obtain ⟨hVKp, hVKi, hθ⟩ : Meets m .slopeStable := (TMIO.mem_realize _ _ _).mp h _ rfl
+  rw [(connection_proof% TMIO.mem_realize)]
+  rintro q (rfl | rfl)
+  · simpa only [TMIO.Statement, TMIO.mem_realize, Set.mem_singleton_iff, forall_eq] using
+      toSRF_phaseLocked hVKi (.inl hθ)
+  · show m.Kp * deriv (toSRF m).h (toSRF m).θ < 0 ∧ m.Ki * deriv (toSRF m).h (toSRF m).θ < 0
+    rw [toSRF, PIPLL.srf_deriv, hθ]
+    constructor <;> linarith [mul_comm m.V m.Kp, mul_comm m.V m.Ki]
+
+/-- Within nonnegative energy the converse holds: `K_i (−V cos θ*) < 0` with `V, K_i ≥ 0` gives
+`V > 0` and `cos θ* > 0`, so the phase-locked point is a well bottom with positive loop gains. -/
+@[tmio M, powerlib_domain] private theorem slopeStable_of_toSRF {m : Model} (hn : Meets m .nonnegativeEnergy)
+    (h : toSRF m ∈ TMIO.realize PIPLL.Meets {.phaseLocked, .slopeStable}) :
+    connection% (m ∈ TMIO.realize Meets {.slopeStable}) := by
+  change m ∈ TMIO.realize Meets {.slopeStable}
+  obtain ⟨hV, hKi⟩ := hn
+  rw [(connection_proof% TMIO.mem_realize)] at h
+  have h0 : -(m.V * Real.sin m.θ) = 0 := (h .phaseLocked (by simp)).1
+  obtain ⟨h1, h2⟩ : m.Kp * deriv (toSRF m).h (toSRF m).θ < 0 ∧
+      m.Ki * deriv (toSRF m).h (toSRF m).θ < 0 := h .slopeStable (by simp)
+  rw [toSRF, PIPLL.srf_deriv] at h1 h2
+  have hVpos : 0 < m.V := lt_of_le_of_ne hV fun hV0 => by rw [← hV0] at h2; simp at h2
+  have hcos : 0 < Real.cos m.θ := by
+    by_contra hc
+    have := mul_nonneg hKi (mul_nonneg hVpos.le (neg_nonneg.mpr (not_lt.mp hc)))
+    linarith
+  have hs : Real.sin m.θ = 0 :=
+    (mul_eq_zero.mp (show m.V * Real.sin m.θ = 0 by linarith)).resolve_left hVpos.ne'
+  have hc1 : Real.cos m.θ = 1 := by
+    have := Real.sin_sq_add_cos_sq m.θ
+    rw [hs] at this
+    nlinarith
+  rw [hc1] at h1 h2
+  rw [(connection_proof% TMIO.mem_realize)]
+  rintro q rfl
+  exact ⟨by linarith [mul_comm m.V m.Kp], by linarith [mul_comm m.V m.Ki], hc1⟩
+
+/-- A saddle gives the PI-PLL's requirements of instability for the SRF member: phase-locked,
+with the slope-gain product `K_i (−V cos θ*) = V K_i` positive. -/
+@[tmio M, powerlib_domain] private theorem toSRF_of_saddle {m : Model} (h : m ∈ TMIO.realize Meets {.saddle}) :
+    connection% (toSRF m ∈ TMIO.realize PIPLL.Meets {.phaseLocked, .slopeUnstable}) := by
+  change toSRF m ∈ TMIO.realize PIPLL.Meets {.phaseLocked, .slopeUnstable}
+  obtain ⟨hVKi, hθ⟩ : Meets m .saddle := (TMIO.mem_realize _ _ _).mp h _ rfl
+  rw [(connection_proof% TMIO.mem_realize)]
+  rintro q (rfl | rfl)
+  · simpa only [TMIO.Statement, TMIO.mem_realize, Set.mem_singleton_iff, forall_eq] using
+      toSRF_phaseLocked hVKi (.inr hθ)
+  · show 0 < m.Ki * deriv (toSRF m).h (toSRF m).θ ∨ 0 < m.Kp * deriv (toSRF m).h (toSRF m).θ
+    rw [toSRF, PIPLL.srf_deriv, hθ]
+    exact Or.inl (by linarith [mul_comm m.V m.Ki])
+
+/-- Positive loop gains at a well bottom give local exponential stability through the hub: the
+SRF member meets the PI-PLL's translated requirements, which are sound
+(`PIPLL.chain_le_semantics`). -/
+@[tmio TM, powerlib_domain] private theorem les_sound :
+    connection% (TMIO.realize Meets {.slopeStable} ⊆ family.den (.flow .locallyExponentiallyStable)) := show TMIO.realize Meets {.slopeStable} ⊆ family.den (.flow .locallyExponentiallyStable) from
+  Spectral.realize_subset_den_of_hub (F := family) (G := PIPLL.family) toSRF
+    (fun _ => toSRF_of_slopeStable) (fun m _ => (mem_den_flow_iff_srf m _).mpr)
+    (Family.chain_le_semantics_iff.mp PIPLL.chain_le_semantics (.flow .locallyExponentiallyStable))
+
+/-- A saddle gives instability through the hub. -/
+@[tmio TM, powerlib_domain] private theorem unstable_sound :
+    connection% (TMIO.realize Meets {.saddle} ⊆ family.den (.flow .unstable)) := show TMIO.realize Meets {.saddle} ⊆ family.den (.flow .unstable) from
+  Spectral.realize_subset_den_of_hub (F := family) (G := PIPLL.family) toSRF
+    (fun _ => toSRF_of_saddle) (fun m _ => (mem_den_flow_iff_srf m _).mpr)
+    (Family.chain_le_semantics_iff.mp PIPLL.chain_le_semantics (.flow .unstable))
+
+/-- Passivity of the SRF-PLL from the frequency-offset port to `y = h(θ)`, with storage `H ≥ 0`
+(`V, K_i ≥ 0`, `K_p ≥ 0`), at every set point and selected phase. -/
+@[tmio TM, powerlib_domain] theorem mem_den_passive (m : Model) (hV : 0 ≤ m.V) (hKi : 0 ≤ m.Ki) :
+    connection% (m ∈ family.den .passive) := show m ∈ family.den .passive from
+  family_isNonlinearPH.mem_den_passive_of_lowerBound 0 fun _ =>
+    pllHamiltonian_nonneg hV hKi _ _
+
+/-- Lyapunov stability of a well bottom `(θ*, η*)`, `cos θ* = 1` (`V, K_i > 0`, every
+`K_p ≥ 0`, every offset `K_i η*`): through the hub the SRF member has a zero of `h = −V sin` at
+`θ*` with slope `−V < 0`, `K_p ≥ 0` and `K_i > 0` (`PIPLL.mem_den_lyapunovStable_of_slope`, whose
+PLL energy `−∫_{θ*} h + ½ K_i (η − η*)²` is the Hamiltonian with set point `η*`, with a strict
+local minimum there, `pllPH_isStrictLocalMin`). -/
+@[tmio TM, powerlib_domain] theorem mem_den_lyapunovStable (m : Model) (hV : 0 < m.V)
+    (hKi : 0 < m.Ki) (hθ : Real.cos m.θ = 1) :
+    connection% (m ∈ family.den (.flow .lyapunovStable)) := by
+  change m ∈ family.den (.flow .lyapunovStable)
+  refine (mem_den_flow_iff_srf m _).mpr
+    (PIPLL.mem_den_lyapunovStable_of_slope (toSRF m) ?_ m.damping hKi ?_)
+  · exact srfPD_eq_zero_of_cos_eq (.inl hθ)
+  · rw [toSRF, PIPLL.srf_deriv, hθ]
+    linarith
+
+/-- Every translation of the SRF-PLL pH family is sound: nonnegative energy proves passivity
+(storage `H`), a well bottom proves Lyapunov stability (the PI-PLL's energy at a negative slope,
+`PIPLL.mem_den_lyapunovStable_of_slope`, read through the hub), positive loop gains at a well
+bottom prove local exponential stability and a saddle proves instability (the soundness of the
+PI-PLL family, `PIPLL.chain_le_semantics`, read through the hub,
+`Spectral.realize_subset_den_of_hub`). -/
+@[tmio TM, powerlib_domain] theorem chain_le_semantics :
+    connection% (∀ P, family.chain P ≤ family.semantics P) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.chain_le_semantics_of_localTable (Rl := {Requirement.wellBottom})
+    (Rs := {Requirement.slopeStable}) (Ru := {Requirement.saddle})
+    (Rp := {Requirement.nonnegativeEnergy}) (fun s => ?_) realize_univ
+    (fun m hm => by
+      obtain ⟨hV, hKi, hθ⟩ := (TMIO.mem_realize _ _ _).mp hm .wellBottom rfl
+      exact mem_den_lyapunovStable m hV hKi hθ)
+    les_sound unstable_sound
+    fun m hm => by
+      obtain ⟨hV, hKi⟩ := (TMIO.mem_realize _ _ _).mp hm .nonnegativeEnergy rfl
+      exact mem_den_passive m hV hKi
+  rcases s with P | _ | _
+  · cases P <;> rfl
+  · rfl
+  · rfl
+
+/-- A well bottom `(θ*, η*)`, `cos θ* = 1`, is locally exponentially stable when `V K_p > 0` and
+`V K_i > 0`. -/
+@[tmio TM, powerlib_domain] theorem mem_den_locallyExponentiallyStable (m : Model) (hVKp : 0 < m.V * m.Kp)
+    (hVKi : 0 < m.V * m.Ki) (hθ : Real.cos m.θ = 1) :
+    connection% (m ∈ family.den (.flow .locallyExponentiallyStable)) :=
+  les_sound (by simpa using (show Meets m .slopeStable from ⟨hVKp, hVKi, hθ⟩))
+
+/-- An anti-phase point `(θ*, η*)`, `cos θ* = −1`, is unstable (a saddle) when `V K_i > 0`. -/
+@[tmio TM, powerlib_domain] theorem mem_den_unstable_antiPhase (m : Model) (hVKi : 0 < m.V * m.Ki)
+    (hθ : Real.cos m.θ = -1) :
+    connection% (m ∈ family.den (.flow .unstable)) :=
+  unstable_sound (by simpa using (show Meets m .saddle from ⟨hVKi, hθ⟩))
+
+/-! ### Exactness of the local exponential translation -/
+
+/-- Within nonnegative energy (`V, K_i ≥ 0`), local exponential stability is translated exactly:
+a model is locally exponentially stable at `(θ*, η*)` exactly when `V K_p > 0`, `V K_i > 0` and
+`cos θ* = 1`. The exactness of the PI-PLL's translation (`PIPLL.exact_locallyExponentiallyStable`,
+converse linearization) passes through the hub (`Spectral.exactUnder_of_hub`): within nonnegative
+energy these are exactly the PI-PLL's requirements on the SRF member. -/
+@[tmio TM, powerlib_domain] theorem exactUnder_locallyExponentiallyStable :
+    connection% (family.ExactUnder {.nonnegativeEnergy} (.flow .locallyExponentiallyStable)) := by
+  have hG := PIPLL.exact_locallyExponentiallyStable
+  unfold PowerLib.TMIO.Statement at hG ⊢
+  exact Spectral.exactUnder_of_hub (G := PIPLL.family) (ΔG := ∅) toSRF (fun _ _ => by simp)
+    (fun m _ => mem_den_flow_iff_srf m _)
+    (fun m hm => ⟨toSRF_of_slopeStable,
+      slopeStable_of_toSRF ((TMIO.mem_realize _ _ _).mp hm .nonnegativeEnergy rfl)⟩)
+    (Family.exactUnder_empty_iff.mpr hG)
+
+/-- A negative amplitude reverses the stable branch: `V = −1`, `K_p = K_i = 1` at the anti-phase
+point `θ* = π`. -/
+def reversedAmplitude : Model := ⟨-1, 1, 1, 0, Real.pi, zero_le_one⟩
+
+/-- The reversed-amplitude model is locally exponentially stable at `θ* = π`. -/
+@[tmio TM, powerlib_domain] theorem reversedAmplitude_mem_den_locallyExponentiallyStable :
+    connection% (reversedAmplitude ∈ family.den (.flow .locallyExponentiallyStable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine (mem_den_flow_iff_srf _ _).mpr (PIPLL.mem_den_locallyExponentiallyStable _ ?_ ?_ ?_)
+  · simp [srf, srfPD, reversedAmplitude]
+  all_goals rw [PIPLL.srf_deriv]; simp [srf, reversedAmplitude]
+
+/-- Without the context of nonnegative energy the local exponential translation is sound but not
+exact: the reversed-amplitude model is locally exponentially stable at an anti-phase point. -/
+@[tmio TM, powerlib_domain] theorem not_exact_locallyExponentiallyStable :
+    connection% (¬ family.Exact (.flow .locallyExponentiallyStable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.not_exact_of_witness reversedAmplitude_mem_den_locallyExponentiallyStable
+    (q := .slopeStable) (by simp [family, translate]) fun hs => ?_
+  have := (show Meets reversedAmplitude .slopeStable from hs).2.2
+  simp [reversedAmplitude] at this
+  norm_num at this
+
+/-! ### The local asymptotic and Lyapunov translations -/
+
+/-- Within nonnegative energy, local asymptotic stability at an equilibrium `(θ*, η*)` forces
+positive gains at a well bottom. The degenerate gains are decided by the model's structure: a dead
+grid (`V = 0`) or a missing integrator (`K_i = 0`) has a continuum of equilibria through
+`(θ*, η*)`, and a lossless loop (`K_p = 0`) conserves its Hamiltonian. With `V, K_p, K_i > 0` the
+equilibrium has `sin θ* = 0`, and an anti-phase point (`cos θ* = −1`) is a saddle. -/
+@[tmio TM, powerlib_domain] private theorem las_guard {m : Model} (hn : Meets m .nonnegativeEnergy)
+    (heq : srfField m.V m.Kp m.Ki (m.Ki * m.ηs) m.point = 0)
+    (hlas : m ∈ family.den (.flow .locallyAsymptoticallyStable)) :
+    connection% (m ∈ TMIO.realize Meets {.wellBottom, .slopeStable}) := by
+  unfold TMIO.Statement
+  have hlas : LocalAsymptoticStable (srfField m.V m.Kp m.Ki (m.Ki * m.ηs)) m.point :=
+    mem_den_flow_iff.mp hlas
+  have hguard : 0 < m.V ∧ 0 < m.Ki ∧ 0 < m.Kp ∧ Real.cos m.θ = 1 := by
+    obtain ⟨hV, hKi⟩ := hn
+    have hC := contDiff_srfField m.V m.Kp m.Ki (m.Ki * m.ηs)
+    have hp0 : m.point 0 = m.θ := by simp [Model.point, PhasePlane.mk]
+    have hVs : m.V * Real.sin m.θ = 0 := by
+      have h1 := congrArg (fun y : State 2 => y 1) heq
+      simpa [hp0] using h1
+    rcases eq_or_lt_of_le hV with hV0 | hVpos
+    · refine absurd hlas (Dynamics.not_localAsymptoticStable_of_line (v := PhasePlane.mk 1 0)
+        (fun h => by simpa using congrArg (fun y : State 2 => y 0) h) fun t _ => ?_)
+      ext i
+      fin_cases i <;> simp [Model.point, PhasePlane.mk, ← hV0]
+    have hs : Real.sin m.θ = 0 := (mul_eq_zero.mp hVs).resolve_left hVpos.ne'
+    rcases eq_or_lt_of_le hKi with hKi0 | hKipos
+    · refine absurd hlas (Dynamics.not_localAsymptoticStable_of_line (v := PhasePlane.mk 0 1)
+        (fun h => by simpa using congrArg (fun y : State 2 => y 1) h) fun t _ => ?_)
+      ext i
+      fin_cases i <;> simp [Model.point, PhasePlane.mk, ← hKi0, hs]
+    rcases eq_or_lt_of_le m.damping with hKp0 | hKppos
+    · exfalso
+      have hHd : Differentiable ℝ (pllHamiltonian m.V m.Ki m.ηs) := m.toPH.differentiable_H
+      refine Dynamics.not_localAsymptoticStable_of_lie_nonpos
+        (V := fun x => -pllHamiltonian m.V m.Ki m.ηs x) (ρ := 1) hC hHd.neg one_pos
+        (fun x _ => ?_) (fun ε hε => ⟨PhasePlane.mk (m.θ + 0) (m.ηs + ε / 2), ?_, ?_⟩) hlas
+      · rw [fderiv_fun_neg, _root_.neg_apply, srfField, piPLL_energy_rate (h := srfPD m.V) _ _ _ _
+          (hasDerivAt_srfPotential m.V (x 0)), sub_self, mul_zero, add_zero, ← hKp0]
+        simp
+      · refine (PhasePlane.norm_mk_sub_mk_le _ _ _ _).trans_lt ?_
+        rw [add_sub_cancel_left, add_sub_cancel_left, abs_zero, zero_add,
+          abs_of_pos (by linarith)]
+        linarith
+      · show -pllHamiltonian m.V m.Ki m.ηs (PhasePlane.mk (m.θ + 0) (m.ηs + ε / 2)) <
+          -pllHamiltonian m.V m.Ki m.ηs m.point
+        simp only [pllHamiltonian, piPLLEnergy, separableEnergy, srfPotential, Model.point,
+          PhasePlane.mk_apply_zero, PhasePlane.mk_apply_one, add_zero, add_sub_cancel_left,
+          sub_self]
+        have : 0 < m.Ki / 2 * (ε / 2) ^ 2 := by positivity
+        nlinarith
+    refine ⟨hVpos, hKipos, hKppos, ?_⟩
+    have hc : Real.cos m.θ * Real.cos m.θ = 1 := by
+      have := Real.sin_sq_add_cos_sq m.θ
+      rw [hs] at this
+      nlinarith
+    rcases mul_self_eq_one_iff.mp hc with hc1 | hc1
+    · exact hc1
+    · exact absurd hlas.1
+        (mem_den_flow_iff.mp (mem_den_unstable_antiPhase m (mul_pos hVpos hKipos) hc1))
+  obtain ⟨hV, hKi, hKp, hθ⟩ := hguard
+  rw [(connection_proof% TMIO.mem_realize)]
+  rintro q (rfl | rfl)
+  · exact ⟨hV, hKi, hθ⟩
+  · exact ⟨mul_pos hV hKp, mul_pos hV hKi, hθ⟩
+
+/-- Within nonnegative energy (`V, K_i ≥ 0`) the local asymptotic translation is exact: a model
+is locally asymptotically stable at `(θ*, η*)` exactly when `V K_p > 0`, `V K_i > 0` and
+`cos θ* = 1`. A locally asymptotically stable point of the `C¹` field is an equilibrium, so the
+guard `V, K_i, K_p > 0`, `cos θ* = 1` decides (`Spectral.exactUnder_of_equilibrium`). The
+linearization does not decide the degenerate gains, the model's structure does: a dead grid
+(`V = 0`) or a missing integrator (`K_i = 0`) has a continuum of equilibria through the point
+(`Dynamics.not_localAsymptoticStable_of_equilibria`), and a lossless loop (`K_p = 0`) conserves the
+Hamiltonian `V (1 − cos θ) + ½ K_i (η − η*)²` (`Dynamics.not_localAsymptoticStable_of_lie_nonpos`);
+with positive gains an anti-phase equilibrium is a saddle (`mem_den_unstable_antiPhase`). -/
+@[tmio TM, powerlib_domain] theorem exactUnder_locallyAsymptoticallyStable :
+    connection% (family.ExactUnder {.nonnegativeEnergy} (.flow .locallyAsymptoticallyStable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.exactUnder_of_equilibrium (fun m P => mem_den_flow_iff) (Or.inr (Or.inl rfl))
+    {.nonnegativeEnergy} (fun m => 0 < m.V ∧ 0 < m.Ki ∧ 0 < m.Kp ∧ Real.cos m.θ = 1)
+    (fun m _ h => Spectral.den_locallyExponentiallyStable_subset_las (les_sound h))
+    (fun m _ => contDiff_srfField _ _ _ _) (fun m hm heq hG hd => ?_)
+    fun m _ _ ⟨hV, hKi, hKp, hθ⟩ => ?_
+  · have hg := las_guard ((TMIO.mem_realize _ _ _).mp hm .nonnegativeEnergy rfl) heq hd
+    unfold TMIO.Statement at hg
+    rw [(connection_proof% TMIO.mem_realize)] at hg
+    have hw : Meets m .wellBottom := hg .wellBottom (by simp)
+    have hs : Meets m .slopeStable := hg .slopeStable (by simp)
+    exact hG ⟨hw.1, hw.2.1, (mul_pos_iff_of_pos_left hw.1).mp hs.1, hw.2.2⟩
+  · rw [(connection_proof% TMIO.mem_realize)]
+    rintro q rfl
+    exact ⟨mul_pos hV hKp, mul_pos hV hKi, hθ⟩
+
+/-- Without the context of nonnegative energy the local asymptotic translation is sound but not
+exact: the reversed-amplitude model is locally exponentially, hence asymptotically, stable at an
+anti-phase point. -/
+@[tmio TM, powerlib_domain] theorem not_exact_locallyAsymptoticallyStable :
+    connection% (¬ family.Exact (.flow .locallyAsymptoticallyStable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.not_exact_of_les_witness reversedAmplitude_mem_den_locallyExponentiallyStable
+    (Or.inr rfl) (q := .slopeStable) (by simp [family, translate]) fun hs => ?_
+  have := (show Meets reversedAmplitude .slopeStable from hs).2.2
+  simp [reversedAmplitude] at this
+  norm_num at this
+
+/-- Without the context of nonnegative energy the Lyapunov translation is sound but not exact:
+the reversed-amplitude model is Lyapunov stable with a negative amplitude. -/
+@[tmio TM, powerlib_domain] theorem not_exact_lyapunovStable :
+    connection% (¬ family.Exact (.flow .lyapunovStable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.not_exact_of_les_witness reversedAmplitude_mem_den_locallyExponentiallyStable
+    (Or.inl rfl) (q := .wellBottom) (by simp [family, translate]) fun hw => ?_
+  have := (show Meets reversedAmplitude .wellBottom from hw).1
+  simp [reversedAmplitude] at this
+  norm_num at this
+
+/-- A dead grid with no integrator: `V = K_p = K_i = η* = 0`, `θ* = 0`; the field vanishes. -/
+def deadGrid : Model := ⟨0, 0, 0, 0, 0, le_rfl⟩
+
+/-- The dead-grid loop is Lyapunov stable (every solution is constant). -/
+@[tmio TM, powerlib_domain] theorem deadGrid_mem_den_lyapunovStable :
+    connection% (deadGrid ∈ family.den (.flow .lyapunovStable)) := by
+  unfold PowerLib.TMIO.Statement
+  rw [mem_den_flow_iff, ← Flow.Property.holds_shift_iff]
+  refine Dynamics.lyapunovStable_of_inner_nonpos two_pos (ContinuousLinearMap.id ℝ (State 2))
+    Function.injective_id fun z => ?_
+  have hz : srfField deadGrid.V deadGrid.Kp deadGrid.Ki (deadGrid.Ki * deadGrid.ηs)
+      (z + deadGrid.point) = 0 := by
+    ext i
+    fin_cases i <;> simp [deadGrid]
+  simp [hz]
+
+/-- Within nonnegative energy the Lyapunov translation is not exact: the dead-grid loop has
+nonnegative energy and is Lyapunov stable, but is not at a well bottom (`V = 0`). -/
+@[tmio TM, powerlib_domain] theorem not_exactUnder_lyapunovStable :
+    connection% (¬ family.ExactUnder {.nonnegativeEnergy} (.flow .lyapunovStable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.not_exactUnder_of_witness ?_ deadGrid_mem_den_lyapunovStable
+    (q := Requirement.wellBottom) (by simp [family, translate])
+    fun hw => lt_irrefl 0 (show Meets deadGrid .wellBottom from hw).1
+  rw [(connection_proof% TMIO.mem_realize)]
+  intro q hq
+  rw [Set.mem_singleton_iff] at hq
+  subst hq
+  exact ⟨le_rfl, le_rfl⟩
+
+/-! ### Instability away from equilibrium -/
+
+/-- A model whose selected phase is not an equilibrium: `V = K_i = 1`, `K_p = η* = 0`,
+`θ* = π/2`. -/
+def offEquilibrium : Model := ⟨1, 0, 1, 0, Real.pi / 2, le_rfl⟩
+
+/-- A point that is not an equilibrium is unstable: the solution through it leaves it. -/
+@[tmio TM, powerlib_domain] theorem offEquilibrium_mem_den_unstable :
+    connection% (offEquilibrium ∈ family.den (.flow .unstable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.mem_den_unstable_of_ne_zero (fun m P => mem_den_flow_iff)
+    (contDiff_srfField _ _ _ _) fun h => ?_
+  have := congrArg (fun y : State 2 => y 1) h
+  simp [offEquilibrium, Model.point, PhasePlane.mk] at this
+
+/-- The instability translation is sound but not exact: every non-equilibrium phase is unstable,
+while the translation asks for an anti-phase point. -/
+@[tmio TM, powerlib_domain] theorem not_exact_unstable :
+    connection% (¬ family.Exact (.flow .unstable)) := by
+  unfold PowerLib.TMIO.Statement
+  refine Spectral.not_exact_of_witness offEquilibrium_mem_den_unstable (q := .saddle)
+    (by simp [family, translate]) fun hs => ?_
+  have := (show Meets offEquilibrium .saddle from hs).2
+  simp [offEquilibrium] at this
+
+end PLLPH
+
+end PowerLib.PLL

@@ -1,0 +1,4 @@
+import PowerLibTest.Architecture.MetadataRegistryChunk0
+import PowerLibTest.Architecture.MetadataRegistryChunk1
+import PowerLibTest.Architecture.MetadataRegistryChunk2
+import PowerLibTest.Architecture.MetadataRegistryChunk3

@@ -11,17 +11,21 @@ them or filters what they admit, and says which.
 
 | | Meta-rule | Enforced by |
 | --- | --- | --- |
-| M1 | **One semantics.** Behaviour is a continuous-time or discrete-time system with ports, or a random continuous-time system with an operating envelope, interpreted once by `Sentence.holds`. | single-semantics audit; `BARE_BEHAVIOUR` |
+| M1 | **One semantics.** Behaviour is a continuous-time or discrete-time system with ports, or a random continuous-time system with an operating envelope, interpreted once by `Sentence.Holds`. | single-semantics audit; `BARE_BEHAVIOUR` |
 | M2 | **One connection shape.** A TMIO seed supplies one arbitrary-infimum-preserving backward map per adjacent edge; adjoints, closures, composites, denotations, exactness and soundness are generated. A family supplies only its system map, requirement satisfaction and translation. | the types `TMIO.Seed`, `Family`, `Implementation`, `Stack` |
 | M3 | **One public conclusion.** A public model conclusion is `connection% P`, a statement of the closed grammar `TMIO.ConnectionClaim`. | kernel-checked certificate; whole-package admission; bypass audit |
 | M4 | **Scaffold first.** A connection between contents (two model families, a model and its implementation, a model and its records, two representations) is first built as an Agda scaffold, then proved in Lean in the generality the scaffold fixes; the Lean module cites the scaffold. | `SCAFFOLDS` |
 | M5 | **Generic once.** A law about arbitrary families or fields is proved once, in a generic module that imports no engineering module; instances supply only their obligations and do not restate it. Upstream results are reused, not reproved. | `DEPENDENCIES`, `DUPLICATES`, `RESTATEMENTS` |
 | M6 | **One trust root.** The Lean kernel with the axioms `propext`, `Classical.choice` and `Quot.sound`. Agda, synthesizers, solvers, scripts and the elaborator are untrusted. | axiom audit; admission |
 
-The checks are the library structure test (`dependencies/tests/lean/Library/Structure.lean`) and
-the admission tests (`dependencies/tests/lean/Architecture/`). The meta-rules fix the form of the
+The checks are the library structure test (`PowerLibTest/Library/Structure.lean`) and
+the admission tests (`PowerLibTest/Architecture/`). The meta-rules fix the form of the
 library, not its content: which models and conclusions it contains is chosen from the sources each
-module header cites.
+module header cites and from registered metadata. The structure test also checks the module
+headers (`HEADERS`): every module docstring starts with a `# ` title and contains `Source:`,
+`Results` and `Scope.` or `Model boundary.`, and a module defining a family also contains
+`Family and connection conclusions`; a module split off another for its proof names that module
+in `Source:`.
 
 ## 1. Agda scaffolding and the Lean 4 theorem layer
 
@@ -47,11 +51,11 @@ A connection is built in three steps:
    analytic content is proved in Lean alone.
 2. Lean proves the connection, in the generality the scaffold fixes, by its own
    means.
-3. The scaffold stays in `theorem/` as the design record of the connection, and the
+3. The scaffold stays in `PowerLib/` as the design record of the connection, and the
    header of the Lean module cites it. Only data passes between Agda and Lean (§11).
 
 Each scaffold has exactly one source header of the form
-`-- Lean modules: theorem.Topic.Module theorem.Other.Module`, naming the Lean modules
+`-- Lean modules: PowerLib.Topic.Module PowerLib.Other.Module`, naming the Lean modules
 that prove its connection. Names must be distinct existing library modules; every
 named module cites that scaffold in its docstring. Scaffolds live in the topic
 directory of the construction they specify, and Agda module names follow their paths.
@@ -83,12 +87,15 @@ numerical experiments, and Agda-only proofs are not admitted theorems.
 
 *Filter (M6): what counts as library source.*
 
-The active source directories are `theorem/`, `example/`, and
-`dependencies/`. `theorem/` contains formalization source and checked generated
-formalization source, with no Markdown files. `example/` contains formal public
-consumers. Necessary kernel, discovery, and automatic-reuse consumers belong in
-`dependencies/tests/lean/`. Pinned
-integration profiles belong in `dependencies/integrations/`. Procedural or redundant tests and research notes
+The active source directories are `PowerLib/`, `PowerLibTest/`, `PowerLibExample/`
+and `integrations/`, built as the Lake libraries `PowerLib`, `PowerLibTest` and
+`PowerLibExample`. `PowerLib/` contains formalization source, checked generated
+formalization source (`PowerLib/Generated/`) and the upstream import interfaces
+(`PowerLib/Upstream/`), with no Markdown files; the umbrella module `PowerLib.lean`
+imports the library. `PowerLibExample/` contains formal public consumers. Necessary
+kernel, discovery, and automatic-reuse consumers belong in `PowerLibTest/`. Pinned
+integration profiles belong in `integrations/`. `dependencies/` holds only the
+upstream compatibility diff (§16). Procedural or redundant tests and research notes
 stay in the local workspace outside the repositories. A result not yet expressed
 as a Lean theorem is a research note, regardless of its mathematical plausibility.
 Directory structure must enforce this distinction.
@@ -131,13 +138,13 @@ Foundation/domain metadata has the compatibility constraints in §3. Supporting 
 metaprogramming infrastructure support admitted units rather than forming a
 sixth knowledge kind.
 
-Each public typed connection theorem in `theorem/` carries exactly one source
+Each public typed connection theorem in `PowerLib/` carries exactly one source
 attribute: `@[tmio T]`, `@[tmio M]`, `@[tmio TM]`, `@[tmio MI]` or `@[tmio IO]`.
 These attributes are the sole source of classification; queries reconstruct an
 index from them, and no separate classification table is maintained.
 Combine existing attributes in the same block, for example
 `@[tmio TM, powerlib_domain]`; consecutive `@[...]` blocks are not valid Lean syntax.
-`theorem/TMIO/KnowledgeKind.lean` checks that an attribute targets a theorem,
+`PowerLib/TMIO/KnowledgeKind.lean` checks that an attribute targets a theorem,
 uses one of the five kinds, and is not assigned twice. The assigned kind records
 review of the complete statement and its hypotheses; the attribute checker does
 not prove that semantic judgment or replace mathematical admission.
@@ -149,6 +156,44 @@ source-authored named theorem carries exactly one `powerlib_foundation` or
 `powerlib_domain` attribute; definitions and directly imported upstream theorems are
 outside that inventory. Every explicit `tmio` attribute is checked, and every public
 typed connection theorem additionally requires exactly one of the five `tmio` kinds.
+
+## 2b. Names
+
+*Filter: the names of modules, namespaces and declarations.*
+
+Module names follow paths: library modules are `PowerLib.Topic.Module`, tests
+`PowerLibTest.*`, examples `PowerLibExample.*`. A library module is a module under
+`PowerLib` other than the umbrella `PowerLib` and the upstream interfaces
+`PowerLib.Upstream.*`. Declarations live in the namespace `PowerLib`; namespaces follow
+topics and need not mirror directories. Agda scaffold module names follow their paths
+(`PowerLib.Topic.Scaffold`).
+
+Declarations follow the Mathlib naming convention:
+
+* types, structures, classes, inductive types and namespaces: UpperCamelCase;
+* definitions whose value is a proposition, including predicates `X → Prop`:
+  UpperCamelCase (`Flow.Property.Holds`, `Sentence.Holds`);
+* other definitions (data and functions): lowerCamelCase;
+* theorems: snake_case, writing a referenced declaration in lowerCamelCase
+  (`holds_iff_holdsMap_exp`, `isHurwitz_iff`).
+
+Exemptions, which keep their names:
+
+* constants of certificate, coefficient and data tables (modules such as `*Data*`,
+  `*Certificate*`, `*Coefficients*`, `*Chain*`) named after the indices of the source
+  table or derivation (`LY_c30`, `JA_02`, `qxD32_0D`), and the theorems about them that
+  use those names;
+* textbook symbols of a model or a construction: letters and indexed letters for
+  matrices, parameters, fields and operators (`A`, `Ad`, `A0`, `Zext`, `NodeParams.C`),
+  as Mathlib keeps `Polynomial.C` and `Polynomial.X`;
+* the attributes `tmio`, `powerlib_foundation` and `powerlib_domain`, the commands
+  `#tmio_edges`, `#tmio_theorems` and `#tmio_check`, and the tactic `powerlib_search`,
+  which predate this section. New attributes, commands and tactics carry the prefix
+  `powerlib_`.
+
+Package-level identifiers are not namespaces and keep their names: the Lake package and
+default target `powerlib`, the Agda library `powerlib.agda-lib`, the registry format tag
+`powerlib.theorem-registry-chunk/v1` and the `POWERLIB_*_OK` check markers.
 
 ## 3. Foundation results and domain results
 
@@ -196,7 +241,7 @@ Conversely, a domain label does not require a connection wrapper. Public model
 behaviour is still subject to the structural admission rules in §3a regardless of
 either metadata label.
 
-`theorem/Attributes.lean` rejects missing classifications and incompatible explicit
+`PowerLib/Attributes.lean` rejects missing classifications and incompatible explicit
 pairs at module boundaries, after delayed attributes, including private declarations.
 The mandatory whole-package build independently audits the elaborated declaration
 provenance and imported registry. These checks enforce the matrix; they do not infer
@@ -269,7 +314,7 @@ An identity connection applied to a raw behavioural set cannot hide that set
 behind the otherwise valid connection.
 
 Generic semantic interface laws may relate an arbitrary `Family` to the library's
-semantic predicates, such as `holds` and `reach`. Their conclusions must still
+semantic predicates, such as `Holds` and `reach`. Their conclusions must still
 carry the complete connection certificate, actually depend on that arbitrary
 family, and have no concrete model dependency, including through value aliases.
 They retain the semantic-layer checks against raw signals, discrete evolution and
@@ -288,8 +333,8 @@ rejection tests.
 The public entry points `lake build` and `lake build powerlib` build every module
 selected by the package's actual Lake library globs and audit that complete
 inventory. The environment check requires a `tmio` attribute on each imported
-public typed connection theorem in a `theorem.*` module. A file cannot opt out by
-omitting an Architecture import or by being absent from `powerlib.lean`.
+public typed connection theorem in a library module (§2b). A file cannot opt out by
+omitting an Architecture import or by being absent from `PowerLib.lean`.
 Examples, tests and the independent integration
 profile use the same admission checker. Raw `lean` or a staging-library target
 is compilation, not PowerLib admission. Changing the trusted build configuration
@@ -426,10 +471,11 @@ There is no assumed general translation of Agda proofs to Lean. An Agda proof
 does not authorize unconditional acceptance by Lean. A restricted versioned wire
 interface is the institutional pattern.
 
-The exported modules in `theorem/generated/` keep their provenance comments (the
+The exported modules in `PowerLib/Generated/` keep their provenance comments (the
 Agda source and its SHA-256) as the first lines and carry a library module docstring
-after their imports, like every other module. Regenerating one must keep both: the
-generator emits the data, the docstring is maintained with the module.
+after their imports, like every other module. Regenerating one must keep both and preserve
+those machine-audited identities: the generator emits the data, the docstring is maintained
+with the module, and Lean checks the endpoint contract.
 
 ## 12. Exact acceptance
 
@@ -453,8 +499,8 @@ provenance, reproducible construction with pinned dependencies, and access
 through the unified public interface. For example:
 
 ```lean
-import powerlib
-#check powerlib.Passive.LCL.exact_hurwitz
+import PowerLib
+#check PowerLib.Passive.LCL.exact_hurwitz
 ```
 
 A theorem generated temporarily in `results/.../Certificate.lean` is a proof
@@ -531,10 +577,10 @@ a separately verified compatibility change before that dependency can be used.
 
 *Applies M5 and M6 to dependencies.*
 
-`dependencies/` is the formal interface to the upstream results PowerLib uses.
+`PowerLib/Upstream/` is the formal interface to the upstream results PowerLib uses.
 Its Lean import interfaces directly import Mathlib or LeanForControl modules.
 First-party adapters, wrappers, and new or modified theorem proofs belong in
-`theorem/`; importing upstream theorems does not copy their proofs. Preserve
+`PowerLib/`; importing upstream theorems does not copy their proofs. Preserve
 the actual upstream theorem, defining module, assumptions, version, and
 transitive axioms. Do not copy upstream proofs
 into PowerLib or replace their import with a local reimplementation. Lake resolves
@@ -551,19 +597,20 @@ diff identity, and checked effective source identity in provenance. Do not vendo
 full upstream proofs. Kernel, semantic, automatic-reuse, rejection, and transitive
 axiom checks still apply to every reused result.
 
-Necessary formal verification consumers belong in `dependencies/tests/lean/`.
+Necessary formal verification consumers belong in `PowerLibTest/`.
 They check the public interface, kernel and transitive axiom audit, registered
 theorem discovery, automatic reuse, or required semantic acceptance boundaries.
 Pinned formal integration profiles and their build configurations belong in
-`dependencies/integrations/`. Keep those profiles independently scoped; the main
+`integrations/`. Keep those profiles independently scoped; the main
 library must not recursively build their sources or negative fixtures. Procedural
 and redundant test support stays in the local workspace outside the repositories.
 
 Bootstrap programs, Python synthesizers, bridge exporters, admission runners,
 procedural regression harnesses, normalized wire artifacts, temporary generated certificate
-artifacts, logs, and local development support do not belong in `dependencies/`
-or elsewhere in the active published library. Model-specific foundations and
-domain results belong in `theorem/`; formal public examples belong in `example/`.
+artifacts, logs, and local development support do not belong in `dependencies/`,
+`PowerLibTest/`, `integrations/` or elsewhere in the active published library.
+Model-specific foundations and domain results belong in `PowerLib/`; formal public
+examples belong in `PowerLibExample/`.
 A dependency interface must not imply that an incompatible upstream library is
 available through the main public import.
 

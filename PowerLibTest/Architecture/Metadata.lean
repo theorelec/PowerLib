@@ -1,0 +1,3 @@
+import PowerLibTest.Architecture.MetadataKernel
+import PowerLibTest.Architecture.MetadataRegistry
+import PowerLibTest.Architecture.MetadataClassification

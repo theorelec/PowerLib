@@ -1,0 +1,386 @@
+import PowerLib.Criteria.Hurwitz2
+import PowerLib.Dynamics.Linearization
+
+/-! # Routh–Hurwitz criterion for monic real cubics and real 3×3 matrices
+
+The degree-three Routh–Hurwitz criterion in both directions, its instability witnesses and its
+matrix form, with thin generic semantic corollaries at the end.
+
+Scope.
+* No model family is defined or fixed here. Every statement is static algebra about real
+  polynomials and matrices, or a generic semantic implication about an arbitrary field, so all of
+  them are foundation results (Rules §3). Model families that use these criteria publish their
+  engineering conclusions as connection statements (pattern:
+  `PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean`).
+
+Source: standard Routh–Hurwitz criterion for degree three (shared criteria interface for the
+internal formalization).
+
+Results.
+* Monic real cubic `s ^ 3 + a2 * s ^ 2 + a1 * s + a0`: every complex root has negative real
+  part iff `0 < a2 ∧ 0 < a0 ∧ a0 < a2 * a1` (both directions, `cubic_roots_re_neg_iff`;
+  `0 < a1` is then implied, `cubic_linear_coeff_pos`). These conditions are named `CubicRouth`
+  (strict violation `CubicRouthViolation`).
+  The sufficient direction (`cubic_roots_re_neg_of`) is the case `a3 = 1` of the criterion for
+  any positive leading coefficient (`cubic_hurwitz`, also the LCL filter's pole criterion). The
+  necessary direction factors out a real root and applies the quadratic criterion
+  `Criteria.quadratic_roots_re_neg_iff` to the quotient.
+* Imaginary axis (the Hopf boundary of the criterion): the value at `jω` is
+  `(a₀ − a₂ ω²) + j ω (a₁ − a₃ ω²)` (`cubic_eval_mul_I`), so for `ω ≠ 0`, `jω` is a root of
+  `a₃ s³ + a₂ s² + a₁ s + a₀` iff `a₀ = a₂ ω²` and `a₁ = a₃ ω²` (`cubic_eval_mul_I_eq_zero_iff`).
+* Real roots, as instances of the generic criteria of `PowerLib/Criteria/Hurwitz.lean`: every real
+  cubic has a real root (`exists_cubic_real_root`, odd degree); `a0 < 0` gives a positive real
+  root (`exists_cubic_root_pos_of_const_neg`); `a2 < 0` gives a root with positive real part
+  (`exists_cubic_root_re_pos_of_quadratic_coeff_neg`, Stodola); a strict violation `a2 a1 < a0`
+  of the gap condition gives a root with positive real part (`exists_cubic_root_re_pos_of_gap`);
+  any strict violation (a negative coefficient or the gap) does
+  (`exists_cubic_root_re_pos_of_violation`).
+* `A : Matrix (Fin 3) (Fin 3) ℝ`:
+  `det (s • 1 - A) = s ^ 3 - tr A * s ^ 2 + principalMinorSum A * s - det A`
+  (`det_characteristicMatrix_fin_three`), i.e.
+  `a2 = -tr A`, `a1 = principalMinorSum A` (sum of principal 2×2 minors), `a0 = -det A`
+  (monic-cubic form `det_characteristicMatrix_fin_three'`).
+  `IsHurwitz A ↔ A.trace < 0 ∧ A.det < 0 ∧ A.trace * principalMinorSum A < A.det`
+  (`isHurwitz_fin_three_iff`; for `SpectrallyStable` through
+  `Linear.spectrallyStable_iff_isHurwitz`). In
+  coefficients `a₃ s³ + a₂ s² + a₁ s + a₀` (`a₃ > 0`, `tr = −a₂/a₃`, `m₂ = a₁/a₃`,
+  `det = −a₀/a₃`): `IsHurwitz A ↔ 0 < a₂ ∧ 0 < a₀ ∧ a₃ a₀ < a₂ a₁`
+  (`isHurwitz_iff_of_coeffs_cubic`).
+* Instability witnesses: `0 < det A` and `0 < tr A` are the cases `n = 3` of the any-dimension
+  witnesses (`(-1) ^ 3 * A.det < 0`: `Criteria.exists_pos_real_eigenvector_of_det`,
+  `Criteria.exists_pos_real_eigenvalue_of_det`, `Criteria.exists_root_re_pos_of_det`;
+  `Criteria.exists_eigenpair_re_pos_of_trace_pos`, `Criteria.exists_root_re_pos_of_trace_pos`);
+  their disjunction is `exists_root_re_pos_of_violation_fin_three`.
+* Semantic corollaries: linearization at an equilibrium of a caller-supplied `ContDiff ℝ 1`
+  field on `EuclideanSpace ℝ (Fin 3)` (`locallyExponentiallyStable_of_jacobian_fin_three`;
+  instability from `0 < det` or `0 < tr` is the any-dimension `Criteria.unstable_of_jacobian_det`,
+  `Criteria.unstable_of_jacobian_trace_pos`). It only repackages
+  `hurwitz_linearization_locally_exponentially_stable` (LeanForControl's indirect method); the
+  attractive sentences of a three-state linear field `x' = A (x - e)` are the linear hub
+  `Linear.holds_iff_isHurwitz` with `isHurwitz_fin_three_iff`. The model boundary is whatever
+  field or matrix the caller supplies.
+-/
+
+noncomputable section
+namespace PowerLib.Criteria
+open Matrix Polynomial
+
+/-! ## Monic real cubics -/
+
+section Cubic
+
+/-- The cubic Routh–Hurwitz conditions of `s³ + a₂ s² + a₁ s + a₀`: `a₂, a₀ > 0` and
+`a₀ < a₂ a₁` (the right side of `cubic_roots_re_neg_iff`; the degree-three counterpart of
+`QuarticRouth`). -/
+abbrev CubicRouth (a2 a1 a0 : ℝ) : Prop :=
+  0 < a2 ∧ 0 < a0 ∧ a0 < a2 * a1
+
+/-- A strict violation of the cubic Routh–Hurwitz conditions: a negative coefficient or
+`a₂ a₁ < a₀` (the hypothesis of `exists_cubic_root_re_pos_of_violation`). -/
+abbrev CubicRouthViolation (a2 a1 a0 : ℝ) : Prop :=
+  a2 < 0 ∨ a1 < 0 ∨ a0 < 0 ∨ a2 * a1 < a0
+
+/-- The monic real cubic as a polynomial, to apply the generic criteria of
+`PowerLib/Criteria/Hurwitz.lean`. -/
+private def cubicPoly (a2 a1 a0 : ℝ) : ℝ[X] := X ^ 3 + C a2 * X ^ 2 + C a1 * X + C a0
+
+@[tmio T, powerlib_foundation] private theorem cubicPoly_monic (a2 a1 a0 : ℝ) :
+    (cubicPoly a2 a1 a0).Monic := by
+  unfold cubicPoly
+  monicity!
+
+@[tmio T, powerlib_foundation] private theorem aeval_cubicPoly (a2 a1 a0 : ℝ) (s : ℂ) :
+    aeval s (cubicPoly a2 a1 a0) = s ^ 3 + (a2 : ℂ) * s ^ 2 + (a1 : ℂ) * s + (a0 : ℂ) := by
+  simp [cubicPoly]
+
+/-- Every monic real cubic has a real root (odd degree, `Criteria.exists_root_of_odd_natDegree`). -/
+@[tmio T, powerlib_foundation] theorem exists_cubic_real_root (a2 a1 a0 : ℝ) :
+    ∃ r : ℝ, r ^ 3 + a2 * r ^ 2 + a1 * r + a0 = 0 := by
+  obtain ⟨r, hr⟩ := exists_root_of_odd_natDegree (cubicPoly_monic a2 a1 a0)
+    (by rw [show (cubicPoly a2 a1 a0).natDegree = 3 by unfold cubicPoly; compute_degree!]; decide)
+  exact ⟨r, by simpa [cubicPoly] using hr⟩
+
+/-- `a0 < 0`: a positive real root (`Criteria.exists_pos_root_of_coeff_zero_neg`). -/
+@[tmio T, powerlib_foundation] theorem exists_cubic_root_pos_of_const_neg {a2 a1 a0 : ℝ} (h0 : a0 < 0) :
+    ∃ r : ℝ, 0 < r ∧ r ^ 3 + a2 * r ^ 2 + a1 * r + a0 = 0 := by
+  obtain ⟨r, hr, hroot⟩ := exists_pos_root_of_coeff_zero_neg (cubicPoly_monic a2 a1 a0)
+    (by simpa [cubicPoly] using h0)
+  exact ⟨r, hr, by simpa [cubicPoly] using hroot⟩
+
+@[tmio T, powerlib_foundation] theorem cubic_real_root_complex {a2 a1 a0 r : ℝ}
+    (h : r ^ 3 + a2 * r ^ 2 + a1 * r + a0 = 0) :
+    (r : ℂ) ^ 3 + (a2 : ℂ) * (r : ℂ) ^ 2 + (a1 : ℂ) * (r : ℂ) + (a0 : ℂ) = 0 := by
+  exact_mod_cast h
+
+/-- Factor a monic real cubic through one of its real roots. -/
+@[tmio T, powerlib_foundation] theorem cubic_factor_of_root {a2 a1 a0 r : ℝ}
+    (h : r ^ 3 + a2 * r ^ 2 + a1 * r + a0 = 0) (s : ℂ) :
+    s ^ 3 + (a2 : ℂ) * s ^ 2 + (a1 : ℂ) * s + (a0 : ℂ) =
+      (s - r) * (s ^ 2 + ((a2 + r : ℝ) : ℂ) * s + ((a1 + r * a2 + r ^ 2 : ℝ) : ℂ)) := by
+  have hc := cubic_real_root_complex h
+  push_cast
+  linear_combination hc
+
+/-- `a2 < 0`: a root with positive real part (`Criteria.exists_root_re_pos_of_coeff_neg`; the
+roots sum to `-a2`). -/
+@[tmio T, powerlib_foundation] theorem exists_cubic_root_re_pos_of_quadratic_coeff_neg {a2 a1 a0 : ℝ}
+    (h2 : a2 < 0) :
+    ∃ s : ℂ, s ^ 3 + (a2 : ℂ) * s ^ 2 + (a1 : ℂ) * s + (a0 : ℂ) = 0 ∧ 0 < s.re := by
+  obtain ⟨s, hs, hre⟩ := exists_root_re_pos_of_coeff_neg (cubicPoly_monic a2 a1 a0) (k := 2)
+    (by simpa [cubicPoly, coeff_X, coeff_X_pow] using h2)
+  exact ⟨s, by rwa [aeval_cubicPoly] at hs, hre⟩
+
+@[tmio T, powerlib_foundation] theorem cubic_linear_coeff_pos {a2 a1 a0 : ℝ}
+    (h2 : 0 < a2) (h0 : 0 < a0) (hg : a0 < a2 * a1) : 0 < a1 := by
+  by_contra h1
+  push Not at h1
+  nlinarith
+
+/-- The strict cubic Routh–Hurwitz condition (any leading coefficient `a3 > 0`) places every root
+in the open left half plane. -/
+@[tmio T, powerlib_foundation] theorem cubic_hurwitz (a3 a2 a1 a0 : ℝ) (h3 : 0 < a3) (h2 : 0 < a2)
+    (h1 : 0 < a1) (h0 : 0 < a0) (hg : 0 < a2 * a1 - a3 * a0)
+    (s : ℂ) (hs : (a3 : ℂ) * s ^ 3 + (a2 : ℂ) * s ^ 2 + (a1 : ℂ) * s + (a0 : ℂ) = 0) :
+    s.re < 0 := by
+  by_contra hn
+  have hx : 0 ≤ s.re := le_of_not_gt hn
+  have hr : a3 * (s.re ^ 3 - 3 * s.re * s.im ^ 2) + a2 * (s.re ^ 2 - s.im ^ 2) + a1 * s.re +
+      a0 = 0 := by
+    have h := congrArg Complex.re hs
+    simp [pow_succ, Complex.mul_re, Complex.mul_im] at h
+    nlinarith [h]
+  have hi : s.im * (a3 * (3 * s.re ^ 2 - s.im ^ 2) + 2 * a2 * s.re + a1) = 0 := by
+    have h := congrArg Complex.im hs
+    simp [pow_succ, Complex.mul_re, Complex.mul_im] at h
+    nlinarith [h]
+  by_cases hy : s.im = 0
+  · have hp : 0 < a3 * s.re ^ 3 + a2 * s.re ^ 2 + a1 * s.re + a0 := by positivity
+    simp only [hy] at hr
+    linarith
+  · have hf : a3 * (3 * s.re ^ 2 - s.im ^ 2) + 2 * a2 * s.re + a1 = 0 :=
+      (mul_eq_zero.mp hi).resolve_left hy
+    have hz : 8 * a3 ^ 2 * s.re ^ 3 + 8 * a3 * a2 * s.re ^ 2 +
+        2 * (a3 * a1 + a2 ^ 2) * s.re + (a2 * a1 - a3 * a0) = 0 := by
+      linear_combination -a3 * hr + (3 * a3 * s.re + a2) * hf
+    have hp : 0 < 8 * a3 ^ 2 * s.re ^ 3 + 8 * a3 * a2 * s.re ^ 2 +
+        2 * (a3 * a1 + a2 ^ 2) * s.re + (a2 * a1 - a3 * a0) := by positivity
+    linarith
+
+/-- Sufficient direction (strict Routh–Hurwitz conditions): `cubic_hurwitz` with `a3 = 1`. -/
+@[tmio T, powerlib_foundation] theorem cubic_roots_re_neg_of {a2 a1 a0 : ℝ}
+    (h2 : 0 < a2) (h0 : 0 < a0) (hg : a0 < a2 * a1) (s : ℂ)
+    (hs : s ^ 3 + (a2 : ℂ) * s ^ 2 + (a1 : ℂ) * s + (a0 : ℂ) = 0) : s.re < 0 :=
+  cubic_hurwitz 1 a2 a1 a0 one_pos h2 (cubic_linear_coeff_pos h2 h0 hg) h0
+    (by linarith) s (by push_cast; linear_combination hs)
+
+/-- Routh–Hurwitz for a monic real cubic, both directions. -/
+@[tmio T, powerlib_foundation] theorem cubic_roots_re_neg_iff (a2 a1 a0 : ℝ) :
+    (∀ s : ℂ, s ^ 3 + (a2 : ℂ) * s ^ 2 + (a1 : ℂ) * s + (a0 : ℂ) = 0 → s.re < 0) ↔
+      CubicRouth a2 a1 a0 := by
+  constructor
+  · intro H
+    obtain ⟨r, hr⟩ := exists_cubic_real_root a2 a1 a0
+    have hrneg : r < 0 := by
+      have := H r (cubic_real_root_complex hr)
+      rwa [Complex.ofReal_re] at this
+    have hq : 0 < a2 + r ∧ 0 < a1 + r * a2 + r ^ 2 := by
+      rw [← quadratic_roots_re_neg_iff]
+      intro s hs
+      exact H s (by rw [cubic_factor_of_root hr, hs, mul_zero])
+    obtain ⟨hb, hc⟩ := hq
+    set b := a2 + r with hbdef
+    set c := a1 + r * a2 + r ^ 2 with hcdef
+    have ha2 : a2 = b - r := by rw [hbdef]; ring
+    have ha1 : a1 = c - r * b := by rw [hcdef, hbdef]; ring
+    have ha0 : a0 = -r * c := by rw [hcdef]; linear_combination hr
+    refine ⟨by rw [ha2]; linarith, by rw [ha0]; nlinarith, ?_⟩
+    rw [ha0, ha1, ha2]
+    have : 0 < b * (c - r * b + r ^ 2) := by
+      apply mul_pos hb
+      nlinarith [sq_nonneg r, mul_pos hb (neg_pos.mpr hrneg)]
+    nlinarith
+  · rintro ⟨h2, h0, hg⟩ s hs
+    exact cubic_roots_re_neg_of h2 h0 hg s hs
+
+/-- If `a₂ a₁ < a₀`, the monic cubic `s³ + a₂ s² + a₁ s + a₀` has a root with positive real
+part (strict violation of the Routh gap condition). -/
+@[tmio T, powerlib_foundation] theorem exists_cubic_root_re_pos_of_gap {a2 a1 a0 : ℝ}
+    (h : a2 * a1 < a0) :
+    ∃ s : ℂ, s ^ 3 + (a2 : ℂ) * s ^ 2 + (a1 : ℂ) * s + (a0 : ℂ) = 0 ∧ 0 < s.re := by
+  obtain ⟨r, hr⟩ := Criteria.exists_cubic_real_root a2 a1 a0
+  by_cases hr0 : 0 < r
+  · exact ⟨r, Criteria.cubic_real_root_complex hr, by rw [Complex.ofReal_re]; exact hr0⟩
+  push Not at hr0
+  set b := a2 + r with hb
+  set c := a1 + r * a2 + r ^ 2 with hc
+  have ha0 : a0 = -r * c := by rw [hc]; linear_combination hr
+  have hgap : b * (c - r * b + r ^ 2) < 0 := by
+    have : a0 - a2 * a1 = -(b * (c - r * b + r ^ 2)) := by rw [ha0, hb, hc]; ring
+    linarith
+  rcases lt_trichotomy b 0 with hbn | hb0 | hbp
+  · obtain ⟨s, hs, hre⟩ := Criteria.exists_quadratic_root_re_pos_of_linear_neg (a0 := c) hbn
+    exact ⟨s, by rw [Criteria.cubic_factor_of_root hr, hs, mul_zero], hre⟩
+  · rw [hb0] at hgap; simp at hgap
+  · have hcn : c < 0 := by
+      have : c - r * b + r ^ 2 < 0 := by
+        by_contra hn; push Not at hn; nlinarith
+      nlinarith [mul_nonpos_of_nonpos_of_nonneg hr0 hbp.le, sq_nonneg r]
+    obtain ⟨q, hq, hqroot⟩ := Criteria.exists_quadratic_root_pos_of_const_neg (a1 := b) hcn
+    refine ⟨q, ?_, by rw [Complex.ofReal_re]; exact hq⟩
+    rw [Criteria.cubic_factor_of_root hr, Criteria.quadratic_real_root_complex hqroot, mul_zero]
+
+/-- **A strict violation of a cubic Routh condition** (a negative coefficient or `c₂ c₁ < c₀`)
+gives a root of `s³ + c₂ s² + c₁ s + c₀` with positive real part. -/
+@[tmio T, powerlib_foundation] theorem exists_cubic_root_re_pos_of_violation {c2 c1 c0 : ℝ}
+    (h : CubicRouthViolation c2 c1 c0) :
+    ∃ s : ℂ, s ^ 3 + (c2 : ℂ) * s ^ 2 + (c1 : ℂ) * s + (c0 : ℂ) = 0 ∧ 0 < s.re := by
+  have hconst : c0 < 0 → ∃ s : ℂ, s ^ 3 + (c2 : ℂ) * s ^ 2 + (c1 : ℂ) * s + (c0 : ℂ) = 0 ∧
+      0 < s.re := fun h0 => by
+    obtain ⟨r, hr, hroot⟩ := exists_cubic_root_pos_of_const_neg (a2 := c2) (a1 := c1) h0
+    exact ⟨r, cubic_real_root_complex hroot, by rw [Complex.ofReal_re]; exact hr⟩
+  rcases h with h2 | h1 | h0 | hg
+  · exact exists_cubic_root_re_pos_of_quadratic_coeff_neg h2
+  · rcases lt_trichotomy c0 0 with h0 | h0 | h0
+    · exact hconst h0
+    · subst h0
+      obtain ⟨r, hr, hroot⟩ := exists_quadratic_root_pos_of_const_neg (a1 := c2) h1
+      have hcub : r ^ 3 + c2 * r ^ 2 + c1 * r + 0 = 0 := by linear_combination r * hroot
+      exact ⟨r, cubic_real_root_complex hcub, by rw [Complex.ofReal_re]; exact hr⟩
+    · rcases lt_or_ge c2 0 with h2 | h2
+      · exact exists_cubic_root_re_pos_of_quadratic_coeff_neg h2
+      · exact exists_cubic_root_re_pos_of_gap (by nlinarith)
+  · exact hconst h0
+  · exact exists_cubic_root_re_pos_of_gap hg
+
+/-- **A real cubic on the imaginary axis.** At `s = jω` the real cubic
+`a₃ s³ + a₂ s² + a₁ s + a₀` has real part `a₀ − a₂ ω²` and imaginary part `ω (a₁ − a₃ ω²)`. -/
+@[tmio T, powerlib_foundation] theorem cubic_eval_mul_I (a3 a2 a1 a0 ω : ℝ) :
+    (a3 : ℂ) * ((ω : ℂ) * Complex.I) ^ 3 + (a2 : ℂ) * ((ω : ℂ) * Complex.I) ^ 2 +
+        (a1 : ℂ) * ((ω : ℂ) * Complex.I) + (a0 : ℂ) =
+      ((a0 - a2 * ω ^ 2 : ℝ) : ℂ) + ((ω * (a1 - a3 * ω ^ 2) : ℝ) : ℂ) * Complex.I := by
+  push_cast
+  ring_nf
+  rw [Complex.I_sq, show Complex.I ^ 3 = -Complex.I by rw [pow_succ, Complex.I_sq]; ring]
+  ring
+
+/-- **Imaginary-axis roots of a real cubic (Hopf boundary).** For `ω ≠ 0`, `s = jω` is a root of
+`a₃ s³ + a₂ s² + a₁ s + a₀` iff `a₀ = a₂ ω²` and `a₁ = a₃ ω²` (`cubic_eval_mul_I`). -/
+@[tmio T, powerlib_foundation] theorem cubic_eval_mul_I_eq_zero_iff (a3 a2 a1 a0 : ℝ) {ω : ℝ}
+    (hω : ω ≠ 0) :
+    (a3 : ℂ) * ((ω : ℂ) * Complex.I) ^ 3 + (a2 : ℂ) * ((ω : ℂ) * Complex.I) ^ 2 +
+        (a1 : ℂ) * ((ω : ℂ) * Complex.I) + (a0 : ℂ) = 0 ↔
+      a0 = a2 * ω ^ 2 ∧ a1 = a3 * ω ^ 2 := by
+  rw [cubic_eval_mul_I, Complex.ext_iff]
+  simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, Complex.ofReal_im,
+    Complex.I_im, Complex.add_im, Complex.mul_im, Complex.zero_re, Complex.zero_im]
+  constructor
+  · rintro ⟨hre, him⟩
+    refine ⟨by linarith, ?_⟩
+    have h : ω * (a1 - a3 * ω ^ 2) = 0 := by linarith
+    linarith [(mul_eq_zero.mp h).resolve_left hω]
+  · rintro ⟨h0, h1⟩
+    constructor <;> simp [h0, h1]
+
+end Cubic
+
+/-! ## Real 3×3 matrices -/
+
+section FinThree
+
+/-- Sum of the three principal 2×2 minors of a 3×3 matrix (the coefficient `a1`). -/
+def principalMinorSum (A : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  (A 0 0 * A 1 1 - A 0 1 * A 1 0) + (A 0 0 * A 2 2 - A 0 2 * A 2 0) +
+    (A 1 1 * A 2 2 - A 1 2 * A 2 1)
+
+@[tmio T, powerlib_foundation] theorem det_characteristicMatrix_fin_three
+    (A : Matrix (Fin 3) (Fin 3) ℝ) (s : ℂ) :
+    (Linear.characteristicMatrix A s).det =
+      s ^ 3 - (A.trace : ℂ) * s ^ 2 + (principalMinorSum A : ℂ) * s - (A.det : ℂ) := by
+  simp only [Linear.characteristicMatrix, Matrix.det_fin_three, Matrix.trace_fin_three,
+    principalMinorSum, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply,
+    Complex.coe_algebraMap, Matrix.one_apply_eq,
+    Matrix.one_apply_ne (show (0 : Fin 3) ≠ 1 by decide),
+    Matrix.one_apply_ne (show (0 : Fin 3) ≠ 2 by decide),
+    Matrix.one_apply_ne (show (1 : Fin 3) ≠ 0 by decide),
+    Matrix.one_apply_ne (show (1 : Fin 3) ≠ 2 by decide),
+    Matrix.one_apply_ne (show (2 : Fin 3) ≠ 0 by decide),
+    Matrix.one_apply_ne (show (2 : Fin 3) ≠ 1 by decide), smul_eq_mul]
+  push_cast
+  ring
+
+/-- Monic-cubic form: `a2 = -tr A`, `a1 = principalMinorSum A`, `a0 = -det A`. -/
+@[tmio T, powerlib_foundation] theorem det_characteristicMatrix_fin_three'
+    (A : Matrix (Fin 3) (Fin 3) ℝ) (s : ℂ) :
+    (Linear.characteristicMatrix A s).det =
+      s ^ 3 + ((-A.trace : ℝ) : ℂ) * s ^ 2 + (principalMinorSum A : ℂ) * s +
+        ((-A.det : ℝ) : ℂ) := by
+  rw [det_characteristicMatrix_fin_three]
+  push_cast
+  ring
+
+/-- Routh–Hurwitz for real 3×3 matrices. -/
+@[tmio T, powerlib_foundation] theorem isHurwitz_fin_three_iff (A : Matrix (Fin 3) (Fin 3) ℝ) :
+    LinearSystems.IsHurwitz A ↔
+      A.trace < 0 ∧ A.det < 0 ∧ A.trace * principalMinorSum A < A.det := by
+  rw [← Linear.spectrallyStable_iff_isHurwitz]
+  unfold Linear.SpectrallyStable
+  simp only [det_characteristicMatrix_fin_three']
+  rw [cubic_roots_re_neg_iff, CubicRouth, neg_pos, neg_pos]
+  constructor
+  · rintro ⟨h2, h0, hg⟩
+    exact ⟨h2, h0, by linarith⟩
+  · rintro ⟨h2, h0, hg⟩
+    exact ⟨h2, h0, by linarith⟩
+
+/-- **A strict violation of the first two 3×3 Hurwitz conditions**, `0 < tr A` or `0 < det A`,
+gives a characteristic root in the open right half plane (`exists_root_re_pos_of_trace_pos`,
+`exists_root_re_pos_of_det` with `(−1)³ = −1`). -/
+@[tmio T, powerlib_foundation] theorem exists_root_re_pos_of_violation_fin_three
+    (A : Matrix (Fin 3) (Fin 3) ℝ) (h : 0 < A.trace ∨ 0 < A.det) :
+    ∃ s : ℂ, (Linear.characteristicMatrix A s).det = 0 ∧ 0 < s.re := by
+  rcases h with h | h
+  · exact exists_root_re_pos_of_trace_pos A h
+  · exact exists_root_re_pos_of_det A
+      (by rw [show ((-1 : ℝ) ^ 3) = -1 by norm_num, neg_one_mul, neg_lt_zero]; exact h)
+
+/-- Routh–Hurwitz for a 3×3 matrix with characteristic polynomial
+`(a₃ s³ + a₂ s² + a₁ s + a₀) / a₃`, `a₃ > 0`, given by its invariants `tr A = −a₂/a₃`,
+`m₂(A) = a₁/a₃`, `det A = −a₀/a₃`: `IsHurwitz A ↔ 0 < a₂ ∧ 0 < a₀ ∧ a₃ a₀ < a₂ a₁`. -/
+@[tmio T, powerlib_foundation] theorem isHurwitz_iff_of_coeffs_cubic
+    (A : Matrix (Fin 3) (Fin 3) ℝ) {a3 a2 a1 a0 : ℝ} (h3 : 0 < a3) (htr : A.trace = -a2 / a3)
+    (hm : principalMinorSum A = a1 / a3) (hdet : A.det = -a0 / a3) :
+    LinearSystems.IsHurwitz A ↔ 0 < a2 ∧ 0 < a0 ∧ a3 * a0 < a2 * a1 := by
+  rw [isHurwitz_fin_three_iff, htr, hm, hdet]
+  have e : -a2 / a3 * (a1 / a3) < -a0 / a3 ↔ a3 * a0 < a2 * a1 := by
+    rw [div_mul_div_comm, div_lt_div_iff₀ (by positivity) h3]
+    constructor <;> intro h <;> nlinarith
+  rw [e, neg_div, neg_div, neg_lt_zero, neg_lt_zero, div_pos_iff_of_pos_right h3,
+    div_pos_iff_of_pos_right h3]
+
+end FinThree
+
+/-! ## Semantic corollaries (linearization and linear fields)
+
+These are generic semantic implications about an arbitrary caller-supplied field: foundation
+results (Rules §3), not model-specific engineering conclusions. A model family that uses them
+publishes its conclusions as connection statements (see
+`PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean`). -/
+
+section Semantic
+
+local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
+
+/-- Linearization at an equilibrium of a `C¹` field on `ℝ³`: a Jacobian satisfying the strict
+3×3 Routh–Hurwitz conditions gives local exponential stability. -/
+@[tmio T, powerlib_foundation] theorem locallyExponentiallyStable_of_jacobian_fin_three
+    {f : ℝ³ → ℝ³} {x_eq : ℝ³}
+    (A : Matrix (Fin 3) (Fin 3) ℝ) (hf : ContDiff ℝ 1 f) (heq : f x_eq = 0)
+    (hJac : fderiv ℝ f x_eq = Matrix.toEuclideanCLM (n := Fin 3) (𝕜 := ℝ) A)
+    (htr : A.trace < 0) (hdet : A.det < 0) (hg : A.trace * principalMinorSum A < A.det) :
+    LocallyExponentiallyStable f x_eq :=
+  hurwitz_linearization_locally_exponentially_stable A hf heq hJac
+    ((isHurwitz_fin_three_iff A).2 ⟨htr, hdet, hg⟩)
+
+end Semantic
+
+end PowerLib.Criteria

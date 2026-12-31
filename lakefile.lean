@@ -4,22 +4,24 @@ open Lake DSL System Lean
 package powerlib where
   packagesDir := ".."
   version := v!"0.1.0"
+  license := "Apache-2.0"
+  licenseFiles := #["LICENSE", "NOTICE"]
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "d13f23b723b8a846827a245b89c10fc7d3f11612"
 require LeanForControl from git "https://github.com/AnandGokhale/LeanForControl.git" @ "7507ed04d94068fe3e7d4624b3383433a861bea7"
 
-lean_lib PowerLibSources where
-  roots := #[`powerlib, `theorem, `dependencies]
-  globs := #[.one `powerlib, .submodules `theorem, .one `dependencies.Mathlib, .one `dependencies.LeanForControl]
+lean_lib PowerLib where
+  roots := #[`PowerLib]
+  globs := #[.andSubmodules `PowerLib]
 
-lean_lib PowerLibTests where
-  roots := #[`dependencies.tests.lean]
-  globs := #[.submodules `dependencies.tests.lean]
+lean_lib PowerLibTest where
+  roots := #[`PowerLibTest]
+  globs := #[.submodules `PowerLibTest]
 
-lean_lib PowerLibExamples where
-  roots := #[`example.Use]
-  globs := #[.submodules `example]
+lean_lib PowerLibExample where
+  roots := #[`PowerLibExample.Use]
+  globs := #[.submodules `PowerLibExample]
 
 /-- The public build cannot succeed until every module selected by the package's actual
 library globs has passed admission, even if it omits the Architecture import. -/
@@ -34,15 +36,18 @@ target powerlib pkg : Unit := do
   (Job.collectArray jobs).mapM fun _ => do
     let source := pkg.buildDir / "admission.lean"
     let receipt := pkg.buildDir / "admission.ok"
-    let mut text := "import theorem.Architecture\n"
+    let mut text := "import PowerLib.Architecture\n"
     for mod in modules do text := text ++ s!"import {mod.name}\n"
     let sources := modules.map fun m => s!"(`{m.name}, {repr m.leanFile.toString})"
-    text := text ++ "set_option maxHeartbeats 0\nopen Lean Elab Command in\nrun_cmd powerlib.Architecture.auditModules #[" ++
+    -- The module inventory is one array literal; with ~1600 entries it exceeds the
+    -- default recursion depth of the code generator, so raise that limit here.
+    text := text ++ "set_option maxHeartbeats 0\nset_option maxRecDepth 100000\n" ++
+      "open Lean Elab Command in\nrun_cmd PowerLib.Architecture.auditModules #[" ++
       String.intercalate ", " sources.toList ++ "]\n"
     -- Audit the actual Lake module inventory, including newly added modules not
     -- yet imported by the public umbrella. Categories come from source attributes.
-    text := text ++ "run_cmd powerlib.Registry.auditCompatibilityInEnvironment\n"
-    text := text ++ "run_cmd powerlib.Knowledge.auditEnvironment\n"
+    text := text ++ "run_cmd PowerLib.Registry.auditCompatibilityInEnvironment\n"
+    text := text ++ "run_cmd PowerLib.Knowledge.auditEnvironment\n"
     -- Scaffold ownership lives in Agda source, not in a compiled Lean dependency.
     -- Re-read it at admission and include its contents in the success receipt's trace.
     text := text ++ "run_cmd Lean.Elab.Command.liftTermElabM LibraryStructure.auditScaffolds\n"
@@ -52,7 +57,7 @@ target powerlib pkg : Unit := do
     IO.FS.createDirAll pkg.buildDir
     IO.FS.writeFile source text
     Lake.addTrace (BuildTrace.ofHash (Hash.ofString text) "admission source")
-    let scaffolds := (← (pkg.dir / "theorem").walkDir).filter (·.extension == some "agda")
+    let scaffolds := (← (pkg.dir / "PowerLib").walkDir).filter (·.extension == some "agda")
     for path in scaffolds.qsort (fun a b => a.toString < b.toString) do
       let content ← IO.FS.readFile path
       Lake.addTrace (BuildTrace.ofHash (Hash.ofString (path.toString ++ "\n" ++ content))
