@@ -25,7 +25,7 @@ Conventions (shared by every `Drives` module unless a module states otherwise):
 Source: internal notes §1.2–§1.3 (torque expression, inverter
 voltage vectors), internal notes §1.1 / §1.9 (complex-vector form).
 
-Scaffold: `PowerLib/Transform/ClarkePark.agda` (the abc, αβ0 and dq0 representations and the
+(the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
 
 Results.

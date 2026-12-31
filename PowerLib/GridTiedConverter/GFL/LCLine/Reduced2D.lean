@@ -11,7 +11,7 @@ import PowerLib.TMIO.ClaimElab
 /-! # Reduced 2-state GFL-PLL model: equilibria, stability, port-Hamiltonian form, code frame
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold of the direction convention: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Domain module of the `vsc-stochastic-stability` project: equilibria, local stability, the
 port-Hamiltonian form, and the conjugacy with the project's code frame.
@@ -78,8 +78,7 @@ the negation of Lyapunov stability). The code frame has its own family `codeFami
 PI-PLL requirement language pulled back along `CodeModel.toText` (`θ_text* = −θ_code*`). The
 corrected §D1.4 conjugacy is the connection equality `codeFamily_den`: every denotation of the code
 family is the preimage of the PI-PLL denotation, for every sentence (all nine flow sentences, by the
-affine transport law, and passivity); hence `codeFamily_chain_le_semantics`. Scaffold of this
-reading, a reflection of the angle: `PowerLib/GridTiedConverter/PLL/PLLCodeFrame.agda`. Static
+affine transport law, and passivity); hence `codeFamily_chain_le_semantics`. Static
 evidence on the model, not connection conclusions: the equilibrium set (`reducedField_eq_zero_iff`),
 the fold Jacobian (`reduced_jacobian_nilpotent`) and the pH form (`pHModel_zeroInputField`, whose
 energy rate and decrease along solution segments are the generic laws of the pH model). No

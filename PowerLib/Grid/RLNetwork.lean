@@ -59,8 +59,7 @@ Family and connection conclusions.
   exponential stability of the unforced RL network when every branch is resistive
   (`rlNetworkPH_mem_den_globallyExponentiallyStable`); and invariance of every sentence under
   branch rescaling (`rlNetworkPH_scale_mem_den_iff`), the sentence-level form of the
-  transformer referral, a diagonal change of coordinates (scaffold
-  `PowerLib/Linear/Similarity.agda`).
+  transformer referral, a diagonal change of coordinates.
 * The pointwise KVL/KCL fields, outputs, energies and power balances are static evidence on the
   model; the trajectory transport `rlNetwork_scale_trajectory` is private implementation
   evidence.

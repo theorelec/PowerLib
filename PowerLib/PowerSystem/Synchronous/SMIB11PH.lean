@@ -49,8 +49,7 @@ Results.
   equations are `syncMachine7`'s driven by the node voltage in the rotor frame `R(δ)ᵀ V`, `v_f`
   and `T_m` (`smib11_field_machine`, `smib11_machineInput`), and `H^tot` is the machine storage at
   the block plus the node and link energies (`smib11_H`), whence `H^tot ≥ 0` from
-  `syncMachine7_H_nonneg` (`smib11_H_nonneg`). Scaffold:
-  `PowerLib/PowerSystem/Synchronous/SMIB11Machine.agda`.
+  `syncMachine7_H_nonneg` (`smib11_H_nonneg`).
 * `smib11Rel_field`: the corrected relative-angle ODE `δ̇ = ω_r − ω_s`, obtained by adding the
   drift `−ω_s e_δ`. Since `∂H/∂δ = 0` this drift does no work, so the same energy balance
   (`smib11Rel_power_balance`) and the same passivity statement hold, and every equilibrium has

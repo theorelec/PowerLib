@@ -12,8 +12,7 @@ headroom (`|R i*| < V_dc/√3`) it is the unsaturated design field near the oper
 `PowerLib/Numerics/EulerRealization.lean` apply to every platform with headroom. A locally
 exponentially stable platform with headroom has a step `h₀ > 0` below which its Euler integration
 is locally exponentially stable, and without a step constraint the realization is not sound; in
-the pattern of `PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+the pattern of `PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `LimitedPI.family`, the PI current loop driven through the modulation limit,
@@ -51,12 +50,10 @@ Family and connection conclusions.
 * M–I (realization). The small-step laws are the generic connection laws applied to the family,
   with its autonomy `LimitedPI.family_isAutonomous` and the public smoothness lemma
   `LimitedPI.contDiffAt_field` (the field is `C¹` near the operating point with headroom):
-  `Numerics.euler_sound_small_step_local` (scaffold `sound-small-step`: a locally exponentially
+  `Numerics.euler_sound_small_step_local` (a locally exponentially
   stable platform with headroom — with `L > 0`: `R + Kp > 0`, `Ki > 0`, `LimitedPI.mem_den_iff`
   — has a step `h₀ > 0` such that every Euler integration with a step `h ≤ h₀` is locally
-  exponentially stable) and `Numerics.euler_sound_small_step_local` (scaffold
-  `certified-small-step`). `LimitedPI.not_euler_realizationSoundUnder` (scaffold
-  `not-sound-large-step`): without a step constraint the realization is not sound — the unloaded
+  exponentially stable) and `Numerics.euler_sound_small_step_local`. `LimitedPI.not_euler_realizationSoundUnder`: without a step constraint the realization is not sound — the unloaded
   platform `LimitedPI.unloaded` (nominal design `L = R = Kp = Ki = 1`, `i* = 0`, `V_dc = 1`) is
   locally exponentially stable with headroom and has Euler integrations with every multiplier
   outside the unit disk.

@@ -36,8 +36,7 @@ Family and connection conclusions.
   `mem_den_lyapunovStable` at `linearPH`.
 * Through `stateMatrix_eq_conj` every flow sentence of the pH plant is the same sentence of the
   linearized swing family `Synchronous.Swing.Linearized.family` at `(p, δ₀)`
-  (`linearPH_mem_den_flow_iff`, a comparison of the two families' denotations). Scaffold:
-  `PowerLib/PowerSystem/Synchronous/SwingPortHamiltonian.agda`.
+  (`linearPH_mem_den_flow_iff`, a comparison of the two families' denotations).
 -/
 
 noncomputable section

@@ -7,7 +7,7 @@ import PowerLib.Dynamics.Degenerate.WeakFocus
 /-! # Rate-coupled GFL PLL at the boundary angle: Hopf normal form
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Model boundary.
 The model of `PowerLib/GridTiedConverter/GFL/RatePLL.lean`, unchanged: a single

@@ -15,8 +15,6 @@ the initial state into the basin), and convergence of every orbit is Schur stabi
 orbits (scale the initial state into the stability ball), so one eigenvalue outside the closed
 unit disk gives instability: the discrete counterpart of `Linear.unstable_of_eigenvalue`; for a
 nonlinear map a discrete Lyapunov (Stein) certificate gives the same from the Jacobian.
-Scaffold: the `discrete-reading` hypothesis of `PowerLib/LTI/ExactSampling.agda` and
-`PowerLib/Averaging/SwitchedAveraging.agda`.
 
 Scope. Maps `F : ℝⁿ → ℝⁿ` on `ℝⁿ = EuclideanSpace ℝ (Fin n)`, read by the map semantics
 `PowerLib/Map/Defs.lean`; the linear map of a matrix is `Linear.op Φ`

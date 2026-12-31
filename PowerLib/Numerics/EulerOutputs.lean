@@ -47,7 +47,7 @@ Results.
 Family and connection conclusions.
 * The template `eulerOutputPortFamily F plant design step ν : Family Y Q n p` (requirements and
   translation of the design model). Its members are read in the instances through
-  `Family.mem_den`. Scaffold: `PowerLib/Numerics/EulerPorts.agda`.
+  `Family.mem_den`.
 -/
 
 noncomputable section

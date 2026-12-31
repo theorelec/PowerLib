@@ -121,8 +121,7 @@ Family and connection conclusions.
   inequalities; `exists_muStar_epsStar_mem_den_LES` (connection): its case `k_ff ≤ 1`, `Z_v = 0`,
   positive gains and `R_g > 0`;
   `exists_muStar_epsStar_mem_den_LES_of_qvDroop` (connection, reading `QVDroop.family`): the same
-  from a locally exponentially stable reduced Q–V droop model (scaffold
-  `PowerLib/GridTiedConverter/GFM/FullModel/FullModelTimeScale.agda`).
+  from a locally exponentially stable reduced Q–V droop model.
 -/
 
 noncomputable section
@@ -1015,8 +1014,7 @@ droop model `Params.qvDroop` is locally exponentially stable at the selected poi
 for every fast enough current loop (`μ ∈ (0, μ*)`) the time-scaled full model
 `(currentScaled μ).timeScaled ε` is locally exponentially stable for every `ε ∈ (0, ε*(μ))`
 (`exists_epsStar_mem_den_LES_of_qvDroop` with its boundary-layer hypothesis discharged by
-`Params.exists_muStar_spectrallyStable_fastBlock_of_gains`; scaffold
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelTimeScale.agda`). -/
+`Params.exists_muStar_spectrallyStable_fastBlock_of_gains`). -/
 @[tmio TM, powerlib_domain] theorem exists_muStar_epsStar_mem_den_LES_of_qvDroop (m : Model)
     (hLf : 0 < m.p.Lf) (hCf : 0 < m.p.Cf) (hLg : 0 < m.p.Lg) (hRg : 0 < m.p.Rg)
     (hKpc : 0 < m.p.Kpc + m.p.Rf) (hKic : 0 < m.p.Kic) (hKpv : 0 < m.p.Kpv)

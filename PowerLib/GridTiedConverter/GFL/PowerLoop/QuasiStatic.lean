@@ -14,7 +14,7 @@ import PowerLib.SpecialFunctions.Sinusoid
 /-! # Quasi-static three-state GFL: PLL + active-power dispatch loop
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Model boundary.
 Single grid-following converter on an infinite bus of amplitude `V`

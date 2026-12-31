@@ -14,7 +14,7 @@ sampled contraction are the Hurwitz property of `A` and the Schur property of `e
 stability, instability, decay rates and conservation are read through the samples of the
 solutions and the flow over one period), and neither system has a port, so both are passive. The
 sampled family translates as its design model, so its translations are as sound and as exact as
-the model's. Scaffold: `PowerLib/LTI/ExactSampling.agda`.
+the model's.
 
 Scope.
 * Model layer (M). `LTI.ContinuousModel n`: a continuous-time autonomous linear model `ẋ = A x`
@@ -44,14 +44,14 @@ Family and connection conclusions.
   translation is sound; `continuous_exact`: the attractive and contractive translations are exact.
 * `LTI.sampledFamily : Family (Sampled n) Spectral.Requirement n 0`: requirements and translation
   of the design model, read through the design (`meets y = continuousFamily.meets y.design`).
-* `sampled_reading` (scaffold `reading`): every denotation of the sampled family is the model
+* `sampled_reading`: every denotation of the sampled family is the model
   family's pulled back along the design map, at every period.
 * `sampled_chain_le_semantics`: every translation of the sampled family is sound (the model
   family's soundness pulled back through the reading); `sampled_exact_iff`: a translation of the
   sampled family is exact exactly when the model family's is (the design map is onto); with
   `continuous_exact` the attractive and contractive translations are exact.
 * M–I (realization). `LTI.exactSampling`, every sampled system realizing its design model
-  (`Implementation.ofDesign Sampled.design`). `exactSampling_realizationExact` (scaffold `exact`):
+  (`Implementation.ofDesign Sampled.design`). `exactSampling_realizationExact`:
   every sentence is realized exactly, without constraints
   (`Implementation.realizationExactUnder_of_den_eq_preimage`).
 -/

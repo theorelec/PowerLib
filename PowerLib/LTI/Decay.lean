@@ -15,7 +15,7 @@ Scope.
 
 Source: standard linear-systems facts, used by internal notes §1.4,
 internal notes §1.3–§1.4 and the frequency / synchronization /
-internal notes notes.
+internal notes.
 
 Results.
 * Coordinate solutions (`x : ℝ → Fin k → ℝ` with `∀ t, HasDerivAt x (A *ᵥ x t) t`, Euclidean

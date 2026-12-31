@@ -4,7 +4,7 @@ import PowerLib.Dynamics.Degenerate.WeakFocus
 /-! # Quasi-static three-state GFL: a supercritical Hopf point (gains of arbitrary sign)
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Model boundary.
 The model of `PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStatic.lean`, unchanged: a single

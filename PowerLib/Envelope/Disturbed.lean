@@ -45,7 +45,7 @@ Source: Grönwall's inequality for approximate solutions (Mathlib
 Ariola and Dorato 2001); the engineering reading of stability as the exceedance of thresholds on a
 few physical quantities (internal notes §1.3, F3); the
 envelope laws (`PowerLib/Envelope/Basic.lean`); implementations
-(`PowerLib/Stack/Implementation.lean`). Scaffold: `PowerLib/Envelope/DisturbedRealization.agda`.
+(`PowerLib/Stack/Implementation.lean`).
 
 Results.
 * `erode A δ` (the states whose closed `δ`-ball lies in `A`); `Port.System.perturb`;
@@ -59,14 +59,14 @@ Results.
 Family and connection conclusions.
 * Template: `Noisy`, `NoiseRequirement` (Lipschitz design, solvable design, margin, small
   intensity, bounded perturbation, intensity bound), `noisyFamily`, `noisy`.
-* M–I laws: `noisy_realizationSoundUnder_safe` (scaffold `finite-sound`): within a Lipschitz
+* M–I laws: `noisy_realizationSoundUnder_safe`: within a Lipschitz
   solvable design, the margin, a small intensity and a perturbation bounded with probability
   `1 − ε`, the realization of safety before `T₀` at the level `ε < 1` is sound.
 * The witness: `driftDesign`, `noisyDrift`, `driftImpl`; `mem_den_driftDesign`
-  (the design is safe over every horizon); `noisyDrift_mem_den_finite` (scaffold `finite-small`):
+  (the design is safe over every horizon); `noisyDrift_mem_den_finite`:
   over every finite horizon a small intensity is safe at any positive level;
-  `noisyDrift_not_mem_den_top` (scaffold `infinite-unsafe`): over the infinite horizon no nonzero
-  intensity is; `not_driftImpl_realizationSoundUnder_top` (scaffold `infinite-not-sound`): no
+  `noisyDrift_not_mem_den_top`: over the infinite horizon no nonzero
+  intensity is; `not_driftImpl_realizationSoundUnder_top`: no
   intensity bound makes the realization of infinite-horizon safety sound.
 -/
 

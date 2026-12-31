@@ -14,7 +14,7 @@ import PowerLib.GridTiedConverter.PLL.Linear
 /-! # Rate-coupled two-state GFL PLL (form-C-lite, frozen `i_d`)
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Model boundary.
 Single grid-following converter on an infinite bus of amplitude `V`

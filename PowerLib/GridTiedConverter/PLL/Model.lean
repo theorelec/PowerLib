@@ -64,8 +64,7 @@ members are proved with the family (`PIPLL.srf_mem_den_locallyExponentiallyStabl
 `PIPLL.srf_mem_den_unstable_inPhase_of_mul_neg`, `PIPLL.srf_mem_den_unstable_inPhase_of_trace`,
 `PIPLL.srf_mem_den_unstable_antiPhase`). Connection conclusion on the family's semantics connection
 here: amplitude invariance of every flow sentence (`srf_mem_den_iff_unitAmplitude`: amplitude `V`
-with gains `(K_p, K_i)` is the unit-amplitude loop with gains `(V K_p, V K_i)`). Scaffold of the
-amplitude invariance: `PowerLib/GridTiedConverter/PLL/PLLAmplitude.agda`. The equilibrium sets
+with gains `(K_p, K_i)` is the unit-amplitude loop with gains `(V K_p, V K_i)`). The equilibrium sets
 (`srfField_eq_zero_iff`: the equilibria are `{(kπ, δω / K_i) : k ∈ ℤ}`, `srf_exists_equilibrium`,
 `measField_eq_zero_iff`) are static evidence on the model, not connection conclusions; the
 coordinate conjugacies are domain model identities.

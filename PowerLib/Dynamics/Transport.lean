@@ -36,9 +36,8 @@ Results.
   (`transportField`). Solutions, equilibria, smoothness and the Jacobian (`T ∘ Df(x*) ∘ T⁻¹`) are
   transported, and **every** behavioural sentence of the library holds for `f` at `x*` exactly
   when it holds for `g` at `φ(x*)` (`holds_transport_iff`, read for one sentence as
-  `holds_transport_iff T c P`; `P.Holds` unfolds to the sentence). Scaffold:
-  `PowerLib/Flow/FlowSemantics.agda` (satisfaction of the sentences by a field at a point, invariant
-  under affine changes of coordinates: its Agda definitions transportSystem and invariant).
+  `holds_transport_iff T c P`; `P.Holds` unfolds to the sentence). (satisfaction of the sentences by a field at a point, invariant
+  under affine changes of coordinates).
 * Matrix form: `T = P` for an invertible matrix `P` (`IsUnit P`), acting through
   `Matrix.toEuclideanCLM` (`matrixCoord`). Example: the
   planar scaling `(θ, v) ↦ (θ, η v)`, `η ≠ 0` (`scaleMatrix`, `scaleMatrix_mul_inv`, `scaleCoord`,

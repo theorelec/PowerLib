@@ -1,6 +1,6 @@
 # powerlib
 
-powerlib is a theorem library for power systems and power electronics, built on Lean 4 and Agda.
+powerlib is a theorem library for power systems and power electronics, built on Lean 4.
 
 Development takes place first in the private repository with the maintainer and coding agents, and is periodically synchronized to the public repository.
 
@@ -13,9 +13,9 @@ PowerLib follows the direct-reuse principles of [Mathlib](https://github.com/lea
 
 ## Structure
 
-Agda provides foundational scaffolds for structures and connections. Lean 4 is the public theorem layer, and every admitted result ends in a kernel-checked Lean theorem. Formal sources live in `PowerLib/` (Lean library `PowerLib`, umbrella module `PowerLib.lean`), with the upstream import interfaces in `PowerLib/Upstream/`; necessary verification consumers live in `PowerLibTest/`, public consumers in `PowerLibExample/`, and integration profiles in `integrations/`. Declarations live in the namespace `PowerLib`. The formalization, classification, provenance, and admission requirements are defined in [Rules.md](Rules.md).
+Lean 4 is the theorem layer, and every admitted result ends in a kernel-checked Lean theorem. Formal sources live in `PowerLib/` (Lean library `PowerLib`, umbrella module `PowerLib.lean`), with the upstream import interfaces in `PowerLib/Upstream/`; necessary verification consumers live in `PowerLibTest/`, public consumers in `PowerLibExample/`, and integration profiles in `integrations/`. Declarations live in the namespace `PowerLib`. The formalization, classification, provenance, and admission requirements are defined in [Rules.md](Rules.md).
 
-The project pins Lean 4.34.1, Mathlib v4.34.1, Agda 2.8.0, and Cubical 0.9.
+The project pins Lean 4.34.1 and Mathlib v4.34.1.
 
 ## License
 

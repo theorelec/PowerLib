@@ -54,8 +54,7 @@ Family and connection conclusions.
   parameters `m.toPIParams`. Its sentences are those of that member: with `L, R, α > 0` every
   attractive sentence holds, and for `L, α > 0` the attractive sentences hold iff `R/L > 0`
   (`CurrentControl.imc_mem_den_iff`); the transfer function alone does not certify the loop
-  (`CurrentControl.imc_transfer_stable_insufficient`). Scaffold:
-  `PowerLib/Drives/IMCCurrentLoop.agda`.
+  (`CurrentControl.imc_transfer_stable_insufficient`).
 * The exponential tracking of every closed-loop trajectory, `i(t) → i*`, is that of the converter
   loop at `m.toPIParams` (its trajectory-level implementation evidence `tracks_reference` in
   `PowerLib/GridTiedConverter/CurrentControl/PILoop.lean`, from `CurrentControl.imc_mem_den_iff`);

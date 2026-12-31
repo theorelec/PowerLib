@@ -13,8 +13,7 @@ Scope.
 Source: the port semantics (`PowerLib/Port/Defs.lean`); coordinate changes and similarity of
 plants (`PowerLib/Linear/Transfer.lean`; their flow sentences, `Similar.holds_iff`, by the transport
 law of `PowerLib/Dynamics/Transport.lean`); the port systems of plants
-(`PowerLib/Port/Linear.lean`); linear families (`PowerLib/Linear/Family.lean`). Scaffold:
-`PowerLib/Linear/Similarity.agda`.
+(`PowerLib/Port/Linear.lean`); linear families (`PowerLib/Linear/Family.lean`).
 
 Results.
 * `Port.System.conjugate` (state dynamics and port output transported through a coordinate

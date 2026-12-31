@@ -39,7 +39,7 @@ Conventions fixed by this module:
 Source: internal notes §1.2–§1.4 and the project conventions §4 / §D4
 (Park matrix SSoT), internal notes §1.1 (power-invariant Clarke).
 
-Scaffold: `PowerLib/Transform/ClarkePark.agda` (the abc, αβ0 and dq0 representations and the
+(the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
 
 Results.

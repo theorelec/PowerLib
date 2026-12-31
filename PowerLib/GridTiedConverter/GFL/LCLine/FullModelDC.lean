@@ -5,7 +5,7 @@ import PowerLib.GridTiedConverter.PLL.PIPLLPH
 /-! # The 13-state GFL-VSC with DC-link dynamics: constant-power equilibria
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Domain module (`vsc-stochastic-stability`, main-line "M1dc").
 

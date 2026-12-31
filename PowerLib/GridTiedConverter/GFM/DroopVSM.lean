@@ -62,7 +62,7 @@ Family and connection conclusions.
   affine coordinate change).  Read member-wise, `den_eq_preimage` gives every per-sentence
   equivalence `m ∈ droopFamily.den s ↔ m.toVSM ∈ vsmFamily.den s` of the two families.
   Consequently the droop translation is sound
-  (`droopFamily_chain_le_semantics`). Scaffold: `PowerLib/GridTiedConverter/GFM/DroopVSM.agda`.
+  (`droopFamily_chain_le_semantics`).
 * The VSM is the swing equation with an arbitrary law: `VSMModel.toSwing` maps a model to the
   swing model `⟨M, D, P_ref + D ω_s, P(θ), θ*, ω*⟩` of `Synchronous.GeneralSwing.family` (the
   damping reference `ω_s` shifts the driving power), whose translated field is the VSM's
@@ -80,9 +80,8 @@ Family and connection conclusions.
   `vsm_mem_den_locallyExponentiallyStable`, the conservative oscillator's linearization laws
   through `VSMModel.vector_eq_conservative`): they hold for an arbitrary `C¹` power map `P`, which
   the swing hub, with its sinusoidal curve and selected point `(δ*, 0)`, does not cover, and the
-  swing family with an arbitrary law has no requirement language. Scaffold:
-  `PowerLib/GridTiedConverter/GFM/VSMSwing.agda` (the composite with the droop reading,
-  `infiniteBus_locallyExponentiallyStable`, in `PowerLib/GridTiedConverter/GFM/DroopVSM.agda`).
+  swing family with an arbitrary law has no requirement language. (the composite with the droop reading,
+  `infiniteBus_locallyExponentiallyStable`, in).
 * `vsmField_eq_transport`, `VSMModel.vector_eq_conservative`, `VSMModel.field_eq_toSwing`,
   `VSMModel.vector_eq_zero_iff` and `equilibrium_iff` are static evidence on the model (field
   identities and equilibrium correspondences).

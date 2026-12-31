@@ -8,9 +8,6 @@ phasor model stable, the full model unstable.
 Source: proof split of `PowerLib.GridTiedConverter.GFM.Line.VSMLPF`; the model boundary, the
 literature and the complete results are stated in the header of
 `PowerLib.GridTiedConverter.GFM.Line.VSMLPFPolynomial`.
-The connection `lowDamping_lossy_stable_full_unstable` (the reduced lossy model and the full
-line model of one design) follows the Agda scaffold
-`PowerLib/GridTiedConverter/GFM/Line/LineReduction.agda`.
 
 Results
 * `Model.toLossy` — The quasi-static reduction of a model: the lossy three-state model

@@ -65,7 +65,7 @@ Family and connection conclusions.
   (requirements and translation of the design model), its realization `backwardEulerPorts`, and
   the passivity law `backwardEulerPortFamily_mem_den_passive` (a KYP certificate of the design
   plant and a well-posed step `h ≥ 0` place the implementation in passivity). These are
-  connection statements over families of `Type`. Scaffold: `PowerLib/Numerics/EulerPorts.agda`.
+  connection statements over families of `Type`.
 -/
 
 noncomputable section

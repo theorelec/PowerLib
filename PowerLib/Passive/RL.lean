@@ -9,7 +9,7 @@ import PowerLib.SpecialFunctions.Elementary
 /-! # The RL branch
 
 Two representations — impedance parameters `(R, L)` and state-space parameters
-`(a, b) = (R / L, 1 / L)` — are related by the Agda-generated conversion, an equivalence. The
+`(a, b) = (R / L, 1 / L)` — are related by the generated conversion, an equivalence. The
 plant map sends the state-space parameters to `i' = -a i + b v`; the family reads every branch as
 the port system of its plant, so every sentence denotes the single semantics pulled back.
 
@@ -21,7 +21,7 @@ Model boundary.
 * Inductance `L > 0`; resistance `R` real, of either sign.
 * No controller, PLL, PWM, delay, switching or discretization.
 
-Source: scaffold `PowerLib/Passive/Conversion.agda` (impedance parameters ↔ state-space parameters),
+Source: impedance parameters ↔ state-space parameters,
 its generated conversion `PowerLib/Generated/Conversion.lean`; the linear family laws
 (`PowerLib/Linear/Family.lean`), KYP certificates (`PowerLib/Port/Linear.lean`) and realization
 theory (`PowerLib/Linear/Realization.lean`).
@@ -106,7 +106,7 @@ def Impedance.ofParams (R : ℝ) (L : Positive) : Impedance := ⟨⟨R, L.val, 0
   decay : ℝ
   inputGain : Positive
 
-/-- The Agda-generated conversion, from state-space to impedance parameters. -/
+/-- The generated conversion, from state-space to impedance parameters. -/
 def toImpedance (m : StateSpace) : Impedance :=
   let y := Generated.convert (fun a (b : Positive) => a * b.val) reciprocal (m.decay, m.inputGain)
   Impedance.ofParams y.1 y.2

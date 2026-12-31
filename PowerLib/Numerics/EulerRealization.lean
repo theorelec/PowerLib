@@ -27,7 +27,7 @@ origin, the discrete linearization), so the laws ask smoothness of the model at 
 near the origin (`ContDiffAt ℝ 1 (f x) 0`, the `_local` laws), which covers fields with a `1/V_dc`
 factor near a point with `V_dc ≠ 0`, saturations near a point with headroom and arbitrary laws
 that are `C¹` near the point; the laws for families whose fields are all `C¹` follow.
-Scaffold: `PowerLib/Numerics/EulerDiscretization.agda`.
+
 
 Scope.
 * A generic template, not a model. Model layer (M): an arbitrary family `F : Family X Q n 0` of
@@ -82,15 +82,15 @@ Family and connection conclusions.
 * M–I laws, for `F.IsAutonomous f` (connection statements over families of `Type`, stated once
   for every instance), each with the smoothness of the model it speaks about,
   `ContDiffAt ℝ 1 (f x) 0`:
-  `euler_sound_small_step_local` (scaffold `sound-small-step`): a locally exponentially stable
+  `euler_sound_small_step_local`: a locally exponentially stable
   model has a step `h₀ > 0` such that its Euler implementations with a step in `(0, h₀]` are
   locally exponentially stable; for the design of an implementation certified for local
-  exponential stability (`certify`, scaffold `certified-small-step`) it applies at
+  exponential stability (`certify`, the construction) it applies at
   `x := design y` after `Implementation.certify_realizes_of_design`.
   `not_euler_realizationSoundUnder_local`: without a step constraint the realization of local
   exponential stability is not sound, given an implementation whose design has an equilibrium at
   the origin with a Hurwitz Jacobian `J` and whose `I + h J` has a Schur stable left inverse;
-  `not_euler_realizationSoundUnder_of_large_step_local` (scaffold `not-sound-large-step`,
+  `not_euler_realizationSoundUnder_of_large_step_local` (the construction,
   `n > 0`): the same from any locally exponentially stable model whose Euler implementations
   include arbitrarily large steps (the instances' form: every positive step
   is an implementation).

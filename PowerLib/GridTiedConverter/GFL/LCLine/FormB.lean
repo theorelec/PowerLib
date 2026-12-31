@@ -5,7 +5,7 @@ import PowerLib.SpecialFunctions.TrigZeros
 /-! # GFL form-B reduction: quasi-steady algebra and the phase-detector characteristic
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Model boundary.
 Grid-following VSC with LC filter and an `R_g`–`L_g` line to an infinite bus

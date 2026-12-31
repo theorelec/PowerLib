@@ -9,8 +9,7 @@ with a fixed step `h > 0` is an implementation layer over it: each integration r
 integrates. A locally exponentially stable model has a step `h₀ > 0` below which its Euler
 integration is locally exponentially stable, and without a step constraint the realization is not
 sound; an instance of the generic template `PowerLib/Numerics/EulerRealization.lean`, in the pattern
-of `PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+of `PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `QuasiStatic.family`, PLL and dispatch loop with a quasi-static network, state
@@ -39,11 +38,10 @@ Family and connection conclusions.
   its model (`Implementation.ofDesign Numerics.EulerStep.design`).
 * M–I (realization). The small-step laws are the generic connection laws applied to the family,
   with its autonomy `QuasiStatic.family_isAutonomous` and the public smoothness lemma
-  `QuasiStatic.contDiff_model_field`: `Numerics.euler_sound_small_step_local` (scaffold
-  `sound-small-step`: a locally exponentially stable model has a step `h₀ > 0` such that every
+  `QuasiStatic.contDiff_model_field`: `Numerics.euler_sound_small_step_local` (a locally exponentially stable model has a step `h₀ > 0` such that every
   Euler integration with a step `h ≤ h₀` is locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`, read through
-  certification). `not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`):
+  `Numerics.euler_sound_small_step_local` (the construction, read through
+  certification). `not_euler_realizationSoundUnder`:
   without a step constraint the realization is not sound — the locally exponentially stable model
   `V = k_p = k_i = k_P = 1`, `X_g = P_ref = 0` at `θ* = i_d* = 0` has Euler integrations with every
   multiplier outside the unit disk.

@@ -30,8 +30,7 @@ Model boundary.
   `offsetFilter g c` (`P₀ − D c`) of `VSMLPF.family`; on a lossy line (`VSMLPFLossy`,
   `P_e = c₀ + A sin(δ − α)`, grid angle in `Ṗ_f = ω_c (P_e(θ − θ_g) − P_f)`, `lossyFieldU`) the
   lossy model `offsetLossy p c` (`P_ref − D c`) of `VSMLPFLossy.family`
-  (`PowerLib/GridTiedConverter/GFM/VSMLPFLossy.lean`). Scaffold of these frame changes:
-  `PowerLib/GridTiedConverter/GFM/Tracking/GridFrame.agda`.
+  (`PowerLib/GridTiedConverter/GFM/VSMLPFLossy.lean`).
 
 Source: GFM counterpart study note t8 (tracking): derivation with the SymPy/SciPy check
 `s3_tracking.py` (outside the repository; particular solutions, 12 linear and 10 nonlinear

@@ -47,9 +47,6 @@ Model boundary.
   separation) and `PowerLib/GridTiedConverter/GFM/FullModel/Counterexample.lean` (no transfer at
   fixed parameters).
 
-Scaffold of the reading of the reduced model (the swing machine `swingParams`):
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelSwing.agda`.
-
 Source: GFM counterpart study, full-order model note (t5: the 13-state model, closed-form
 quasi-steady set, exact power on it, equilibria and their existence condition) and equilibria
 note (t6 §c); the cascaded VSM control structure of S. D'Arco, J. A. Suul and O. B. Fosso,

@@ -94,8 +94,7 @@ Family and connection conclusions.
   `K_pv = 1/2`, `K_iv = 2`, Routh determinant `a₃ a₂ a₁ − a₁² − a₃² a₀ < 0`, unstable,
   `delayStabilized_design_mem_den_unstable`; period `Tₛ = 1/6`, quintic Routh conditions hold,
   `delayStabilized_mem_den`). So the delay changes the attractive sentences of the cascade in both
-  directions, and only the exact platform conditions `mem_den_iff` decide them. Scaffold:
-  `PowerLib/GridTiedConverter/GFM/DigitalCascade.agda`.
+  directions, and only the exact platform conditions `mem_den_iff` decide them.
 
 Scope (the Padé platform versus the pure delay): as for `CurrentControl.DigitalPI`, every
 conclusion is about the Padé(1,1) platform, not the transcendental delay loop.

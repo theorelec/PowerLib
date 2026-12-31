@@ -97,7 +97,7 @@ Family and connection conclusions.
   without a positive rotor: those translations are sound but not exact. The physical requirement
   `r_r, L_r > 0` is kept as the translation.
 * Reading through the dq RL branch (`mem_den_flow_iff_dqRL`, a connection with
-  `Passive.DqRL.family`; scaffold `PowerLib/Drives/IFOCRotorBranch.agda`): once the selected point
+  `Passive.DqRL.family`): once the selected point
   is an equilibrium, a drive satisfies a flow sentence exactly when its rotor branch
   `Drive.rotorBranch`, read in the dq frame at the slip speed, does (the translated field is the
   branch's zero-input field, `LTI.inputField_shift`).
@@ -677,7 +677,7 @@ def Drive.rotorBranch (d : Drive) : Passive.DqRL.DqBranch := ⟨d.p.rotorBranch,
 /-- **Reading through the dq RL branch.** Once its selected point is an equilibrium, a drive
 satisfies a flow sentence exactly when its rotor branch, read in the dq frame at the slip speed
 (`Passive.DqRL.family`), does: the translated rotor-flux field is the zero-input field of the
-branch. Scaffold: `PowerLib/Drives/IFOCRotorBranch.agda`. -/
+branch. -/
 @[tmio TM, powerlib_domain] theorem mem_den_flow_iff_dqRL {d : Drive} (h0 : d.field 0 = 0)
     {P : Flow.Property} :
     connection% (d ∈ family.den (.flow P) ↔

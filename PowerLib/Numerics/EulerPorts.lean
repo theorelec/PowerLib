@@ -32,7 +32,7 @@ time, so passivity results read through such a change. For linear plants `ẋ = 
 Euler zero-input map is `I + hA`; a multiplier `1 + hλ` inside the unit disk forces `Re λ < 0`
 (`isHurwitz_of_forwardEuler_schurStable`), so the realization of the attractive sentences is
 complete at every positive step, and with the step threshold exact for small steps.
-Scaffold: `PowerLib/Numerics/EulerPorts.agda`.
+
 
 Scope.
 * A generic template, not a model. Model layer (M): an arbitrary family `F : Family X Q n p` of
@@ -109,10 +109,10 @@ Family and connection conclusions.
   `eulerPorts_realizationSoundUnder_flow_iff` (so are its flow realizations). These and the laws
   below are connection statements over families of `Type`.
 * M–I laws for flow sentences, from the autonomous template:
-  `eulerPorts_sound_small_step_local` (scaffold `sound-small-step`: a locally exponentially
+  `eulerPorts_sound_small_step_local` (a locally exponentially
   stable model whose zero-input field is `C¹` near the origin has a step `h₀ > 0` below which its
   Euler implementations are locally exponentially stable) and
-  `not_eulerPorts_realizationSoundUnder_of_large_step_local` (scaffold `not-sound-large-step`,
+  `not_eulerPorts_realizationSoundUnder_of_large_step_local` (the construction,
   `n > 0`: without a step constraint the realization is not sound, given such a model with
   arbitrarily large steps); over the integrations `EulerStep X`, which include arbitrarily large
   steps, `not_eulerStepPorts_realizationSoundUnder_local`.

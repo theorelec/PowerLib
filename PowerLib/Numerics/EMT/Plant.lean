@@ -60,7 +60,7 @@ Family and connection conclusions.
   and geometric decay of the discrete trajectories are the generic θ-method laws
   `theta_existsUnique` and `theta_exponentiallyStable_of_isHurwitz` (`θ = ½` trapezoidal, `θ = 1`
   backward Euler) of `PowerLib/Numerics/LinearSchemes.lean`.
-Scaffold: `PowerLib/Numerics/ImplicitDiscretization.agda`.
+
 -/
 
 noncomputable section

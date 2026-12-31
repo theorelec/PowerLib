@@ -20,10 +20,6 @@ stable branch is treated elsewhere: its stability transfers under time-scale sep
 (`PowerLib/GridTiedConverter/GFM/FullModel/TimeScale.lean`) and fails to transfer at fixed
 parameters (`PowerLib/GridTiedConverter/GFM/FullModel/Counterexample.lean`).
 
-Scaffolds of the readings of the reduced models: the swing machine,
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelSwing.agda`; the reduced Q–V droop model,
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelQVDroop.agda`.
-
 Source: GFM counterpart study, full-order model note (t5: "det of the fast block =
 K_ic²K_iv²|Z_g+Z_v|²/(L_fC_fL_g)² > 0"; "reduced Jacobian = Schur complement; det J = det J_ff ·
 det J_red, det J_ff > 0 ⇒ reduced saddle branch unstable in full model for any gains") and
@@ -621,8 +617,7 @@ condition is `∂P/∂δ < 0` (`Params.droopSlope_eq_powerSlope`). -/
 /-- Read through the reduced swing machine (`Z_v = 0`, no droop): a balanced angle of
 `Params.swingParams` (`P_e(δ*) = P_ref`) with a negative synchronizing coefficient — the saddle
 equilibrium `δ_u` of the reduced model — is an unstable equilibrium of the full 13-state model, for
-every choice of the controller gains (scaffold
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelSwing.agda`). -/
+every choice of the controller gains. -/
 @[tmio TM, powerlib_domain] theorem mem_den_unstable_of_swing (m : Model) (hLf : m.p.Lf ≠ 0)
     (hCf : m.p.Cf ≠ 0) (hLg : m.p.Lg ≠ 0) (hKic : m.p.Kic ≠ 0) (hKiv : m.p.Kiv ≠ 0)
     (hZg : m.p.Zg ≠ 0) (hZv : m.p.Zv = 0) (hnq : m.p.nq = 0) (hM : 0 < m.p.M)
@@ -638,8 +633,7 @@ every choice of the controller gains (scaffold
 `M, ω_q, n_q, ω₀L_g > 0`, `E₀ + n_q Q_ref > 0`): an equilibrium `(δ*, 0, Q*)` of
 `Params.qvDroop` with positive EMF on the descending branch of its quasi-static characteristic,
 `P̃'(δ*) < 0` (`QVDroop.mem_den_unstable_of_slope_neg`), is an unstable equilibrium
-`qssState δ* 0 Q*` of the full 13-state model, for every choice of the controller gains
-(scaffold `PowerLib/GridTiedConverter/GFM/FullModel/FullModelQVDroop.agda`): the two reduced
+`qssState δ* 0 Q*` of the full 13-state model, for every choice of the controller gains: the two reduced
 Jacobians agree (`Params.reducedField_eq_qvDroop`), so `det J_red > 0` and
 `Params.droopSlope δ* Q* < 0`. -/
 @[tmio TM, powerlib_domain] theorem mem_den_unstable_of_qvDroop (m : Model) (hLf : m.p.Lf ≠ 0)

@@ -24,9 +24,7 @@ Realization soundness reduces to static obligations on requirements
 map `design : Y → X` uses `ofDesign`.
 
 Source: TMIO v0.3 (`PowerLib/TMIO/Derived.lean`, `PowerLib/TMIO/Relation.lean`); the model family
-interface (`PowerLib/Family/Basic.lean`). Scaffold: `PowerLib/Stack/Realization.agda` (the generic
-pattern; each realization of the library has its own scaffold, registering its implementing Lean
-modules in its source header).
+interface (`PowerLib/Family/Basic.lean`).
 
 Results.
 * The composite connection `uTI` and its generated value at a sentence

@@ -27,11 +27,7 @@ Model boundary.
 * Level: equilibrium set and local exponential stability / instability of an equilibrium, from
   the Jacobian computed by `fderiv` and the three-state Routh–Hurwitz criterion.
 
-Scaffold of the reading of `DroopLPF` through the swing family:
-`PowerLib/GridTiedConverter/GFM/DroopSwing.agda`. Scaffold content of the family `VSMLPF.family`,
-read by the lossy-line and grid-frame readings: `PowerLib/GridTiedConverter/GFM/VSMLPF.agda`.
-
-Source: internal notes §15–§16; `…/internal notes notes` ("三态局部候选"); internal notes §1.3, §2.4;
+Source: internal notes §15–§16; internal notes ("三态局部候选"); internal notes §1.3, §2.4;
 internal notes (推论一, 推论二).
 
 Results.

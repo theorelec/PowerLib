@@ -38,8 +38,7 @@ Model boundary.
 Source: study note internal notes ("Exact linear structure", (c) mechanisms 1 and
 3, (d)) and its scripts `t4_02_charpoly.py`, `t4_04_vsm_boundary.py`, `t4_06_lpf_boundary.py`,
 `t4_07_filter_timescale.py` (discovery evidence only); the quintic Routh–Hurwitz criterion
-(`PowerLib/Criteria/Routh5.lean`). Scaffold of the comparison with the reduced model:
-`PowerLib/GridTiedConverter/GFM/Line/LineReduction.agda`.
+(`PowerLib/Criteria/Routh5.lean`).
 
 Results.
 * `VSMLPF.det_characteristicMatrix`: at every state
@@ -123,8 +122,7 @@ Family and connection conclusions.
   (`VSMLPF.mem_den_unstable_of_fold_of_not_foldDegenerate`,
   `PowerLib/GridTiedConverter/GFM/LineVSMLPFZeroHopf.lean`).
 * The phasor model is stable but the full model unstable (connection of `Line.VSMLPF.family` and
-  `GFM.VSMLPFLossy.family` through `VSMLPF.Model.toLossy`, scaffold
-  `PowerLib/GridTiedConverter/GFM/Line/LineReduction.agda`): every balanced physical model whose
+  `GFM.VSMLPFLossy.family` through `VSMLPF.Model.toLossy`): every balanced physical model whose
   reduction meets `0 < K < D ω_c + D²/M` and whose quintic conditions are strictly violated
   (`VSMLPF.lossy_stable_full_unstable_of_violation`). On the lossy line
   `E = V = R = L = ω₀ = M = ω_c = 1` at zero load the boundary witnesses `VSMLPF.lowDamping`

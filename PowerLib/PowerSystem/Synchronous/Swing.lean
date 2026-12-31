@@ -42,14 +42,10 @@ Model boundary.
   the LTI linearization; global existence of solutions (forward completeness) follows from
   a global Lipschitz bound.
 
-Scaffold: `PowerLib/PowerSystem/Synchronous/Swing.agda` (the hub content its spokes read: models,
-requirements, translation, published laws); the readings through it are
-`PowerLib/GridTiedConverter/GFM/DroopSwing.agda`,
-`PowerLib/GridTiedConverter/GFM/Limiting/SaturationSwing.agda`,
-`PowerLib/PowerSystem/Synchronous/ClassicalMachineSwing.agda` and
-`PowerLib/PowerSystem/Synchronous/GeneralSwing.agda` (the swing equation with an arbitrary power
+(the hub content its spokes read: models,
+requirements, translation, published laws); the readings through it are, and (the swing equation with an arbitrary power
 law, `PowerLib/PowerSystem/Synchronous/GeneralSwing.lean`, on a sinusoid); the flux-decay machine at
-constant flux, `PowerLib/PowerSystem/Synchronous/FluxDecaySwing.agda`, compares its denotations
+constant flux, compares its denotations
 with `Swing.Linearized.family` on `K₂K₄ = 0` and, at a balanced angle, with the hub's local
 exponential stability.
 

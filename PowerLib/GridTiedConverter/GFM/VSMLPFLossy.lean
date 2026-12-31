@@ -26,7 +26,7 @@ Model boundary.
 Source: GFM counterpart study, note t3-bifurcation (a) (lossy translation `L4`, derived and
 checked symbolically; scratch notes outside the repository); Kundur, *Power System Stability and
 Control* (1994), Ch. 6 (power transfer through a series impedance, `P = E²R/|Z|² +
-(E V/|Z|) sin(δ − α)`). Scaffold of the reading: `PowerLib/GridTiedConverter/GFM/VSMLPFLossy.agda`.
+(E V/|Z|) sin(δ − α)`).
 
 Results.
 * `field_eq`: the lossy field is the lossless field of `toVSMLPF = ⟨M, D, ω_c, P_ref − c₀, A⟩` in
@@ -46,7 +46,7 @@ Family and connection conclusions.
   lossy parameters (`VSMLPFLossy.Meets`): balance `c₀ + A sin(δ* − α) = P_ref`, positive
   `M, D, ω_c`, `K > 0`, the fast-filter Routh condition `K < D ω_c + D²/M`, and a destabilizing
   sign (`D ω_c + D²/M < K` or `K < 0`).
-* The reading (scaffold `PowerLib/GridTiedConverter/GFM/VSMLPFLossy.agda`): every sentence of a
+* The reading: every sentence of a
   lossy model denotes the preimage of its lossless denotation (`VSMLPFLossy.den_eq_preimage`, an
   equality of the systems, no context needed) and every requirement set is the preimage of the
   lossless one (`VSMLPFLossy.realize_eq_preimage`). Hence the lossless laws hold on the lossy

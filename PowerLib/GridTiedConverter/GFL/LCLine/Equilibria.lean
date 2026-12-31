@@ -4,7 +4,7 @@ import PowerLib.SpecialFunctions.Sinusoid
 /-! # Equilibrium count, saddle-node surface and fold of the GFL-PLL model
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Domain module.
 

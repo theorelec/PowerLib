@@ -24,8 +24,7 @@ frequency `θ = 2π/N` whose bilinear image `(2/h) tan(θ/2)` lies in the band `
 draws energy over every period. The backward Euler implementations (output at the end of the
 step) keep the continuous storage, and for the filter they are passive exactly when
 `K (2 − h ω_c) ≤ 2 D ω_c`: a large step makes a mismatched filter passive, with a step-dependent
-storage, so the backward Euler realization of passivity is sound but not complete. Scaffold:
-`PowerLib/Numerics/EulerPorts.agda`.
+storage, so the backward Euler realization of passivity is sound but not complete.
 
 Model boundary.
 * Two-state swing (`SwingPort.linearFamily`): state `(Δδ, Δω)` about `(δ*, 0)`, plant

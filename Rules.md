@@ -1,7 +1,7 @@
 # PowerLib Rules
 
 These rules define what PowerLib admits, how results are checked, and what its
-automation claims mean. They apply to the library, bridges, synthesizers,
+automation claims mean. They apply to the library, synthesizers,
 discovery tools, examples, tests, and public documentation.
 
 ## 0. Meta-rules
@@ -14,9 +14,9 @@ them or filters what they admit, and says which.
 | M1 | **One semantics.** Behaviour is a continuous-time or discrete-time system with ports, or a random continuous-time system with an operating envelope, interpreted once by `Sentence.Holds`. | single-semantics audit; `BARE_BEHAVIOUR` |
 | M2 | **One connection shape.** A TMIO seed supplies one arbitrary-infimum-preserving backward map per adjacent edge; adjoints, closures, composites, denotations, exactness and soundness are generated. A family supplies only its system map, requirement satisfaction and translation. | the types `TMIO.Seed`, `Family`, `Implementation`, `Stack` |
 | M3 | **One public conclusion.** A public model conclusion is `connection% P`, a statement of the closed grammar `TMIO.ConnectionClaim`. | kernel-checked certificate; whole-package admission; bypass audit |
-| M4 | **Scaffold first.** A connection between contents (two model families, a model and its implementation, a model and its records, two representations) is first built as an Agda scaffold, then proved in Lean in the generality the scaffold fixes; the Lean module cites the scaffold. | `SCAFFOLDS` |
+| M4 | **Lean only.** A connection between contents (two model families, a model and its implementation, a model and its records, two representations) is stated and proved in Lean, in the generality it holds; nothing outside the Lean kernel establishes or replaces a PowerLib result. | admission; axiom audit |
 | M5 | **Generic once.** A law about arbitrary families or fields is proved once, in a generic module that imports no engineering module; instances supply only their obligations and do not restate it. Upstream results are reused, not reproved. | `DEPENDENCIES`, `DUPLICATES`, `RESTATEMENTS` |
-| M6 | **One trust root.** The Lean kernel with the axioms `propext`, `Classical.choice` and `Quot.sound`. Agda, synthesizers, solvers, scripts and the elaborator are untrusted. | axiom audit; admission |
+| M6 | **One trust root.** The Lean kernel with the axioms `propext`, `Classical.choice` and `Quot.sound`. Synthesizers, solvers, generators, scripts and the elaborator are untrusted. | axiom audit; admission |
 
 The checks are the library structure test (`PowerLibTest/Library/Structure.lean`) and
 the admission tests (`PowerLibTest/Architecture/`). The meta-rules fix the form of the
@@ -27,61 +27,30 @@ headers (`HEADERS`): every module docstring starts with a `# ` title and contain
 `Family and connection conclusions`; a module split off another for its proof names that module
 in `Source:`.
 
-## 1. Agda scaffolding and the Lean 4 theorem layer
+## 1. The Lean 4 theorem layer
 
-*Applies M4, and M6 for what Agda cannot establish.*
+*Applies M4 and M6.*
 
-Agda is the scaffolding between the different contents of the library: models,
-representations and layers. Every connection between them is first constructed
-in Agda, which fixes the statement of the connection, its generality, and the
-structure it must preserve. Lean 4 is the only theorem layer. It proves every
-connection independently, and every formal result exposed by PowerLib, foundation
-or domain, is a named theorem checked by the Lean kernel. The library builds and
-checks without Agda. An Agda proof is not a PowerLib theorem and cannot replace one.
+Lean 4 is the only theorem layer. Every formal result exposed by PowerLib, foundation or
+domain, is a named theorem checked by the Lean kernel, and the library builds and checks with
+Lean and Lake alone.
 
-A connection is built in three steps:
+A connection between contents of the library (two model families, a model and its
+implementation, a model and its records, two representations) is stated in Lean in the
+generality it holds, together with the structure it preserves. For an equivalence of
+representations, the statement names the operations the equivalence must preserve; for a
+relation that holds only for some sentences, under constraints or in one direction, it names
+the relation, the sentences, the constraints, the direction and how it composes. Lean then
+proves it by its own means.
 
-1. The Agda scaffold states the two contents, the equivalence or relation between
-   them, and the structure it preserves. For an equivalence of representations,
-   univalence transports every construction along it, so the scaffold fixes the
-   general statement, and the operations the equivalence must preserve are what
-   Lean has to prove. For a relation that holds only for some sentences, under
-   constraints or in one direction, the scaffold records the shape of the
-   connection (relation, sentences, constraints, direction, composition); its
-   analytic content is proved in Lean alone.
-2. Lean proves the connection, in the generality the scaffold fixes, by its own
-   means.
-3. The scaffold stays in `PowerLib/` as the design record of the connection, and the
-   header of the Lean module cites it. Only data passes between Agda and Lean (§11).
+A connection module is named after the contents it connects: a reading of one family through
+another after the two families, a change of representation after the representations or the
+change, a realization after its implementation, records after the model and the observation.
+A construction shared by several connections is a module of its own, named after the
+construction, and content shared by several readings of one hub is named after the hub.
 
-Each scaffold has exactly one source header of the form
-`-- Lean modules: PowerLib.Topic.Module PowerLib.Other.Module`, naming the Lean modules
-that prove its connection. Names must be distinct existing library modules; every
-named module cites that scaffold in its docstring. Scaffolds live in the topic
-directory of the construction they specify, and Agda module names follow their paths.
-There is no separate Markdown registry.
-
-The `SCAFFOLDS` check recognizes a connection from a public statement that uses two
-model families, an implementation or stack, or an observation seed, or changes the
-representation inside one family (an iff or equality with that family's denotation
-of one sentence on both sides, at different models). Such a module must cite a
-scaffold that registers it. Every scaffold is cited by a Lean module and has a valid
-ownership header. A scaffold's comments cite only public Lean declarations and
-library modules; the check resolves those names. A private proof step is cited
-through the public theorem whose proof contains it.
-
-A scaffold is named after the contents it connects: a reading of one family through
-another after the two families (`DroopSwing.agda`: the droop loop read as a swing
-machine), a change of representation after the representations or the change
-(`Conversion.agda`, `Rebase.agda`, `CurrentDirection.agda`), a realization after its
-implementation (`ExactSampling.agda`, `DigitalCurrentLoop.agda`), records after the
-model and the observation (`RLMeasurement.agda`). One scaffold records one connection. A
-construction shared by several connections is a scaffold of its own, named after the
-construction (`FamilyReading.agda`, `Realization.agda`, `Records.agda`), and content
-shared by several readings of one hub is named after the hub (`Swing.agda`).
-
-Markdown derivations, Python computations, Mathematica or SymPy results,
-numerical experiments, and Agda-only proofs are not admitted theorems.
+Markdown derivations, Python computations, Mathematica or SymPy results and numerical
+experiments are not admitted theorems.
 
 ## 2. Formalization directory
 
@@ -165,8 +134,7 @@ Module names follow paths: library modules are `PowerLib.Topic.Module`, tests
 `PowerLibTest.*`, examples `PowerLibExample.*`. A library module is a module under
 `PowerLib` other than the umbrella `PowerLib` and the upstream interfaces
 `PowerLib.Upstream.*`. Declarations live in the namespace `PowerLib`; namespaces follow
-topics and need not mirror directories. Agda scaffold module names follow their paths
-(`PowerLib.Topic.Scaffold`).
+topics and need not mirror directories.
 
 Declarations follow the Mathlib naming convention:
 
@@ -192,7 +160,7 @@ Exemptions, which keep their names:
   `powerlib_`.
 
 Package-level identifiers are not namespaces and keep their names: the Lake package and
-default target `powerlib`, the Agda library `powerlib.agda-lib`, the registry format tag
+default target `powerlib`, the registry format tag
 `powerlib.theorem-registry-chunk/v1` and the `POWERLIB_*_OK` check markers.
 
 ## 3. Foundation results and domain results
@@ -459,23 +427,15 @@ Use Lean attributes such as `@[simp]` and `@[ext]` for their intended automation
 roles, so reusable library facts have a standard interface. Attributes do not
 replace kernel checking, and not every theorem should be a simplification rule.
 
-## 11. A narrow Agda-to-Lean bridge
+## 11. Generated modules
 
-*Applies M4 and M6: the only data path from a scaffold to Lean.*
+*Applies M6: generated data is checked, not trusted.*
 
-The bridge exports a limited, versioned, structurally specified, machine-checkable
-data representation of an Agda-checked executable operation. Lean independently
-checks the exported endpoint contract and its concrete instantiation.
-
-There is no assumed general translation of Agda proofs to Lean. An Agda proof
-does not authorize unconditional acceptance by Lean. A restricted versioned wire
-interface is the institutional pattern.
-
-The exported modules in `PowerLib/Generated/` keep their provenance comments (the
-Agda source and its SHA-256) as the first lines and carry a library module docstring
-after their imports, like every other module. Regenerating one must keep both and preserve
-those machine-audited identities: the generator emits the data, the docstring is maintained
-with the module, and Lean checks the endpoint contract.
+The modules in `PowerLib/Generated/` hold generated executable operations, such as parameter
+conversions and block matrices. The generator is untrusted: Lean independently checks each
+module's endpoint contract and its concrete instantiation. A generated module carries a library
+module docstring after its imports, like every other module; regenerating one keeps the
+docstring, and Lean checks the endpoint contract.
 
 ## 12. Exact acceptance
 
@@ -509,8 +469,7 @@ general certificate-to-property implication; generated artifacts instantiate
 that implication for a submitted model.
 
 Track original input/model identity, theorem names, dependency and kernel
-versions, Agda source hashes, wire interface/version and normalized data,
-generated Lean source hashes, certificate proof hashes, and verification logs.
+versions, generated Lean source hashes, certificate proof hashes, and verification logs.
 Hashes establish artifact identity, not mathematical correctness.
 
 ## 14. Result maturity and discovery claims
@@ -520,7 +479,7 @@ Hashes establish artifact identity, not mathematical correctness.
 | Status | Meaning and required evidence |
 | --- | --- |
 | Note | Nonformal derivation, computation, or experiment; no admitted domain claim. |
-| Foundation | Kernel-checked Lean infrastructure such as conversion, equivalence, or algebraic lemmas. An Agda scaffold is a design record, not a foundation result. |
+| Foundation | Kernel-checked Lean infrastructure such as conversion, equivalence, or algebraic lemmas. |
 | Lean theorem | A formally modeled domain conclusion expressed as a public, kernel-checked Lean theorem. |
 | S-level | Witness-free input leads to automatic witness synthesis, kernel-checked certificate admission, and a final semantic Lean theorem. |
 | ATD-discovered | The system also generates the conjecture itself and proves or refutes it; the conjectures were not manually fixed in advance. |
@@ -624,8 +583,8 @@ Pinned formal integration profiles and their build configurations belong in
 library must not recursively build their sources or negative fixtures. Procedural
 and redundant test support stays in the local workspace outside the repositories.
 
-Bootstrap programs, Python synthesizers, bridge exporters, admission runners,
-procedural regression harnesses, normalized wire artifacts, temporary generated certificate
+Bootstrap programs, Python synthesizers, generators, admission runners,
+procedural regression harnesses, temporary generated certificate
 artifacts, logs, and local development support do not belong in `dependencies/`,
 `PowerLibTest/`, `integrations/` or elsewhere in the active published library.
 Model-specific foundations and domain results belong in `PowerLib/`; formal public
@@ -635,7 +594,7 @@ available through the main public import.
 
 The active published library contains formal sources, necessary formal
 verification consumers, and pinned build configuration. Local bootstrap and
-orchestration programs, bridge exporters, untrusted synthesizers, artifact
+orchestration programs, generators, untrusted synthesizers, artifact
 admission runners, their procedural regression harnesses, and their input/output
 artifacts stay in the local workspace outside the repositories. A local program's
 output is not an admitted library result. Keep independent kernel checks and

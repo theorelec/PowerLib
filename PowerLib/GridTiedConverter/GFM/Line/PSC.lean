@@ -49,7 +49,7 @@ Family and connection conclusions.
   locally exponentially stable (`PSC.not_mem_den_locallyExponentiallyStable_of_lossless`).
 * The phasor model stable, the full model unstable (connection of `Line.PSC.family` and
   `GFM.PSC.family` through `PSC.Model.toPSC`, the reduced law in the angle `δ − α`,
-  `PSC.reducedRhs_eq_shift`; scaffold `PowerLib/GridTiedConverter/GFM/Line/LineReduction.agda`):
+  `PSC.reducedRhs_eq_shift`):
   every lossless model (`PSC.psc_stable_full_unstable_of_lossless`) and every zero-reactive-power
   model above the critical gain (`PSC.psc_stable_full_unstable_of_gain`); boundary witnesses on
   the line `E = V = R = L = ω₀ = 1` at zero load (`K_p,crit = 4`): `PSC.lowGain_stable`

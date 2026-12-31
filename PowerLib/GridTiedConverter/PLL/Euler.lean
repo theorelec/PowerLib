@@ -11,8 +11,7 @@ fixed step `h > 0` are implementation layers over them: each integration realize
 integrates, and a locally exponentially stable model has a step `h₀ > 0` below which its Euler
 integration is locally exponentially stable; instances of the generic template
 `PowerLib/Numerics/EulerRealization.lean`, in the pattern of
-`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `PLL.PIPLL.family`, the PI-PLL with a `C¹` phase-detector characteristic, state
@@ -49,11 +48,11 @@ Family and connection conclusions.
 * M–I (realization), for both families. The small-step laws are the generic connection laws
   applied to each family, with its autonomy (`PIPLL.family_isAutonomous`,
   `ReducedSlow.family_isAutonomous`) and its smoothness above:
-  `Numerics.euler_sound_small_step_local` (scaffold `sound-small-step`: a locally exponentially
+  `Numerics.euler_sound_small_step_local` (a locally exponentially
   stable model has a step `h₀ > 0` such that every Euler integration with a step `h ≤ h₀` is
   locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`, read through
-  certification). `not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`):
+  `Numerics.euler_sound_small_step_local` (the construction, read through
+  certification). `not_euler_realizationSoundUnder`:
   without a step constraint the realization is not sound — for the PI-PLL the SRF detector with
   `V = K_p = K_i = 1` at `θ* = 0`, for the reduced slow model `a = b = 1` (`ẏ = −y`), each locally
   exponentially stable with Euler integrations having every multiplier outside the unit disk.

@@ -7,7 +7,6 @@ __pycache__/
 .deps/
 .tools/
 results/
-*.agdai
 _build/
 build/
 dist/

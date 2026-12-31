@@ -17,8 +17,7 @@ systems (input the DC and load current perturbations, output the conjugate volta
 discretization, with the input held over the step, realizes local exponential stability for
 small steps and not without a step constraint, and it never realizes passivity (template
 `PowerLib/Numerics/EulerPorts.lean`, in the pattern of
-`PowerLib/GridTiedConverter/PLL/PortEuler.lean`). Scaffolds:
-`PowerLib/Numerics/EulerDiscretization.agda`, `PowerLib/Numerics/EulerPorts.agda`.
+`PowerLib/GridTiedConverter/PLL/PortEuler.lean`).
 
 Model boundary.
 * Model layer (M), each family with the model boundary of its module, read about its selected
@@ -83,11 +82,10 @@ Family and connection conclusions.
 * M–I (realization) on the stiff grid. The small-step laws are the generic connection laws
   applied to the family, with its autonomy `MatchingStiffGrid.family_isAutonomous` and the
   smoothness above: `Numerics.euler_sound_small_step_local`
-  (scaffold `sound-small-step`: a locally exponentially stable model has a step `h₀ > 0` such
+  (a locally exponentially stable model has a step `h₀ > 0` such
   that every Euler integration with a step `h ≤ h₀` is locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`, read through
-  certification). `MatchingStiffGrid.not_euler_realizationSoundUnder` (scaffold
-  `not-sound-large-step`): without a step constraint the realization is not sound — the locally
+  `Numerics.euler_sound_small_step_local` (the construction, read through
+  certification). `MatchingStiffGrid.not_euler_realizationSoundUnder`: without a step constraint the realization is not sound — the locally
   exponentially stable model with unit parameters and `K_p = 0` (`margin = 7/8`) has Euler
   integrations with every multiplier outside the unit disk.
 * The same laws for `Matching.matchingFamily` (`Matching.matchingEulerFamily`,
@@ -107,8 +105,8 @@ Family and connection conclusions.
   model's port system, with the requirements and translation of its model read through the
   design) and `MatchingClosedLoop.euler` (`Implementation.ofDesign`). The small-step law is
   `Numerics.eulerPorts_sound_small_step_local` applied with the port structure and
-  `MatchingClosedLoop.contDiffAt_zeroInput` (scaffold `sound-small-step`);
-  `MatchingClosedLoop.not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`): the
+  `MatchingClosedLoop.contDiffAt_zeroInput`;
+  `MatchingClosedLoop.not_euler_realizationSoundUnder`: the
   globally exponentially stable model `example1` (`example1_mem_den`) has discretizations with
   every multiplier outside the unit disk. Passivity:
   `MatchingClosedLoop.euler_not_mem_den_passive` — no discretization is passive, whatever its

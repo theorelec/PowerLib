@@ -15,7 +15,7 @@ Conventions:
 
 Source: internal notes §1.1–§1.5 (Park-transform algebra of the stator).
 
-Scaffold: `PowerLib/Transform/ClarkePark.agda` (the abc, αβ0 and dq0 representations and the
+(the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
 
 Results.

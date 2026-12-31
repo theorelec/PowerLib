@@ -9,8 +9,7 @@ The induction-machine drive family (`InductionMachine.family`,
 locally exponentially stable drive has a step `h₀ > 0` below which its Euler integration is
 locally exponentially stable, and without a step constraint the realization is not sound; an
 instance of the generic template `PowerLib/Numerics/EulerRealization.lean`, in the pattern of
-`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `InductionMachine.family`, the rotor-flux dynamics of an indirect field-oriented
@@ -40,11 +39,10 @@ Family and connection conclusions.
   realizing its drive (`Implementation.ofDesign Numerics.EulerStep.design`).
 * M–I (realization). The small-step laws are the generic connection laws applied to the family,
   with its autonomy `InductionMachine.family_isAutonomous` and the public smoothness lemma
-  `InductionMachine.field_contDiff`: `Numerics.euler_sound_small_step_local` (scaffold
-  `sound-small-step`: a locally exponentially stable drive has a step `h₀ > 0` such that every
+  `InductionMachine.field_contDiff`: `Numerics.euler_sound_small_step_local` (a locally exponentially stable drive has a step `h₀ > 0` such that every
   Euler integration with a step `h ≤ h₀` is locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`, read through
-  certification). `not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`):
+  `Numerics.euler_sound_small_step_local` (the construction, read through
+  certification). `not_euler_realizationSoundUnder`:
   without a step constraint the realization is not sound — the unit-rotor drive (`r_r = L_r = 1`,
   locally exponentially stable by `mem_den_attractive_iff`) has Euler integrations with every
   multiplier outside the unit disk.

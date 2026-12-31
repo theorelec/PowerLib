@@ -5,7 +5,7 @@ import PowerLib.Dynamics.Transport
 /-! # The 10-state GFL-VSC model, its quasi-steady set, and its equilibria
 
 Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-Scaffold: `PowerLib/Transform/CurrentDirection.agda`.
+
 
 Domain module (`vsc-stochastic-stability`, rigid-DC baseline "M1").
 

@@ -16,7 +16,7 @@ families have no locally exponentially stable member, so their realization of lo
 stability is sound, vacuously, without a step constraint. For every family the
 passivity realization is not sound: the collocated outputs `gᵀ ∇H(x)` (speed, currents) do not
 depend on the input, so one Euler step with a large input draws energy without bound, while the
-continuous models are passive. Scaffold: `PowerLib/Numerics/EulerPorts.agda`.
+continuous models are passive.
 
 Model boundary.
 * Model layer (M), each family with the model boundary of its module
@@ -65,10 +65,9 @@ Family and connection conclusions.
 * M–I, classical machine. The small-step law is the generic connection law applied to the
   family, with its port structure `ClassicalSM.family_isNonlinearPH` and the public
   smoothness lemma `ClassicalSM.contDiffAt_zeroInput`: `Numerics.eulerPorts_sound_small_step_local`
-  (scaffold `sound-small-step`: a locally exponentially stable model has a step `h₀ > 0` below
+  (a locally exponentially stable model has a step `h₀ > 0` below
   which its discretizations are locally exponentially stable).
-  `ClassicalSM.not_euler_realizationSoundUnder` (scaffold
-  `not-sound-large-step`): without a step constraint the realization is not sound
+  `ClassicalSM.not_euler_realizationSoundUnder`: without a step constraint the realization is not sound
   (`M = D = b = 1`, `P_m = 0`, `δ* = 0`).
 * M–I, seven-state and 11-state families, for `N` = `SyncMachine7`, `SMIB11`, `SMIB11Rel`:
   `N.euler_realizationSoundUnder`: without a step constraint the realization of local

@@ -21,8 +21,7 @@ the project conventions §D9):
   switching surface is that of the active mode, and a stable saturated equilibrium (latch-up)
   coexists with the operating point (`Limiting.Switching.latchUp`).
 
-Scaffold of the reading through the swing family:
-`PowerLib/GridTiedConverter/GFM/Limiting/SaturationSwing.agda`.
+
 
 Source: internal notes §1.3, §1.9; internal notes §1.10.
 

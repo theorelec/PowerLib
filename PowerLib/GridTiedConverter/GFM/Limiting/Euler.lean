@@ -9,8 +9,7 @@ with a fixed step `h > 0` is an implementation layer over it: each integration r
 integrates. A locally exponentially stable model has a step `h₀ > 0` below which its Euler
 integration is locally exponentially stable, and without a step constraint the realization is not
 sound; an instance of the generic template `PowerLib/Numerics/EulerRealization.lean`, in the pattern
-of `PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+of `PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `Limiting.family`, the swing-type outer loop of a GFM converter in current
@@ -41,10 +40,10 @@ Family and connection conclusions.
 * M–I (realization). The small-step laws are the generic connection laws applied to the family,
   with its autonomy (`Spectral.localFamily_isAutonomous`, the family is a local family) and the
   smoothness above: `Numerics.euler_sound_small_step_local`
-  (scaffold `sound-small-step`: a locally exponentially stable model has a step `h₀ > 0` such
+  (a locally exponentially stable model has a step `h₀ > 0` such
   that every Euler integration with a step `h ≤ h₀` is locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`, read through
-  certification). `not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`):
+  `Numerics.euler_sound_small_step_local` (the construction, read through
+  certification). `not_euler_realizationSoundUnder`:
   without a step constraint the realization is not sound — the stable saturated equilibrium with
   `M = D = P_sat = 1`, `P_ref = φ = 0` has Euler integrations with every multiplier outside the
   unit disk.

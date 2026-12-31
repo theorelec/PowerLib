@@ -10,8 +10,7 @@ integrates. A locally exponentially stable model has a step `h₀ > 0` below whi
 integration is locally exponentially stable, and without a step constraint the realization is not
 sound; an instance of the generic template
 `PowerLib/Numerics/EulerRealization.lean`, in the pattern of
-`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `LCLine.codeFamily`, the reduced two-state PLL of the LCL-filtered line in the
@@ -45,11 +44,10 @@ Family and connection conclusions.
   (`Implementation.ofDesign Numerics.EulerStep.design`).
 * M–I (realization). The small-step laws are the generic connection laws applied to the family,
   with its autonomy `LCLine.codeFamily_isAutonomous` and the public smoothness lemma
-  `LCLine.code_contDiff_field`: `Numerics.euler_sound_small_step_local` (scaffold
-  `sound-small-step`: a locally exponentially stable model has a step `h₀ > 0` such that every
+  `LCLine.code_contDiff_field`: `Numerics.euler_sound_small_step_local` (a locally exponentially stable model has a step `h₀ > 0` such that every
   Euler integration with a step `h ≤ h₀` is locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`, read through
-  certification). `code_not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`): without
+  `Numerics.euler_sound_small_step_local` (the construction, read through
+  certification). `code_not_euler_realizationSoundUnder`: without
   a step constraint the realization is not sound — the model with unit filter capacitance, grid
   frequency and EMF, a line without impedance, zero current references and unit PLL gains at
   `θ_c* = 0` (`h = −sin`, locally exponentially stable through the text frame) has Euler

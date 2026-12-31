@@ -24,7 +24,7 @@ Model boundary.
 
 Source: TMIO relational calculus (`Family.seed`, certification and prediction,
 `PowerLib/TMIO/Relation.lean`; representation change, `PowerLib/TMIO/Representation.lean`); the
-data analysis of `PowerLib/Estimation/ResistanceFit.lean`; the Agda-generated conversion of
+data analysis of `PowerLib/Estimation/ResistanceFit.lean`; the generated conversion of
 `PowerLib/Passive/RL.lean` for the state-space representation.
 
 Results.
@@ -39,8 +39,7 @@ Results.
 
 Family and connection conclusions.
 * No new family: the module constrains candidate models of `Passive.RL.family` through `seed ε`.
-  This is a model-side compatibility construction; it does not establish an I–O relation. Scaffold:
-  `PowerLib/Passive/RLMeasurement.agda`.
+  This is a model-side compatibility construction; it does not establish an I–O relation.
 * `certify_reading`: a reading certifies a set of models exactly when its accuracy interval lies
   in the resistances all of whose models belong to the set; `predict_reading`: the possible
   readings, derived from certification by complement; `candidates`: the candidates of a reading
@@ -233,7 +232,7 @@ as a composite, certifies a record exactly when it certifies the record's estima
 
 /-! ## The state-space representation -/
 
-/-- The model representation in state-space coordinates, along the Agda-generated conversion. -/
+/-- The model representation in state-space coordinates, along the generated conversion. -/
 def stateSpaceIso : (Set Impedance)ᵒᵈ ≃o (Set StateSpace)ᵒᵈ :=
   (Equiv.toOrderIsoSet modelEquiv.symm).dual
 

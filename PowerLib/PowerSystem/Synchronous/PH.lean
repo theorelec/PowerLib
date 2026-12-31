@@ -53,9 +53,6 @@ Seven-state dq machine (`syncMachine7`, T-sync-machine §1.13), continuous time:
 * Not modelled: network, AVR/exciter dynamics, governor, saturation, zero sequence.
   Not an instance of `Port.PortHamiltonian` (`J` depends on the state, `H` is not diagonal).
 
-Scaffold of the reading of `ClassicalSM` through the swing family:
-`PowerLib/PowerSystem/Synchronous/ClassicalMachineSwing.agda`.
-
 Source: internal notes §1.7 (1.12); internal notes §1.13.
 
 Results.

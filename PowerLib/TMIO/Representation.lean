@@ -11,7 +11,7 @@ Scope.
 * Generic order theory: an edge between arbitrary complete lattices, or a whole seed, changed by
   order isomorphisms of its layers; no model.
 
-Source: TMIO v0.3 §6; scaffold `PowerLib/TMIO/Representation.agda` (a representation change of
+Source: TMIO v0.3 §6 (a representation change of
 complete systems is an equivalence of carriers preserving satisfaction, hence a path of
 satisfaction structures along which the generated legal space transports); Mathlib's
 `ClosureOperator.conjBy`.

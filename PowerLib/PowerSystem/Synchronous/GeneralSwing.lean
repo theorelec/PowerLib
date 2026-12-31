@@ -45,7 +45,7 @@ Family and connection conclusions.
   law may depend on the speed and its selected speed is free, while the hub has the
   speed-independent sinusoid and the point `(δ*, 0)`. Without a requirement language there is
   nothing for `Spectral.exactUnder_of_hub` to carry: the hub supplies the denotations themselves on
-  the sinusoidal case. Scaffold: `PowerLib/PowerSystem/Synchronous/GeneralSwing.agda`.
+  the sinusoidal case.
 -/
 
 noncomputable section

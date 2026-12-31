@@ -11,7 +11,7 @@ the attractive sentences and sampled contraction are realized completely at ever
 exactly below a step threshold, and not soundly without a step constraint. Passivity is not
 realized at any step: both circuits read their port currents, which do not depend on the port
 voltages (`D = 0`), so one Euler step with a large voltage draws energy without bound.
-Scaffold: `PowerLib/Numerics/EulerPorts.agda`.
+
 
 Model boundary.
 * Model layer (M): `Passive.RL.family` (one series RL branch `L i' = v − R i`, port voltage `v`,
@@ -46,11 +46,11 @@ Family and connection conclusions.
 * M–I (realization), for each family and every attractive sentence or sampled contraction `P`. The
   small-step and completeness laws are the generic connection laws for linear families applied to
   the family's linearity `N.family_isLinear`: `Numerics.eulerPorts_exact_small_step_linear`
-  (scaffold `sound-small-step`, with completeness: every circuit has a step `h₀ > 0` below which its
+  (the construction, with completeness: every circuit has a step `h₀ > 0` below which its
   discretizations satisfy `P` exactly when the circuit does) and
   `Numerics.eulerPorts_realizationCompleteUnder_linear` (with `Numerics.EulerStep.pos`: at every
   step a discretization satisfying `P` realizes only circuits satisfying it, within every
-  requirement context). `N.not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`):
+  requirement context). `N.not_euler_realizationSoundUnder`:
   without a step constraint the realization is not sound (RL: `R = L = 1`; LCL: all parameters `1`,
   passive and damped, hence pole stable).
 * Passivity: `N.euler_not_mem_den_passive`: no discretization is passive, whatever its step (the

@@ -21,8 +21,7 @@ Model boundary.
   cardinality; no stability statement (the saddle branch is unstable by
   `PowerLib/GridTiedConverter/GFM/FullModel/Saddle.lean`).
 
-Scaffold of the reading of the reduced model:
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelSwing.agda`.
+
 
 Source: GFM counterpart study, full-order model note (t5 (b): "n_q = 0: two angles iff
 |P_ref − c₀| ≤ A") and equilibria note (t6 (a): "count per window: 2 if |P_ref − c₀| < A, 1 double

@@ -55,8 +55,7 @@ Results.
   the common case `Rl = Rs`, `Rp = ∅` with every member passive; `chain_le_semantics_of_jacobian`
   discharges it from the linearization (`C¹` fields with an equilibrium at the point, a Hurwitz
   Jacobian on `Rs`, a characteristic root in the open right half plane on `Ru`; the inconsistency
-  of the whole language follows). Scaffold:
-  `PowerLib/Flow/FlowSemantics.agda` (the sentence kinds and the local table).
+  of the whole language follows). (the sentence kinds and the local table).
 * Exactness: `exactUnder_iff_forall` (within a context, by membership), `exactUnder_les_of_jacobian`
   and `exactUnder_les_of_jacobian_local` (converse linearization within a context: soundness of the
   translated requirements plus the converse algebra, an equilibrium with a Hurwitz Jacobian meets

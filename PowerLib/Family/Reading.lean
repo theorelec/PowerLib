@@ -25,11 +25,8 @@ Scope.
 * These transfer laws use model and requirement types in `Type` and make no assumption about a
   particular engineering model.
 
-Source: Agda scaffold `PowerLib/Family/FamilyReading.agda`, the generic pattern (a spoke read
-through a hub: univalence turns the readings into a path from the spoke's semantics to the hub's
-pulled back along the map, and exactness and soundness pass under a correspondence of requirement
-languages on a context); each reading has its own scaffold named after its two families and
-registering its implementing modules in its source header. `Family.comap`
+Source: the generic pattern of a spoke read through a hub: exactness and soundness pass under a
+correspondence of requirement languages on a context. `Family.comap`
 (`PowerLib/Family/Basic.lean`) is the case of a spoke that keeps the hub's language.
 
 Results.

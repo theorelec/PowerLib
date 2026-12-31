@@ -25,7 +25,7 @@ Results.
 * `shuntPlant`, `networkInterconnection`, `networkModel_eq_closedLoop`: the network is the closed
   loop of `Grid.Interconnection` with the shunt as source (state `w`; the field of the dual series
   element `Passive.ParallelRLC.toSeries`, input and output negated) and the line branch
-  `Passive.DqRL.dqRLPlant` as load (scaffold `PowerLib/Grid/ImpedanceNetwork.agda`);
+  `Passive.DqRL.dqRLPlant` as load;
   `transfer_shuntPlant_mul_dqAdmittance`: the shunt's impedance inverts its dq admittance.
 * `Zext`, `Zext_eq`: the network-side impedance `Z_ext = (Z_line⁻¹ + Y_shunt)⁻¹`, the line's dq
   impedance in parallel with the shunt's dq admittance, and

@@ -9,8 +9,7 @@ it: each integration realizes the model it integrates. A locally exponentially s
 step `h₀ > 0` below which its Euler integration is locally exponentially stable, and without a step
 constraint the realization is not sound; an instance of the generic template
 `PowerLib/Numerics/EulerRealization.lean`, in the pattern of
-`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `RatePLL.family`, the rate-coupled PLL with a frozen current, state `(θ, x)`,
@@ -43,11 +42,10 @@ Family and connection conclusions.
   (`Implementation.ofDesign Numerics.EulerStep.design`).
 * M–I (realization). The small-step laws are the generic connection laws applied to the family,
   with its autonomy `RatePLL.family_isAutonomous` and the public smoothness lemma
-  `RatePLL.Model.field_contDiff`: `Numerics.euler_sound_small_step_local` (scaffold
-  `sound-small-step`: a locally exponentially stable model has a step `h₀ > 0` such that every
+  `RatePLL.Model.field_contDiff`: `Numerics.euler_sound_small_step_local` (a locally exponentially stable model has a step `h₀ > 0` such that every
   Euler integration with a step `h ≤ h₀` is locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`, read through
-  certification). `not_euler_realizationSoundUnder` (scaffold `not-sound-large-step`):
+  `Numerics.euler_sound_small_step_local` (the construction, read through
+  certification). `not_euler_realizationSoundUnder`:
   without a step constraint the realization is not sound — the locally exponentially stable model
   `V = ω_s = k_p = k_i = 1`, `X_g = i_d = 0` at `θ* = 0` has Euler integrations with every
   multiplier outside the unit disk.

@@ -13,8 +13,7 @@ feed-forward), at its quasi-steady equilibrium `δ* = 0`, `Q* = 2`. Continuous t
 no input; fixed parameters (no time-scale separation). Level: the Jacobian of the field at the
 equilibrium and local (in)stability.
 
-Scaffold of the comparison with the reduced Q–V droop model (stable reduction, unstable full
-model): `PowerLib/GridTiedConverter/GFM/FullModel/FullModelTimeScale.agda`.
+
 
 Source: GFM counterpart study, equilibria note (t6 §c: "δs stability does NOT carry over: 14/20
 full unstable where reduced stable", numerical), full-order model note (t5: "UNPROVED: stability of

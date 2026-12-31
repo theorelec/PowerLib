@@ -32,8 +32,7 @@ Model boundary.
 * The reduced 2-state GFL-PLL (`pHModel` of `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`,
   detector `h(θ) = c₀ − A sin(θ + φ)`) is the same general model with another detector.
 
-Scaffold of the reading through the PI-PLL family:
-`PowerLib/GridTiedConverter/PLL/PortHamiltonianPLL.agda`.
+
 
 Source: internal notes §1.0–§1.2.
 

@@ -37,7 +37,7 @@ Exactly (Jury, `FilterPort.eulerStep_schurStable_iff`): `I + h A` is Schur stabl
 `Δ > 0`, `4 (D + M ω_c − D h ω_c) + 3 K h² ω_c > 0` and
 `E = D (D + M ω_c) − K M − h (D² ω_c + K D + K M ω_c) + 2 D K ω_c h² − K² ω_c h³ > 0`, the discrete
 fast-filter margin (`E = D (D + M ω_c) − K M` at `h = 0`).
-Scaffold: `PowerLib/Numerics/EulerPorts.agda`.
+
 
 Model boundary.
 * The plants of `PowerLib/GridTiedConverter/GFM/Discrete/LinearPort.lean`: the two-state swing

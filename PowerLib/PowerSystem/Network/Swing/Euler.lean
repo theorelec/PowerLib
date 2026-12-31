@@ -9,8 +9,7 @@ step `h > 0` is an implementation layer over it: each integration realizes the m
 A locally exponentially stable model has a step `h₀ > 0` below which its Euler integration is
 locally exponentially stable, and without a step constraint the realization is not sound; an
 instance of the generic template `PowerLib/Numerics/EulerRealization.lean`, in the pattern of
-`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`. Scaffold:
-`PowerLib/Numerics/EulerDiscretization.agda`.
+`PowerLib/PowerSystem/Synchronous/SwingEuler.lean`.
 
 Model boundary.
 * Model layer (M): `Network.Swing.family`, the reduced swing network (relative angles and
@@ -39,11 +38,9 @@ Family and connection conclusions.
 * M–I (realization), for every number `n + 1` of machines. The small-step laws are the generic
   connection laws applied to the family, with its autonomy `Network.Swing.family_isAutonomous` and
   the smoothness of the translated field (`Numerics.contDiff_shift`, `reducedField_contDiff`):
-  `Numerics.euler_sound_small_step_local` (scaffold `sound-small-step`: a locally exponentially
+  `Numerics.euler_sound_small_step_local` (a locally exponentially
   stable model has a step `h₀ > 0` such that every Euler integration with a step `h ≤ h₀` is locally
-  exponentially stable) and `Numerics.euler_sound_small_step_local` (scaffold
-  `certified-small-step`). `not_euler_realizationSoundUnder`
-  (scaffold `not-sound-large-step`): without a step constraint the realization is not sound — the
+  exponentially stable) and `Numerics.euler_sound_small_step_local`. `not_euler_realizationSoundUnder`: without a step constraint the realization is not sound — the
   locally exponentially stable network with unit inertia, damping and coupling, no injection and
   `θ* = 0` has Euler integrations with every multiplier outside the unit disk.
 -/

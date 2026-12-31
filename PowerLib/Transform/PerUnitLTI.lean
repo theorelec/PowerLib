@@ -39,7 +39,7 @@ Results.
 * The diagonal helpers `diagonal_inv_mul`, `diagonal_mul_inv` supply the invertibility of the
   bases.
 
-Family and connection conclusions. Scaffold: `PowerLib/Transform/Rebase.agda` (per-unit bases are
+Family and connection conclusions. (per-unit bases are
 one of its changes of bases). On the interconnection family `Grid.Interconnection.family`, the
 per-unit connection is `Rebase.den_rebase` and `Rebase.den_rebase_timeScale` at
 `β = perUnitBases b₁ b₂ vb ib ω_B` (nonzero state and port bases, positive time base): the

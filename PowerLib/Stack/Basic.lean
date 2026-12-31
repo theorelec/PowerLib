@@ -58,9 +58,7 @@ producing implementation through realization soundness (`infer_true`), and refut
 same edge backwards (`refutes_realized`).
 
 Source: TMIO v0.3 (`PowerLib/TMIO/Derived.lean`, `PowerLib/TMIO/Relation.lean`); the model family
-interface (`PowerLib/Family/Basic.lean`). Scaffold: `PowerLib/Stack/Records.agda` (the generic
-pattern; each implementation with records has its own scaffold, registering its implementing Lean
-modules in its source header).
+interface (`PowerLib/Family/Basic.lean`).
 
 Results.
 * The stack seed and its organized variant (`seed`, `organized`), data-driven inference

@@ -35,8 +35,7 @@ Fixed parameters (`ε = 1`) are not covered: see
 spectrally stable fast block) is not implied by positive gains; it follows from them under a
 faster current loop: `PowerLib/GridTiedConverter/GFM/FullModel/BoundaryLayer.lean`.
 
-Scaffold of the reading of the reduced Q–V droop model:
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelTimeScale.agda`.
+
 
 Source: GFM counterpart study, full-order model note (t5: "UNPROVED: stability of δ+ in full
 model; Tikhonov error; DC stability") and equilibria note (t6 §c); Kokotović–Khalil–O'Reilly,
@@ -756,8 +755,7 @@ the Jacobian at the point. -/
 /-- **Reading the reduced Q–V droop model (connection).** Without virtual impedance, if the
 reduced Q–V droop model `Params.qvDroop` is locally exponentially stable at the selected point
 `(δ*, 0, Q*)` (`QVDroop.family`) and the fast block (boundary layer) is spectrally stable, then
-the time-scaled full model is locally exponentially stable for every `ε ∈ (0, ε*)` (scaffold
-`PowerLib/GridTiedConverter/GFM/FullModel/FullModelTimeScale.agda`). -/
+the time-scaled full model is locally exponentially stable for every `ε ∈ (0, ε*)`. -/
 @[tmio TM, powerlib_domain] theorem exists_epsStar_mem_den_LES_of_qvDroop (m : Model)
     (hLf : m.p.Lf ≠ 0) (hCf : m.p.Cf ≠ 0) (hLg : m.p.Lg ≠ 0) (hKic : m.p.Kic ≠ 0)
     (hKiv : m.p.Kiv ≠ 0) (hZv : m.p.Zv = 0) (hZg : m.p.Zg ≠ 0) (hM : m.p.M ≠ 0)

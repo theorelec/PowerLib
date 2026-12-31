@@ -9,9 +9,7 @@ Domain module: droop with a first-order power filter is exactly a VSM in the coo
 `(θ, ω_s − (P_f − P_ref)/K_R)` (`GFM.DroopVSM.vsmField_eq_transport`). This module reads a
 disturbance of the power set-point of the droop law through that change of coordinates, kept at the
 nominal set-point: the set-point disturbance enters the VSM's angle row, as grid-frequency noise of
-intensity `σ/D`, not the momentum row of the VSM's own set-point. Scaffold of the reading:
-`PowerLib/GridTiedConverter/GFM/Noise/DroopVSMNoise.agda` (on top of
-`PowerLib/GridTiedConverter/GFM/DroopVSM.agda`).
+intensity `σ/D`, not the momentum row of the VSM's own set-point. (on top of).
 
 Model boundary.
 * The data `GFM.DroopVSM` (`K_R, τ_p ≠ 0`, arbitrary power map `P` of the angle, export-positive,

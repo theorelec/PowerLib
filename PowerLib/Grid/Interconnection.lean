@@ -24,12 +24,12 @@ Model boundary.
   (its transfer function is the load admittance `Y`).
 * The interconnection closes the loop `i = y_load - j`, `v = -y_source`, where `j` is a current
   injected at the port; the closed loop is the plant from `j` to the port voltage. Its state,
-  input, output and feedthrough matrices are the Agda-generated block matrices, and its transfer
+  input, output and feedthrough matrices are the generated block matrices, and its transfer
   function is the port impedance `(1 + Z Y)⁻¹ Z`.
 * No controller, delay or switching beyond what the two plants already contain.
 
-Source: scaffold `PowerLib/Grid/ImpedanceInterconnection.agda` (source and load → closed loop;
-covariance under state coordinates), its generated block matrices
+Source: source and load → closed loop;
+covariance under state coordinates, its generated block matrices
 `PowerLib/Generated/ImpedanceInterconnection.lean`; transfer functions, similarity and realization
 theory (`PowerLib/Linear/Transfer.lean`, `PowerLib/Linear/Realization.lean`); certification
 (`TMIO.certify`) and product spaces (`TMIO.realize_sum`) of `PowerLib/TMIO/Relation.lean`.
@@ -112,7 +112,7 @@ def returnDifference (s : ℂ) : ℂ := (1 + ic.sourceImpedance s * ic.loadAdmit
 /-- The impedance criterion: no zero of the return difference in the closed right half plane. -/
 def ImpedanceStable : Prop := ∀ s : ℂ, 0 ≤ s.re → ic.returnDifference s ≠ 0
 
-/-- The closed-loop state matrix, from the Agda-generated block construction. -/
+/-- The closed-loop state matrix, from the generated block construction. -/
 def closedLoopBlocks : Matrix (Fin n₁ ⊕ Fin n₂) (Fin n₁ ⊕ Fin n₂) ℝ :=
   Generated.closedLoopBlocks ic.source.A ic.source.B ic.source.C ic.source.D
     ic.load.A ic.load.B ic.load.C
@@ -121,11 +121,11 @@ def closedLoopBlocks : Matrix (Fin n₁ ⊕ Fin n₂) (Fin n₁ ⊕ Fin n₂) �
 def portImpedance (s : ℂ) : Matrix (Fin p) (Fin p) ℂ :=
   (1 + ic.sourceImpedance s * ic.loadAdmittance s)⁻¹ * ic.sourceImpedance s
 
-/-- The closed-loop input matrix, from the Agda-generated block construction. -/
+/-- The closed-loop input matrix, from the generated block construction. -/
 def inputBlocks : Matrix (Fin n₁ ⊕ Fin n₂) (Fin p) ℝ :=
   Generated.closedLoopInput ic.source.B ic.source.D ic.load.B
 
-/-- The closed-loop output matrix, from the Agda-generated block construction. -/
+/-- The closed-loop output matrix, from the generated block construction. -/
 def outputBlocks : Matrix (Fin p) (Fin n₁ ⊕ Fin n₂) ℝ :=
   Generated.closedLoopOutput ic.source.C ic.source.D ic.load.C
 

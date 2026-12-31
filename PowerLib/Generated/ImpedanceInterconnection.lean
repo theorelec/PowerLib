@@ -1,23 +1,18 @@
--- Generated from the Agda-normalized executable conversion.
--- Agda source SHA-256: 0c57ce16322c2d3ab9dd5eadc838ddc2ab1862e9462c93f481b3d0f384ccce35
--- Wire 20261006 v2: [0, 0, 1, 0, 1, 0, 6, 2, 1, 0, 5, 0, 2, 3, 0, 4, 1, 1, 0, 5, 0, 3, 0, 6, 2, 0, 1, 1, 0, 5, 0, 3, 2, 0, 2, 2, 1, 0, 3, 0, 6, 0, 3]
 import PowerLib.Upstream.Mathlib
 import PowerLib.Attributes
 
 /-! # Generated closed-loop block matrices (foundation)
 
 The block matrices of the closed loop of a source plant `(A₁, B₁, C₁, D₁)` and a strictly proper
-load plant `(A₂, B₂, C₂)` sharing their ports, generated from the Agda scaffold. The file is
+load plant `(A₂, B₂, C₂)` sharing their ports, generated. The file is
 generated; each block's endpoint contract is checked here by the Lean kernel.
 
 Scope.
 * Generic: real matrices over arbitrary state indices `ι₁`, `ι₂` and a finite port index `κ`; no
   model. `PowerLib/Grid/Interconnection.lean` builds the closed loop from these blocks.
 
-Source: scaffold `PowerLib/Grid/ImpedanceInterconnection.agda` (source and load → closed loop;
-covariance under state coordinates), through the Agda-normalized executable conversion; the
-comment lines at the top of this file record the generator, the SHA-256 of the Agda source and
-the wire encoding of the block expressions.
+Source: source and load → closed loop;
+covariance under state coordinates.
 
 Results.
 * `closedLoopBlocks` (state matrix `[[A₁, B₁ C₂], [-(B₂ C₁), A₂ - B₂ D₁ C₂]]`),

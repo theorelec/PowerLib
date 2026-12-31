@@ -72,8 +72,7 @@ Family and connection conclusions.
   `M, L, X > 0`, `E ≠ 0` is locally exponentially stable whatever its damping
   (`VSM.not_mem_den_locallyExponentiallyStable_of_lossless`).
 * The phasor model is stable but the full model unstable
-  (connection of `Line.VSM.family` and `Synchronous.Swing.family` through `VSM.Model.toSwing`,
-  scaffold `PowerLib/GridTiedConverter/GFM/Line/LineReduction.agda`): every lossless balanced
+  (connection of `Line.VSM.family` and `Synchronous.Swing.family` through `VSM.Model.toSwing`): every lossless balanced
   physical model with `K > 0` (`VSM.swing_stable_full_unstable_of_lossless`), and on the lossy line
   `E = V = R = L = ω₀ = M = 1` at zero load the boundary witnesses `VSM.lowDamping` (`D = 1/10`:
   reduced stable, full unstable, `VSM.lowDamping_swing_stable_full_unstable`) and

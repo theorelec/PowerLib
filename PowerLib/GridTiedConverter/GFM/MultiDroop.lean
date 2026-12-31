@@ -52,7 +52,7 @@ Family and connection conclusions.
   of the reduced swing Jacobian in the open right half plane.
 * `mem_den_iff_swing` (connection comparison): for every sentence a model satisfies it exactly
   when its swing network `Model.toSwing` does (`Spectral.mem_den_flow_iff_of_hub_transport`,
-  `Spectral.mem_den_iff_of_flow`). Scaffold: `PowerLib/GridTiedConverter/GFM/MultiDroopSwing.agda`.
+  `Spectral.mem_den_iff_of_flow`).
 * `mem_den_locallyExponentiallyStable_iff`: the synchronous state is locally exponentially stable
   exactly when the profile is balanced and the Laplacian of `Bₖⱼ cos(θ*ₖ − θ*ⱼ)` is positive
   definite on the grounded directions, for all positive droop gains and filter constants
@@ -539,8 +539,7 @@ def family : Family (Model n) Spectral.Requirement (n + (n + 1)) 0 :=
 /-- **The droop network reads through the swing network**: for every sentence a model satisfies
 it exactly when its swing network `Model.toSwing` (inertia `τ K_R`, damping `K_R`, power
 `P* − P_L + K_R (ω_s − Ω)`) does at the same angle profile — the reduced fields are conjugate by
-`(δ, P_f) ↦ (δ, ω_s − Ω − (P_f − P*)/K_R)` (`Net.swing_reducedField_eq_transport`). Scaffold:
-`PowerLib/GridTiedConverter/GFM/MultiDroopSwing.agda`. -/
+`(δ, P_f) ↦ (δ, ω_s − Ω − (P_f − P*)/K_R)` (`Net.swing_reducedField_eq_transport`). -/
 @[tmio TM, powerlib_domain] theorem mem_den_iff_swing (x : Model n) (s : Sentence) :
     connection% (x ∈ family.den s ↔ x.toSwing ∈ Network.Swing.family.den s) := by
   have hflow : ∀ P : Flow.Property,

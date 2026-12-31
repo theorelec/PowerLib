@@ -10,7 +10,7 @@ fixed step `h > 0` are implementation layers over them: each integration realize
 it integrates. A locally exponentially stable swing model whose field is `C¹` near its point has a
 step `h₀ > 0` below which its Euler integration is locally exponentially stable, and without a
 step constraint the realization is not sound; the instances of the generic template
-`PowerLib/Numerics/EulerRealization.lean`. Scaffold: `PowerLib/Numerics/EulerDiscretization.agda`.
+`PowerLib/Numerics/EulerRealization.lean`.
 
 Model boundary.
 * Model layer (M): `Swing.family`, the swing model `M δ̈ + D δ̇ = P_m − (k₁ + k₂ sin(δ − k₃))` read
@@ -50,14 +50,12 @@ Family and connection conclusions.
 * M–I (realization). The small-step laws are the generic connection laws applied to the family,
   with its autonomy `Swing.family_isAutonomous` and the smoothness of the translated field
   (`Numerics.contDiff_shift`, `SwingParams.contDiff_field`):
-  `Numerics.euler_sound_small_step_local` (scaffold
-  `sound-small-step`: a locally exponentially stable swing model — for instance a balanced angle
+  `Numerics.euler_sound_small_step_local` (a locally exponentially stable swing model — for instance a balanced angle
   with positive inertia, damping and synchronizing coefficient,
   `Swing.mem_den_locallyExponentiallyStable` — has a step `h₀ > 0` such that every Euler
   integration with a step `h ≤ h₀` is locally exponentially stable) and
-  `Numerics.euler_sound_small_step_local` (scaffold `certified-small-step`: the same for the design
-  of an integration certified for local exponential stability). `not_euler_realizationSoundUnder`
-  (scaffold `not-sound-large-step`): without a step constraint the realization is not sound — the
+  `Numerics.euler_sound_small_step_local` (the same for the design
+  of an integration certified for local exponential stability). `not_euler_realizationSoundUnder`: without a step constraint the realization is not sound — the
   locally exponentially stable model `M = 1`, `D = 4`, `K = 4` at a balanced angle has Euler
   integrations with every Euler multiplier outside the unit disk (`h = 3`: both at `−5`; the
   generic law `Numerics.not_eulerStep_realizationSoundUnder`).

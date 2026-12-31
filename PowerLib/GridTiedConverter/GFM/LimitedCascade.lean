@@ -118,8 +118,7 @@ Family and connection conclusions.
   `not_realizationSoundUnder_globallyAsymptoticallyStable`: global asymptotic stability is not
   realized soundly within all realistic constraints with headroom (`negResistance`: `L = C = 1`,
   `R = −1`, `K_pc = 3`, `K_ic = K_pv = 1`, `K_iv = 1/10`, a stable linear design, at `v* = 0`,
-  `V_dc = 1`). Scaffold:
-  `PowerLib/GridTiedConverter/GFM/LimitedCascade.agda`.
+  `V_dc = 1`).
 -/
 
 noncomputable section

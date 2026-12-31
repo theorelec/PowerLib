@@ -10,7 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-! # The LCL filter
 
-The circuit parameters and the state-space parameters are related by the Agda-generated
+The circuit parameters and the state-space parameters are related by the generated
 conversion (the RL conversion on each branch, the reciprocal on the capacitance). The family reads
 every circuit as the port system of its three-state plant.
 
@@ -24,8 +24,8 @@ Model boundary.
   passivity is required.
 * No controller, PLL, PWM, sampling delay or further grid state.
 
-Source: scaffold `PowerLib/Passive/LCLConversion.agda` (circuit parameters ↔ state-space
-parameters), its generated conversion `PowerLib/Generated/LCLConversion.lean`; the RL branch
+Source: circuit parameters ↔ state-space
+parameters, its generated conversion `PowerLib/Generated/LCLConversion.lean`; the RL branch
 (`PowerLib/Passive/RL.lean`); the linear family laws (`PowerLib/Linear/Family.lean`), rate margins
 (`PowerLib/Linear/Rate.lean`) and zero Jordan chains (`PowerLib/Linear/Jordan.lean`); the cubic
 Routh–Hurwitz criterion; the linear port-Hamiltonian plants (`PowerLib/Port/PortHamiltonian.lean`,
@@ -118,7 +118,7 @@ def Circuit.ofParams (first second : RL.Impedance) (C : Positive) : Circuit :=
   second : RL.StateSpace
   capacitorGain : Positive
 
-/-- The Agda-generated conversion from circuit to state-space parameters. -/
+/-- The generated conversion from circuit to state-space parameters. -/
 def toStateSpace (m : Circuit) : StateSpace :=
   let y := Generated.convertLCL (fun a (b : Positive) => a * b.val) RL.reciprocal
     (((m.first.resistance, m.first.inductance), (m.second.resistance, m.second.inductance)),

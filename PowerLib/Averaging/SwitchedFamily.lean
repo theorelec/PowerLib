@@ -21,7 +21,7 @@ period map with a multiplier below `−1` (`Averaging.slowSwitching_counterexamp
 `ℝ²` example `Averaging.slowSwitching_not_schurStable` embedded block-diagonally; a
 period-doubling instability). The dimension boundary is exact: without a constraint the
 realization is sound for the attractive sentences (and sampled contraction) exactly when `n ≤ 1`.
-Scaffold: `PowerLib/Averaging/SwitchedAveraging.agda`.
+
 
 Scope.
 * Model layer (M): the continuous linear family `LTI.continuousFamily`
@@ -55,15 +55,15 @@ Family and connection conclusions.
   translates into the averaged model's requirements (`design '' continuousFamily.translate s`).
 * M–I (realization). `Averaging.switching`, every switched system realizing its averaged model
   (`Implementation.ofDesign Switched.average`).
-  `switching_sound_fast` (scaffold `sound-fast`): for every attractive sentence (and sampled
+  `switching_sound_fast`: for every attractive sentence (and sampled
   contraction), every duty `d ∈ [0, 1]` and topologies `A₁`, `A₂` whose averaged model satisfies
   it, there is `T₀ > 0` such that every switched system with switching period `T ≤ T₀` satisfies
   it.
-  `switching_realizationExactUnder_commuting` (scaffold `commuting-exact`): within the constraint
+  `switching_realizationExactUnder_commuting`: within the constraint
   `commuting`, every sentence is realized exactly, at every switching period and duty.
-  `switching_realizationExactUnder_of_le_one` (scaffold `dimension-one`): in dimension `n ≤ 1`
+  `switching_realizationExactUnder_of_le_one`: in dimension `n ≤ 1`
   every sentence is realized exactly without constraint.
-  `not_switching_realizationSoundUnder` (scaffold `not-sound-slow`): in every dimension `n ≥ 2`,
+  `not_switching_realizationSoundUnder`: in every dimension `n ≥ 2`,
   without a constraint the realization is not sound for any attractive sentence (nor sampled
   contraction), witnessed by `d = 1/2`, `T = 5` and the topologies
   `[[−1/10, 1], [0, −1/10]] ⊕ (−I)`, `[[−1/10, 0], [−1, −1/10]] ⊕ (−I)`.

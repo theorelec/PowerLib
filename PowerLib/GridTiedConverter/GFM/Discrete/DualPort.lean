@@ -13,7 +13,7 @@ on the input, so an explicit Euler step with a large input against a nonzero out
 unbounded energy: an Euler discretization with any step `h > 0` is passive exactly when the output
 vanishes at every state, that is when the line carries no synchronizing power, `A = E V/|Z| = 0`,
 and the set-point equals the line's constant power, `c₀ = P_ref`
-(`Numerics.eulerPortFamily_mem_den_passive_iff`). Scaffold: `PowerLib/Numerics/EulerPorts.agda`.
+(`Numerics.eulerPortFamily_mem_den_passive_iff`).
 
 Model boundary.
 * State `x = (δ, Δω) : Dynamics.State 2`, in this order: angle of the internal voltage relative to

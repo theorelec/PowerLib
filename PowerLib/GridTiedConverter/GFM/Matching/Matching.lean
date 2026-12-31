@@ -60,8 +60,7 @@ Family and connection conclusions.
   sentence-by-sentence equivalence. The matched law `i_x(θ, ω/η)/η` depends on the speed whenever
   the load current depends on the DC voltage, so the matching family reads through the swing
   family with an arbitrary law, and through the canonical swing hub only on a speed-independent
-  sinusoidal law (`Synchronous.GeneralSwing.mem_den_iff_hub_of_sinusoid`). Scaffold:
-  `PowerLib/GridTiedConverter/GFM/Matching/MatchingSwing.agda`.
+  sinusoidal law (`Synchronous.GeneralSwing.mem_den_iff_hub_of_sinusoid`).
 * Global stability (Arghir–Dörfler 2020, quoted in T-dc-voltage-gfm §1.2 and T-gfm-control §1.6:
   `(G_dc + K_p)/η² > L_s² μ² v*²/(4 R_s ‖Z_s‖²)` ⇒ global stability via a shifted Hamiltonian
   and LaSalle). The internal notes quote only the condition; the closed loops are not written

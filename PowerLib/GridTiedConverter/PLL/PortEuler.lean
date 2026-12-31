@@ -10,8 +10,7 @@ model it is designed from; the generic template is `PowerLib/Numerics/EulerPorts
 zero-input field is the smooth SRF-PLL field, so local exponential stability is realized below a
 step threshold and not without a step constraint. Passivity is not: the output `−V sin θ` does not
 depend on the input, so for `V ≠ 0` one Euler step with a large offset draws energy without bound; a
-discretization is passive exactly when the grid is dead (`V = 0`, zero output). Scaffold:
-`PowerLib/Numerics/EulerPorts.agda`.
+discretization is passive exactly when the grid is dead (`V = 0`, zero output).
 
 Model boundary.
 * Model layer (M): `PLLPH.family` (state `(θ_e, η)` centred at the selected point `(θ*, η*)`,
@@ -45,10 +44,8 @@ Family and connection conclusions.
   design) and `PLLPH.euler` (every discretization realizing its model, `Implementation.ofDesign`).
 * M–I (realization). The small-step law is the generic connection law applied to the family, with
   its port structure `PLLPH.family_isNonlinearPH` and the public smoothness lemma
-  `PLLPH.contDiffAt_zeroInput`: `Numerics.eulerPorts_sound_small_step_local` (scaffold
-  `sound-small-step`: a locally exponentially stable model has a step `h₀ > 0` below which its
-  discretizations are locally exponentially stable). `PLLPH.not_euler_realizationSoundUnder`
-  (scaffold `not-sound-large-step`): without a step constraint the realization is not sound
+  `PLLPH.contDiffAt_zeroInput`: `Numerics.eulerPorts_sound_small_step_local` (a locally exponentially stable model has a step `h₀ > 0` below which its
+  discretizations are locally exponentially stable). `PLLPH.not_euler_realizationSoundUnder`: without a step constraint the realization is not sound
   (`V = K_p = K_i = 1`, `η* = θ* = 0`).
 * Passivity: `PLLPH.euler_mem_den_passive_iff`: a discretization is passive exactly when `V = 0`,
   whatever its step; `PLLPH.not_euler_realizationSoundUnder_passive`: the passivity realization

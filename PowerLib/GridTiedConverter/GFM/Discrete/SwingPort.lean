@@ -14,8 +14,7 @@ every sentence, passivity included, is read through that family: the continuous 
 exactly when the set-point equals the line's constant power `c₀`, and no explicit Euler
 discretization is passive, whatever its step — the classical machine's law
 `Synchronous.ClassicalSM.euler_not_mem_den_passive` read through the same change of coordinates,
-which commutes with the Euler step. Scaffold:
-`PowerLib/GridTiedConverter/GFM/Discrete/SwingPortMachine.agda`.
+which commutes with the Euler step.
 
 Model boundary.
 * State `x = (δ, Δω) : Dynamics.State 2`, in this order: angle of the internal voltage relative

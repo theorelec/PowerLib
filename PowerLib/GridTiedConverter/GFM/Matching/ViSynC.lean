@@ -37,8 +37,7 @@ Family and connection conclusions.
   physical parameters, balance `b sin δ* = i₀ − G v*`, and
   `0 < b cos δ* < (G + K_p)(K_D (G + K_p)/C + K_D²/K_J)`; instability condition: physical,
   balanced and `(G + K_p)(K_D (G + K_p)/C + K_D²/K_J) < b cos δ*` (slow DC link).
-* `mem_den_iff_vsmlpf` (connection comparison, scaffold
-  `PowerLib/GridTiedConverter/GFM/Matching/ViSynCVSMLPF.agda`): every sentence of a ViSynC model is
+* `mem_den_iff_vsmlpf` (connection comparison): every sentence of a ViSynC model is
   the sentence of its VSM + power-filter model `Model.toVSMLPF` at the same angle.
 * Through the hub: `mem_den_locallyExponentiallyStable_iff` (within the physical range, exactly the
   stability condition), `chain_le_semantics`,
@@ -203,8 +202,7 @@ def family : Family Model Spectral.Requirement 3 0 :=
 
 /-- **ViSynC reads through the VSM with a power filter**: with `C ≠ 0` and `G + K_p ≠ 0`, every
 sentence of a ViSynC model is the sentence of `Model.toVSMLPF` (the fields are conjugate by
-`(δ, ω, u) ↦ (δ, ω, P₀ − u)`, `Params.vsmlpf_field_eq_transport`). Scaffold:
-`PowerLib/GridTiedConverter/GFM/Matching/ViSynCVSMLPF.agda`. -/
+`(δ, ω, u) ↦ (δ, ω, P₀ − u)`, `Params.vsmlpf_field_eq_transport`). -/
 @[tmio TM, powerlib_domain] theorem mem_den_iff_vsmlpf (m : Model) (hC : m.p.C ≠ 0)
     (hG : m.p.Geff ≠ 0) (s : Sentence) :
     connection% (m ∈ family.den s ↔ m.toVSMLPF ∈ VSMLPF.family.den s) := by

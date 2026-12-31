@@ -11,7 +11,7 @@ transforms, and explicitly given dq voltage, current and power bases; no physica
 
 Source: internal notes §1.7 and §2.4; the project conventions §8 (dq base default).
 
-Scaffold: `PowerLib/Transform/ClarkePark.agda` (the abc, αβ0 and dq0 representations and the
+(the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
 
 Results.
