@@ -11,6 +11,7 @@ package powerlib_leanforcontrol where
 require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "d13f23b723b8a846827a245b89c10fc7d3f11612"
 require LeanForControl from git "https://github.com/theorelec/ControlLib.git" @ "5d24bf0005456dde79eca4d0d89fe1642607ac81"
 
+@[default_target]
 lean_lib PowerLibUpstream where
   srcDir := "../.."
   roots := #[
@@ -67,11 +68,12 @@ lean_lib PowerLibUpstream where
     .one `PowerLib.TMIO.Relation,
     .one `PowerLib.TMIO.Representation]
 
+@[default_target]
 lean_lib LeanForControlSmoke where
 
-/-- The public build cannot succeed until every module selected by the package's actual
-library globs has passed admission, even if it omits the Architecture import. -/
-@[default_target]
+/-- `lake build admission` cannot succeed until every module selected by the package's actual
+library globs has passed admission, even if it omits the Architecture import. The default
+targets are the libraries: plain `lake build` compiles them without this audit. -/
 target admission pkg : Unit := do
   let ws ← getWorkspace
   let mut modules : Array Lake.Module := #[]

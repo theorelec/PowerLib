@@ -159,8 +159,8 @@ Exemptions, which keep their names:
   which predate this section. New attributes, commands and tactics carry the prefix
   `powerlib_`.
 
-Package-level identifiers are not namespaces and keep their names: the Lake package and
-default target `powerlib`, the registry format tag
+Package-level identifiers are not namespaces and keep their names: the Lake package
+`powerlib`, the admission target `admission`, the registry format tag
 `powerlib.theorem-registry-chunk/v1` and the `POWERLIB_*_OK` check markers.
 
 ## 3. Foundation results and domain results
@@ -211,7 +211,7 @@ either metadata label.
 
 `PowerLib/Attributes.lean` rejects missing classifications and incompatible explicit
 pairs at module boundaries, after delayed attributes, including private declarations.
-The mandatory whole-package build independently audits the elaborated declaration
+The mandatory admission build (`lake build admission`) independently audits the elaborated declaration
 provenance and imported registry. These checks enforce the matrix; they do not infer
 tags or prove that a semantic classification judgment is correct.
 
@@ -298,14 +298,14 @@ ordinary non-connection theorems are outside the current required `tmio` coverag
 Negative behavioural fixtures are private evidence explicitly submitted to
 rejection tests.
 
-The public entry points `lake build` and `lake build powerlib` build every module
-selected by the package's actual Lake library globs and audit that complete
-inventory. The environment check requires a `tmio` attribute on each imported
+The admission entry point `lake build admission` builds every module
+selected by the package's actual Lake library globs and audits that complete
+inventory; plain `lake build` compiles only the library `PowerLib`. The environment check requires a `tmio` attribute on each imported
 public typed connection theorem in a library module (§2b). A file cannot opt out by
 omitting an Architecture import or by being absent from `PowerLib.lean`.
 Examples, tests and the independent integration
-profile use the same admission checker. Raw `lean` or a staging-library target
-is compilation, not PowerLib admission. Changing the trusted build configuration
+profile use the same admission checker. Raw `lean`, a plain `lake build` of a library
+or a staging-library target is compilation, not PowerLib admission. Changing the trusted build configuration
 can bypass policy; the kernel alone cannot forbid arbitrary valid Lean theorems.
 
 An inconsistent requirement context may give a sound empty translation space.
@@ -560,7 +560,8 @@ Upgrades are manual. Choose the new LeanForControl revision, take its Lean versi
 and Mathlib revision, and change `lean-toolchain`, the `require` lines and
 `lake-manifest.json` together, in the root package and in every integration
 profile. Rebuild, adapt PowerLib to upstream renames and statement changes, and
-pass the full default build before committing the upgrade.
+pass `lake build admission` in the root package and in every integration profile
+before committing the upgrade.
 Upstream names and statements are taken as they are; PowerLib adapts its own
 wrappers and never the upstream source.
 

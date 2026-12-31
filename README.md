@@ -31,9 +31,14 @@ The import interfaces are in `PowerLib/Upstream/`; first-party proofs remain in 
 
 ```sh
 lake exe cache get
-lake build
-(cd integrations/leanforcontrol && lake build)
+lake build admission
+(cd integrations/leanforcontrol && lake build admission)
 ```
+
+`lake build admission` builds every library of the package (`PowerLib`, `PowerLibTest`,
+`PowerLibExample`) and runs the whole-package admission audit; it is the required check. Plain
+`lake build` compiles only the library `PowerLib` (in the integration profile, its libraries),
+without the audit.
 
 ### Upgrading
 
@@ -42,4 +47,4 @@ Upgrades are manual (Rules §16). LeanForControl sets the versions:
 1. Choose the new LeanForControl revision and read its `lean-toolchain` and Mathlib revision.
 2. Set `lean-toolchain` to that Lean version, set the `require` lines in `lakefile.lean` to the full commit hashes, and run `lake update` to rewrite `lake-manifest.json`. Do the same in `integrations/leanforcontrol/`, whose pins must stay identical.
 3. Run `lake exe cache get`, rebuild, and adapt `PowerLib/Upstream/` and its users to upstream renames and statement changes.
-4. Commit the upgrade only after the full default `lake build` and the integration profile pass.
+4. Commit the upgrade only after `lake build admission` passes in the root package and in the integration profile.
