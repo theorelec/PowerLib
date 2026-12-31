@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use PowerLib, please cite it as below."
+type: software
+title: "PowerLib: a Lean 4 library of theorems for power systems and power electronics"
+abstract: >-
+  PowerLib is a Lean 4 library of kernel-checked theorems for power systems
+  and power electronics. It organizes knowledge in the TMIO framework: five
+  kinds of knowledge unit (T, M, T-M, M-I and I-O) relating general theory,
+  models, their implementations and external observations, with generated
+  connections that are sound or exact, and an admission build that enforces
+  these rules. It aims at automated theorem proving, with certificates
+  synthesized from submitted parameters, and at automated theorem discovery.
+authors:
+  - given-names: "Li"
+    family-names: "Cheng"
+    orcid: "https://orcid.org/0000-0002-3374-9646"
+  - name: "The PowerLib Contributors"
+repository-code: "https://github.com/theorelec/powerlib"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - interactive theorem proving
+  - power electronics
+  - power systems
+  - control theory
+  - grid-forming control
+  - TMIO
