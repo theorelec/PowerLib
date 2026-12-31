@@ -10,52 +10,8 @@ PLL port-Hamiltonian (`PowerLib/GridTiedConverter/PLL/PH.lean`) modules.
 Scope.
 * Foundation results only: no model is fixed here and no behavioural sentence is stated.
 
-Source: library infrastructure (no internal note); standard real analysis (Grönwall, mean-value
-theorem, Taylor bounds).
-
-Results.
-* Interval induction: `forall_mem_Icc_of_local_step` (continuous induction on `[t₀, t₁]` for a
-  closed target set), `exists_Icc_mem_of_isOpen` (a continuous curve stays a little while in an
-  open set), `exists_first_le` (the first time a continuous function reaches a level: the
-  first-exit primitive), `pos_on_Icc_of_propagate` (positivity that propagates along `[a, b]`),
-  `forall_Icc_of_forall_Ico` (a closed upper bound on `[a, b)` extends to `b`).
-* Monotonicity and mean-value bounds: `monotoneOn_Icc_of_hasDerivAt`, `sub_ge_of_deriv_ge`,
-  `sub_le_of_deriv_le`, `deriv_nonpos_of_isMinOn_right`, `eventually_sign_of_hasDerivAt` (the
-  sign of a function on each side of a simple zero) and its right-hand case at `0`
-  `eventually_pos_of_hasDerivAt`,
-  `HasDerivWithinAt.eq_zero_of_eqOn_Icc`.
-* Grönwall-type inequalities: `norm_sub_le_gronwallBound_of_fields` (two solutions of fields at
-  uniform distance `ε`, the first `K`-Lipschitz, from one state), `le_exp_mul_of_hasDerivWithinAt`
-  (linear Grönwall),
-  `abs_le_of_sq_le_exp` (square-root-free decay bound), `abs_sub_le_of_abs_deriv_le_exp`
-  (an exponentially decaying rate gives a bounded drift), `exists_tendsto_of_abs_deriv_le_exp`
-  (and a convergent limit).
-* Asymptotic bookkeeping: `eventually_neg_of_isLittleO` / `eventually_pos_of_isLittleO`
-  (`g = ∓q + o(q)` with `q > 0` ⇒ `g` has the sign of `∓q`), `eventually_neg_of_le_of_isLittleO`
-  (`g ≤ −q + o(q)`), `isBigO_pow_of_tendsto` / `isLittleO_pow_of_tendsto` (powers of a vanishing
-  size function), `isBigO_monomial` (a monomial in two `O(s)` functions is `O(s^{i+j})`),
-  `isBigO_mul_pow` (`O(s^a) · O(s^b) = O(s^k)`, `k ≤ a + b`), `isBigO_comp_pow` (`g = O(x^k)` at
-  `0`, `u = O(s)`, `u → 0` ⇒ `g ∘ u = O(s^k)`), the size `∑ᵢ |(T z)ᵢ|` of a coordinate map `T`
-  (`tendsto_sum_abs_coord`: it vanishes where `T` does;
-  `coord_isBigO_sum_abs`: every coordinate is `O` of it), `frequently_of_forall_smul` (states on
-  a ray accumulate at the origin).
-* Taylor remainders at `0`: `one_sub_cos_isBigO` (`1 − cos x = O(x²)`), `sin_sub_self_isBigO`
-  (`sin x − x = O(x³)`), `sin_sub_taylor_isBigO` (`sin x − (x − x³/6) = O(x⁴)`),
-  `one_sub_cos_sub_isBigO` (`1 − cos x − x²/2 = O(x⁴)`), from Mathlib's
-  `Real.sin_bound`, `Real.cos_bound`, `Real.one_sub_sq_div_two_le_cos`.
-* `hasDerivAt_mulVec`: a matrix (rectangular, any finite index types, real or complex entries)
-  maps a differentiable curve to a differentiable curve, `(M x)' = M x'`.
-* `hasDerivAt_toLp`: a coordinate curve read in Euclidean space, `(toLp x)' = toLp x'`.
-* `hasDerivAt_matrix_mulVec`: the product rule `(M x)' = M x' + M' x` for a matrix curve
-  (entrywise derivative) acting on a vector curve.
-* `eq_exp_smul_mul_of_hasDerivAt`: a curve with `ẇ = c w` in a complete normed `ℝ`-algebra is
-  `e^{tc} w 0` (integrating-factor uniqueness, read by the matrix, complex and real scalar forms).
-* `eq_of_lie_eq_zero_along`: a differentiable `I` with `∇I · f = 0` along one solution on a convex
-  time set is constant there.
-* `hasFDerivAt_div`: the Fréchet quotient rule `(c/e)' = c'/e − (c/e²) e'` for real `c`, `e` on a
-  normed space; `hasDerivAt_quad`: `c₀ + c₁ t + c₂ t²` has derivative `c₁` at `0`.
-* `firstIntegral_const`: a differentiable `I` with `∇I · f ≡ 0` is constant along every solution
-  segment of `f` (LeanForControl's `antitoneOn_V_comp_traj` applied to `±I`).
+Source: library infrastructure; standard real analysis (Grönwall, mean-value theorem, Taylor
+bounds).
 -/
 
 noncomputable section

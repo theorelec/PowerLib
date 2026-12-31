@@ -23,28 +23,6 @@ Scope.
   `expFund_self`), for continuous time-varying `A` by LeanForControl's state-transition matrix
   (`PowerLib/Dynamics/VariationOfConstants.lean`, `Dynamics.stm_hasDerivAt` with
   `stateTransitionMatrix_self`).
-
-Source: internal notes §1.2 (continuous-time prediction between
-measurements `Ṗ = A P + P Aᵀ + Q`); internal notes §1.12.2 (differential
-Lyapunov equation `Ṗ = A P + P Aᵀ + B Bᵀ`).
-
-Results.
-* `eq_zero_of_norm_deriv_le` — Grönwall uniqueness on all of `ℝ` (both time directions), from
-  Mathlib's `eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`.
-* `hasDerivAt_transpose` — `(f')ᵀ` is the derivative of `t ↦ f(t)ᵀ`.
-* `expFund_hasDerivAt`, `expFund_self` — `e^{(t−s)A}` is a fundamental matrix for constant `A`.
-* `fund_cocycle`, `fund_mul_inv`, `fund_continuous_snd` — `Φ(t, s) Φ(s, τ) = Φ(t, τ)`,
-  `Φ(t, s) Φ(s, t) = I`, continuity in the second argument (derived, not assumed);
-  `hasDerivAt_fund_snd` — the adjoint equation `∂ₛΦ(t, s) = −Φ(t, s) A(s)`;
-  `contDiff_fund_snd_mul_apply` — the entries of `s ↦ Φ(t, s) B` are `C¹`;
-  `continuous_fund_mul_mul_transpose` — continuity of the integrand `τ ↦ Φ(t, τ) Q(τ) Φ(t, τ)ᵀ`.
-* `fund_nat_shift`, `fund_nat_mul_pow` — for a `T`-periodic `Φ` (`Φ(t + T, s + T) = Φ(t, s)`):
-  `Φ(t + kT, s + kT) = Φ(t, s)` and `Φ(kT, 0) = Φ(T, 0)ᵏ`.
-* `hasDerivAt_ltvCov`, `ltvCov_self`, `ltvCov_unique` — **variation of constants**:
-  `P(t) = Φ(t, t₀) P₀ Φ(t, t₀)ᵀ + ∫_{t₀}^t Φ(t, τ) Q(τ) Φ(t, τ)ᵀ dτ` (`ltvCov`) solves
-  `Ṗ = A(t) P + P A(t)ᵀ + Q(t)`, `P(t₀) = P₀`, and is its only differentiable solution (with
-  `expFund_*`: the constant-`A` case, no Hurwitz assumption).
-* `ltvCov_posSemidef` — `P₀ ⪰ 0`, `Q ⪰ 0`, `t ≥ t₀` ⇒ `P(t) ⪰ 0`.
 -/
 
 noncomputable section

@@ -6,7 +6,7 @@ import PowerLib.Numerics.EulerPorts
 
 The port-Hamiltonian families of synchronous machines with their ports — the classical machine on
 an infinite bus (`ClassicalSM.family`), the seven-state dq machine (`SyncMachine7.family`) and the
-11-state single-machine infinite-bus system in the note's and the corrected form
+11-state single-machine infinite-bus system in the uncorrected and the corrected form
 (`SMIB11.family`, `SMIB11Rel.family`) — discretized by the explicit Euler method with a fixed step
 `h > 0`, with their ports: each discretization realizes the model it is designed from; the
 generic template is `PowerLib/Numerics/EulerPorts.lean`. For the classical machine the
@@ -45,17 +45,12 @@ Model boundary.
   vacuously and is not stated.
 
 Source: `PowerLib/Numerics/EulerPorts.lean` (`eulerPorts_sound_small_step_local`,
-`not_eulerStepPorts_realizationSoundUnder_local`,
-`eulerPortFamily_not_mem_den_passive`, `not_eulerPorts_realizationSoundUnder_passive`,
-`Family.IsPort`), `PowerLib/Numerics/EulerRealization.lean` (`contDiffAt_shift`),
-`PowerLib/PH/Linearization.lean` (`NonlinearModel.contDiff_zeroInputField`),
-`PowerLib/Stack/Implementation.lean` (`Implementation.realizationSoundUnder_of_forall_not_mem_den`)
-and the family modules (members, passivity, no locally exponentially stable member); internal
-internal notes §1.2, §2.7, internal notes §2.5.
-
-Results.
-* `ClassicalSM.contDiffAt_zeroInput`: the centred zero-input field of the classical machine is
-  `C¹` near the origin, the smoothness hypothesis of the generic laws.
+`not_eulerStepPorts_realizationSoundUnder_local`, `eulerPortFamily_not_mem_den_passive`,
+`not_eulerPorts_realizationSoundUnder_passive`, `Family.IsPort`),
+`PowerLib/Numerics/EulerRealization.lean` (`contDiffAt_shift`), `PowerLib/PH/Linearization.lean`
+(`NonlinearModel.contDiff_zeroInputField`), `PowerLib/Stack/Implementation.lean`
+(`Implementation.realizationSoundUnder_of_forall_not_mem_den`) and the family modules (members,
+passivity, no locally exponentially stable member).
 
 Family and connection conclusions.
 * For `N` = `ClassicalSM`, `SyncMachine7`, `SMIB11`, `SMIB11Rel`: `N.eulerFamily` (every
@@ -251,7 +246,7 @@ private def smib11Unit : SMIB11Params :=
 
 namespace SMIB11
 
-/-- The explicit Euler discretization of the note's 11-state system with step `h > 0`. -/
+/-- The explicit Euler discretization of the uncorrected 11-state system with step `h > 0`. -/
 abbrev Euler := Numerics.EulerStep SMIB11Params
 
 /-- The Euler discretization family: every discretization read as the Euler discretization of its
@@ -266,7 +261,7 @@ def euler :
   Numerics.eulerPorts family (fun p => (smib11 p).system)
     Numerics.EulerStep.design Numerics.EulerStep.h
 
-/-- **The Euler realization of the note's 11-state system is sound without a step constraint,
+/-- **The Euler realization of the uncorrected 11-state system is sound without a step constraint,
 vacuously.** No system is locally exponentially stable at the origin
 (`not_mem_den_locallyExponentiallyStable`: the rotor-angle axis is killed by the Jacobian), so
 no discretization is certified for local exponential stability, whatever its step. -/
@@ -278,7 +273,8 @@ no discretization is certified for local exponential stability, whatever its ste
   unfold PowerLib.TMIO.Statement at hn
   exact hn
 
-/-- **No Euler discretization of the note's 11-state system is passive, whatever its step.** The
+/-- **No Euler discretization of the uncorrected 11-state system is passive, whatever its step.**
+The
 outputs `(i_f, ω_r, −I_D, −I_Q)` do not depend on the inputs. -/
 @[tmio TM, powerlib_domain] theorem euler_not_mem_den_passive :
     connection% (∀ (p : SMIB11Params) (h : ℝ) (hh : 0 < h),
@@ -289,7 +285,8 @@ outputs `(i_f, ω_r, −I_D, −I_Q)` do not depend on the inputs. -/
     (step := Numerics.EulerStep.h)
     (y := ⟨p, h, hh⟩) hh (fun _ => rfl) (smib11_output_ne_zero p)
 
-/-- **The passivity realization of explicit Euler is not sound for the note's 11-state system.**
+/-- **The passivity realization of explicit Euler is not sound for the uncorrected 11-state
+system.**
 Every system is passive (storage `H^tot ≥ 0`), and no discretization is. -/
 @[tmio MI, powerlib_domain] theorem not_euler_realizationSoundUnder_passive :
     connection% (¬ euler.RealizationSoundUnder ∅ .passive) := by
@@ -316,8 +313,7 @@ def euler :
 
 /-- **The Euler realization of the corrected 11-state system is sound without a step
 constraint, vacuously.** No system is locally exponentially stable at the origin, whatever `ω_s`
-(`not_mem_den_locallyExponentiallyStable`: the constant frame drift leaves the note's Jacobian,
-which kills the rotor-angle axis), so no discretization is certified for local exponential
+(which kills the rotor-angle axis), so no discretization is certified for local exponential
 stability, whatever its step. -/
 @[tmio MI, powerlib_domain] theorem euler_realizationSoundUnder :
     connection% (euler.RealizationSoundUnder ∅ (.flow .locallyExponentiallyStable)) := by

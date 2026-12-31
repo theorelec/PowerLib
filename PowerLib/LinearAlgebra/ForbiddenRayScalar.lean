@@ -17,21 +17,9 @@ impedance.
 Scope.
 * Generic complex geometry and `1 × 1` complex matrices at one fixed frequency; no model.
 
-Source: the specification note "分散式阻抗稳定性规范：问题表述与形式化规格" (2026-12-27), §5.3
-(proposition S1) and §6.1 (proposition E1); geometric Hahn–Banach separation from Mathlib
-(`geometric_hahn_banach_open`); `RayExcluded` and `oneByOne` of
-`PowerLib/LinearAlgebra/ForbiddenRay.lean` and `PowerLib/LinearAlgebra/DecentralizedExclusion.lean`.
-
-Results.
-* Definitions: `halfPlane u` (`H_u`), `AdmissibleSpec C` (open, convex, contains `0`, every
-  element excludes the ray), `MaximalSpec C`.
-* `re_star_mul`, `halfPlane_admissible`, `exists_halfPlane_superset` (every admissible set lies
-  in some `H_u`; only `−1 ∉ C` is used), `halfPlane_eq_of_subset` (an inclusion of half planes is
-  an equality), `maximalSpec_iff` (the maximal admissible sets are exactly the `H_u`, `Re u > 0`).
-* `ball_subset_halfPlane_one`, `ball_ne_halfPlane_one`: the small-gain disc is strictly inside
-  `H_1`.
-* `exists_strictlyPassive_eq_neg_one` (E1): `Re Y < 0` gives `Z_g` with `Re Z_g > 0` and
-  `Z_g Y = −1`.
+Source: geometric Hahn–Banach separation from Mathlib (`geometric_hahn_banach_open`); `RayExcluded`
+and `oneByOne` of `PowerLib/LinearAlgebra/ForbiddenRay.lean` and
+`PowerLib/LinearAlgebra/DecentralizedExclusion.lean`.
 -/
 
 namespace PowerLib.LinearAlgebra

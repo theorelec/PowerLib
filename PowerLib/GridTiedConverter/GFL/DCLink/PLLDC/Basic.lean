@@ -10,20 +10,20 @@ Algebraic identities of the GFL reduced-order models and the parameters, field a
 of the PLL–DC model, the library's single four-state DC-link model (PLL + DC-voltage loop).
 
 Model boundary.
-* L-filter closed loop in the PLL frame (§1.2.6): the frame rotates at the PLL speed `ω̂`, so the
+* L-filter closed loop in the PLL frame: the frame rotates at the PLL speed `ω̂`, so the
   KVL cross-coupling is `ω̂ L_f i` and the decoupling uses `ω̂ L̂_f i`.
 * The PLL–DC model (`PLLDC.Params`, `PLLDC.Params.field`): continuous-time autonomous model on
-  `State 4`, state order `x = (Δθ, x_pll, V_dc, ξ_v)`: PLL phase error `Δθ = θ̂ − θ_g` (swing sign,
-  the project conventions §D5), PLL integrator, DC-link voltage, DC-voltage-loop integrator. Inner current
+  `State 4`, state order `x = (Δθ, x_pll, V_dc, ξ_v)`: PLL phase error `Δθ = θ̂ − θ_g` (swing sign),
+  PLL integrator, DC-link voltage, DC-voltage-loop integrator. Inner current
   loop eliminated (`i = i*`), `i_d* = i_d0 + k_pv (V_dc* − V_dc) + k_iv ξ_v` with a reference offset
   `i_d0`, reactive loop frozen (`i_q* = i_q0` constant), feed-forward LPF and decoupling mismatch
-  removed (assumptions (S1)–(S3) of §1.2.9), `P_bridge` replaced by the PCC power, constant grid
+  removed, `P_bridge` replaced by the PCC power, constant grid
   frequency `ω_g`, infinite bus `V_g` behind `Z_g = R_g + j X_g`, IN-positive currents. No
   saturation, no PWM, no delay. The field contains `1 / V_dc`; at `V_dc = 0` Lean's convention
   `1/0 = 0` applies, and only equilibrium-level statements are made here (no linearization, so
   global smoothness is not needed).
 * Source models read into it (each a parameterization with an explicit map into `PLLDC.Params`):
-  the reduced-order model B of §1.6–§1.7 is the slice `i_d0 = 0`; the four-state GFL model of
+  the reduced-order model B is the slice `i_d0 = 0`; the four-state GFL model of
   `PowerLib/GridTiedConverter/GFL/DCLink/FourState.lean` is `FourState.Params.toPLLDC`
   (`ω_s = ω_g = 1`, `V_dc* = 1`, `R_g = i_q0 = 0`, its operating current as `i_d0`, coordinates
   with the DC-voltage integrator sign flipped); the `basin-guard` carrier of
@@ -32,32 +32,6 @@ Model boundary.
   regularization, Routh criterion and exactness results are proved once, on this model, in
   `PowerLib/GridTiedConverter/GFL/DCLink/PLLDC/Stability.lean` and the boundary and collapse
   modules of this directory.
-
-Source: internal notes §1.1 (complex power), §1.2.6
-(closed loop with feed-forward LPF and decoupling mismatch), §1.2.8 (d–q cancellation in
-`P_bridge`, DAE → ODE), §1.6–§1.7 (model B and its steady state; here the slice `i_d0 = 0`).
-
-Results.
-* Complex power from `S̄ = V̄ Ī*` (the project conventions §D0, IN-positive / absorb-positive):
-  `P = (3/2)(v_d i_d + v_q i_q)`, `Q = (3/2)(v_q i_d − v_d i_q)` is
-  `Transform.complexPower_expand` (`PowerLib/Transform/ComplexPower.lean`).
-* `closedLoop_d`, `closedLoop_q`: in the PLL-frame model the residual of the decoupling is
-  exactly `ω̂ ΔL_f i_q`, `ΔL_f = L_f − L̂_f`, with no locking assumption (Correction below).
-* d–q duality: the decoupling terms of `bridgeVoltageD`, `bridgeVoltageQ` cancel exactly in the
-  bridge power: they are `−ω̂ L̂ J i` and `J` is skew (`PH.dotProduct_mulVec_self_eq_zero_of_skew`,
-  `PowerLib/GridTiedConverter/CurrentControl/Decoupling.lean`).
-* An explicit algebraic layer (index-1 DAE whose algebraic variables are given by a DAG of
-  explicit formulas) has the same solutions as the ODE obtained by substitution: the generic
-  statement is `DAE.isIntegralCurveOn_dae_iff` (`PowerLib/DAE/Elimination.lean`).
-* The PLL–DC model, necessary equilibrium conditions: `v_q = 0` (`equilibrium_vgq`),
-  `ω_s − ω_g + k_i x_pll = 0` (`equilibrium_ki_xpll`), so `x_pll = (ω_g − ω_s)/k_i` for `k_i ≠ 0`
-  (`equilibrium_xpll`); `V_dc = V_dc*` is `equilibrium_Vdc`
-  (`PowerLib/GridTiedConverter/GFL/DCLink/PLLDC/Stability.lean`).
-* The PLL–DC model with `R_g = 0`, `i_q0 = 0`: at an equilibrium `X_g i_d = −V_g sin Δθ`
-  (`equilibrium_idRef`) and `I₀ V_dc* = (3 V_g² / (4 X_g)) sin 2Δθ`
-  (`equilibrium_powerAngle`), so an equilibrium exists iff `|I₀| V_dc* ≤ 3 V_g² / (4 X_g)`
-  (`PLLDC.Params.exists_equilibrium_iff`), and at the fold `|I₀| V_dc* = 3 V_g²/(4 X_g)` one has
-  `|X_g i_d| = V_g / √2` (`fold_current`).
 
 Family and connection conclusions.
 This module states no behaviour and defines no family. The equilibrium results of the PLL–DC
@@ -68,17 +42,7 @@ domain identities that do not require connection wrappers. The PLL–DC family a
 conclusions (local stability through the Jacobian, 4×4 Routh–Hurwitz) are in
 `PowerLib/GridTiedConverter/GFL/DCLink/PLLDC/Stability.lean`.
 
-Correction (§1.2.6): the note writes the residual as `(ω L_f − ω̂ L̂_f) i_q` and says it reduces
-to `ω̂ ΔL_f i_q` only "when the PLL is locked (`ω̂ ≈ ω`)". In the PLL-frame model of §1.2.2
-(whose cross term is `L_f ω̂ i_q`) the residual is exactly `ω̂ ΔL_f i_q`, `ΔL_f = L_f − L̂_f`,
-with no locking assumption (`closedLoop_d`, `closedLoop_q`).
-
-Correction (§1.7): the note's boundary `|X_g i_d*| ≤ V_g` is only the solvability of
-`sin Δθ = −X_g i_d / V_g` for a *given* `i_d`; in model B (and every PLL–DC model) `i_d` is fixed
-by the DC power balance, the existence boundary is `|I₀| V_dc* = 3 V_g² / (4 X_g)`, and the fold
-sits at `|X_g i_d| = V_g / √2`, not at `|X_g i_d| = V_g`.
-
-Not formalized: model A (§1.4) contains the implicit loop `Q ↔ i_q* ↔ |v_g|` (a DAE) and is
+Not formalized: model A contains the implicit loop `Q ↔ i_q* ↔ |v_g|` (a DAE) and is
 excluded.
 -/
 
@@ -86,7 +50,7 @@ noncomputable section
 namespace PowerLib.GFL.DCLink
 open PowerLib.Dynamics (State)
 
-/-! ## Closed loop of the L filter (§1.2.6) -/
+/-! ## Closed loop of the L filter -/
 
 /-- d-axis bridge voltage command: PI + feed-forward + decoupling (IN-positive). -/
 def bridgeVoltageD (kp ki ξd id idRef vffd ωhat Lhat iq : ℝ) : ℝ :=
@@ -112,10 +76,9 @@ KVL is `L_f i̇_d = v_gd − V_d^conv − R_f i_d + ω̂ L_f i_q`. -/
   unfold bridgeVoltageQ
   ring
 
-/-! ## The PLL–DC model (§1.6, with a reference offset) -/
+/-! ## The PLL–DC model (with a reference offset) -/
 
-/-- Parameters of the PLL–DC model, the four-state DC-link GFL model (model B of §1.6 is the slice
-`id0 = 0`). -/
+/-- Parameters of the PLL–DC model, the four-state DC-link GFL model. -/
 structure PLLDC.Params where
   /-- PLL nominal frequency `ω_s` and constant grid frequency `ω_g`. -/
   ωs : ℝ
@@ -136,7 +99,7 @@ structure PLLDC.Params where
   line : Passive.SeriesRLC
   /-- Frozen reactive current reference. -/
   iq0 : ℝ
-  /-- Offset of the d-axis current reference (feed-forward `i_d0`); zero in the note's the PLL–DC
+  /-- Offset of the d-axis current reference (feed-forward `i_d0`); zero in the PLL–DC
   model, the operating current of the four-state GFL model. -/
   id0 : ℝ
   /-- The DC link is lossless. -/

@@ -23,38 +23,6 @@ Model boundary.
 * GGL: exact solutions of `q̇ = v − G(q)ᵀμ`, `g(q) = 0`, `G(q)v = 0` on real inner-product
   spaces (complete, for the adjoint `Gᵀ`).
 * All results are general mathematics.
-
-Source: internal notes §1.2 (BDF residual, Newton Jacobian, Schur
-determinant), §1.3 (order vs. index), §1.6 (Baumgarte), §1.7 (GGL), §2.4 (comparison table).
-
-Results.
-* `bdfResidual_hasFDerivAt` — `∂Φ/∂z = ∂F/∂z + c ∂F/∂ż` for `Φ(z) = F(z, cz + d)`.
-* `semiExplicitBDFResidual_hasFDerivAt` — for the semi-explicit DAE the Newton Jacobian is
-  `(u, w) ↦ (c u − f'(u, w), g'(u, w))`, i.e. `[[cI − f_x, −f_y], [g_x, g_y]]`.
-* `daeJacobian_isUnit_iff` — by Mathlib `Matrix.det_fromBlocks₂₂`,
-  `det 𝒥 = det A_yy · det(cI − (A_xx − A_xy A_yy⁻¹ A_yx))`, so with `A_yy` invertible the Newton
-  matrix is invertible iff `cI − A_red` is.
-* `baumgarteModel_isHurwitz`, `baumgarteModel_exponentiallyStable`,
-  `baumgarte_constraint_exponentialDecay`, `baumgarte_constraint_tendsto_zero` — for `α > 0`,
-  `β ≠ 0` the constraint residual decays exponentially.
-* `baumgarte_index_one` — for `M ≻ 0` and `G` of full row rank, the stabilized acceleration
-  constraint determines the multiplier `λ` uniquely and algebraically from `(q, q̇)`.
-* `ggl_projection_vanishes`, `ggl_hasDerivAt_velocity`, `ggl_multiplier_eq_zero` — along exact
-  GGL solutions `G(q)ᵀμ = 0`, so `q̇ = v` (the original kinematics), and `μ = 0` when `G(q)ᵀ` is
-  injective.
-* `bdf_index2_exact` — on the index-2 DAE `ẋ = y`, `0 = x − p(t)`, BDF`k` of order `k`
-  reproduces the algebraic variable exactly, `y_k = p'(t_k)`, for every polynomial `p` of
-  degree `≤ k` (no order reduction); it applies to every `k`-step BDF through the exact-order
-  fact `bdfLMM_hasExactOrder` of `PowerLib/Numerics/BDF.lean`, e.g.
-  `bdf_index2_exact _ _ (bdfLMM_hasExactOrder (k := 2) (by norm_num)).1` for BDF2.
-
-Corrections.
-* §1.3: "BDF`k` has order `p = k` **if and only if** index `≤ 1`" is wrong in the "only if"
-  direction: `bdf_index2_exact` shows BDF`k` without order reduction on an index-2 DAE (the
-  note's own next sentence also keeps `O(hᵏ)` on index-2 differential variables).
-* §2.4 table: "Baumgarte: still index 3" is wrong. After Baumgarte stabilization the
-  multiplier solves the linear equation `(G M⁻¹ Gᵀ) λ = …` with an invertible matrix
-  (`baumgarte_index_one`), so the stabilized DAE has index 1.
 -/
 
 noncomputable section

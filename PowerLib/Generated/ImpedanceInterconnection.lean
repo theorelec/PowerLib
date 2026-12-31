@@ -13,12 +13,6 @@ Scope.
 
 Source: source and load → closed loop;
 covariance under state coordinates.
-
-Results.
-* `closedLoopBlocks` (state matrix `[[A₁, B₁ C₂], [-(B₂ C₁), A₂ - B₂ D₁ C₂]]`),
-  `closedLoopInput` (`[-B₁; B₂ D₁]`), `closedLoopOutput` (`[-C₁, -(D₁ C₂)]`),
-  `closedLoopFeedthrough` (`D₁`), with their endpoint contracts `closedLoopBlocks_spec`,
-  `closedLoopInput_spec`, `closedLoopOutput_spec`, `closedLoopFeedthrough_spec`.
 -/
 
 namespace PowerLib.Generated

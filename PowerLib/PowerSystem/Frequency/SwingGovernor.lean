@@ -16,7 +16,7 @@ first-order swing with static droop.
 
 Model boundary.
 * Continuous-time, linear, small-signal model around a nominal operating point, Kundur
-  per-unit form (`T-frequency-stability.md` "单位约定"): the frequency deviation `Δω` is
+  per-unit form: the frequency deviation `Δω` is
   dimensionless per-unit, `M = M_eff = 2 H_eff` [s], powers are system-base per-unit.
 * State `x = (x 0, x 1) = (Δω, ΔP_m)` in `ℝ² = EuclideanSpace ℝ (Fin 2)`: COI frequency
   deviation and aggregated mechanical-power deviation. Input (one port, `Fin 1`): load step
@@ -35,53 +35,6 @@ Model boundary.
   model `firstOrderModel M (K_R + D)`, also used by
   `PowerLib/PowerSystem/Frequency/LowInertia.lean`). Two-time-scale form `twoTimeScale`
   (`SingularPerturbation.LinearSP 1 1`): slow `Δω`, fast `ΔP_m`, `ε = T_g`.
-
-Source: internal notes §1.4–§1.8 (model §1.7/§1.8, RoCoF §1.5,
-quasi-steady-state deviation §1.6, characteristic polynomial / `ω_n` / `ζ_n` §1.7, damping trend
-§2.5).
-
-Results.
-Two-state model (static, domain):
-* `field_swing`, `field_governor`: the state equations are exactly the §1.7 pair.
-* `transfer_apply`: `Linear.transfer` from `ΔP_L` to `Δω` is
-  `−(1 + T_g s)/(M T_g s² + (M + D T_g) s + (D + K_R))` (§1.7).
-* `natFreq`, `dampingRatio` are the natural frequency and damping ratio of the state matrix
-  (`Criteria.naturalFrequency`, `Criteria.dampingRatio`), so `det(sI − A) = s² + 2 ζ_n ω_n s +
-  ω_n²` is the generic `Criteria.det_characteristicMatrix_standard`; the §1.7 boxed values are
-  `natFreq_sq`, `dampingRatio_eq`, `two_mul_dampingRatio_mul_natFreq`;
-  `dampingRatio_strictAntiOn`: `ζ_n` strictly decreases in `K_R` (§2.5).
-* `field_zero`: at rest the field is `Δω̇ = −ΔP_L/M` (§1.5, the initial RoCoF).
-* `isEquilibrium_iff`: the unique equilibrium for the step `ΔP_L` is
-  `(−ΔP_L/(K_R + D), K_R ΔP_L/(K_R + D))` (§1.6).
-* Hurwitz criterion: for `0 < M`, `0 < T_g` the state matrix is Hurwitz iff `0 < M + D T_g`
-  and `0 < K_R + D` (`isHurwitz_plant_iff`, `Criteria.isHurwitz_iff_of_coeffs_quadratic`;
-  `mem_den_attractive_iff`); with `0 ≤ D` this is `0 < K_R + D` (`isHurwitz_iff_of_nonneg`).
-Singular-perturbation limit:
-* Static model identities (domain): `plant_A_eq_stateMatrix` (the state matrix is the generic
-  two-time-scale matrix at `ε = T_g`), `twoTimeScale_gain` (quasi-steady state
-  `ΔP_m = −K_R Δω`), `twoTimeScale_reducedMatrix` (the Schur complement is `−(K_R + D)/M`),
-  `twoTimeScale_A22_isHurwitz`; `field_quasiSteady` (on `ΔP_m = −K_R Δω` the governor row
-  vanishes and the swing row is the first-order field).
-* Eigenvalues: `eigDisc`, `slowEig`, `fastEig` (the real roots of
-  `M T_g s² + (M + D T_g) s + (D + K_R)`, slow root rationalized), `slowEig_root`,
-  `fastEig_root`, `slowEig_eq`, Vieta (`slowEig_vieta`),
-  `slowEig_sub_fastEig`, `det_characteristicMatrix_eq_mul` /
-  `det_characteristicMatrix_eq_zero_iff` (for a nonnegative discriminant the spectrum is
-  `{λ_s, λ_f}`), `plant_mulVec_slowEigvec` (slow eigenvector `(1, M λ_s + D)`). Limits:
-  `eventually_eigDisc_pos` (real distinct roots for small `T_g`), `eventually_rootSum_pos`,
-  `slowEig_zero`, `tendsto_slowEig` (`λ_s → −(K_R + D)/M`, continuous at `T_g = 0`),
-  `tendsto_slowSlope` (the invariant slow line `ΔP_m = (M λ_s + D) Δω` tends to
-  `ΔP_m = −K_R Δω`), `tendsto_mul_fastEig` (`T_g λ_f → −1`, with `mul_fastEig`),
-  `tendsto_fastEig_atBot` (`λ_f → −∞` as `T_g → 0⁺`), `tendsto_dampingRatio_atTop`
-  (`ζ_n → ∞`: overdamped in the limit).
-* Transfer function: `reduced_field_apply`, `firstOrder_transfer` (`−1/(M s + K_R + D)`),
-  `tendsto_transfer` (pointwise convergence off the first-order pole).
-* Stability (static): `isHurwitz_reducedPlant_iff`, `reduced_isHurwitz_iff` (`0 < K_R + D`),
-  `mem_den_iff_reduce`
-  (Hurwitz iff the reduction is, whenever `0 < M + D T_g`), `eventually_isHurwitz_iff_reduced`;
-  `rateMargin_iff`, `reduced_rateMargin_iff`, `eventually_rateMargin_iff_reduced` (off the pole
-  `a M = K_R + D` the rate margins agree for small `T_g`); generic `LTI.not_decay_of_eigenvector`
-  (a real eigenvalue `μ > −a` excludes decay at the rate `a`).
 
 Family and connection conclusions.
 * Constant-input families (`loadStepFamily`: the generic `Family.constantInput` at the
@@ -104,14 +57,14 @@ Family and connection conclusions.
   `Spectral.chain_le_semantics_of_rate`), `exact_hurwitz` (`Spectral.exact_of_rate`)
   (the attractive sentences and sampled contraction are translated exactly),
   `mem_den_attractive_iff` (the member characterization), `isHurwitz_iff_of_nonneg`
-  (§1.6: with `0 ≤ D`, global exponential stability iff `0 < K_R + D`), `mem_den_unstable`, and
+  (global exponential stability iff `0 < K_R + D`), `mem_den_unstable`, and
   `not_mem_den_passive` (with `0 < K_R + D`, a constant load draws energy out of the
   `(ΔP_L, Δω)` port at the quasi-steady state, so the model is not passive).
 * Static model evidence (domain): `isEquilibrium_iff`.
   Implementation evidence (private, trajectory level, outside the sentence language): the
-  initial RoCoF `Δω̇(0⁺) = −ΔP_L / M_eff` (`rocof`, `rocof_hz`, §1.5) and the convergence
+  initial RoCoF `Δω̇(0⁺) = −ΔP_L / M_eff` (`rocof`, `rocof_hz`) and the convergence
   `Δω(t) → −ΔP_L/(K_R + D)` of every forward solution under the load step
-  (`tendsto_freq`, §1.6).
+  (`tendsto_freq`).
 * First-order family `reducedFamily` (`ReducedModel`: `M > 0`, `D`, `K_R`; the rate language
   with `stable` `0 < K_R + D`, `unstable` `K_R + D < 0`, `rate a` `a M ≤ K_R + D`;
   `Model.reduce` forgets `T_g`, `reduce_plant`): `reducedFamily_isLinear`,
@@ -155,11 +108,11 @@ def plant (M D K Tg : ℝ) : Linear.Plant 2 1 where
 def steadyState (D K ΔPL : ℝ) : ℝ² := WithLp.toLp 2 ![-ΔPL / (K + D), K * ΔPL / (K + D)]
 
 /-- Undamped natural frequency `ω_n`: the natural frequency `√det A` of the state matrix
-(`Criteria.naturalFrequency`); §1.7: `ω_n² = (D + K_R)/(M T_g)` (`natFreq_sq`). -/
+(`Criteria.naturalFrequency`); : `ω_n² = (D + K_R)/(M T_g)` (`natFreq_sq`). -/
 abbrev natFreq (M D K Tg : ℝ) : ℝ := Criteria.naturalFrequency (plant M D K Tg).A
 
 /-- Damping ratio `ζ_n`: the damping ratio `−tr A/(2 √det A)` of the state matrix
-(`Criteria.dampingRatio`); §1.7: `ζ_n = (M + D T_g)/(2 √(M T_g (D + K_R)))` (`dampingRatio_eq`). -/
+(`Criteria.dampingRatio`); : `ζ_n = (M + D T_g)/(2 √(M T_g (D + K_R)))` (`dampingRatio_eq`). -/
 abbrev dampingRatio (M D K Tg : ℝ) : ℝ := Criteria.dampingRatio (plant M D K Tg).A
 
 variable {M D K Tg ΔPL : ℝ}
@@ -195,7 +148,7 @@ variable {M D K Tg ΔPL : ℝ}
   field_simp
   ring
 
-/-- §1.5: at rest under the load step the frequency rate is `Δω̇ = −ΔP_L/M` (the initial RoCoF
+/-- At rest under the load step the frequency rate is `Δω̇ = −ΔP_L/M` (the initial RoCoF
 of every forward solution from rest, by `LTI.hasDerivWithinAt_apply_zero`). -/
 @[tmio M, powerlib_domain] theorem field_zero :
     (plant M D K Tg).inputField (load ΔPL) 0 0 = -ΔPL / M := by
@@ -205,7 +158,7 @@ of every forward solution from rest, by `LTI.hasDerivWithinAt_apply_zero`). -/
 
 /-! ## Transfer function, characteristic polynomial, `ω_n`, `ζ_n` -/
 
-/-- §1.7: `Δω(s)/ΔP_L(s) = −(1 + T_g s)/(M T_g s² + (M + D T_g) s + (D + K_R))`.
+/-- `Δω(s)/ΔP_L(s) = −(1 + T_g s)/(M T_g s² + (M + D T_g) s + (D + K_R))`.
 At the poles both sides are `0` (Lean's `x / 0 = 0`), so the identity holds for every `s`. -/
 @[tmio M, powerlib_domain] theorem transfer_apply (hM : M ≠ 0) (hTg : Tg ≠ 0) (s : ℂ) :
     Linear.transfer (plant M D K Tg) s 0 0 =
@@ -241,8 +194,8 @@ At the poles both sides are `0` (Lean's `x / 0 = 0`), so the identity holds for 
   field_simp
   ring
 
-/-- §1.7 boxed: `ω_n² = (D + K_R)/(M T_g)`. With `2 ζ_n ω_n = (M + D T_g)/(M T_g)`
-(`two_mul_dampingRatio_mul_natFreq`) this identifies the §1.7 standard second-order form
+/-- Boxed: `ω_n² = (D + K_R)/(M T_g)`. With `2 ζ_n ω_n = (M + D T_g)/(M T_g)`
+(`two_mul_dampingRatio_mul_natFreq`) this identifies the standard second-order form
 `det(sI − A) = s² + 2 ζ_n ω_n s + ω_n²`, the generic `Criteria.det_characteristicMatrix_standard`
 of the state matrix. -/
 @[tmio M, powerlib_domain] theorem natFreq_sq (hM : 0 < M) (hTg : 0 < Tg) (hKD : 0 ≤ D + K) :
@@ -255,7 +208,7 @@ of the state matrix. -/
   rw [natFreq, Criteria.naturalFrequency, det_plant hM.ne' hTg.ne', add_comm K D]
   exact Real.sqrt_pos.2 (div_pos hKD (mul_pos hM hTg))
 
-/-- §1.7 boxed: `ζ_n = (M + D T_g)/(2 √(M T_g (D + K_R)))`. -/
+/-- Boxed: `ζ_n = (M + D T_g)/(2 √(M T_g (D + K_R)))`. -/
 @[tmio M, powerlib_domain] theorem dampingRatio_eq (hM : 0 < M) (hTg : 0 < Tg) :
     dampingRatio M D K Tg = (M + D * Tg) / (2 * Real.sqrt (M * Tg * (D + K))) := by
   have hMT : 0 < M * Tg := mul_pos hM hTg
@@ -270,7 +223,7 @@ of the state matrix. -/
     field_simp
     ring
 
-/-- §1.7 boxed: `2 ζ_n ω_n = −tr A = (M + D T_g)/(M T_g)`. -/
+/-- Boxed: `2 ζ_n ω_n = −tr A = (M + D T_g)/(M T_g)`. -/
 @[tmio M, powerlib_domain] theorem two_mul_dampingRatio_mul_natFreq (hM : 0 < M) (hTg : 0 < Tg)
     (hKD : 0 < D + K) :
     2 * dampingRatio M D K Tg * natFreq M D K Tg = (M + D * Tg) / (M * Tg) := by
@@ -282,7 +235,7 @@ of the state matrix. -/
   · rw [det_plant hM' hTg', add_comm K D]
     exact div_pos hKD (mul_pos hM hTg)
 
-/-- §2.5: the damping ratio strictly decreases as the droop gain `K_R` increases. -/
+/-- The damping ratio strictly decreases as the droop gain `K_R` increases. -/
 @[tmio M, powerlib_domain] theorem dampingRatio_strictAntiOn (hM : 0 < M) (hTg : 0 < Tg)
     (hD : 0 ≤ D) :
     StrictAntiOn (fun K => dampingRatio M D K Tg) (Ioi (-D)) := by
@@ -298,9 +251,9 @@ of the state matrix. -/
       (mul_lt_mul_of_pos_left (by linarith) hMT)
   exact div_lt_div_of_pos_left hnum (by positivity) (by linarith)
 
-/-! ## Quasi-steady state and the state matrix (§1.6) -/
+/-! ## Quasi-steady state and the state matrix -/
 
-/-- §1.6: the equilibria for the load step `ΔP_L` are exactly the quasi-steady state. Static
+/-- The equilibria for the load step `ΔP_L` are exactly the quasi-steady state. Static
 evidence on the model, not a connection conclusion. -/
 @[tmio M, powerlib_domain] theorem isEquilibrium_iff (hM : M ≠ 0) (hTg : Tg ≠ 0) (hKD : K + D ≠ 0)
     (e : ℝ²) :
@@ -368,7 +321,7 @@ def family : Family Model Spectral.RateRequirement 2 1 :=
 @[tmio M, powerlib_domain] theorem family_isLinear : family.IsLinear Model.plant :=
   Spectral.rateFamily_isLinear _ _ _ _
 
-/-- §1.6: for `0 < M`, `0 < T_g`, `0 ≤ D` the model is globally exponentially stable (Hurwitz)
+/-- For `0 < M`, `0 < T_g`, `0 ≤ D` the model is globally exponentially stable (Hurwitz)
 iff `0 < K_R + D`; by linearity so is the quasi-steady state of every constant load step. -/
 @[tmio TM, powerlib_domain] theorem isHurwitz_iff_of_nonneg (hM : 0 < M) (hTg : 0 < Tg) (hD : 0 ≤ D) :
     connection% ((⟨M, D, K, Tg, hM, hTg⟩ : Model) ∈ family.den (.flow .globallyExponentiallyStable) ↔ 0 < K + D) := by
@@ -455,7 +408,7 @@ forward solution under a load step are trajectory-level results outside the sent
 (Rules §3a). -/
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.5: from rest, the right derivative of `Δω` at `0⁺` is `−ΔP_L / M_eff`. -/
+From rest, the right derivative of `Δω` at `0⁺` is `−ΔP_L / M_eff`. -/
 @[tmio TM, powerlib_domain] private theorem rocof {x : ℝ → ℝ²}
     (hx : IsIntegralCurveOn x (fun _ y => (plant M D K Tg).inputField (load ΔPL) y) (Ici 0))
     (h0 : x 0 = 0) :
@@ -464,7 +417,7 @@ forward solution under a load step are trajectory-level results outside the sent
   rwa [h0, field_zero] at h
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.5 in Hz/s: with `f = f₀ (1 + Δω)` and `M_eff = 2 H_eff`, `ḟ(0⁺) = −ΔP_L f₀ / (2 H_eff)`. -/
+In Hz/s: with `f = f₀ (1 + Δω)` and `M_eff = 2 H_eff`, `ḟ(0⁺) = −ΔP_L f₀ / (2 H_eff)`. -/
 @[tmio TM, powerlib_domain] private theorem rocof_hz {H f₀ : ℝ} {x : ℝ → ℝ²}
     (hx : IsIntegralCurveOn x (fun _ y => (plant (2 * H) D K Tg).inputField (load ΔPL) y)
       (Ici 0)) (h0 : x 0 = 0) :
@@ -474,7 +427,7 @@ forward solution under a load step are trajectory-level results outside the sent
   ring
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.6 boxed: `Δω(t) → Δω^∞ = −ΔP_L/(K_R + D_eff)` along every forward solution under the load
+`Δω(t) → Δω^∞ = −ΔP_L/(K_R + D_eff)` along every forward solution under the load
 step, read from the connection theorem `isHurwitz_iff_of_nonneg` and linearity. -/
 @[tmio TM, powerlib_domain] private theorem tendsto_freq (m : Model) (hD : 0 ≤ m.D) (hKD : 0 < m.K + m.D) {x : ℝ → ℝ²}
     (hx : IsIntegralCurveOn x (fun _ y => m.plant.inputField (load ΔPL) y) (Ici 0)) :
@@ -681,7 +634,7 @@ roots: `det(sI − A) = (s − λ_s)(s − λ_f)`. -/
   ring
 
 /-- For small `T_g` the discriminant is positive: both characteristic roots are real and
-distinct (the oscillatory mode of §1.7 disappears in the limit). -/
+distinct. -/
 @[tmio M, powerlib_domain] theorem eventually_eigDisc_pos (hM : M ≠ 0) :
     ∀ᶠ Tg in 𝓝 0, 0 < eigDisc M D K Tg := by
   have h := (continuous_eigDisc (M := M) (D := D) (K := K)).tendsto 0
@@ -750,7 +703,7 @@ time scale). -/
   filter_upwards [self_mem_nhdsWithin] with Tg (hTg : 0 < Tg)
   field_simp
 
-/-- §1.7 damping ratio in the limit: `ζ_n → ∞` as `T_g → 0⁺` (for `0 < K_R + D`): the
+/-- Damping ratio in the limit: `ζ_n → ∞` as `T_g → 0⁺` (for `0 < K_R + D`): the
 second-order response becomes overdamped. -/
 @[tmio M, powerlib_domain] theorem tendsto_dampingRatio_atTop (hM : 0 < M) (hKD : 0 < D + K) :
     Tendsto (fun Tg => dampingRatio M D K Tg) (𝓝[>] 0) atTop := by

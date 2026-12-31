@@ -20,26 +20,6 @@ Scope.
 Source: the quadratic-decay certificates of `PowerLib/Flow/Certificate.lean`; LeanForControl's
 continuous Lyapunov equation (`IsHurwitz.exists_posDef_unique_solution_continuous_lyapunov`) for
 the converse.
-
-Results.
-* `Certificate` (`P`, `symmetric`, `positive`, `lyapunov`); `quadratic_sym`, and the Lyapunov
-  identity `quadratic_lyapunov` (`zᵀ P A z = −|z|²/2` for symmetric `P`, `Aᵀ P + P A = −1`).
-* `Certificate.isHurwitz` (the Lyapunov-inequality criterion `Criteria.re_neg_of_lyapunov` of
-  `PowerLib/Criteria/Lyapunov.lean`, the dissipation being `-wᵀw/2`) and
-  `nonempty_certificate_iff` (a certificate exists exactly when `A` is Hurwitz).
-* The quadratic energy `quadraticEnergy P` (`xᵀ P x / 2`, the stored energy of KYP certificates
-  and pH plants): `inner_op`, `contDiff_quadraticEnergy`, `fderiv_quadraticEnergy_apply` (for
-  symmetric `P` its derivative in the direction `v` is `xᵀ P v`), `quadraticDecay_of_lyapunov` (a
-  symmetric positive definite `P` with `xᵀ P A x < 0` off the origin is a quadratic-decay
-  certificate of the linear field).
-* The certificate energy `Certificate.energy` (`2 · quadraticEnergy P (x − e)`;
-  `Certificate.energy_apply`), `Certificate.lie_energy_matrix`, `Certificate.lie_energy`,
-  `Certificate.energy_contDiff`, `Certificate.exists_energy_bounds`;
-  `Certificate.toQuadraticDecay`, and `Certificate.holds` (every attractive sentence at every
-  centre).
-* Conserved quadratic energies: `dotProduct_hasDerivWithinAt`, `quadratic_conserved` (a symmetric
-  `P` with `Aᵀ P + P A = 0` is constant along every solution segment), `conservative_of_quadratic`
-  (with `P` positive definite the linear field is conservative).
 -/
 
 noncomputable section

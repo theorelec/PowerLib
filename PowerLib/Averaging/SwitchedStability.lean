@@ -48,71 +48,15 @@ Scope.
   `T` (needs eigenvalue continuity; only the `T`-uniform converse is proved); varying duty ratios
   (closed-loop PWM), discontinuous conduction, nonlinear topologies, sampled-data control.
 
-Source: internal notes §1.5 (state-space averaging, Middlebrook–Ćuk),
-§1.8 (long-time behaviour: an asymptotically stable averaged equilibrium attracts the original
-system, an unstable one repels it; here the linear case with the `T`-uniform converse), §2.4
-(averaging fails without time-scale separation: the slow-switching example). Tools:
-`PowerLib/Averaging/StateSpaceAveraging.lean` (`periodMap_sub_exp_le`, `norm_pow_sub_pow_le`,
-`switched_sample`, `switched_ripple`, `stateSpaceAveraging_error_uniform`, `const_solution_eq`),
-`PowerLib/LTI/Discrete.lean` (`exists_pow_norm_lt_one`, `exponentiallyStable_iff_schurStable`),
-LeanForControl `LinearSystems.spectralRadius_exp_complexification_lt_one` and
-`MatrixAlgebra.complexification_exp`, `PowerLib/Periodic/LTI.lean`
-(`monodromy_const_mulVec_eigen`, `norm_exp_mul_eq`), `PowerLib/Criteria/Hurwitz2.lean`
-(`isHurwitz_fin_two_of_iff`), `PowerLib/Linear/Transfer.lean` (`spectrallyStable_reindex`,
-`spectrallyStable_iff_isHurwitz`), Mathlib `NormedSpace.exp_add_of_commute_of_mem_ball` and
-`NormedSpace.map_exp_of_mem_ball`.
-
-Results.
-* Banach algebra (`‖1‖ = 1`), `M_T = e^{(1−d)TA₂} e^{dTA₁}` (`periodMap`), `Ā` (`avgMatrix`):
-  `exists_norm_exp_smul_le_quarter` (a contractive block `‖e^{HĀ}‖ < 1` gives `‖e^{H'Ā}‖ ≤ 1/4`);
-  `exists_periodMap_pow_le` (block contraction: for `T ≤ T₀` there is `N` with
-  `H ≤ N T ≤ H + 1` and `‖M_T^N‖ ≤ 3/4`, from `‖M_T^N − e^{NTĀ}‖ ≤ N e^{aNT} c T² = O(T)`);
-  `exists_periodMap_pow_decay` (`‖M_T^k‖ ≤ C e^{−α k T}` with `C`, `α` independent of `T`, from
-  the block bound `LTI.norm_pow_le_of_block`);
-  `exists_periodMap_pow_sub_le` (`‖M_T^k − e^{kTĀ}‖ ≤ C T` for **every** `k`, through the
-  telescoping identity `pow_sub_pow_eq_sum` and both decays);
-  `periodMap_eq_exp_of_commute` (commuting topologies: `M_T = e^{TĀ}` at every switching period;
-  `periodMap_self` is the case `A₁ = A₂`); `map_periodMap` (the period map commutes with
-  continuous algebra homomorphisms). Auxiliary: `exp_natCast_mul_smul`, `avgMatrix_self`,
-  `exp_smul_sqZero_sub_smul_one` (`e^{s(N − ε)} = e^{−εs}(1 + sN)` for `N² = 0`).
-* Block-diagonal pairs (states relabelled along `e : m ⊕ k ≃ ι`): `periodMap_reindex_fromBlocks`,
-  `avgMatrix_reindex_fromBlocks` (the period map and the average of a pair of block-diagonal
-  topologies are block diagonal, through the exponential of a block-diagonal matrix);
-  `isHurwitz_reindex_fromBlocks` (Hurwitz blocks give a Hurwitz matrix: the characteristic
-  determinant is the product of the blocks'); `schurStable_of_reindex_fromBlocks` (an eigenvalue
-  of a block is an eigenvalue of the whole, so Schur stability of the whole gives that of a block).
-* Switched trajectories (any finite index type, contractive averaged block):
-  `exists_switched_trajectory` (every initial state has a switched trajectory, so the statements
-  about every switched trajectory are not vacuous); `switched_decay_of_norm_exp_lt_one`
-  (`‖x(t)‖ ≤ C e^{−α t} ‖x(0)‖` for all `t ≥ 0`, `T ≤ T₀`, ripple included through
-  `switched_ripple`); `switched_averaging_error_of_norm_exp_lt_one`
-  (`‖x(t) − e^{tĀ} x(0)‖ ≤ C T ‖x(0)‖` for all `t ≥ 0`: the finite horizon of
-  `stateSpaceAveraging_error_uniform` removed under stability).
-* Hurwitz average (`Fin n`): `exists_norm_exp_lt_one_of_isHurwitz`;
-  `periodMap_schurStable_of_isHurwitz`, `periodMap_pow_norm_lt_one_of_isHurwitz` (for
-  `T ∈ (0, T₀]` the period map is Schur stable, with a power of norm `< 1`);
-  `switched_decay_of_isHurwitz` (uniform exponential decay of every switched trajectory);
-  `switched_averaging_error_of_isHurwitz` (averaging error `O(T)` on `[0, ∞)`);
-  `isHurwitz_of_switched_decay` (converse: decay with `T`-independent constants for all
-  `T ∈ (0, T₀]` forces `Ā` Hurwitz, via the averaging error, `exists_switched_trajectory` and the
-  Floquet multiplier `e^{μ t}` of an eigenpair); with `switched_decay_of_isHurwitz` the transfer
-  is exact in the fast-switching limit.
-* Slow switching (`d = 1/2`, `A₁ = N₁ − εI`, `A₂ = N₂ − εI`, `N₁ = [[0, 1], [0, 0]]`,
-  `N₂ = [[0, 0], [−1, 0]]`): `periodMap_shear_pair` (`M_T = e^{−εT} [[1, T/2], [−T/2, 1 − T²/4]]`,
-  trace `e^{−εT}(2 − T²/4)`, determinant `e^{−2εT}`); `ε = 1/10`: `A₁`, `A₂` and
-  `Ā = [[−1/10, 1/2], [−1/2, −1/10]]` are Hurwitz (`slowSwitching_isHurwitz₁`,
-  `slowSwitching_isHurwitz₂`, `slowSwitching_isHurwitz_avg`), but `M_5 (1, −2) =
-  −4 e^{−1/2} (1, −2)` (`slowSwitching_periodMap_eigen`), `4 e^{−1/2} ≈ 2.43`, so `M_5` is not
-  Schur stable (`slowSwitching_not_schurStable`);
-  `slowSwitching_counterexample_of_two_le` (every dimension `n ≥ 2`: the example embedded
-  block-diagonally, `Aᵢ ⊕ (−1)` on the remaining `n − 2` coordinates, keeps Hurwitz topologies, a
-  Hurwitz average and a period map that is not Schur stable);
-  `slowSwitching_unbounded_trajectory` (a switched trajectory from `(1, −2)` with
-  `x(5k) = (−4 e^{−1/2})^k (1, −2)`, unbounded). The instability is a flip (period-doubling,
-  real multiplier `< −1`, a subharmonic oscillation at half the switching frequency) once the
-  undamped trace `2 − T²/4` leaves `[−2, 2]` at `T = 4`; numerically (not formalized) the spectral
-  radius of `M_T` is `e^{−T/10} < 1` for `T ≤ 4` and crosses `1` at `T ≈ 4.08` for `ε = 1/10`,
-  about a third of the averaged oscillation period `4π`.
+Source: Tools: `PowerLib/Averaging/StateSpaceAveraging.lean` (`periodMap_sub_exp_le`,
+`norm_pow_sub_pow_le`, `switched_sample`, `switched_ripple`, `stateSpaceAveraging_error_uniform`,
+`const_solution_eq`), `PowerLib/LTI/Discrete.lean` (`exists_pow_norm_lt_one`,
+`exponentiallyStable_iff_schurStable`), LeanForControl
+`LinearSystems.spectralRadius_exp_complexification_lt_one` and `MatrixAlgebra.complexification_exp`,
+`PowerLib/Periodic/LTI.lean` (`monodromy_const_mulVec_eigen`, `norm_exp_mul_eq`),
+`PowerLib/Criteria/Hurwitz2.lean` (`isHurwitz_fin_two_of_iff`), `PowerLib/Linear/Transfer.lean`
+(`spectrallyStable_reindex`, `spectrallyStable_iff_isHurwitz`), Mathlib
+`NormedSpace.exp_add_of_commute_of_mem_ball` and `NormedSpace.map_exp_of_mem_ball`.
 -/
 
 noncomputable section

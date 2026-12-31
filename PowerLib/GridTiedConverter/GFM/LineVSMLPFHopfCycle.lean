@@ -38,56 +38,6 @@ critical pairs, `ℓ₁` and the slice pattern of `PowerLib/GridTiedConverter/GF
 and `PowerLib/GridTiedConverter/GFM/HopfLineLPFSlice.lean`. The slice forms `𝔗`, `𝔍` and the
 witness were found with SymPy in exact rational arithmetic (untrusted) and are checked by the
 kernel (`linear_combination`, `ring`, `norm_num`).
-
-Results.
-* The damping family: `Line.VSMLPF.dampShift`, `Line.VSMLPF.Model.dampFamily`,
-  `Line.VSMLPF.dampJac` (`∂J/∂D = −(1/M) e₁e₁ᵀ`); `Line.VSMLPF.dampShift_field`,
-  `Line.VSMLPF.Model.dampFamily_zero_param`, `Line.VSMLPF.Model.dampFamily_origin`,
-  `Line.VSMLPF.dampShift_jacobian`, `Line.VSMLPF.Model.fderiv_dampFamily`,
-  `Line.VSMLPF.Model.hasDerivAt_fderiv_dampFamily`.
-* `Line.VSMLPF.paramTrace_dampJac` (`τ_D = −(2/M) Re(conj p₁ q₁)` for every pair);
-  `Line.VSMLPF.Model.paramTrace_dampJac_slice` (on the slice:
-  `τ_D = −4 w² ω⁴ ((σ² + w² − ω²)² + 4σ²ω²) 𝔗 / (M (Re² Ĉ + Im² Ĉ))`,
-  `𝔗 = Line.VSMLPF.sliceTransversality (D/M) (R/L) ω₀ ω`) and
-  `Line.VSMLPF.Model.sign_paramTrace_dampJac_slice` (`sign τ_D = −sign 𝔗`).
-* At the witnesses: `Line.VSMLPF.hopfWitnessSup_paramTrace` (`τ_D = −46/25`) and
-  `Line.VSMLPF.hopfWitness_paramTrace` (`τ_D = −581472978503/190454141400`).
-* **`𝔗` has no fixed sign on the slice**: the slice witness `Line.VSMLPF.sliceNegWitness`
-  (`E = V = L = 1`, `R = 1/20`, `ω₀ = 27/20`, `M = 27/17`, `D = 27/85`, `ω_c = 13`; physical,
-  balanced, on the slice, a Hopf point at `ω = 1`: `sliceNegWitness_physical`,
-  `sliceNegWitness_balanced`, `sliceNegWitness_onSlice`, `sliceNegWitness_hopfAt`) has
-  `𝔗 = −19513/200000` (`Line.VSMLPF.sliceNegWitness_sliceTransversality`), hence `τ_D > 0`
-  (`Line.VSMLPF.sliceNegWitness_paramTrace_pos`: there more damping destabilizes).
-* The inverse-inertia family: `Line.VSMLPF.inertShift`, `Line.VSMLPF.Model.inertFamily`,
-  `Line.VSMLPF.inertJac` (`∂J/∂μ`: the single row `(0, −D, −1, 0, 0)`);
-  `Line.VSMLPF.inertShift_field`, `Line.VSMLPF.Model.inertFamily_zero_param`,
-  `Line.VSMLPF.Model.inertFamily_origin`, `Line.VSMLPF.inertShift_jacobian`,
-  `Line.VSMLPF.Model.fderiv_inertFamily`, `Line.VSMLPF.Model.hasDerivAt_fderiv_inertFamily`.
-* `Line.VSMLPF.paramTrace_inertJac` (`τ_M = 2 Re(conj p₁ (−D q₁ − q₂))` for every pair);
-  `Line.VSMLPF.Model.paramTrace_inertJac_slice` (on the slice the row maps the critical vector
-  to `−M ω² q₀` and `τ_M = 2 M w² ω⁴ ((σ² + w² − ω²)² + 4σ²ω²) 𝔍 / (Re² Ĉ + Im² Ĉ)`,
-  `𝔍 = Line.VSMLPF.sliceInertia (D/M) (R/L) ω₀ ω`) and
-  `Line.VSMLPF.Model.sign_paramTrace_inertJac_slice` (`sign τ_M = sign 𝔍`).
-* **`τ_D` and `τ_M` never vanish together on the slice**: the identity
-  `ω² w² (4ω² 𝔗² + 𝔍²) = (d² + ω²)(Re² Ĉ + Im² Ĉ)`
-  (`Line.VSMLPF.sliceTransversality_sq_add_sliceInertia_sq`) with `Re Ĉ > 0`;
-  `Line.VSMLPF.Model.paramTrace_inert_ne_zero_of_paramTrace_eq_zero_slice`.
-* Private evidence `Line.VSMLPF.Model.hopfData_slice_of_family` (the shared Hopf data),
-  `Model.periodic_amplitude_slice_of_family`, `Model.periodic_amplitude_slice_damping`,
-  `Model.periodic_amplitude_slice_inertia` (every small cycle is on the cycle side, with
-  amplitude `(1 ± η) c|μ|`).
-* Private evidence: `Line.VSMLPF.Model.exists_hopfCycle_slice_of_family` (the cycles of
-  `Dynamics.HopfCycle.exists_hopfCycle` for any family through a slice Hopf point with a given
-  sign of `τ`), `Line.VSMLPF.Model.exists_hopfCycle_slice_damping` (`𝔅 ≠ 0`, `𝔗 ≠ 0`, small
-  `μ` with `μ 𝔗 𝔅 < 0`), `Line.VSMLPF.Model.exists_hopfCycle_slice_inertia` (`𝔅 ≠ 0`, `𝔍 ≠ 0`,
-  `μ 𝔍 𝔅 > 0`) and **`Line.VSMLPF.Model.exists_hopfCycle_slice_of_sliceBautin_ne`**: at every
-  balanced physical slice Hopf point with `𝔅 ≠ 0` a nonconstant periodic orbit of period at
-  most `4π/ω` with `c|μ|/8 ≤ ‖critπ p z(t)‖² ≤ 8c|μ|` exists, along the damping if `𝔗 ≠ 0` and
-  along the inverse inertia if `𝔗 = 0`; at the witnesses
-  `Line.VSMLPF.hopfWitnessSup_exists_hopfCycle` (supercritical, `μ < 0`) and
-  `Line.VSMLPF.hopfWitness_exists_hopfCycle` (subcritical, `μ > 0`); with them
-  `Line.VSMLPF.Model.contDiff_augField_dampFamily`,
-  `Line.VSMLPF.Model.contDiff_augField_inertFamily`.
 -/
 
 noncomputable section

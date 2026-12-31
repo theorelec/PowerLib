@@ -19,25 +19,6 @@ Source: H. Bilharz, *Z. Angew. Math. Mech.* 24 (1944) (complex Routh–Hurwitz);
 quadratic `PowerLib/Criteria/ComplexQuadratic.lean` (shared criteria interface for the internal
 formalization).
 
-Results.
-* `f f̄`: `exists_map_eq_mul_conj` (it has real coefficients), `aeval_eq_mul_conj`
-  (`q(s) = f(s) conj f(s̄)`), **`hurwitz_iff_of_aeval_mul_conj`** (`f` Hurwitz iff `q` Hurwitz) and
-  `hurwitz_iff_routhColumn_mul_conj` (the real Routh table of `q` decides `f`).
-* **Complex cubic** (`complexCubic_roots_re_neg_iff`): `s³ + a₂ s² + a₁ s + a₀` is Hurwitz iff
-  `Re a₂ > 0`, `Re a₂ (Re a₁ Re a₂ + Im a₁ Im a₂ − Re a₀) − (Im a₁)² > 0` and
-  `complexCubicDet a₂ a₁ a₀ > 0` (one complex Routh step to the quadratic
-  `c₁ s² + d₁ s + a₀`, `c₁ = a₂ − j Im a₁/Re a₂`, `d₁ = a₁ − Re a₀/Re a₂`, then
-  `Criteria.complexQuadratic_roots_re_neg_iff`; for real coefficients the conditions are
-  `a₂ > 0`, `a₂ a₁ − a₀ > 0`, `a₀ (a₂ a₁ − a₀)² > 0`). The determinant (Bilharz) form for complex
-  cubics, quartics and quintics is in `PowerLib/Criteria/Bilharz.lean`.
-* Complex matrices: `charpoly_realify` (`χ(realify M) = χ(M) χ(M)‾`, from Silvester's
-  `det realify N = |det N|²` at real points, `SingularPerturbation.det_realify` and
-  `SingularPerturbation.realify_scalar_ofReal_sub`), `spectrallyStable_realify_iff_charpoly` (the
-  real form is spectrally stable iff every root of `χ(M)` has negative real part) and
-  `spectrallyStable_realify_iff_routhColumn_of_det` (decided by the Routh table of any real
-  coefficient list whose polynomial is `det(s − M) · conj det(s̄ − M)`; rational form
-  `spectrallyStable_realify_iff_routhColumn_of_det_rat`, a decidable table).
-
 Family and connection conclusions.
 * None: static algebra.
 -/

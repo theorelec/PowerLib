@@ -24,26 +24,6 @@ Model boundary.
   `ContinuousOn x (Ici 0) ∧ ∀ t, 0 ≤ t → HasDerivWithinAt x (m.inputField (load (ΔPL −
   {s | ∃ τ ∈ Icc 0 s, x τ i₀ ≤ -θ}.indicator (fun _ => shed) t)) (x t)) (Ici t) t`.
 
-Source: internal notes §1.1 (single-stage shedding added to the swing equation),
-with the corrected latched trip rule of `Frequency.UFLS` (`∃ τ ∈ [0, t], Δω(τ) ≤ −θ`,
-`latchedTrip_iff_sInf`), and §1.4 (state after shedding).
-
-Results.
-* `latched_representation_noTrip`, `latched_representation_trip` (foundation, any plant):
-  every latched trajectory equals the unshed response (`Linear.solution`) until the first time
-  that response reaches `−θ`, and the post-shedding response from that state afterwards.
-* `latched_unique`, `latched_exists` (foundation, any plant): the closed loop has exactly one
-  solution from every initial state (piecewise solution exists and is unique).
-* `latched_tendsto_of_trip`, `latched_tendsto_of_noTrip` (foundation, any plant): with a
-  Hurwitz state matrix, a trajectory that trips converges to the post-shedding equilibrium, one
-  that never trips to the pre-shedding equilibrium.
-* `swingGovernor_latched_trip` (private): two-state swing + governor plant from rest,
-  underdamped: if the unprotected nadir is at or below `−θ`, the relay trips and
-  `Δω(t) → −(ΔP_L − p P⁰)/(K_R + D)` (§1.4 post-shedding steady state).
-* `sfr_latched_tendsto` (private): the third-order SFR plant with the stability condition of
-  `SFR.mem_den_globallyExponentiallyStable`: a trajectory that trips converges to
-  `Δω = −(ΔP_L − p P⁰)/(K_R + D)`.
-
 Family and connection conclusions.
 * None: the latched closed loop is a switched system with a state-dependent, latched input; it
   is outside the sentence language (no family). The representation, existence, uniqueness and

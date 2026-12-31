@@ -19,27 +19,9 @@ Scope.
   `X`, is a statement about Gaussian laws.
 * The PSD is a real-analysis identity about the autocovariance *function*.
 * None of these is a stochastic stability conclusion.
-* The noisy-swing specialisation of §2.2.2 (`M dΔω = -DΔω dt + β dW`, stationary variance
+* The noisy-swing specialisation (`M dΔω = -DΔω dt + β dW`, stationary variance
   `β²/(2DM)`) is in `PowerLib/PowerSystem/Frequency/StochasticCOI.lean`
   (`Frequency.FreqCov.swing_ouStatVar`, `Frequency.FreqCov.swing_ouVar_tendsto`).
-
-Source: internal notes §1.8.1 (scalar OU mean / variance, limit
-`σ²/(2θ)`), §1.8.3 (stationary autocovariance `e^{-θ|τ|}σ∞²` and PSD `σ²/(θ²+ω²)`).
-
-Results.
-* `affineSol_hasDerivAt`, `affineSol_unique`, `affineSol_tendsto` — the closed form
-  `b/a + (y₀ - b/a) e^{-a t}` is the unique everywhere-differentiable solution of
-  `y' = -a y + b`, `y(0) = y₀`, and its `t → ∞` limit.
-* `ouMean_hasDerivAt`, `ouMean_unique`, `ouMean_tendsto`, `ouVar_hasDerivAt`, `ouVar_unique`,
-  `ouVar_tendsto` — the OU mean `ouMean` and variance `ouVar` solve their moment ODEs, are the
-  unique such solutions with the given initial value, and `Var[X_t] → σ²/(2θ)` (`ouStatVar`);
-  `ouVar_add`: `(e^{-θt})² v(s) + v(t) = v(s + t)` (the variance law of the OU semigroup,
-  `Markov.ou_chapmanKolmogorov`).
-* `ou_exactStep_fixed`, `gaussian_step_stationary`, `ou_exactStep_stationary` — the exact OU
-  transition over a step `h ≥ 0` preserves the stationary law `N(0, σ²/(2θ))`.
-* `cov_exactStep`, `cov_ouExactStep` — from a stationary state the lag covariance is
-  `e^{-θτ} σ²/(2θ)` (`ouAutocov`).
-* `ou_psd` — `∫ e^{-θ|τ|} σ∞² e^{-iωτ} dτ = σ²/(θ² + ω²)` for `θ > 0`.
 -/
 
 noncomputable section
@@ -91,7 +73,7 @@ is the closed form. -/
 
 /-! ## OU mean and variance -/
 
-/-- OU mean `E X_t = x₀ e^{-θt} + μ∞ (1 - e^{-θt})` (T-sde-systems §1.8.1), as a function. -/
+/-- OU mean `E X_t = x₀ e^{-θt} + μ∞ (1 - e^{-θt})`, as a function. -/
 def ouMean (θ μInf x₀ : ℝ) (t : ℝ) : ℝ := x₀ * exp (-θ * t) + μInf * (1 - exp (-θ * t))
 
 /-- OU variance `σ²/(2θ) (1 - e^{-2θt})` started from a deterministic state. -/
@@ -228,7 +210,7 @@ def ouAutocov (θ σ : ℝ) (τ : ℝ) : ℝ := exp (-θ * |τ|) * ouStatVar θ 
 
 /-- From a stationary state `X ~ N(0, s)`, one exact step `e^{-θτ} X + Z` with `Z ∈ L²`
 independent of `X` has covariance `e^{-θτ} s` with `X`.  With `s = σ²/(2θ)` this is
-`ouAutocov θ σ τ` (T-sde-systems §1.8.3). -/
+`ouAutocov θ σ τ`. -/
 @[tmio T, powerlib_foundation] theorem cov_exactStep {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} [IsProbabilityMeasure P] {X Z : Ω → ℝ} {s : ℝ≥0} (a : ℝ)
     (hX : HasLaw X (gaussianReal 0 s) P) (hZ : MemLp Z 2 P) (hind : IndepFun X Z P) :

@@ -3,8 +3,7 @@ import PowerLib.SpecialFunctions.Sinusoid
 
 /-! # Equilibrium count, saddle-node surface and fold of the GFL-PLL model
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Domain module.
 
@@ -15,23 +14,6 @@ PWM / delay / limiter, continuous time, `δω_g = 0`) and
 `PowerLib/GridTiedConverter/GFL/LCLine/FullModel.lean` (complete 10-state field). Conclusions are
 equilibrium-level; physical parameters with `V_g > 0`, `ω_g C_f ≠ 0`, `Δ ≠ 0` (hence
 `A = V_g/√Δ > 0`), PLL gains `K_p, K_i > 0` where stated.
-
-Source: internal notes
-§2–§4, §7; `validity-boundary.md` §8(a).
-
-Results.
-Per period window `[a, a + 2π)` of the angle `θ_e`:
-* `two_equilibria_per_period` (`|c₀| < A`): exactly two equilibria `(θ_s, 0)`, `(θ_u, 0)`;
-  `stableRoot_mem_den_locallyExponentiallyStable`: `(θ_s, 0)` is locally exponentially stable;
-  `saddleRoot_mem_den_unstable`: `(θ_u, 0)` is unstable.
-* `fold_equilibrium_per_period`, `fold_reducedField_eq_zero` (`|c₀| = A`):
-  exactly one equilibrium `(θ_s, 0)`; its Jacobian is the nonzero nilpotent `[[0, K_i], [0, 0]]`
-  (`fold_jacobian_nilpotent`; saddle-node / fold).
-* `no_equilibrium` (`|c₀| > A`): the reduced field has no equilibrium.
-* `snSurface_iff` and companions: `|c₀| = A ⇔ [Δ i_d* − ((1 − b) i_d* + a i_q*)]² =
-  (ω_g C_f V_g)² Δ` (IN-positive references; the square is the same for the source's
-  `i*_out = −i*`), and the corresponding strict inequalities.
-* `field10_exists_equilibrium_iff`: the complete 10-state field has an equilibrium iff `|c₀| ≤ A`.
 
 Family and connection conclusions.
 No new family: the stability conclusions are connection
@@ -44,13 +26,6 @@ and `saddleRoot_mem_den_unstable` (the saddle root is unstable). The count and t
 equilibria (`no_equilibrium`) and the existence criteria of the 10-state field
 (`field10_exists_equilibrium_iff`, `field10_exists_equilibrium_iff_explicit`) are static evidence
 on the model, not connection conclusions.
-
-Correction (`equilibria-and-bifurcation.md` §2 and §7): the note allows "possibly four zeros per
-period (two stable, two saddles)" because of a `2θ_e` term and says that term makes the basin width
-`< π` and asymmetric. For this model `h = c₀ − A sin(θ + φ)` exactly (`Reduction.lean`), so there
-are at most two equilibria per period (`ncard_equilibria_le_two`), and the stable point and its
-two neighbouring saddles are at angular distance `π ∓ 2 arcsin(c₀/A)` — the basin is asymmetric
-because of `c₀ ≠ 0` (the tilt), not because of a `2θ` term.
 -/
 
 noncomputable section

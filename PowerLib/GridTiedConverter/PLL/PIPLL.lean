@@ -13,8 +13,8 @@ the equilibrium set; it states no behaviour. The behavioural (connection) conclu
 
 Model boundary.
 * State `x : ℝ² = EuclideanSpace ℝ (Fin 2)`, coordinates in this order:
-  `x 0 = θ` (phase offset `θ_e = θ̂_g − θ_g`, PLL estimate minus grid angle, swing-style sign of
-  the project conventions §D5), `x 1 = η` (state of the PI integrator, `η̇ = h(θ)`); the
+  `x 0 = θ` (phase offset `θ_e = θ̂_g − θ_g`, PLL estimate minus grid angle), `x 1 = η` (state of
+  the PI integrator, `η̇ = h(θ)`); the
   point `(θ, η)` is `PhasePlane.mk θ η` (`PowerLib/PhasePlane/Planar.lean`).
 * Continuous-time autonomous vector field
   `θ̇ = K_p h(θ) + K_i η − δω`, `η̇ = h(θ)` (`piPLLField h Kp Ki δω`).
@@ -23,46 +23,16 @@ Model boundary.
   (any real numbers unless a theorem says otherwise); `δω = ω_g − ω_s` is a constant grid-frequency
   offset (constant input; no time-varying forcing).
 * Direction convention: none is needed at this level — `h` already contains the sign of the
-  measured `q`-axis voltage. The standard GFL derivation (`T-gfl-dynamics` §1.7) uses the
+  measured `q`-axis voltage. The standard GFL derivation uses the
   IN-positive current convention to build `h`.
 * Excluded: the derivation of `h` (time-scale reduction, Tikhonov error), current loop, LC filter,
   line dynamics, outer loops, saturation, delay, PWM, measurement filters, noise. The stochastic
   extension is not modelled.
 
-Source: internal notes §1.7 (boxed 2D ODE), §1.9 (equilibria), §1.10
-(Jacobian and local stability), §1.12 (`Σ_FD`); internal notes §1.6;
-internal notes (1.1); internal notes §1, §3 (written with `δω = 0`).
-
-Results.
-* Equilibria (`K_i ≠ 0`): exactly `{(θ*, δω / K_i) : h(θ*) = 0}`, for **every** constant `δω`;
-  with `θ*` in a window `[α, α + T)` they are counted by the zeros of `h` there
-  (`piPLL_equilibria_window`, `piPLL_ncard_equilibria_window`, `SpecialFunctions.zerosIco`).
-  Hence existence of an equilibrium does not depend on `δω`. With `K_i = 0` an equilibrium needs
-  `δω = 0` (`piPLLField_point_eq_zero_iff` covers both cases at the selected point).
-* Jacobian at any point: `[[K_p g, K_i], [g, 0]]` with `g = h'(θ)`, the proportional structure
-  `NormalForm.BogdanovTakens.proportionalMatrix K_p K_i g` (`piPLLJacobian`); trace `K_p g`,
-  determinant `−K_i g` (`trace_proportionalMatrix`, `det_proportionalMatrix`; so
-  `K_i · tr + K_p · det = 0`); Hurwitz iff `K_p g < 0 ∧ K_i g < 0`.
-* `h'(θ*) = 0` (`K_i ≠ 0`): the Jacobian at the equilibrium `(θ*, δω / K_i)` is
-  `piPLLJacobian K_p K_i 0 = [[0, K_i], [0, 0]]` (`fderiv_piPLLField` at `g = 0`), a nonzero
-  nilpotent matrix (`piPLLJacobian_zero_ne_zero`, `piPLLJacobian_zero_sq`): a double zero
-  eigenvalue with a single Jordan block, not Hurwitz (`piPLLJacobian_zero_not_isHurwitz`). Loss of
-  hyperbolicity; linearization decides nothing.
-
-Correction (`T-gfl-dynamics` §1.12, `Σ_FD`, and §1.14 region D): the note claims that when
-`|δω| > K_p max |h|` "the system loses all equilibria". This is false for the reduced model of
-§1.7: the PI integrator absorbs any constant frequency offset, the equilibria are
-`(θ*, δω / K_i)` with the same `θ*` for every `δω` (`piPLL_equilibria_eq`,
-`piPLL_exists_equilibrium_iff`). The note now states the boundary for a frequency ramp `ρ`;
-`PIPLLFamily` reads the ramped loop as the model `m.ramp ρ` with detector `h − ρ/K_i`
-(`PIPLL.ramp_hasDerivAt_iff`) and proves the boundary (`PIPLL.frequencyRampBoundary`: every ramp
-model is unstable when `ρ/K_i` leaves the range of `h`).
-
-Sign conventions of the sources. `T-gfl-dynamics` §1.7, `T-gfl-ph` (1.1) and this module use
-`θ̇ = K_p h + K_i η − δω`. The vsc note and `T-bogdanov-takens` §1.6 drop `δω` (take `δω = 0`).
-`T-gfl-dynamics` §1.12 writes `θ̇ = −K_p h − K_i η − δω`; with `η̇ = h` that field is this one with
-`h` replaced by `−h` and `η` by `−η` (so its stability condition would read `h' > 0`); §1.12 is
-inconsistent with §1.7–§1.10 and this module follows §1.7.
+Sign conventions. This module uses `θ̇ = K_p h + K_i η − δω`; some writings drop `δω`
+(take `δω = 0`). The writing `θ̇ = −K_p h − K_i η − δω` is, with `η̇ = h`, this field with `h`
+replaced by `−h` and `η` by `−η` (so its stability condition would read `h' > 0`); this module
+follows the first writing.
 -/
 
 noncomputable section
@@ -327,7 +297,7 @@ smoothness `contDiff_separableEnergy`). -/
 abbrev piPLLEnergy (V : ℝ → ℝ) (Ki ηs : ℝ) : ℝ² → ℝ :=
   PhasePlane.Conservative.separableEnergy V Ki ηs
 
-/-- **Energy rate of the PI-PLL** (T-gfl-ph §1.2, T-pll-ph §1.2), pointwise, for every
+/-- **Energy rate of the PI-PLL**, pointwise, for every
 phase-detector characteristic `h`, every gain and every set point `η*`: where `V′ = −h` at `θ`
 (a local primitive suffices, e.g. the potential of the constant-power layer of
 `PowerLib/GridTiedConverter/GFL/LCLine/FullModelDC.lean`, defined where its discriminant is

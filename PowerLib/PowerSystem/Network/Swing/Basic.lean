@@ -32,35 +32,6 @@ Model boundary.
 * Equilibrium: `θ*` with `Pₖ = ∑ⱼ Bₖⱼ sin(θ*ₖ - θ*ⱼ)` and `ω = 0`, all edge angle
   differences `|θ*ᵢ - θ*ⱼ| < π/2`, and the graph of `B` connected.
 
-Source: internal notes §1.7 (swing network
-`Mᵢ θ̈ᵢ = P_{m,i} - ∑ⱼ Bᵢⱼ ViVj sin(θᵢ - θⱼ)`, with damping as in §2.2 and
-internal notes).
-
-Results.
-* Equilibrium / linearization level, with a nonlinear conclusion: the reduced nonlinear swing
-  field is locally exponentially stable at the synchronous equilibrium
-  (`mem_den_locallyExponentiallyStable`). The proof derives the Jacobian by `fderiv`
-  (`hasFDerivAt_reducedField`), shows it is Hurwitz from the eigenvector identity
-  `μ²uᴴMu + μuᴴDu + uᴴLu = 0` with `L` the Laplacian of `Bᵢⱼ cos(θ*ᵢ - θ*ⱼ)`, and applies
-  `hurwitz_linearization_locally_exponentially_stable`. One Hurwitz test serves every case
-  (`jacobian_isHurwitz_of_hessForm`, signed weights allowed): the reduced Jacobian is Hurwitz
-  when the form `A₂(u) = ∑ₖ ∑ⱼ Bₖⱼ cos(θₖ − θⱼ)(uₖ − uⱼ)²` (`hessForm`, `2 uᵀLu`) is positive on
-  every nonzero grounded direction `u₀ = 0` (`hessForm_add_const`, `hessForm_nonneg_of_pos`,
-  `eq_zero_of_hessForm_eq_zero`, `sum_normSq_eq_hessForm`); nonnegative weights connecting all
-  machines give it (`jacobian_isHurwitz`, through `dotProduct_laplacian_mulVec`,
-  `edge_eq_of_form_zero`, `eq_of_reach`), and so does the angle condition
-  (`jacobian_isHurwitz_of_angle`).
-* Static evidence: `fullField_equilibrium_shift`, `reducedField_reduce`,
-  `reducedField_equilibrium` and its converse `powerFlow_of_equilibrium` (the equilibria of the
-  reduced field at the selected points are the power-balance points; a reduced state is fixed by
-  its `dIdx`/`wIdx` blocks, `Dynamics.state_ext_blocks`), `jacobian_isHurwitz_of_angle`.
-* Relative coordinates: `dIdx`/`wIdx` are the position and velocity coordinates
-  `Dynamics.Mechanical.qIdx`/`vIdx`; `relRate u = (uᵢ₊₁ − u₀)ᵢ` (relative angles of an angle
-  profile, their rates for frequencies), `ground v = (0, v)`, `ground_relRate`
-  (`ground (relRate u) = u − u₀`), and `angleMap = ground ∘ Dynamics.Mechanical.pos`
-  (`angleMap_eq_ground`, `angleMap_reduce`).
-  Private implementation evidence (trajectory level, Rules §3a): `reduce_trajectory`.
-
 Family and connection conclusions.
 * System map: a model (`Model n`: the swing data `Params n` and a selected angle profile `θ*`)
   is read as the autonomous reduced field translated so that the selected point

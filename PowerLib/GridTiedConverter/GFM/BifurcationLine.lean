@@ -28,53 +28,13 @@ homoclinic orbit for this model (it needs invariant manifolds of the saddle with
 Melnikov splitting expansion and the parameter-dependent centre-manifold reduction), the phase
 portraits.
 
-Source: GFM counterpart study, note t3-bifurcation (b) (the BT point of the dynamic line at
-`D_BT = 2 E² R X²/(ω_b |Z|⁴)`, `ω_b = X/L = ω₀`, i.e. `D_BT = D_line`; scripts s2b, s2c, derived
-and checked numerically there; scratch notes outside the repository); the characteristic
-polynomial and the line damping of `PowerLib/GridTiedConverter/GFM/Line/VSM.lean`
-(`Line.VSM.Model.coeff0_eq`, `Line.VSM.Model.coeff1_eq`); Kuznetsov, *Elements of Applied
-Bifurcation Theory* (3rd ed., 2004), §8.4 (a Bogdanov–Takens point is a double zero eigenvalue
-with a single Jordan block; its fold and Hopf curves); Arnold, *Geometrical Methods in the Theory
-of Ordinary Differential Equations* (1983), §30 (versal deformations of a Jordan block). The Hopf
-curve was solved with SymPy (exact, untrusted) and is proved here by `linear_combination`.
-
-Results.
-* `Line.VSM.charpoly_jacobian`: the characteristic polynomial of the Jacobian at every state is
-  the quartic `s⁴ + a₃ s³ + a₂(Q_e) s² + a₁(Q_e) s + a₀(Q_e)` of
-  `Line.VSM.det_characteristicMatrix`; at the operating point `Line.VSM.Model.charpoly_jac`.
-* `Line.VSM.Model.two_le_rootMultiplicity_zero_iff`: the eigenvalue `0` is (at least) double
-  exactly at a fold `K = 0` with the damping `D = D_line` (`a₀ = ρK/M`, `a₁ = (ρ(D − D_line) +
-  2σK)/M`; the two-lowest-coefficients law `SpecialFunctions.two_le_rootMultiplicity_zero_iff`).
-  On a lossless line `D_line = 0`, so a damped model (`D > 0`) never has a double zero
-  eigenvalue; on a lossy line (`R > 0`, `E, X, L > 0`) `D_line > 0`
-  (`Line.Network.Dline_pos`): the Bogdanov–Takens point lies at a physical damping, unlike the
-  quasi-static model (`VSMLPF.rootMultiplicity_zero_le_one`,
-  `swing_two_le_rootMultiplicity_zero_iff` in `PowerLib/GridTiedConverter/GFM/Bifurcation.lean`).
-* Jordan structure. With the tangent of the quasi-steady set `q₀ = (1, 0, i_s'(δ*))`
-  (`Line.VSM.Model.tangent`) and `q₁ = (0, 1, w)`, `w` the line currents solving the line rows
-  for `q₀` (`Line.VSM.Model.chain`), at every angle
-  `J q₀ = −(K/M) e_ω` (`Line.VSM.Model.jac_mulVec_tangent`) and
-  `J q₁ = q₀ + ((D_line − D)/M) e_ω` (`Line.VSM.Model.jac_mulVec_chain`); every null vector is a
-  multiple of `q₀` (`Line.VSM.Model.eq_smul_tangent_of_mulVec_eq_zero`). At `K = 0`,
-  `D = D_line` the eigenvalue `0` therefore has the Jordan chain `J q₁ = q₀ ≠ 0`, `J q₀ = 0` and a
-  one-dimensional kernel: a single Jordan block (`Line.VSM.Model.jordan_chain_of_bt`).
-* **The unfolding** (network and inertia fixed, `M, L, R ≠ 0`, `|Z|² > 0`):
-  the fold line — `0` is an eigenvalue iff `K = 0`
-  (`Line.VSM.Model.det_characteristicMatrix_zero_eq_zero_iff`); the Hopf curve — `iω`, `ω > 0`,
-  is an eigenvalue iff `(K, D) = (K_H(ω), D_H(ω))` (`Line.VSM.hopfK`, `Line.VSM.hopfD`, rational
-  in `ω²`: Cramer's rule for `a₁ = a₃ω²`, `a₀ = ω²(a₂ − ω²)`, which are linear in `(K, D)`;
-  `Line.VSM.Model.det_characteristicMatrix_I_eq_zero_iff`); the Hopf curve ends at the
-  Bogdanov–Takens point, `(K_H(ω), D_H(ω)) → (0, D_line)` as `ω → 0`
-  (`Line.VSM.tendsto_hopf_bt`), with the tangent `K_H(ω)/ω² → n = M + E² L² X (3R² − X²)/|Z|⁶`
-  (`Line.VSM.tendsto_hopfK_div_sq`; `n` is the effective inertia `Line.VSM.btInertia` of
-  `PowerLib/GridTiedConverter/GFM/BTCoefficientLine.lean`): near the Bogdanov–Takens point the Hopf
-  frequency is `ω² ≈ K/n`, so for `n > 0` the Hopf curve leaves it into the synchronizing side
-  `K > 0`.
-* Linear versality: the map `(δ*, D) ↦ (a₀, a₁)` (`Line.VSM.unfoldingMap`,
-  `Line.VSM.unfoldingMap_eq`) has the derivative `(u, v) ↦ (ρK'u/M, (2σK'u + ρv)/M)`,
-  `K' = −A sin(δ* − α) = P''(δ*)` (`Line.VSM.hasFDerivAt_unfoldingMap`), injective at a fold
-  with `A ≠ 0` (`Line.VSM.unfolding_derivative_injective`): the two lowest coefficients are
-  regular coordinates of the parameter plane at the Bogdanov–Takens point.
+Source: the characteristic polynomial and the line damping of
+`PowerLib/GridTiedConverter/GFM/Line/VSM.lean` (`Line.VSM.Model.coeff0_eq`,
+`Line.VSM.Model.coeff1_eq`); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed., 2004),
+§8.4 (a Bogdanov–Takens point is a double zero eigenvalue with a single Jordan block; its fold and
+Hopf curves); Arnold, *Geometrical Methods in the Theory of Ordinary Differential Equations* (1983),
+§30 (versal deformations of a Jordan block). The Hopf curve was solved with SymPy (exact, untrusted)
+and is proved here by `linear_combination`.
 -/
 
 noncomputable section

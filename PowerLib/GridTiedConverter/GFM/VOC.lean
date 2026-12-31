@@ -32,63 +32,8 @@ Model boundary.
   (`K(κ) ≠ 0`, the network of `PowerLib/GridTiedConverter/GFM/DVOCNetwork.lean`) and mismatched
   rotations, filters, inner loops, PWM, delays.
 
-Source: internal notes §1.2, §1.3, §1.5, §1.8; internal notes §1.5;
-D. G. Aronson, G. B. Ermentrout, N. Kopell, *Physica D* 41 (1990) 403–449 (two diffusively coupled
-Stuart–Landau oscillators: in-phase, anti-phase and unequal-amplitude states).
-
-Results.
-Trajectory level, every solution on `[0, ∞)` with `v(0) ≠ 0`:
-* `r*` is the unique positive zero of the radial field `(κ_v (v*² − r²) − σ) r`.
-* `|v|²` solves the logistic equation `y' = 2 (c − κ_v y) y` and equals
-  `1 / (κ_v/c + (1/|v(0)|² − κ_v/c) e^{−2ct})`; in particular `v(t) ≠ 0` for all `t ≥ 0`.
-* `|v(t)| → r*`.
-  The amplitude results and the invariant circle below are the scalar logistic equation and the
-  supercritical Hopf normal form: in the coordinates `(v_α, v_β)` a solution solves
-  `NormalForm.Hopf.field a.toHopf`, so `NormalForm.Logistic.pos`, `reciprocal_formula`,
-  `NormalForm.Hopf.supercritical_norm_tendsto` and `circle_invariant` apply.
-* Phase: `v(t) = (|v(t)| / |v(0)|) e^{j ω_s t} v(0)` — the phase rotates uniformly at `ω_s`.
-* The circle `|v| = r*` is invariant and carries exactly the solutions `r* e^{j(ω_s t + φ₀)}`.
-* Algebra: polar decomposition of the loaded AHO (domain) and the dVOC complex frequency
-  (foundation).
-* Loaded oscillator (static): `loadedField_eq` — under a constant admittance load the AHO is the
-  AHO `load` with frequency `ω_s − κ_i b` and damping `σ + κ_i g` (`load_c`: growth `c − κ_i g`);
-  `load_admissible_iff` (the loaded limit cycle exists iff `κ_v > 0` and `κ_i g < c`),
-  `load_rstar_sq` (`r*² = (c − κ_i g)/κ_v`).
-* Networks: `inner_field_sub_le` (static: for `κ_v ≥ 0` the node field is one-sided Lipschitz,
-  `⟪x − y, f(x) − f(y)⟫ ≤ c ‖x − y‖²`). Trajectory level (private implementation evidence, Rules
-  §3a), through the foundation law `Dynamics.DiffusiveSync.disagreement_le`: every global solution
-  of a network whose real coupling contracts the disagreement at the rate `λ` (`λ₂` for a
-  symmetric Laplacian) has `∑ₖ ∑ⱼ |vₖ − vⱼ|² ≤ e^{2(c − ηλ)t}` times its initial value
-  (`network_disagreement_le`; exponential synchronization for `ηλ > c`); two units synchronize
-  for `2ηw > c` (`two_disagreement_le`) and, with `κ_v > 0`, have the anti-phase periodic solution
-  `±r e^{jω_s t}`, `r² = (c − 2ηw)/κ_v`, for `2ηw < c` (`two_antiPhase`): the threshold
-  `2ηw = c` is exact except at equality.
-* Two units below the threshold, the explicit reduction. Static: `networkField_twoLine`, the
-  derivatives of `R = Im(v₀ v̄₁) = ⟪j v₁, v₀⟫`, `D = ‖v₀ − v₁‖²`, `U = ‖v₀ + v₁‖²`,
-  `S = ‖v₀‖² + ‖v₁‖²` along the field (`two_inner_rot`: `Ṙ = λR`, `λ = 2c − κ_v S − 2ηw`;
-  `two_inner_sub`, `two_inner_add`, `two_inner_self`), and the in-line relative equilibria with
-  unequal amplitudes `((σ + δ) z, (σ − δ) z)`, `κ_v σ² = (c − 3ηw)/4`, `κ_v δ² = (c + ηw)/4`
-  (`two_networkField_mixed`, with `field_ofReal_mul_exp`). Trajectory level (private
-  implementation evidence, through `Dynamics.VariableRate`): for `κ_v ≥ 0` the in-line set
-  `Im(v₀ v̄₁) = 0` is invariant and off it `D(t) |R(0)| e^{2ηwt} ≤ D(0) |R(t)|`
-  (`two_sync_rate`); the amplitudes stay bounded (`two_normSq_le`). Almost-global
-  synchronization (`two_tendsto_of_inner_ne_zero`): with `κ_v > 0`, `ηw > 0` and every `c`,
-  every solution not starting on the in-line hypersurface `Im(v₀ v̄₁) = 0` (a closed
-  real-algebraic set of measure zero containing the anti-phase set) synchronizes exponentially.
-  Off the anti-phase set `v₀ = −v₁` itself: a solution starting off it never reaches it and
-  `D³/U` decays at the rate `4(3ηw − c)` (`two_offAntiPhase_rate`); for `κ_v > 0` and
-  `c ≤ 3ηw` every such solution synchronizes (`two_tendsto_of_add_ne_zero`, the Barbalat law
-  `Dynamics.VariableRate.tendsto_zero_of_hasDerivAt_le` on `Ψ = D³/U`, `Ψ' ≤ −κ_v D³`); for
-  `ηw ≥ 0` and `3ηw < c` the in-line oscillation `((σ + δ), (σ − δ)) e^{jω_s t}` is off the
-  anti-phase set and never synchronizes (`two_mixed`). So "for `2ηw < c` every solution not
-  starting on the anti-phase set synchronizes" holds exactly in the window `2ηw < c ≤ 3ηw`
-  (refuted for `c > 3ηw`); the exceptional set of the almost-global statement is the in-line
-  hypersurface for every `c`.
-* The network with power and voltage set-points (Colombino et al. 2019, with the paper's
-  amplitude law `(v*_k − |v_k|)/v*_k`) is `PowerLib/GridTiedConverter/GFM/DVOCNetwork.lean`
-  (set-point consistency, the synchronous set, convergence to the origin or to the synchronous
-  set, the two-unit exceptional set) and `DVOCNetworkLocal.lean` (local exponential stability
-  of the synchronous set through a family).
+Source: D. G. Aronson, G. B. Ermentrout, N. Kopell, *Physica D* 41 (1990) 403–449 (two diffusively
+coupled Stuart–Landau oscillators: in-phase, anti-phase and unequal-amplitude states).
 
 Family and connection conclusions.
 * `AHO.family`: a complete system is the AHO parameter set itself, read as the no-load field in
@@ -137,16 +82,6 @@ Family and connection conclusions.
   statements).  `radial_zero_iff`
   is static evidence on the model; the pointwise chain rules `hasDerivWithinAt_normSq`,
   `hasDerivWithinAt_norm` stay public (static domain identities).
-
-Corrections.
-* T-voc-dvoc §1.8 writes the dVOC complex frequency as
-  `η̄ = jω_s + (η/v)(K e_θ / v + α(v*² − |v|²))`; from `v̇ = jω_s v + η(e_θ + α(v*² − |v|²) v)`
-  the correct expression is `v̇/v = jω_s + η e_θ / v + η α (v*² − |v|²)` (`dvoc_complexFrequency`).
-* The dVOC control law of §1.3 differs from Colombino et al. 2019. The multi-converter statement
-  formalized here is the set-point-free network (synchronization for `ηλ > c`, exact for two
-  units up to `2ηw = c`; two units almost-globally for every `c`, off the anti-phase set exactly
-  for `c ≤ 3ηw`); §1.5's certificate with set-points is in `DVOCNetwork` and
-  `DVOCNetworkLocal` (Colombino et al.'s control law, not §1.3's).
 -/
 
 noncomputable section

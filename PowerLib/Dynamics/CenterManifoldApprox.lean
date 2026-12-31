@@ -31,25 +31,6 @@ space of Lipschitz graphs: `z = (1 − P)x − ψ(P x)` solves `ż = A z + b` wi
 `‖b‖ ≤ M ‖P x‖^q + (‖1 − P‖ + ‖P‖) δ ‖z‖`, and the stable integral representation of `z` is a
 contraction for the weight `e^{−qηt}` on `t ≤ 0` (Vanderbauwhede, "Centre manifolds, normal
 forms and elementary bifurcations" (1989), §2; Kelley (1967)).
-
-Results.
-* `exists_contDiff_cutoff`: `φ` agrees near `0` with a globally `C¹` map `ψ` into `ker P` with
-  `ψ(0) = 0` and `‖Dψ‖ ≤ 1` (a scaled smooth bump `χ(x/r) φ(x)`).
-* `exists_defect_bound`: the defect of `ψ` for the cutoff field `g` is at most `M ‖v‖^q` on all
-  of `range P` (equal to the defect of `φ` near `0`, linear growth away from `0`).
-* `IsCommutingProjection.compl_expFlow`, `IsCommutingProjection.compl_lpMap` (the stable
-  component of the Lyapunov–Perron transform is `∫_{−∞}^t e^{(t−s)A}(1 − P) b(s) ds`).
-* `exists_forcing_graphDeviation`: along a solution of `ẋ = A x + g(x)` the deviation
-  `z = (1 − P)x − ψ(P x)` solves `ż = A z + b`, `‖b‖ ≤ M ‖P x‖^q + (‖1 − P‖ + ‖P‖) δ ‖z‖`.
-* `norm_sub_cutoff_le` (Carr's estimate): `‖h u − ψ(P u)‖ ≤ C ‖P u‖^q` for every `u`.
-* **The theorem**: `exists_centerManifold_approx_of_hasStrictFDerivAt` (finite-dimensional inner
-  product space) and `exists_centerManifold_approx` (`ℝⁿ`, `C¹`, canonical local-invariance
-  form): a centre manifold as in `exists_centerManifold`, with
-  `IsOrder P (invarianceDefect A P f φ) q → IsOrder P (fun u => h u − φ u) q` for every
-  admissible candidate `φ`. Combined with
-  `isOrder_invarianceDefect_quadGraph` (`q = 3`) it gives the quadratic part `H₀` of the
-  manifold it constructs (for every tangent centre manifold:
-  `hasQuadraticPart_of_invariantGraph`, `PowerLib/Dynamics/CenterManifoldApproxAny.lean`).
 -/
 
 noncomputable section

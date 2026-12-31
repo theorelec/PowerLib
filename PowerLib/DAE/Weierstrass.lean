@@ -37,33 +37,6 @@ P E Q = diag(I, N),     P A Q = diag(J, I),   hence   P (s E - A) Q = diag(s I -
   is involved.
 * The Kronecker index (nilpotency class of `N`) and its equality with the differentiation index
   are in `PowerLib/DAE/KroneckerIndex.lean`.
-
-Source: internal notes §1.1, §1.6 (Weierstrass form and
-Kronecker index); internal notes §1.6.2 ("Kronecker 正则形式（仅线性 DAE）").
-
-Results.
-* `fitting_matrix` — Fitting decomposition in matrix form, from Mathlib's
-  `LinearMap.eventually_isCompl_ker_pow_range_pow`: every square matrix is similar, by an
-  explicit invertible change of basis, to `diag(M₁, M₀)` with `M₁` invertible and `M₀`
-  nilpotent.
-* `exists_weierstrassForm_of_det_ne_zero` — if `det (c E - A) ≠ 0` for one `c`, a Weierstrass
-  form exists. Construction: `R = (c E - A)⁻¹`, Fitting decomposition of `R E = diag(M₁, M₀)`,
-  then `R A = c R E - I`, `J = c I - M₁⁻¹`, `N = (c M₀ - I)⁻¹ M₀` (nilpotent because the two
-  factors commute), `P = diag(M₁⁻¹, (c M₀ - I)⁻¹) P₀ R`, `Q = Q₀`.
-* `weierstrass` — every regular pencil over an infinite field has a Weierstrass form.
-* `WeierstrassForm.pencil_eq` — `P (s E - A) Q = diag(s I - J, s N - I)` for every `s`.
-* `WeierstrassForm.det_eq_zero_iff` — the finite generalized eigenvalues of the pencil are
-  exactly the eigenvalues of `J` (`det (s N - I)` is a unit because `s N` is nilpotent).
-* `regular_of_weierstrassForm` — conversely, over an infinite field a pencil with a Weierstrass
-  form is regular (with `weierstrass`: a Weierstrass form exists iff the pencil is regular).
-
-Corrections.
-* T-pantelides-index-reduction §1.1, T-dae-systems §1.6.2: the note asserts the Weierstrass form
-  for every linear DAE `E ż = A z` with singular `E` and omits the regularity premise.
-  Regularity is necessary (`regular_of_weierstrassForm`); the zero pencil `E = A = 0` of size
-  one is a singular DAE with no Weierstrass form (`zero_pencil_no_weierstrassForm`). The note
-  also names the pencil `E - λ A` while writing the normal form of `s E - A`; the formal
-  statement uses `s E - A`, consistent with the displayed blocks.
 -/
 
 noncomputable section

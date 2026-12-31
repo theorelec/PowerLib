@@ -36,52 +36,6 @@ Scope.
 Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.6.2–§3.6.3,
 eqs. (3-36)–(3-42) and Table 3-1.
 
-Results.
-* `spectralDensity`, `spectralDensity_eq_fourier`, `integrable_spectralIntegrand`,
-  `spectralDensity_add`, `spectralDensity_const_mul`, `spectralDensity_comp_neg` — definition,
-  relation `S(ω) = 𝓕 R (ω/2π)`, integrability of the integrand, linearity, reflection
-  `S_{h(−·)} = conj S_h`.
-* `integrable_expAbs`, `spectralDensity_expAbs`, `spectralDensity_dampedCos` —
-  `∫ e^{−D|τ|} e^{−iωτ} = 2D/(D² + ω²)` (from `OU.ou_psd`) and
-  `∫ e^{−D|τ|} cos(ατ) e^{−iωτ} = D/(D² + (ω−α)²) + D/(D² + (ω+α)²)` for `D > 0`.
-* `F` (eq. (3-39)), `phaseCov`, `integrable_phaseCov`, `F_eq_lorentzPair`,
-  `spectralDensity_phaseCov` — **normalization of (3-39)**: `F(s, α, ω)` is exactly the spectral
-  density of `phaseCov s α τ = ½ e^{−s|τ|/2} cos(ατ)` (so the transform of `e^{−D|τ|} cos(ατ)`
-  is `2 F(2D, α, ω)`). `F_pos`, `F_nonneg`, `F_zero_left`,
-  `F_zero_freq` (`F(s, α, 0) = 2s/(4α² + s²)`).
-* `integral_cos_gaussian`, `integral_cos_brownian_increment` — `E cos(κX + c) = e^{−κ²v/2} cos c`
-  for `X ~ N(0, v)`; `E cos(κ(B_t − B_s) + c) = e^{−κ²|t−s|/2} cos c`.
-* `integral_phaseDiffusion` — `E[cos(αt + κB_t + U) cos(αs + κB_s + U)] = phaseCov κ² α (t − s)`:
-  phase diffusion `κB` decoheres the sinusoid at rate `κ²/2`; with `κ = σ₁/λ` this is
-  `s = σ₁²/λ²` as in (3-38).
-* `integral_amplitudePhase`, `integral_shifted_mul`, `integral_Q_autocov` — with an amplitude
-  independent of the phase, `E[Q_t Q_s] = E[A_t A_s] · phaseCov`; for `A = λ + p`, `p` centred
-  with the OU covariance of rate `2λ²` and intensity `σ₁`, `E[Q_t Q_s] = qAutocov λ α σ₁ (t − s)`.
-* `qAutocov`, `integrable_qAutocov`, `psdQ`, `spectralDensity_qAutocov` — **(3-38) exactly**:
-  `S_Q(ω) = λ² F(σ₁²/λ², α, ω) + σ₁²/(4λ²) F(σ₁²/λ² + 4λ², α, ω)` for `λ ≠ 0`, `σ₁ ≠ 0`.
-* `lagKernel`, `integrable_lagKernel`, `transfer_lagKernel`, `normSq_lagTransfer`,
-  `spectralDensity_ouAutocov_eq_gain` — impulse response `β e^{−βt} 1_{t>0}` of
-  `ẋ = −β(x − Q)`, transfer `β/(β + iω)` (`Dynamics.lagTransfer β (iω)`),
-  `|β/(β + iω)|² = β²/(β² + ω²)`, and the OU density
-  `σ₂²/(β² + ω²) = |σ₂/(β + iω)|²` (white noise through the lag).
-* `filteredCov`, `integrable_filteredCov`, `spectralDensity_filteredCov` — filtering law: for
-  integrable `h`, `R`, `R_x(τ) = ∫∫ h(u) h(s) R(τ − s + u) ds du` has spectral density
-  `|ĥ(ω)|² S_R(ω)` (Mathlib's convolution theorem `Real.fourier_mul_convolution_eq`).
-* `spectralDensity_lagOutput` — **(3-37)**: `S_x(ω) = β²/(β² + ω²) S_Q(ω) + σ₂²/(β² + ω²)`.
-* `Params` (the five parameters `(β, λ, α, σ₁, σ₂)` of Table 3-1), `outputCov` (the output
-  covariance `h_β ⋆ R_Q ⋆ h_β + ouAutocov β σ₂`), `modelPSD` (`psdX β σ₂ (psdQ λ α σ₁ ω) ω`),
-  `spectralDensity_outputCov` ((3-37) with (3-38) inserted: `S[outputCov p] = modelPSD p`),
-  `modelPSD_forced` (`σ₁ = 0`: `modelPSD p ω = σ₂²/(β² + ω²)`).
-* Classifier (3-40): `psdX`, `vps`; `psdX_zero`, `vps_eq` (the two forms of (3-40)),
-  `psdQ_nonneg`, `vps_nonneg`, `vps_le_one` (`V ∈ [0, 1]`); `psdQ_forced`, `vps_forced`
-  (`σ₁ = 0`, `σ₂ ≠ 0`: `V = 1` for every `λ`, `α`); `psdX_zero_forced` (`S_x(0) = σ₂²/β²` in the
-  forced regime); `psdQ_zero_pos`, `vps_limitCycle` (`σ₂ = 0`: `V = 0`, with `S_Q(0) > 0` so it
-  is not a `0/0` artefact); `vps_tendsto_zero` (`β → ∞`: `V → 0`); `tendsto_psdQ_zero`
-  (`σ₁ → 0` with `α ≠ 0`: `S_Q(0) → 0`); `half_lt_vps_iff` (`V > 1/2` iff `S_Q(0) < σ₂²/β²`).
-* Decision rule: `Mechanism`, `classify` ("forced iff `V > 1/2`"), `Params.vps`,
-  `select`, `diagnose`; `classify_forced`, `classify_limitCycle`, `diagnose_forced`,
-  `diagnose_limitCycle` — the rule is correct on both exact parameter regimes of Table 3-1.
-
 Corrections and sharpenings.
 * (3-38) holds with equality (not "≈") for the stationary model with a uniform random phase
   (`spectralDensity_qAutocov` with `integral_Q_autocov`); the OU rate of the amplitude noise is

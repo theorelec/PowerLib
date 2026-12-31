@@ -32,34 +32,12 @@ Model boundary.
   (`PowerLib/GridTiedConverter/GFM/LimitedCascade.lean`), the line, the other axis, the
   synchronization and reactive-power loops.
 
-Source: internal notes §1.9 (the inner cascade; a cascade at low switching
-frequency can oscillate), internal notes
-§1.1 (the `1.5 Tₛ` total), §1.3 (Padé(1,1)), §1.6 (the bandwidth bound); the mirrored GFL
-platform `PowerLib/GridTiedConverter/CurrentControl/DigitalPI.lean`; tools
+Source: the mirrored GFL platform `PowerLib/GridTiedConverter/CurrentControl/DigitalPI.lean`; tools
 `PowerLib/Delay/Pade.lean` (`Delay.pade11Model`, `Delay.pade11Num`, `Delay.pade11Den`),
 `PowerLib/Criteria/Routh5.lean` (`Criteria.QuinticRouth`,
 `Criteria.isHurwitz_iff_of_det_characteristicMatrix_quintic`), `PowerLib/Criteria/Routh4.lean`
 (`Criteria.quartic_hurwitz_iff`), `PowerLib/Stack/Implementation.lean`. The witnesses were found by
 an exact rational grid search (fractions) and are certified here.
-
-Results.
-* Static: `model_field` (the plant is the platform field), `isEquilibrium`,
-  `equilibrium_voltage` (the delay keeps `v = v*` at every equilibrium).
-* `det_characteristicMatrix` (`L, C, Tₛ ≠ 0`): `det (sI − A) = s⁵ + (b₄ s⁴ + b₃ s³ + b₂ s² + b₁ s
-  + b₀)/b₅` with `b₅ = C L τ/2`, `b₄ = C (L + (R − K_pc) τ/2)`,
-  `b₃ = C (R + K_pc − K_ic τ/2) − K_pc K_pv τ/2`,
-  `b₂ = C K_ic + K_pc K_pv − (K_ic K_pv + K_iv K_pc) τ/2`,
-  `b₁ = K_ic K_pv + K_iv K_pc − K_ic K_iv τ/2`, `b₀ = K_ic K_iv`; `charPoly_eq_pade`:
-  `b₅ s⁵ + … + b₀ = C s² ((L s + R) s D(s) + (K_pc s + K_ic) N(s)) +
-  (K_pv s + K_iv)(K_pc s + K_ic) N(s)` with the Padé numerator `N(s) = 1 − τ s/2` and denominator
-  `D(s) = 1 + τ s/2` (`Delay.pade11Num`, `Delay.pade11Den`): the design cascade closed through the
-  delay.
-* `exists_root_of_lagged`: a strict violation of the quintic Routh conditions
-  (`Criteria.QuinticRouthViolation` of `b₄/b₅, …, b₀/b₅`) gives a root in the open right half plane.
-* IMC current tuning (`imcTuned`, `K_pc = L ω_c`, `K_ic = R ω_c`):
-  `imcTuned_charPoly`, the platform polynomial is `(L s + R)` times
-  `e₄ s⁴ + e₃ s³ + e₂ s² + e₁ s + e₀`, `e₄ = C τ/2`, `e₃ = C (1 − ω_c τ/2)`,
-  `e₂ = ω_c (C − K_pv τ/2)`, `e₁ = ω_c (K_pv − K_iv τ/2)`, `e₀ = ω_c K_iv`.
 
 Family and connection conclusions.
 * I layer. `DigitalCascade.family : Family DigitalCascade CascadeRequirement 5 1`. Requirements:

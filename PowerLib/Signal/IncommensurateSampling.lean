@@ -6,7 +6,7 @@ import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
 Sampling a Floquet mode `x(t) = e^{γt} p(t)` (`p` `T`-periodic) with a step `h` commensurate with
 the period, `N h = m T`, gives a finite exponential sum with modes `w`, `wᴺ = μᵐ`
-(non-public work, `alias_prediction`). This module proves
+(`alias_prediction`). This module proves
 the converse dichotomy for incommensurate steps: if `h/T` is irrational and `p` has infinitely
 many nonzero Fourier coefficients, the samples `x(kh)`, `k ∈ ℕ`, are not a finite exponential
 sum `Σ_{i<n} c_i z_iᵏ` of any order (`samples_not_expSum`), so Prony's model fails.
@@ -33,18 +33,6 @@ Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.3 (Pro
 ringdowns); ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2026) (modal
 analysis of records); G. Floquet (1883); P. Dirichlet's approximation theorem
 (Mathlib `Real.exists_int_int_abs_mul_sub_le`); uniqueness of Fourier coefficients.
-
-Results.
-* `eq_zero_of_nat_samples` — a continuous periodic function vanishing on an irrational forward
-  orbit vanishes.
-* `shiftPhase_injective` — `m ↦ e^{2πimh/T}` is injective for irrational `h/T`.
-* `samples_not_expSum` — the incommensurate samples of a Floquet mode with infinitely many
-  harmonics are not a finite exponential sum.
-
-Corrections.
-* non-public work (wave 12) left the incommensurate case as a claim; it holds
-  exactly under the infinitely-many-harmonics condition proved here, and fails for periodic
-  factors that are trigonometric polynomials.
 -/
 
 noncomputable section

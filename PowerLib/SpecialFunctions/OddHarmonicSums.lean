@@ -24,10 +24,6 @@ Scope.
 
 Source: partial fractions and telescoping; Basel's sum `ζ(2) = π²/6` is Mathlib's
 `hasSum_zeta_two` (`Mathlib/NumberTheory/ZetaValues.lean`).
-
-Results.
-* `hasSum_odd_div_sq_sub_one_sq`: `Σ_{k ≥ 0} n/(n² − 1)² = 1/16` with `n = 2k + 3`.
-* `hasSum_one_div_sq_sub_one_sq`: `Σ_{k ≥ 0} 1/(n² − 1)² = (π² − 9)/48` with `n = 2k + 3`.
 -/
 
 noncomputable section

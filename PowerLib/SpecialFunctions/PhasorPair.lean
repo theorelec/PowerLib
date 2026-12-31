@@ -18,16 +18,6 @@ Source: elementary complex analysis (`Complex.exp`, `HasDerivAt.cexp`); used by
 `PowerLib/GridTiedConverter/GFM/SeriesLink.lean`, `PowerLib/GridTiedConverter/GFM/PSCFull.lean`,
 `PowerLib/GridTiedConverter/GFM/NetworkLag.lean`.
 
-Results.
-* `imp` (the impedance `R + jX`), `imp_ne_zero` (nonzero for `X ≠ 0`), `conj_imp`
-  (`conj (R + jX) = R − jX`).
-* `phasor` (`a e^{jδ}`), `phasorConj` (`a e^{−jδ}`); `conj_phasor`, `conj_phasorConj` (conjugate
-  partners on the real slice); `hasDerivAt_phasor` (`d(a e^{jδ})/dδ = j a e^{jδ}`),
-  `hasDerivAt_phasorConj` (`d(a e^{−jδ})/dδ = −j a e^{−jδ}`); `line_phasor`, `line_phasorConj` (the
-  same along a line `δ + t z`); `phasor_mul_phasorConj` (`a e^{jδ} · a e^{−jδ} = a²`).
-* `rot_mul_conj` (`e^{js} · conj e^{js} = 1`), `norm_rot` (a rotation `e^{js}` preserves the
-  modulus), for real `s`.
-
 Corrections.
 None.
 

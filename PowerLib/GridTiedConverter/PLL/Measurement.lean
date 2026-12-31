@@ -10,49 +10,14 @@ window estimator and the ROCOF trip probability are in
 
 Model boundary.
 * System: the formalized linearized SRF-PLL of `PowerLib/GridTiedConverter/PLL/Linear.lean`
-  (`frequencyModel`, transfer `H(s) = (a s + b)/(s² + a s + b)`, `a = V K_p`, `b = V K_i`; with
-  `V = 1` this is T-frequency-measurement §1.1's `(K_p s + K_i)/(s² + K_p s + K_i)`), with the
+  (`frequencyModel`, transfer `H(s) = (a s + b)/(s² + a s + b)`, `a = V K_p`, `b = V K_i`), with the
   boundary stated there (locked operating point, no pre-filter, sampling, delay or PWM; continuous
   time).
-
-Source: internal notes §1.1–§1.5; the amplification band: GFM
-counterpart study note t8 (tracking), contrast (G) of the SymPy check `s2_frequency_response.py`
-(outside the repository).
-
-Results.
-* −3 dB bandwidth: for `V K_i > 0`, on `ω ≥ 0`, `|H(jω)|² = 1/2` holds exactly at
-  `ω_b = ω_n √(1 + 2ζ² + √((1 + 2ζ²)² + 1))` (`ω_n = √(V K_i)`, `ζ = V K_p/(2ω_n)`), with
-  `|H|² > 1/2` below and `< 1/2` above (`V K_p ≠ 0`).
-* Amplification band: `|H(jω)| > 1` iff `0 < ω² < 2ω_n²` (`V K_i > 0`, `V K_p ≠ 0`,
-  `one_lt_normSq_closedLoopTF_iff`), at every damping ratio: the zero of `H` makes the PLL
-  amplify every grid-frequency oscillation below `√2 ω_n`, whereas the grid-forming
-  synchronization transfer, a pure second-order low-pass, amplifies only for `ζ² < 1/2`
-  (`GFM.Tracking.normSq_transferFn_le_one_iff`,
-  `PowerLib/GridTiedConverter/GFM/Tracking/Measurement.lean`).
-* Phase: `arg H(jω) = −arctan(a ω³ / (ω_n²(ω_n² − ω²) + a² ω²))` whenever the denominator is
-  positive, in particular for every `ω` when `ζ ≥ 1/2`.
-* ROCOF: the derivative-output realization `LTI.derivModel` `(A, B, C A, C B)` of a strictly
-  proper model has transfer `s H(s)` and its output is the time derivative of the original
-  output (`PowerLib/LTI/Plant.lean`); for the PLL `rocofModel` has transfer `s H(s)` and
-  `|s H(jω)|² = ω² |H(jω)|²` (noise PSD amplified by `ω²`).
 
 Family and connection conclusions.
 No family and no connection conclusion: every result is a frequency-response identity, not a
 behaviour of a family's models. The stability of these models is in
 `PowerLib/GridTiedConverter/PLL/Linear.lean` (`LinearPLL.family`).
-
-Correction (§1.1 bandwidth): the note gives `ω_b ≈ 2ω_n √(1 − 2ζ² + √(4ζ⁴ − 4ζ² + 2))`
-(the formula of a pure second-order low-pass `ω_n²/(s² + 2ζω_n s + ω_n²)`, with an extra
-factor 2). For the PLL closed loop `H = (2ζω_n s + ω_n²)/(s² + 2ζω_n s + ω_n²)` the exact
-−3 dB frequency is `ω_n √(1 + 2ζ² + √((1 + 2ζ²)² + 1))`; at `ζ = 1/√2` the note's formula
-gives `2ω_n`, which is not a −3 dB point (`not_note_bandwidth`).
-
-Correction (§1.2 phase): the note's `∠H(jω) = arctan(ω(ω_n² − ω²)/(K_p ω_n²))` is wrong; the
-correct phase is `−arctan(K_p ω³/(ω_n²(ω_n² − ω²) + K_p² ω²))` (`V = 1`). E.g. the note's
-formula vanishes at `ω = ω_n`, while the true phase there is `−arctan(ω_n/K_p) ≠ 0`
-(`arg_closedLoopTF_omegaN_ne_zero`). The note's numerical values (7° lag and 25 ms group delay
-at 1 Hz for `ω_n = 30`, `ζ = 0.7`) are therefore not reproduced; the corrected formula gives
-about 0.71° (computed outside Lean, not a kernel-checked claim).
 -/
 
 noncomputable section
@@ -215,7 +180,7 @@ transfer function of `frequencyModel`, `transfer_frequencyModel`). -/
       simpa [X] using this
     nlinarith
 
-/-- The note's bandwidth `2ω_n √(1 − 2ζ² + √(4ζ⁴ − 4ζ² + 2))` equals `2ω_n` at `ζ = 1/√2`, and
+/-- The bandwidth formula `2ω_n √(1 − 2ζ² + √(4ζ⁴ − 4ζ² + 2))` equals `2ω_n` at `ζ = 1/√2`, and
 `2ω_n` is not a −3 dB frequency of the PLL closed loop with `ζ = 1/√2`. -/
 @[tmio M, powerlib_domain] theorem not_note_bandwidth {V Kp Ki : ℝ} (h : 0 < V * Ki)
     (hζ : zeta V Kp Ki = 1 / Real.sqrt 2) :
@@ -321,7 +286,7 @@ denominator is positive (`a = V K_p`, `b = ω_n² = V K_i`). -/
   nlinarith
 
 /-- At `ω = ω_n` the phase is `−arctan(ω_n / (V K_p)) ≠ 0` (`V K_p > 0`, `V K_i > 0`), whereas
-the note's formula `arctan(ω(ω_n² − ω²)/(K_p ω_n²))` vanishes there. -/
+the formula `arctan(ω(ω_n² − ω²)/(K_p ω_n²))` vanishes there. -/
 @[tmio M, powerlib_domain] theorem arg_closedLoopTF_omegaN_ne_zero {V Kp Ki : ℝ} (ha : 0 < V * Kp)
     (h : 0 < V * Ki) : arg (closedLoopTF V Kp Ki ((omegaN V Ki : ℂ) * I)) ≠ 0 := by
   have hω : 0 < omegaN V Ki := Real.sqrt_pos.mpr h

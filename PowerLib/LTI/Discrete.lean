@@ -29,41 +29,6 @@ Scope.
   below `|c|`: then `c I − E` is invertible; for instance `c = −1` gives `I + E`) and its case
   `c = 1`, `isUnit_one_sub_of_spectralRadius_lt_one` (`I − E` is invertible).
 * These are general mathematics: foundation results.
-
-Source: internal notes §2.7 (discrete recursion
-`x_{n+1} = R(hA) x_n`), required as the discrete semantic layer for the numerics formalization
-(`PowerLib/Numerics/`).
-
-Results (all trajectory-level, for every initial state).
-* `exponentiallyStable_of_schurStable`: Schur stability gives `‖x k‖ ≤ C ρ^k ‖x 0‖` with
-  `ρ < 1`, via the LeanForControl Gelfand-formula lemma
-  `exists_pow_norm_lt_one_of_spectralRadius_lt_one`.
-* The discrete eigenmode: for a complex eigenpair `(μ, v)` of `Φ` the real and imaginary parts
-  `eigenmodeSeq part μ v k = part (μ^k v)` satisfy `Φ x_k = x_{k+1}` (`mulVec_eigenmodeSeq`) and
-  `(Re)² + (Im)² = |μ|^{2k} |v_j|²` componentwise (`eigenmodeSeq_sq_add_sq`);
-  `exists_trajectory_not_tendsto_zero`: one eigenvalue with `‖μ‖ ≥ 1` yields a real trajectory
-  that does not converge to zero.
-* `exponentiallyStable_iff_schurStable`, `asymptoticallyStable_iff_schurStable`.
-* Powers in blocks, in any seminormed ring: `norm_pow_le_of_block` (`‖x^m‖ ≤ e^{−γ}` and
-  `‖x^r‖ ≤ B` for `r < m` give `‖x^k‖ ≤ B e^{γ} (e^{−γ/m})^k`), from the scalar
-  `exp_neg_pow_div_le`; also used for the switched period map
-  (`PowerLib/Averaging/SwitchedStability.lean`) and the linearization of maps
-  (`PowerLib/Map/Linearization.lean`).
-* Matrix powers on any finite index type (`L∞` operator norm): `norm_map_algebraMap`
-  (complexification preserves the norm, rectangular matrices), `entry_le_opNorm`,
-  `abs_entry_le_norm` (entries are bounded by the norm), `abs_det_sub_le` (the `2 × 2`
-  determinant is locally Lipschitz in the norm), `exists_pow_norm_lt_one`
-  (spectral radius `< 1` of the complexification gives a contractive power, through the
-  LeanForControl Gelfand-formula lemma) and `exists_pow_norm_le_exp` (a contractive power gives
-  `‖P ^ n‖ ≤ C e^{-γ n}`); used by the Floquet criterion `PowerLib/Periodic/Floquet.lean`.
-  `SchurStable.exists_pow_bound` is their composite for a Schur matrix.
-* Sampling windows `[t₀ + kT, t₀ + (k + 1) T)` (scalar time grid): `le_exp_of_sampled_decay`
-  (samples decaying like `e^{−a kT}`, bounded between samples, give decay at every instant) and
-  `floor_glue_eq` (window curves agreeing at the window ends glue to one curve); read by the
-  Floquet criterion, the sampled-data loop, exact sampling and the switched converter.
-* `prediction_closedForm`: the affine recursion `x⁺ = A x + B u + d` (any finite index types)
-  has `x[k+j] = A^j x[k] + Σ_{i<j} A^{j−1−i}(B u[k+i] + d)` (multi-step prediction of
-  internal notes).
 -/
 
 noncomputable section

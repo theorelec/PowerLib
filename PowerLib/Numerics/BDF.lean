@@ -19,19 +19,6 @@ Model boundary.
   `ρ(ζ) = Σ_{j=1}^{k} (1/j) ζ^{k-j} (ζ - 1)^j / H_k`, `H_k = Σ_{j=1}^{k} 1/j` (Mathlib's
   `harmonic k`; the unnormalized `ρ` is `bdfPolyQ k`, summed as `j + 1` over `range k`).
 
-Source: internal notes §1.5–§1.6 (BDF table).
-
-Results.
-* `bdfLMM_hasExactOrder`: for every `k ≥ 1` the `k`-step BDF has exact order `k`
-  (`C_{k+1} = -k!/H_k`); its consistency is `LMM.consistent_of_hasOrder` applied to `.1`.
-  Proof: the residual `f ↦ Σᵢ αᵢ f(i) - Σᵢ βᵢ f'(i)` is linear in the polynomial `f`, and on the
-  shifted rising factorials `(X - k)⁽ᵐ⁾` (monic of degree `m`, a basis) the pairing with
-  `ζ^{k-j} (ζ - 1)^j` is the `j`-th forward difference, which picks out `j = m`; so the residual
-  is `((m-1)! - (m-1)!)/H_k = 0` for `1 ≤ m ≤ k` and `-k!/H_k` for `m = k + 1`.
-* `bdf1`, …, `bdf6`: BDF1–BDF6 as `bdfLMM 1`, …, `bdfLMM 6` (their coefficients, the source
-  table with BDF5/BDF6 completed, are listed in the docstrings); exact order `k` is
-  `bdfLMM_hasExactOrder`.
-
 Not formalized.
 * Zero-stability of BDF1–6. Failure of zero-stability (a root of `ρ` outside the closed unit
   disk) is proved for every `k ≥ 7` in `PowerLib/Numerics/BDFInstability.lean`

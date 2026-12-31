@@ -15,16 +15,6 @@ Scope.
 Source: the port semantics (`PowerLib/Port/Defs.lean`, `PowerLib/Port/Basic.lean`) and the linear
 stability hub (`PowerLib/Linear/Stability.lean`); the Kalman–Yakubovich–Popov (KYP) conditions for
 passivity of a linear plant.
-
-Results.
-* `Plant.system` (the port system of a plant), `Plant.system_zeroInput` (with the ports at zero,
-  the plant is the hub's linear field).
-* `KYP` (a KYP certificate with storage matrix `P`), `KYP.storage` (the quadratic energy
-  `Linear.quadraticEnergy P` of `PowerLib/Linear/Certificate.lean`), `KYP.output_dot`,
-  `KYP.passiveWith` (passivity with the quadratic storage).
-* `KYP.storage_conserved` (a lossless certificate, `Aᵀ P + P A = 0`, conserves the storage along
-  every zero-input solution segment), `KYP.lyapunovStable` (with quadratic bounds on the storage),
-  `KYP.lyapunovStable_of_pos` (with a positive definite storage matrix).
 -/
 
 noncomputable section

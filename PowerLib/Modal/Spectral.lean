@@ -11,33 +11,6 @@ Scope.
 * All statements assume a `ModalBasis` (diagonalisable state matrix); defective matrices are
   excluded.
 * Matrix-level statements with no model family.
-
-Source: internal notes §1.5 (modal decomposition and free
-response), §1.9 (transfer-function poles versus eigenvalues);
-internal notes §1.1 (PF as residue), §1.3 (conjugate-pair contribution),
-§1.8 (repeated eigenvalues: subspace participation); internal notes §1.1.
-
-Results.
-* `modal_free_response` — every global solution of the real linear system `ẋ = A x` on
-  `ℝᴺ = EuclideanSpace ℝ (Fin N)` satisfies `x(t) = Σ_i e^{λ_i t} (ψ_iᵀ x(0)) v_i`, and so does
-  every solution segment of the field `LinearSystems.affineLinearVectorField A 0` from time `0`
-  (`modal_free_response_on`); with `x(0) = e_k`, `x_k(t) = Σ_i p_{ki} e^{λ_i t}`
-  (`pf_free_response`): the PF is the modal weight of the `(k,k)` free-response channel.
-* `conj_pair_contribution` — `p e^{λt} + p̄ e^{λ̄t} = 2|p| e^{σt} cos(ωt + arg p)`.
-* `tendsto_resolvent_residue`, `tendsto_io_residue` — at a simple eigenvalue, `(s − λ_i)` times
-  the resolvent / transfer channel tends to the modal residue.
-* `det_sub_eq_prod`, `charpoly_eq_prod`, `rootMultiplicity_eq_card` — the characteristic
-  polynomial is `Π_i (X − λ_i)`, so the algebraic multiplicity of `μ` is the number of modal
-  indices with `λ_i = μ`.
-* `spectralProj`, `spectralProj_eq`, `subspacePF_eq`, `sum_subspacePF` —
-  `E_μ = Σ_{λ_i = μ} v_i ψ_iᵀ` does not depend on the chosen modal basis; hence the subspace
-  participation `P_{k,μ} = Σ_{λ_i = μ} p_{ki}` is basis independent even though individual
-  `p_{ki}` are not, and `Σ_k P_{k,μ}` is the algebraic multiplicity of `μ`.
-* `transfer_pole_iff` — for a real LTI system `(A, B, C, D)` with diagonalisable state matrix,
-  simple eigenvalues and modal (PBH) controllability/observability,
-  `G = Linear.transferOf A B C D` has a simple pole with nonzero residue at exactly the
-  eigenvalues; away from the spectrum `G` is continuous (`transfer_continuousAt`). The general
-  minimal-realization statement is `PowerLib/Modal/Poles.lean`.
 -/
 
 noncomputable section
@@ -84,7 +57,7 @@ variable {A : Matrix n n ℂ} (mb : ModalBasis A)
   congr 1
   exact Multiset.filter_congr (fun _ _ => eq_comm)
 
-/-! ## Spectral projectors and subspace participation (§1.8) -/
+/-! ## Spectral projectors and subspace participation -/
 
 /-- Spectral projector `E_μ = Σ_{λ_i = μ} v_i ψ_iᵀ`. -/
 def spectralProj (μ : ℂ) : Matrix n n ℂ :=
@@ -180,7 +153,7 @@ def subspacePF (k : n) (μ : ℂ) : ℂ := ∑ i ∈ Finset.univ.filter (fun i =
 
 end ModalBasis
 
-/-! ## Residues at simple eigenvalues (§1.1, §1.5) -/
+/-! ## Residues at simple eigenvalues -/
 
 @[tmio T, powerlib_foundation] theorem eventually_ne_all (lam : n → ℂ) {i : n}
     (hsimple : ∀ j, j ≠ i → lam j ≠ lam i) : ∀ᶠ s in 𝓝[≠] lam i, ∀ j, s ≠ lam j := by
@@ -255,7 +228,7 @@ variable {A : Matrix n n ℂ} (mb : ModalBasis A)
 
 end ModalBasis
 
-/-! ## Modal free response (`T-small-signal-stability.md` §1.5) -/
+/-! ## Modal free response -/
 
 /-- A scalar complex mode `ẇ = c w` is `w t = e^{ct} w 0`
 (`Dynamics.eq_exp_smul_mul_of_hasDerivAt` in `ℂ`). -/
@@ -332,7 +305,7 @@ segment is the matrix-exponential solution (`Linear.trajectory_eq_solution`). -/
   simp only [ModalBasis.pf, ModalBasis.v]
   ring
 
-/-- Conjugate-pair contribution `p e^{λt} + p̄ e^{λ̄t} = 2|p| e^{σt} cos(ωt + arg p)` (§1.3). -/
+/-- Conjugate-pair contribution `p e^{λt} + p̄ e^{λ̄t} = 2|p| e^{σt} cos(ωt + arg p)`. -/
 @[tmio T, powerlib_foundation] theorem conj_pair_contribution (p lam : ℂ) (t : ℝ) :
     p * Complex.exp (lam * t) + conj p * Complex.exp (conj lam * t) =
       ((2 * ‖p‖ * Real.exp (lam.re * t) * Real.cos (lam.im * t + Complex.arg p) : ℝ) : ℂ) := by
@@ -347,7 +320,7 @@ segment is the matrix-exponential solution (`Linear.trajectory_eq_solution`). -/
   push_cast
   ring_nf
 
-/-! ## Transfer-function poles versus eigenvalues (§1.9) -/
+/-! ## Transfer-function poles versus eigenvalues -/
 
 section Poles
 

@@ -22,35 +22,7 @@ Model boundary.
 * Level: local exponential stability / instability of the operating point by linearization
   (Routh–Hurwitz, degree four) and its converse; no global or transient claim.
 
-Source: study note internal notes ("Exact linear structure", (c) mechanism 1)
-and its scripts `t4_02_charpoly.py`, `t4_04_vsm_boundary.py` (discovery evidence only); the
-quartic Routh–Hurwitz criterion (`PowerLib/Criteria/Routh4.lean`).
-
-Results.
-* The fast-line limit of the critical damping, `VSM.Model.isBigO_Dcrit`
-  (`D_crit/D_line − 1 = O(ε²)`, `ε = 1/ω₀`), its second order `VSM.Model.isBigO_Dcrit_sub`
-  (`D_crit/D_line − 1 − c₂ ε² = O(ε⁴)`, `c₂ = 2 (K/M)(1 − r²)/(1 + r²)²`, `r = R/X`) and the
-  denotation form `VSM.Model.atScale_mem_den_sandwich` are in
-  `PowerLib/GridTiedConverter/GFM/Line/VSMLPF.lean`.
-* Beyond the strict Routh conditions (other modules): the Hopf points and the sign of `ℓ₁` at
-  every angle (`PowerLib/GridTiedConverter/GFM/HopfLineInstability.lean`,
-  `PowerLib/GridTiedConverter/GFM/HopfLyapunovCurrent.lean`), the fold location
-  `VSM.Model.det_jac_eq_zero_iff`, the fold as a saddle-node (`K = 0`, `a₁ ≠ 0`, `a₃ a₂ ≠ a₁`:
-  unstable, `VSM.mem_den_unstable_of_fold_of_ne`) and the complete local asymptotic membership off
-  the undecided set (the triple zero and the Bautin-type points)
-  `VSM.mem_den_locallyAsymptoticallyStable_iff_of_not_undecided`
-  (`PowerLib/GridTiedConverter/GFM/LineVSMMembership.lean`).
-* `VSM.characteristic_polynomial`: at every state,
-  `M det(sI − J) = (M s² + D s − Q_e)(s² + 2σ s + ρ) + E² X/L²`; at the operating point
-  (`Model.coeff0_eq`) the constant term is `ρ K/M`, i.e.
-  `M det(sI − J) = (M s² + D s + K)((s + σ)² + ω₀²) − κ s (s + 2σ)`.
-* Sum and product rules (`Model.trace_jac`, `Model.det_jac`): the trace and the determinant of the
-  full Jacobian are those of the swing Jacobian of the reduced model and of the uncoupled line
-  block `Network.lineJacobian` (trace `−2σ`, determinant `ρ`), added and multiplied: the slow
-  modes gain exactly the real part the fast line modes lose.
-* `Model.coeff1_eq`: the `s` coefficient is `(ρ (D − D_line) + 2σ K)/M` with the line damping
-  `D_line = 2 E² R X L/|Z|⁴ = 2σκ/ρ` (`Network.Dline_eq`), the first-order correction of the
-  slow manifold (`PowerLib/GridTiedConverter/GFM/Line/SlowManifold.lean`).
+Source: the quartic Routh–Hurwitz criterion (`PowerLib/Criteria/Routh4.lean`).
 
 Family and connection conclusions.
 * `Line.VSM.family`: static requirements `balanced` (`P(δ*) = P_ref`), `physical`

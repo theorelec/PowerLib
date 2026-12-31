@@ -3,10 +3,10 @@ import PowerLib.SpecialFunctions.PhasorPair
 
 /-! # The network lag of the synchronizing power: `p ≈ K δ − K_d δ̇` and `τ_net` (16)
 
-The first-order network expansion behind the lag `p ≈ K_s δ − K_d δ̇` of §4.4: for a series R–L
+The first-order network expansion behind the lag `p ≈ K_s δ − K_d δ̇`: for a series R–L
 link the quasi-static current plus its first-order correction gives the port power
 `P₀(δ) − K_d δ̇` with an exact `K_d`, and the lag ratio `τ = K_d/K` that enters the lagged cubic
-`s³ + d₂s² + (d₁ − d₀τ)s + d₀` of non-public work.
+`s³ + d₂s² + (d₁ − d₀τ)s + d₀`.
 
 Model boundary.
 * Series link `Z = R + jX` (base frequency `ω_b`, inductance `X/ω_b`) between the EMF
@@ -17,25 +17,6 @@ Model boundary.
   (`portPower`).
 * Measurement at the PCC (behind `x_up`) and the lag ratio of (16) are derived in
   `NetworkLagPCC.lean`.
-
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §4.4 (`p ≈ K_s δ − K_d δ̇`, `d₁ ↦ d₁ − d₀ τ_net`, (16)
-`Ω_m τ_net = (μ/X)[x_up tan δ₀ + 2r_f + (2E/V) r_g/cos δ₀]`), Appendix B (the first-order current).
-
-Results.
-* The series impedance `Z = R + jX` is `SpecialFunctions.imp`
-  (`PowerLib/SpecialFunctions/PhasorPair.lean`; nonzero for `X ≠ 0`, `SpecialFunctions.imp_ne_zero`;
-  conjugate `R − jX`, `SpecialFunctions.conj_imp`).
-* `hasDerivAt_current0`, `firstOrder_step` — `i₀' = jE e^{jδ} δ̇/Z` and `Z i₁ + (X/ω_b) i₀' = 0`:
-  `i₀ + i₁` solves the link equation up to `(X/ω_b) i₁'`.
-* `portPower_current1` — the first-order current contributes exactly `−K_d δ̇` to the port power,
-  `K_d = 2 R X² E²/(ω_b |Z|⁴)` (`lagCoeff`); the static part is
-  `Grid.MeasurementPoint.measuredPower_eq` at the port.
-* The lag ratio `τ = K_d/K` and its first-order coefficients in the resistances are derived for
-  measurement at the PCC in `NetworkLagPCC.lean` (`pccLagRatio`); port measurement is its case
-  `x_f = 0` (no filter upstream of the measurement): `hasDerivAt_pccLagRatio` with
-  `(a_f, a_g) = (0, 1)` gives `dτ/dR = 2E/(ω_b V X cos δ₀)` at `R = 0`, the `r_g` term of (16), and
-  `pccLagRatio_lossless` with `x_f = x_up` the `x_up tan δ₀` term.
 
 Corrections.
 * At the port the exact first-order lag is `τ = 2RX²E/(ω_b V |Z|² (X cos δ₀ + R sin δ₀))`; (16)

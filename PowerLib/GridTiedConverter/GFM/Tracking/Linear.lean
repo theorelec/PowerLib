@@ -33,30 +33,9 @@ Model boundary.
   `filterAnglePlant_isLinearization`, `filterFrequencyPlant_isLinearization`). Synchronizing
   coefficient `K = P_e'(δ) = A cos(δ − α)` (`K₀ cos δ` for three states).
 
-Source: GFM counterpart study note t8 (tracking): derivation with the SymPy check
-`s1_transfer.py` (outside the repository); Kundur, *Power System Stability and Control*
-(1994) §5.1 (linearized swing equation); D'Arco, Suul, *Virtual synchronous machines —
-classification of implementations and analysis of equivalence to droop controllers* (IEEE
-PowerTech 2013) (VSM ≡ droop + LPF).
-
-Results.
-* Linearization: `hasFDerivAt_angleField`, `hasDerivAt_angleField_input`,
-  `hasFDerivAt_frequencyField`, `hasDerivAt_frequencyField_input`, `hasDerivAt_fieldU_input`,
-  `hasFDerivAt_filterFrequencyField`, `hasDerivAt_filterFrequencyField_input` and the plant
-  readings `*_isLinearization`.
-* Two-state transfer (both channels): `Δθ/Δθ_g = Δω/Δω_g = H(s) = K/(M s² + D s + K)`
-  (`transfer_anglePlant`, `transfer_frequencyPlant`), `H(0) = 1` (`transferFn_zero`); on the
-  infinite bus it is `VSMLPF.Tred` (`transfer_anglePlant_sinusoid`). Standard form
-  `H = ω_n²/(s² + 2ζω_n s + ω_n²)` with `ω_n = √(K/M)` and `ζ = D/(2√(MK))` the natural frequency
-  and damping ratio of the Jacobian (`transferFn_eq_standard`, `naturalFrequency_jacobian`;
-  `SwingParams.dampingRatio_jacobian`); design `M = K/ω_b²`, `D = 2ζ₀K/ω_b` gives `ω_n = ω_b`,
-  `ζ = ζ₀` (`tuning`). Unlike `H_pll` the GFM transfer has no zero: a pure second-order low-pass.
-* Three-state transfer (both channels): the model's linearization has the transfer
-  `H₃(s) = VSMLPF.angleTransfer δ s = ω_c K/((s + ω_c)(M s² + D s) + ω_c K)`
-  (`transfer_filterAnglePlant`, `transfer_filterFrequencyPlant`; `H₃(0) = 1` is
-  `VSMLPF.angleTransfer_zero`); at the loading angle it is `VSMLPF.Texact`
-  (`transfer_filterAnglePlant_loading`), which `VSMLPF.lean` defines by its formula: this derives
-  it from the model.
+Source: Kundur, *Power System Stability and Control* (1994) §5.1 (linearized swing equation);
+D'Arco, Suul, *Virtual synchronous machines — classification of implementations and analysis of
+equivalence to droop controllers* (IEEE PowerTech 2013) (VSM ≡ droop + LPF).
 
 Family and connection conclusions.
 No family: the results are linearizations and transfer functions of the formal model (static

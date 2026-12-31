@@ -23,45 +23,6 @@ Model boundary.
   `PowerLib/Dynamics/LaSalle/Basin.lean`: from every initial state in `S` a forward solution on
   `[0, ∞)` exists and every forward solution from it converges to `x_eq`.
 
-Source: internal notes §1.3, §1.5, §1.6, §1.8, §2.2.
-
-Results.
-* `D ≥ 0`: the energy `W = ½ M ω² + U(δ)` is non-increasing along every solution on any
-  interval (`PhasePlane.Conservative.energy_antitone` through
-  `SwingParams.field_eq_conservative`; `SwingParams.energy` is the conservative energy).
-* `firstSwing_le_deltaU_of_damping` (`D ≥ 0`): the undamped equal-area condition
-  `½ M ω_c² ≤ ∫_{δ_c}^{δ_u} (P_e − P_m)` still guarantees `δ(t) ≤ δ_u` for all `t ≥ t_c`;
-  `faultTrajectory_firstSwing_of_areas`: for the switched model with damping in the fault and
-  post-fault stages, `A_acc(δ₀, δ_c) ≤ A_dec(δ_c, δ_u)` (undamped areas) is sufficient — the
-  undamped EAC is conservative.
-* `regionOfAttraction_well` (`D > 0`, LaSalle on the potential well): every energy sublevel
-  set `{δ_u − 2π < δ < δ_u, W ≤ c}` with `c` below both saddle levels `U(δ_u)`, `U(δ_u − 2π)`
-  lies in the region of attraction of `(δ_s, 0)`.
-* `tendsto_of_firstSwing_margin`, `faultTrajectory_tendsto_of_areas` (`D > 0`, `P_m ≥ k₁`):
-  a strict equal-area margin at clearing implies convergence of the post-fault trajectory to
-  `(δ_s, 0)`.
-* **Damping strictly delays the critical clearing time** (bolted fault `P_e^f ≡ 0`, same `M`,
-  `P_m` in both stages, `D > 0` during the fault).  `dampedBolted_omega`, `dampedBolted_delta`:
-  explicit damped during-fault trajectory `ω = (P_m/D)(1 − e^{−Dτ/M})`,
-  `δ = δ₀ + (P_m/D)(τ − (M/D)(1 − e^{−Dτ/M}))`, `τ = t − t_f`, which stays strictly below the
-  undamped `δ₀ + P_m τ²/(2M)` for `τ > 0` (`SpecialFunctions.exp_neg_lt_quadratic`:
-  `e^{−u} < 1 − u + u²/2`).
-  `boltedFault_damped_clearingAngle`: with `δ_cc ∈ (δ₀, δ_u]` the undamped critical clearing
-  angle (zero of `g = A_acc − A_dec`, post-fault curve positive on `(δ₀, δ_u)`) there is `ε > 0`
-  such that every clearing time `t_c − t_f ≤ t_cc^EAC + ε`, `t_cc^EAC = √(2M(δ_cc − δ₀)/P_m)`,
-  gives a clearing angle in `[δ₀, δ_cc)` and a strict undamped area margin;
-  `boltedFault_damped_firstSwing` (`D_post ≥ 0`): all those clearing times keep the first swing
-  below `δ_u`; `boltedFault_damped_tendsto` (`D_post > 0`, `P_m ≥ k₁`, `δ_u − 2π < δ₀`): all of
-  them give convergence to `(δ_s, 0)`.  Since without damping the first swing stays below `δ_u`
-  exactly for `t_c − t_f ≤ t_cc^EAC` (`boltedFault_firstSwing_iff`, `FaultSequence.lean`), the
-  true (damped) critical clearing time is at least `t_cc^EAC + ε`, strictly larger than the EAC
-  value.
-* Public domain model identities: the well geometry (`wellWindow`, `isOpen_wellWindow`,
-  `isCompact_wellSublevel`, `potential_le_energy`, `eq_deltaS_of_field_eq_zero`: the only
-  equilibrium in the window), and the LaSalle obligations of the well, `eq_zero_of_lie_energy`
-  (`Ẇ = 0` forces `ω = 0`, `D > 0`) and `eq_deltaS_of_rest` (at rest with `ω̇ = 0` in the window,
-  the state is `(δ_s, 0)`).
-
 Family and connection conclusions.
 * None: energy dissipation along solutions, first-swing bounds, region-of-attraction estimates
   (LaSalle on the well) and convergence of switched trajectories are outside the sentence
@@ -78,16 +39,6 @@ Family and connection conclusions.
   `SpecialFunctions.exp_neg_le_quadratic` are in `PowerLib/SpecialFunctions/Elementary.lean`;
   LaSalle is the generic `Dynamics.LaSalle.regionOfAttraction_of_lasalle_sublevel`
   (`PowerLib/Dynamics/LaSalle/Basin.lean`).
-
-Correction.
-* T-transient-stability §1.8 writes `A_dec^{D>0} = A_dec^{D=0} − ∫ D Δω² dt > A_dec^{D=0}`,
-  which is self-contradictory (subtracting a positive quantity cannot increase the area).  The
-  formal content of "the undamped EAC is conservative" is energy dissipation
-  (`Ẇ = −D ω² ≤ 0`): the undamped area condition stays sufficient for every `D ≥ 0`, and with
-  `D > 0` a strict margin gives convergence to `δ_s`.  The claim `t_cc^真 > t_cc^EAC` is proved
-  for the bolted fault (`boltedFault_damped_firstSwing`, `boltedFault_damped_tendsto`, with a
-  uniform `ε > 0`); for a general during-fault curve (no closed-form undamped trajectory) it is
-  not formalized.
 -/
 
 noncomputable section

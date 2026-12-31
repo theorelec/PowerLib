@@ -27,32 +27,6 @@ Model boundary.
   small-argument bounds, integral representation, Laplace estimates and the large-argument
   limit `I₀(z)/I₁(z) → 1` in a sector are in `PowerLib/SpecialFunctions/BesselI.lean`.
 
-Source: internal notes §1.2.1 ("严格解是 Bessel 比值
-`ρ m/(2π r_c) · I₀(m r_c)/I₁(m r_c)` … 低频退化为直流电阻 `ρ_c/(π r_c²)` + 内电感 `μ₀/(8π)`；
-高频退化为趋肤表面阻抗 `ρ_c m/(2π r_c)`"), §1.2.2 (tubular conductors).
-
-Results (cable impedance and supporting special-function analysis).
-* `coreImpedance_eq`: `Z(m) = (ρ/(π r²)) f₀(w)/f₁(w)`, `w = (m r)²/4` (`m ≠ 0`).
-* **Low-frequency limit**: `coreImpedance_lowFrequency_le`
-  (`‖Z − ρ/(π r²) − ρ m²/(8π)‖ ≤ (3ρ r²/(8π)) ‖m‖⁴` for `‖m‖ r ≤ 1`), `coreImpedance_isBigO`
-  (`Z = ρ/(π r²) + ρ m²/(8π) + O(m⁴)` as `m → 0`), `coreImpedance_tendsto_dc`
-  (`Z → ρ/(π r²)`), and `internalInductance`: with `m² = jωμ/ρ` the second-order term is
-  `jω μ/(8π)` — the note's DC resistance plus internal inductance `μ/(8π)` per unit length,
-  exactly.
-* **High-frequency (skin-effect) limit**: `coreImpedance_div_surface`
-  (`Z(m)/(ρ m/(2π r)) = I₀(mr)/I₁(mr)`), `coreImpedance_tendsto_surface` (along
-  `m = (1 + i)s`, `s → ∞`: `Z/(ρ m/(2π r)) → 1`; with `s = √(ωμ/(2ρ))`, `m² = jωμ/ρ` by
-  `SpecialFunctions.one_add_I_mul_sqrt_sq`, so this is `ω → ∞`),
-  `coreImpedance_sub_surface_isBigO` (`Z(m) = ρ m/(2π r) + O(1)` along the same ray).
-* Tubular conductors (§1.2.2): the exact (Schelkunoff) tubular-conductor impedances need the
-  second-kind functions `K₀`, `K₁` in addition to `I₀`, `I₁`; they are defined (integral
-  representation), with their small/large-argument behaviour, derivatives and the Wronskian
-  `I₀K₁ + I₁K₀ = 1/z`, in `PowerLib/SpecialFunctions/BesselK.lean`. The exact inner, outer and
-  transfer impedances, their low-frequency (DC resistance) and high-frequency (surface
-  impedance, complete screening) limits and their comparison with the Wedepohl–Wilcox
-  `coth`/`csch` formulas of `PowerLib/Passive/Line/Cable.lean` are in
-  `PowerLib/Passive/Line/CableSchelkunoff.lean`.
-
 Family and connection conclusions.
 * None: static special-function analysis; no model family.
 -/
@@ -66,7 +40,7 @@ open PowerLib.SpecialFunctions (besselI0 besselI1 besselSeries0 besselSeries1 be
   norm_one_add_I_mul_le)
 
 /-- Schelkunoff surface impedance of a solid round conductor of radius `r` and resistivity `ρ`,
-per unit length: `Z = (ρ m/(2π r)) I₀(m r)/I₁(m r)` with `m = √(jωμ/ρ)` (T-cable §1.2.1). -/
+per unit length: `Z = (ρ m/(2π r)) I₀(m r)/I₁(m r)` with `m = √(jωμ/ρ)`. -/
 def coreImpedance (ρ r : ℝ) (m : ℂ) : ℂ :=
   (ρ : ℂ) * m / (2 * Real.pi * r) * (besselI0 (m * r) / besselI1 (m * r))
 
@@ -173,7 +147,7 @@ open MeasureTheory Set intervalIntegral
   exact div_ne_zero (mul_ne_zero hρ' hm) (by simp [hπ, hr'])
 
 /-- **High-frequency (skin-effect) limit (Bessel)**: along the physical ray `m = (1 + i)s`,
-`s → ∞`, `Z(m)/(ρ m/(2π r)) → 1` — the surface impedance of the note. -/
+`s → ∞`, `Z(m)/(ρ m/(2π r)) → 1` — the surface impedance. -/
 @[tmio M, powerlib_domain] theorem coreImpedance_tendsto_surface {ρ r : ℝ} (hρ : ρ ≠ 0) (hr : 0 < r) :
     Tendsto (fun s : ℝ => coreImpedance ρ r ((1 + Complex.I) * s) /
       ((ρ : ℂ) * ((1 + Complex.I) * s) / (2 * Real.pi * r))) atTop (𝓝 1) := by

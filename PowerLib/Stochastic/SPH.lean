@@ -16,33 +16,6 @@ Scope.
   All results are algebraic identities / inequalities about this expression and about matrices.
 * That `genL` is the generator of the solution of an Itô SDE (Itô's formula), and any
   expectation statement such as (1.7)/(1.8), are **not** formalized here.
-
-Source: internal notes §1.2 (generator `𝓛φ = fᵀ∇φ + ½ tr(h hᵀ ∇²φ)`),
-§1.3 (energy balance `𝓛H = uᵀy − ∇Hᵀ R ∇H + ½ tr(h hᵀ ∇²H)`, eq. (1.5)–(1.6)),
-§1.4 (pointwise weak-passivity criterion (1.9)), §1.5 (Itô/Stratonovich), §1.13
-(Cholesky merge `Σ_tot = h_N h_Nᵀ + B_S σ_S σ_Sᵀ B_Sᵀ`), §2.7(a) (linear RLC, noise resonance).
-
-Results.
-* `genL_pH` — with `f = (J − R) g + G u` and `J` skew, `genL = u ⬝ y − g ⬝ R g + Δ`,
-  `y = Gᵀ g`, `Δ = ½ tr(h hᵀ K)`.
-* `itoCorrection_nonneg` — `K ⪰ 0 ⇒ Δ ≥ 0`; `genL_le_supply_iff`: the pointwise criterion
-  `𝓛H ≤ uᵀy ⇔ Δ ≤ ∇Hᵀ R ∇H`.
-* `exists_factor_of_posSemidef` — every `Σ ⪰ 0` is `σ̃ σ̃ᵀ` (continuous functional calculus
-  square root, i.e. the spectral construction); `mergedCov_eq`: the explicit block factor
-  `[h_N | B_S σ_S]` of `Σ_tot`; `mergedCov_posSemidef`.
-* `rlc_fdt` — linear pH `A = (J − R) Q`, `h hᵀ = 2 T R`, `Q` symmetric and invertible (e.g.
-  `Q ≻ 0`) ⇒ `P = T Q⁻¹` solves `A P + P Aᵀ + h hᵀ = 0`; `rlc_equipartition`: for `Q ≻ 0`,
-  `½ tr(Q P) = (n/2) T` (`= T` for the two-state RLC).
-
-Corrections.
-* T-sph §1.5: the note says "the diffusion `h` is the same in (1.1) and (1.11) ⇔ `∂ₓh · h = 0`".
-  In the Itô ↔ Stratonovich conversion the **diffusion coefficient is always the same** `h`;
-  only the **drift** changes, by `c_k = ½ Σ_{j,ℓ} h_{ℓj} ∂_ℓ h_{kj}`. Hence the correct
-  statement is "the two drifts coincide ⇔ `c = 0`" (`μ_S + stratCorrection h dh = μ_S` iff
-  `stratCorrection h dh = 0`, Mathlib `add_eq_left`); `∂ₓh·h = 0` is the condition for equal
-  *drifts*, not for equal diffusions; `stratCorrection_const`: a state-independent diffusion
-  gives no correction; `stratCorrection_comp_coord`: neither does a diffusion `G(x_i)` depending
-  on one coordinate whose columns with a nonzero `i`-th entry are constant.
 -/
 
 noncomputable section
@@ -63,7 +36,7 @@ def genL (f : Fin n → ℝ) (h : Matrix (Fin n) (Fin q) ℝ) (g : Fin n → ℝ
     (K : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   f ⬝ᵥ g + itoCorrection h K
 
-/-- **Stochastic energy balance (T-sph (1.5))**, as an algebraic identity of the generator
+/-- **Stochastic energy balance**, as an algebraic identity of the generator
 expression: with `f = (J − R) ∇H + G u`, `J` skew and `y = Gᵀ ∇H`,
 `𝓛H = uᵀ y − ∇Hᵀ R ∇H + ½ tr(h hᵀ ∇²H)`. -/
 @[tmio T, powerlib_foundation] theorem genL_pH {m : ℕ} {J R : Matrix (Fin n) (Fin n) ℝ}
@@ -73,7 +46,7 @@ expression: with `f = (J − R) ∇H + G u`, `J` skew and `y = Gᵀ ∇H`,
       = u ⬝ᵥ (Gᵀ *ᵥ g) - g ⬝ᵥ (R *ᵥ g) + itoCorrection h K := by
   rw [genL, dotProduct_comm, PH.dotProduct_phField hJ]
 
-/-- `∇²H ⪰ 0 ⇒ Δ_Itô ≥ 0` (T-sph (1.6)). -/
+/-- `∇²H ⪰ 0 ⇒ Δ_Itô ≥ 0`. -/
 @[tmio T, powerlib_foundation]
 theorem itoCorrection_nonneg {ι : Type*} [Fintype ι] (h : Matrix (Fin n) ι ℝ)
     {K : Matrix (Fin n) (Fin n) ℝ} (hK : K.PosSemidef) : 0 ≤ itoCorrection h K := by
@@ -85,7 +58,7 @@ theorem itoCorrection_nonneg {ι : Type*} [Fintype ι] (h : Matrix (Fin n) ι �
   rw [e]
   exact mul_nonneg (by norm_num) hpsd.trace_nonneg
 
-/-- Pointwise weak-passivity criterion (T-sph (1.9)): `𝓛H ≤ uᵀ y ⇔ Δ_Itô ≤ ∇Hᵀ R ∇H`. -/
+/-- Pointwise weak-passivity criterion: `𝓛H ≤ uᵀ y ⇔ Δ_Itô ≤ ∇Hᵀ R ∇H`. -/
 @[tmio T, powerlib_foundation] theorem genL_le_supply_iff {m : ℕ} {J R : Matrix (Fin n) (Fin n) ℝ}
     (hJ : Jᵀ = -J) (G : Matrix (Fin n) (Fin m) ℝ) (u : Fin m → ℝ)
     (h : Matrix (Fin n) (Fin q) ℝ) (g : Fin n → ℝ) (K : Matrix (Fin n) (Fin n) ℝ) :
@@ -99,7 +72,7 @@ theorem itoCorrection_nonneg {ι : Type*} [Fintype ι] (h : Matrix (Fin n) ι �
     itoCorrection (0 : Matrix (Fin n) (Fin q) ℝ) K = 0 := by
   unfold itoCorrection; simp
 
-/-! ## Merged diffusion `Σ_tot` (T-sph §1.13) -/
+/-! ## Merged diffusion `Σ_tot` -/
 
 /-- Every positive-semidefinite real matrix has a factor `Σ = σ̃ σ̃ᵀ` (the CFC square root). -/
 @[tmio T, powerlib_foundation] theorem exists_factor_of_posSemidef {S : Matrix (Fin n) (Fin n) ℝ}
@@ -133,7 +106,7 @@ theorem mergedCov_posSemidef {qN qS : ℕ} (hN : Matrix (Fin n) (Fin qN) ℝ)
     posSemidef_self_mul_conjTranspose (fromCols hN (BS * σS))
 
 /-- The Itô correction of the merged channel is the sum of the two channel corrections
-(this is why the merged form cannot separate them, T-sph §1.13). -/
+(this is why the merged form cannot separate them). -/
 @[tmio T, powerlib_foundation]
 theorem itoCorrection_merged {qN qS : ℕ} (hN : Matrix (Fin n) (Fin qN) ℝ)
     (BS : Matrix (Fin n) (Fin qS) ℝ) (σS : Matrix (Fin qS) (Fin qS) ℝ)
@@ -143,7 +116,7 @@ theorem itoCorrection_merged {qN qS : ℕ} (hN : Matrix (Fin n) (Fin qN) ℝ)
   rw [transpose_fromCols, fromCols_mul_fromRows, add_mul, trace_add]
   ring
 
-/-! ## Linear RLC: fluctuation–dissipation (T-sph §2.7(a)) -/
+/-! ## Linear RLC: fluctuation–dissipation -/
 
 /-- Linear pH `ẋ = (J − R) Q x` with noise `h hᵀ = 2 T R` and a symmetric invertible Hessian `Q`
 (for instance `Q ≻ 0`): the Gibbs covariance `P = T Q⁻¹` solves the stationary covariance
@@ -172,7 +145,7 @@ theorem rlc_equipartition {Q : Matrix (Fin n) (Fin n) ℝ} (hQ : Q.PosDef)
   simp only [smul_eq_mul]
   ring
 
-/-! ## Itô / Stratonovich drift conversion (correction to T-sph §1.5) -/
+/-! ## Itô / Stratonovich drift conversion -/
 
 /-- Stratonovich → Itô drift correction `c_k = ½ Σ_{j,ℓ} h_{ℓj} ∂_ℓ h_{kj}`, given the
 Jacobian array `dh k j ℓ = ∂_ℓ h_{kj}` at the current state. The Itô drift of a Stratonovich SDE

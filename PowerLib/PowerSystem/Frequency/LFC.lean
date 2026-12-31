@@ -20,35 +20,14 @@ Model boundary.
 * Sign conventions: `ΔP_tie,ab` is the flow from `a` to `b` (export of `a` positive);
   area swing `M Δω̇ = ΔP_m − ΔP_L − D Δω − ΔP_tie,area` with `ΔP_tie,a = +ΔP_tie,ab`,
   `ΔP_tie,b = −ΔP_tie,ab`; `ACE = ΔP_tie,area + B Δω`; AGC `ΔṖ_C = −K_I ACE`.
-* `plant` (§1.7, governors instantaneous, `T_g → 0`, a `Linear.Plant 5 2`): state
+* `plant` (governors instantaneous, `T_g → 0`, a `Linear.Plant 5 2`): state
   `x = (Δω_a, Δω_b, ΔP_tie,ab, ΔP_C,a, ΔP_C,b)` in `EuclideanSpace ℝ (Fin 5)`, input
   `u = (ΔP_L,a, ΔP_L,b)`, output `(Δω_a, Δω_b)`; `ΔP_m = ΔP_C − K_R Δω`.
-* `plant7` (§1.3 governors kept, a `Linear.Plant 7 2`): state
+* `plant7` (a `Linear.Plant 7 2`): state
   `x = (Δω_a, Δω_b, ΔP_tie,ab, ΔP_C,a, ΔP_C,b, ΔP_m,a, ΔP_m,b)`,
   `T_g ΔṖ_m = −ΔP_m − K_R Δω + ΔP_C`.
 * Excluded: dead-bands, rate limits, generation limits / saturation, HVDC ties, voltage
   dynamics, delays, nonlinear tie-line power beyond the linearization, AGC filters.
-
-Source: internal notes §1.1 (area swing), §1.2 (tie-line
-linearization), §1.3 (governor), §1.4 (ACE, `B^Hz = B/f₀`, sign of `ACE_b`), §1.5 (AGC
-integral), §1.6 (steady state / non-interactive control), §1.7 (two-area state matrix).
-
-Results.
-* `tiePower_hasDerivAt`, `tieFlow_hasDerivAt` (domain, §1.2): `T = V_a V_b cos δ⁰/X`
-  is the slope of `V_a V_b sin δ / X`, and the linearised flow obeys `ΔṖ_tie = ω_s T (Δω_a − Δω_b)`.
-* `ace_hz` (domain, §1.4): `B Δω̂ = (B/f₀) Δf` with `Δf = f₀ Δω̂`.
-* `field_*` (domain): every row of the §1.7 matrix is the corresponding §1.1–§1.5
-  equation (including the opposite sign of `ΔP_tie,ab` in the two AGC rows).
-* `isEquilibrium_iff`, `plant7_isEquilibrium_iff` (domain, static, §1.6): for
-  `B_a + B_b ≠ 0`, `K_I ≠ 0`, `ω_s T ≠ 0` (and `M, T_g ≠ 0`) the unique equilibrium for
-  constant loads is `Δω = 0`, `ΔP_tie = 0`, `ΔP_C,a = ΔP_L,a`, `ΔP_C,b = ΔP_L,b`
-  (non-interactive control). The steady state is an equilibrium for every parameter value
-  (`steadyState_isEquilibrium`, `plant7_steadyState_isEquilibrium`).
-* If the state matrix is Hurwitz, every trajectory converges exponentially to that equilibrium.
-  In this module Hurwitz is an explicit (static) premise; a parametric sufficient condition —
-  `K_I M ≤ D + K_R` in both areas with `M, K_I, B, ω_s T > 0` — is proved in
-  `Frequency.LFCNetwork` (connection `mem_den_of_gain`), by reading
-  the five-state matrix as the two-area case of the radial `N`-area matrix.
 
 Family and connection conclusions.
 * Constant-input families (`constantInputFamily`, `constantInputFamily7`: the generic
@@ -77,12 +56,8 @@ Family and connection conclusions.
   `PowerLib/Spectral/LinearNamed.lean`, also used by the multi-area family of
   `Frequency.LFCNetwork`.
 * Static evidence: `isEquilibrium_iff`, `steadyState_isEquilibrium`, `plant7_isEquilibrium_iff`,
-  `plant7_steadyState_isEquilibrium`. Private implementation evidence (trajectory level, Rules
-  §3a): `tendsto_of_isHurwitz`.
-
-Correction.
-* The note's §1.6 "设稳态存在" assumes convergence; the steady-state analysis alone does not
-  establish it (convergence needs the Hurwitz premise above).
+  `plant7_steadyState_isEquilibrium`. Private implementation evidence (trajectory level):
+  `tendsto_of_isHurwitz`.
 -/
 
 noncomputable section
@@ -105,12 +80,12 @@ structure Area where
   /-- Governor time constant `T_g` [s] (only used by `plant7`). -/
   Tg : ℝ
 
-/-! ## Tie-line linearization and ACE (§1.2, §1.4) -/
+/-! ## Tie-line linearization and ACE -/
 
 /-- Tie-line synchronizing coefficient `T = V_a V_b cos δ⁰ / X`. -/
 def syncCoeff (Va Vb X δ0 : ℝ) : ℝ := Va * Vb * Real.cos δ0 / X
 
-/-- §1.2: `T` is the slope of `P_tie(δ) = V_a V_b sin δ / X` at `δ⁰`. -/
+/-- `T` is the slope of `P_tie(δ) = V_a V_b sin δ / X` at `δ⁰`. -/
 @[tmio M, powerlib_domain] theorem tiePower_hasDerivAt (Va Vb X δ0 : ℝ) :
     HasDerivAt (fun δ => Va * Vb / X * Real.sin δ) (syncCoeff Va Vb X δ0) δ0 := by
   have h := (Real.hasDerivAt_sin δ0).const_mul (Va * Vb / X)
@@ -118,7 +93,7 @@ def syncCoeff (Va Vb X δ0 : ℝ) : ℝ := Va * Vb * Real.cos δ0 / X
   unfold syncCoeff
   ring
 
-/-- §1.2 boxed: with `δ̇_a = ω_s Δω̂_a`, `δ̇_b = ω_s Δω̂_b`, the linearised tie flow
+/-- Boxed: with `δ̇_a = ω_s Δω̂_a`, `δ̇_b = ω_s Δω̂_b`, the linearised tie flow
 `ΔP_tie = T (δ_a − δ_b − δ⁰)` has rate `ω_s T (Δω̂_a − Δω̂_b)`. -/
 @[tmio M, powerlib_domain] theorem tieFlow_hasDerivAt {δa δb : ℝ → ℝ} {wa wb ωs T δ0 t : ℝ}
     (ha : HasDerivAt δa (ωs * wa) t) (hb : HasDerivAt δb (ωs * wb) t) :
@@ -127,14 +102,14 @@ def syncCoeff (Va Vb X δ0 : ℝ) : ℝ := Va * Vb * Real.cos δ0 / X
   convert h using 1
   ring
 
-/-- §1.4: `ACE = ΔP_tie + B Δω̂ = ΔP_tie + B^Hz Δf` with `Δf = f₀ Δω̂`, `B^Hz = B/f₀`. -/
+/-- `ACE = ΔP_tie + B Δω̂ = ΔP_tie + B^Hz Δf` with `Δf = f₀ Δω̂`, `B^Hz = B/f₀`. -/
 @[tmio M, powerlib_domain] theorem ace_hz {f₀ : ℝ} (hf : f₀ ≠ 0) (Ptie B w : ℝ) :
     Ptie + B * w = Ptie + B / f₀ * (f₀ * w) := by
   field_simp
 
-/-! ## Two-area model, governors instantaneous (§1.7) -/
+/-! ## Two-area model, governors instantaneous -/
 
-/-- §1.7 five-state two-area LFC plant. -/
+/-- Five-state two-area LFC plant. -/
 def plant (a b : Area) (ωs T : ℝ) : Linear.Plant 5 2 where
   A := !![-(a.D + a.K) / a.M, 0, -1 / a.M, 1 / a.M, 0;
           0, -(b.D + b.K) / b.M, 1 / b.M, 0, 1 / b.M;
@@ -162,7 +137,7 @@ variable {a b : Area} {ωs T : ℝ}
   ext i; fin_cases i <;>
     simp [plant, dotProduct, Fin.sum_univ_five, Fin.sum_univ_two]
 
-/-- Area `a` swing (§1.1 with §1.3, `T_g → 0`): `M_a Δω̇_a = ΔP_m,a − ΔP_L,a − D_a Δω_a − ΔP_tie,ab`
+/-- Area `a` swing (`T_g → 0`): `M_a Δω̇_a = ΔP_m,a − ΔP_L,a − D_a Δω_a − ΔP_tie,ab`
 with `ΔP_m,a = ΔP_C,a − K_R,a Δω_a`. -/
 @[tmio M, powerlib_domain] theorem field_swing_a (ha : a.M ≠ 0) (x : EuclideanSpace ℝ (Fin 5))
     (u : Fin 2 → ℝ) :
@@ -196,7 +171,7 @@ with `ΔP_m,a = ΔP_C,a − K_R,a Δω_a`. -/
   simp [Matrix.cons_val]
   ring
 
-/-- AGC of area `b`: `ΔṖ_C,b = −K_I,b ACE_b`, `ACE_b = −ΔP_tie,ab + B_b Δω_b` (§1.4 sign flip). -/
+/-- AGC of area `b`: `ΔṖ_C,b = −K_I,b ACE_b`, `ACE_b = −ΔP_tie,ab + B_b Δω_b`. -/
 @[tmio M, powerlib_domain] theorem field_agc_b (x : EuclideanSpace ℝ (Fin 5)) (u : Fin 2 → ℝ) :
     (plant a b ωs T).inputField u x 4 = -b.KI * (-x 2 + b.B * x 1) := by
   rw [field_apply]
@@ -211,7 +186,7 @@ evidence on the model, not a connection conclusion. -/
   rw [field_apply]
   ext i; fin_cases i <;> simp [steadyState] <;> ring
 
-/-- §1.6 (non-interactive control): for `B_a + B_b ≠ 0`, `K_I,a, K_I,b ≠ 0`, `ω_s T ≠ 0`, the
+/-- (non-interactive control): for `B_a + B_b ≠ 0`, `K_I,a, K_I,b ≠ 0`, `ω_s T ≠ 0`, the
 unique equilibrium for constant loads `u = (ΔP_L,a, ΔP_L,b)` is `(0, 0, 0, ΔP_L,a, ΔP_L,b)`.
 Static evidence on the model, not a connection conclusion. -/
 @[tmio M, powerlib_domain] theorem isEquilibrium_iff (ha : a.M ≠ 0) (hb : b.M ≠ 0)
@@ -286,7 +261,7 @@ def steadyState7 (u : Fin 2 → ℝ) : EuclideanSpace ℝ (Fin 7) :=
   ext i; fin_cases i <;>
     simp [plant7, dotProduct, Fin.sum_univ_seven, Fin.sum_univ_two]
 
-/-- Governor rows of `plant7`: `T_g ΔṖ_m = −ΔP_m − K_R Δω + ΔP_C` (§1.3). -/
+/-- Governor rows of `plant7`: `T_g ΔṖ_m = −ΔP_m − K_R Δω + ΔP_C`. -/
 @[tmio M, powerlib_domain] theorem plant7_field_governor (ha : a.Tg ≠ 0) (hb : b.Tg ≠ 0)
     (x : EuclideanSpace ℝ (Fin 7)) (u : Fin 2 → ℝ) :
     a.Tg * (plant7 a b ωs T).inputField u x 5 = -x 5 - a.K * x 0 + x 3 ∧
@@ -303,7 +278,7 @@ evidence on the model, not a connection conclusion. -/
   rw [plant7_field_apply]
   ext i; fin_cases i <;> simp [steadyState7] <;> ring
 
-/-- The seven-state version of §1.6: unique equilibrium
+/-- The seven-state version: unique equilibrium
 `(0, 0, 0, ΔP_L,a, ΔP_L,b, ΔP_L,a, ΔP_L,b)`. Static evidence on the model, not a connection
 conclusion. -/
 @[tmio M, powerlib_domain] theorem plant7_isEquilibrium_iff (ha : a.M ≠ 0) (hb : b.M ≠ 0)
@@ -438,7 +413,7 @@ steady state in deviation coordinates). -/
 /-! ## Implementation evidence (private, trajectory level) -/
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.6 boxed, at trajectory level: `Δω_a, Δω_b, ΔP_tie → 0`, `ΔP_C,a → ΔP_L,a`,
+At trajectory level: `Δω_a, Δω_b, ΔP_tie → 0`, `ΔP_C,a → ΔP_L,a`,
 `ΔP_C,b → ΔP_L,b` (Hurwitz premise), read from `mem_den_globallyExponentiallyStable`. -/
 @[tmio TM, powerlib_domain] private theorem tendsto_of_isHurwitz (m : Model) (hA : IsHurwitz m.plant.A) (u : Fin 2 → ℝ)
     {x : ℝ → EuclideanSpace ℝ (Fin 5)}

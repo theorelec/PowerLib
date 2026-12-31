@@ -11,32 +11,6 @@ strong law for plain Monte Carlo, the zero-variance proposal, and the subset-sim
 
 Scope.
 * Probability theory, not an engineering result.
-
-Source: internal notes (head: `P_F = E_q[1_F(X) π(X)/q(X)]`, weight
-`w = π/q` gives an unbiased estimator, the zero-variance proposal is proportional to `1_F π`),
-internal notes (head: `P(F_m) = P(F_1) Π_{k=2}^m P(F_k | F_{k−1})` for nested
-events).
-
-Results.
-* The importance-sampling identity `π(F) = ∫_F (dπ/dq) dq` **provided `π ≪ q`** is Mathlib's
-  `MeasureTheory.Measure.setLIntegral_rnDeriv` (real form `Measure.setIntegral_toReal_rnDeriv`),
-  used directly; `importance_sampling_needs_ac`: without absolute continuity the identity fails
-  (`π = δ₀`, `q = δ₁`, `F = {0}`).
-* `mc_mean_unbiased` — the plain Monte Carlo average is unbiased; it converges almost surely for
-  pairwise independent, identically distributed, integrable samples by Mathlib's
-  `ProbabilityTheory.strong_law_ae` (used directly).
-* `zero_variance_proposal` — with densities, the proposal `q* = 1_F p / P_F` makes the weighted
-  indicator equal to `P_F` wherever `q* > 0`, so the estimator has zero variance.
-* `subset_simulation_product` — `μ(F_m) = μ(F_0) Π_{k<m} μ(F_{k+1} | F_k)` for a decreasing
-  chain of measurable events (induction on `ProbabilityTheory.cond_mul_eq_inter`).
-
-Corrections.
-* Importance sampling, frontmatter: the weight is `dπ/dq` (target over proposal); the
-  frontmatter's `dQ/dP` (proposal over target) is its reciprocal. The identity needs `π ≪ q`
-  (every set the target charges must be reachable by the proposal), which the note omits.
-* Subset simulation: the note indexes the chain both as `F = F_0 ⊃ F_1 ⊃ ⋯ ⊃ F_m`
-  (assumptions) and as `F_1 ⊃ ⋯ ⊃ F_m` with target `F_m` (formula). Here one indexing is fixed:
-  `F 0 ⊇ F 1 ⊇ ⋯`, target `F m`.
 -/
 
 noncomputable section

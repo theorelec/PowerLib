@@ -22,14 +22,9 @@ Model boundary.
 * Level: local exponential stability of the selected point.
 
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
-`not_eulerStep_realizationSoundUnder`),
-`PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStatic.lean`
+`not_eulerStep_realizationSoundUnder`), `PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStatic.lean`
 (`mem_den_locallyExponentiallyStable_of_abs_lt`),
-`PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStaticFold.lean` (`contDiff_model_field`); internal
-internal notes §1.2, §2.7.
-
-Results.
-* No static result beyond the family definitions.
+`PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStaticFold.lean` (`contDiff_model_field`).
 
 Family and connection conclusions.
 * `QuasiStatic.eulerFamily : Family QuasiStatic.Euler QuasiStatic.Requirement 3 0`: every

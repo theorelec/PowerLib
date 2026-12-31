@@ -12,7 +12,7 @@ Model boundary.
   `β₁, β₂` and coefficients `a, b`, continuous time, no remainder term:
   `ẏ₁ = y₂`, `ẏ₂ = β₁ + β₂ y₁ + a y₁² + b y₁ y₂`. Conclusions are about equilibria, their
   Jacobians and the local stability of hyperbolic equilibria; the homoclinic curve `P` and the
-  limit-cycle statements of the source note are not formalized.
+  limit-cycle statements are not formalized.
 * A truncated normal form, not an engineering model, so no model family is defined; all results
   remain public foundation support. Behaviour is LeanForControl's predicates and the
   linearization theorems of `PowerLib.Criteria` / `PowerLib.Flow`.
@@ -22,68 +22,9 @@ Model boundary.
   transformation they summarise are not formalized, so no statement says that a field is locally
   equivalent to its normal form.
 
-Source: internal notes §1.1–1.5 (§1.6, the GFL-PLL model, is
-not included); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed., 2004), §3.2 and §5.4
-(fold: `a = ½⟨p, B(q, q)⟩`, transversality `⟨p, f_μ⟩`), §8.4 and §8.7 (Bogdanov–Takens: the
-Jordan and adjoint chains, `a = ½⟨p₁, B(q₀, q₀)⟩`, `b = ⟨p₀, B(q₀, q₀)⟩ + ⟨p₁, B(q₀, q₁)⟩`).
-
-Results.
-* `trace_det_zero_iff_similar_jordanBlock`: `tr J = det J = 0 ∧ J ≠ 0` iff `J` is similar to the
-  single Jordan block `!![0, 1; 0, 0]` (`jordanBlock`; `J P = P N` with `det P ≠ 0`); together
-  with `Criteria.isNilpotent_iff_trace_det_eq_zero_fin_two` this is also equivalent to `J` being
-  nonzero nilpotent.
-* The proportional structure `proportionalMatrix k κ g = !![k g, κ; g, 0]` (the PI-PLL Jacobian
-  is an instance) has `tr = k g`, `det = −κ g` (`trace_proportionalMatrix`,
-  `det_proportionalMatrix`); with `κ ≠ 0` both vanish exactly at `g = 0`, where the matrix is a
-  single Jordan block (`proportional_trace_det_zero_iff`, `proportional_jordan_at_zero`).
-* Equilibria (`field_eq_zero_iff`): `y₂ = 0` and `a y₁² + β₂ y₁ + β₁ = 0`; one exists iff
-  `β₂² − 4 a β₁ ≥ 0` (`a ≠ 0`, `exists_equilibrium_iff`), and the equilibrium is unique iff
-  `(β₁, β₂)` lies on the curve `T : β₂² = 4 a β₁` (`existsUnique_equilibrium_iff`), in which case
-  it is `y₁ = −β₂ / (2a)` (`equilibrium_on_T_iff`) and its Jacobian is singular
-  (`det_jacobian_on_T`).
-* Jacobian at `(y₁, 0)`: `!![0, 1; β₂ + 2 a y₁, b y₁]`, `tr = b y₁`, `det = −(β₂ + 2 a y₁)`
-  (`fderiv_field`, `trace_jacobian`, `det_jacobian`).
-* (`b ≠ 0`) an equilibrium with `tr = 0, det > 0` exists iff `β₁ = 0 ∧ β₂ < 0` (the Hopf line
-  `H`, `hopf_condition_iff`); `tr = det = 0` at an equilibrium iff `β₁ = β₂ = 0` and the
-  equilibrium is the origin (`bt_point_iff`), whose Jacobian is the Jordan block
-  (`jacobian_bt_point`).
-* Equilibria with `β₂ + 2 a y₁ > 0` are saddles (unstable, `saddle_unstable`); with
-  `β₂ + 2 a y₁ < 0` and `b y₁ < 0` they are locally exponentially stable
-  (`node_or_focus_stable`).
-* Normal-form coefficients of a double zero eigenvalue. `IsBTChain A q₀ q₁ p₀ p₁`: the Jordan chain
-  `A q₀ = 0`, `A q₁ = q₀`, the adjoint chain `⟨p₁, A v⟩ = 0`, `⟨p₀, A v⟩ = ⟨p₁, v⟩`, normalised
-  by `⟨p₁, q₁⟩ = 1`, `⟨p₀, q₁⟩ = 0`; the other two normalisations follow
-  (`IsBTChain.inner_p₀_q₀`, `IsBTChain.inner_p₁_q₀`). The coefficients of
-  `ẇ₀ = w₁`, `ẇ₁ = a w₀² + b w₀ w₁`: `coeffA f x q₀ p₁ = ½⟨p₁, B(q₀, q₀)⟩`,
-  `coeffB f x q₀ q₁ p₀ p₁ = ⟨p₀, B(q₀, q₀)⟩ + ⟨p₁, B(q₀, q₁)⟩` (`fderiv_fderiv_apply`: `B(u, v)`
-  is the derivative of `y ↦ Df(y) v` along `u`).
-* Normalisation laws. The shift `(q₀, q₁ + t q₀, p₀ − t p₁, p₁)` and the scaling
-  `(s q₀, s q₁, s⁻¹ p₀, s⁻¹ p₁)` are chains (`IsBTChain.shift`, `IsBTChain.smul`); `b` is
-  shift-invariant (`coeffB_shift`) and both coefficients scale by `s` (`foldCoeff_smul`, since
-  `a` is the fold coefficient of `(q₀, p₁)`; `coeffB_smul`), so the sign of `a b` does not
-  depend on the normalisation. From the Jordan chain alone: `B(q₀, q₀) = A y + c q₁` gives
-  `a = c/2` (`IsBTChain.coeffA_eq`) and, with `y + B(q₀, q₁) = A z + d q₁`, `b = d`
-  (`IsBTChain.coeffB_eq`), for every adjoint chain. If every
-  null vector of `A` is a multiple of `q₀`, every chain has `q₀' = s q₀`, `q₁' = s q₁ + t q₀`
-  (`IsBTChain.exists_smul`) and coefficients `s a`, `s b` (`IsBTChain.coeff_eq_of_isBTChain`): the
-  coefficients depend only on the normalisation of `q₀`. In finite dimension a normalised left
-  null vector `p₁` completes to a chain (`IsBTChain.exists_of_left`). Matrix reading on `ℝⁿ`:
-  `isBTChain_toEuclideanCLM_iff`.
-* The truncated normal form reproduces its coefficients: `B(u, v) = (0, 2a u₁v₁ + b(u₁v₂ +
-  u₂v₁))` (`fderiv_fderiv_field`), `(e₁, e₂, e₁, e₂)` is a chain at the origin of
-  `ẏ₁ = y₂`, `ẏ₂ = a y₁² + b y₁ y₂` (`isBTChain_field`), and the formulas give `a` and `b`
-  (`coeffA_coeffB_field`).
-* The fold (simple zero eigenvalue). `IsNullPair A q p` (`A q = 0`, `⟨p, A v⟩ = 0`,
-  `⟨p, q⟩ = 1`); the coefficient `foldCoeff f x q p = ½⟨p, B(q, q)⟩` and the transversality
-  `foldTransversality F μ x p = ⟨p, ∂F/∂μ⟩` of a one-parameter family `F μ`. Scaling laws
-  (`IsNullPair.smul`, `foldCoeff_smul`, `foldTransversality_smul`: `a ↦ s a`, the
-  transversality `↦ s⁻¹ ·`), the values from the null vector alone (`IsNullPair.foldCoeff_eq`,
-  `IsNullPair.foldTransversality_eq`), matrix reading `isNullPair_toEuclideanCLM_iff`.
-
-Corrections. (T-bogdanov-takens-bifurcation §1.3(a)): on `T` the equilibrium is the double root
-`y₁ = −β₂ / (2a)`, not `y₁ = ±√(|β₁| / a)` (`equilibrium_on_T_iff`). The sign of the first
-Lyapunov coefficient and the region table (sign `l₁ = sign(a b)` versus the stability labels)
-are not formalized here.
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed., 2004), §3.2 and §5.4 (fold:
+`a = ½⟨p, B(q, q)⟩`, transversality `⟨p, f_μ⟩`), §8.4 and §8.7 (Bogdanov–Takens: the Jordan and
+adjoint chains, `a = ½⟨p₁, B(q₀, q₀)⟩`, `b = ⟨p₀, B(q₀, q₀)⟩ + ⟨p₁, B(q₀, q₁)⟩`).
 -/
 
 noncomputable section

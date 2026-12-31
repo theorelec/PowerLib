@@ -64,52 +64,13 @@ Model boundary.
   intensities; "on the circle" means `2π`-periodic in the angle. Existence of a stationary
   density on the circle (a hypoelliptic problem) is not formalized.
 
-Source: GFM counterpart study, note t2-noise items 6 and 7 (no constant-structure pH form,
-broken equipartition, Monte-Carlo rates departing from the two-state Kramers–Langer rate as
-`ω_c` decreases; scratch notes outside the repository); C. W. Gardiner, *Handbook of Stochastic
-Methods* (3rd ed., 2004), §5.3.5; H. Risken, *The Fokker–Planck Equation* (2nd ed., 1989), §6.4;
-J. S. Langer, Ann. Phys. 54 (1969) 258 (prefactor from the unstable eigenvalue of the saddle
-linearization, for a Gibbs stationary density); Hänggi, Talkner, Borkovec, Rev. Mod. Phys. 62
-(1990) 251, §IV–§V (detailed balance as the hypothesis of the Kramers–Langer rate; non-equilibrium
-escape); M. I. Freidlin, A. D. Wentzell, *Random Perturbations of Dynamical Systems* (1984),
-Ch. 4 (quasi-potential, exit problem); the two-state counterpart
+Source: C. W. Gardiner, *Handbook of Stochastic Methods* (3rd ed., 2004), §5.3.5; H. Risken, *The
+Fokker–Planck Equation* (2nd ed., 1989), §6.4; J. S. Langer, Ann. Phys. 54 (1969) 258 (prefactor
+from the unstable eigenvalue of the saddle linearization, for a Gibbs stationary density); Hänggi,
+Talkner, Borkovec, Rev. Mod. Phys. 62 (1990) 251, §IV–§V (detailed balance as the hypothesis of the
+Kramers–Langer rate; non-equilibrium escape); M. I. Freidlin, A. D. Wentzell, *Random Perturbations
+of Dynamical Systems* (1984), Ch. 4 (quasi-potential, exit problem); the two-state counterpart
 `PowerLib/GridTiedConverter/GFM/Noise/Escape.lean`.
-
-Results.
-* `not_genDetailedBalance_of_noiselessFilter`: without voltage noise (`σ_d = σ_q = 0`, any
-  `σ_P`, `σ_g`, `κ`), for every parity and every positive function, no generalized detailed
-  balance: the filter row is noiseless, so its irreversible drift
-  `½ ω_c (P(δ) + ε₂ P(ε₀ δ) − 2 P_f)` would vanish identically
-  (`Stochastic.DetailedBalance.irrDrift_eq_zero_of_noiseless`).
-* `not_detailedBalance`: for every `σ` and `κ`, no positive differentiable density has zero
-  probability current.
-* `not_genDetailedBalance_momentumFlip`: for every `σ` and `κ`, no positive differentiable
-  density satisfies generalized detailed balance under the momentum flip: the filter row and
-  stationarity alone are contradictory (they force a constant filter noise and then
-  `P''(δ) = −A sin(δ − α) ≡ 0`).
-* `Params.genDetailedBalance_gibbs` (contrast): the two-state model in `(δ − α, M Δω)`, without
-  frequency noise, with isotropic voltage noise and `σ_P² + k² σ_q² = 2 D T`, satisfies
-  generalized detailed balance under the momentum flip with `e^{−H/T}`
-  (`Stochastic.DetailedBalance.kk_genDetailedBalance`).
-* `Params.eq_gibbs_of_genDetailedBalance` (converse, `D > 0`): a positive differentiable
-  density in generalized detailed balance under the momentum flip exists only without
-  grid-frequency noise and with isotropic voltage noise, and it is the Gibbs density
-  `ρ(0, 0) e^{V(0)/T} e^{−H/T}`, `T = (σ_P² + k² σ_q²)/(2D)`
-  (`Stochastic.DetailedBalance.eq_gibbs_of_kk_genDetailedBalance`).
-* `Params.not_genDetailedBalance_of_periodic` (**non-Gibbs stationary states**): for `D > 0` and
-  `P_ref ≠ c₀` no positive differentiable density on the circle satisfies generalized detailed
-  balance under the momentum flip, for any noise: a stationary density on the circle, if any,
-  carries an irreversible probability current; the Kramers–Langer rate does not apply.
-* `not_exists_constPH`: for `D > 0` the drift is `(J − R)∇H` for no constant `J`, `R ⪰ 0` and
-  no `H` (`VSMLPF.not_exists_constPH` through `VSMLPFLossy.field_eq`); `exists_constPH_iff`: such
-  a form (without ports) exists iff `D = 0`. With the non-Gibbs result
-  `Params3.maxwellian_not_stationary` of `FilterEscape`.
-* `saddle_eigenvalue`: at `cos(δ − α) < 0` (`κ_b = −A cos(δ − α)`) the Jacobian of the field has
-  exactly one eigenvalue outside the open left half plane, a real `ℓ > 0`, with
-  `0 < λ₊ − ℓ < κ_b/(M ω_c)`, `λ₊ = kkLambda M D κ_b` the unstable eigenvalue of the two-state
-  saddle (`GFM.Noise.Params.langer_eigen`): the two-state Langer eigenvalue is not the saddle
-  eigenvalue of the three-state model at any finite `ω_c`; the gap is below `κ_b/(M ω_c)`.
-* `fpOp_setPoint`: with set-point noise the divergence-form operator is `Params3.fpOp`.
 -/
 
 noncomputable section

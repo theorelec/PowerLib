@@ -37,8 +37,7 @@ Scope.
   stationarity of the initial value.
 * The estimator is a function of a record `z : ℕ → ℝ` (`ywEst`); the theorems are quantified over
   all realizations of the AR(1) recursion.
-* Generic probability; no model. The reading of a stroboscopic chain projected on a left Floquet
-  eigenvector as such an AR(1) is in non-public work.
+* Generic probability; no model.
 
 Source: the Yule–Walker equations and the least-squares estimate of an AR(1) coefficient
 (G. U. Yule (1927), G. Walker (1931); P. J. Brockwell and R. A. Davis, *Time Series: Theory and
@@ -46,21 +45,6 @@ Methods*, 2nd ed., §8.1–§8.2, §8.10 (consistency of the Yule–Walker estim
 mode meters of IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §2.1 (ambient
 response, eqs. (2-12)–(2-14)) and of the ENTSO-E/WindEurope Technical Group on Forced
 Oscillations Report (2026), which estimate modal damping from ambient records.
-
-Results.
-* `arSeq`, `arSeq_succ`, `measurable_arSeq`, `memLp_arSeq`.
-* `integral_arSeq_mul_of_lt` — `E[z_k ε_l] = 0` for `l > k`; `secondMoment_succ` —
-  `E z_{k+1}² = μ² E z_k² + q`; `secondMoment_eq` — the closed form; `secondMoment_le` —
-  `E z_k² ≤ E ε_0² + q/(1 − μ²)`; `tendsto_secondMoment` — `E z_k² → q/(1 − μ²)`;
-  `secondMoment_stationary` — stationary initial variance ⇒ `E z_k² = q/(1 − μ²)` for all `k`.
-* `lagMoment` — `E[z_{k+j} z_k] = μʲ E z_k²`; `lagRegression` — the lag-one regression coefficient
-  is `μ`; `lagMoment_stationary` — `E[z_{k+j} z_k] = μʲ q/(1 − μ²)` in the stationary regime.
-* `ywEst` (the estimator of a record), `sum_mul_succ_eq` (`Σ z_k z_{k+1} = μ S_N + U_N`),
-  `one_sub_sq_mul_sum_sq` (the energy identity), `abs_ywEst_sub_lt` (the deterministic
-  deviation bound on the good event).
-* `integral_sq_sum_innov` — `E U_N² = q Σ_{k<N} E z_k²`.
-* `ywEst_deviation_le` — **the explicit Chebyshev bound**; `tendstoInMeasure_ywEst` — **consistency
-  in probability**: `μ̂_N → μ`.
 -/
 
 noncomputable section

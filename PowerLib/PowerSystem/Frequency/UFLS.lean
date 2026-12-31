@@ -3,7 +3,7 @@ import PowerLib.PowerSystem.Frequency.SwingNadir
 /-! # Under-frequency load shedding (UFLS): conditions, estimates, corrected trip logic
 
 Conditions for successful single-stage load shedding on the swing + governor model, the load
-estimate from RoCoF, and the corrected (latched / confirmed) trip logic of the UFLS note.
+estimate from RoCoF, and the corrected (latched / confirmed) trip logic.
 
 Model boundary.
 * The two-state swing + governor plant `Frequency.SwingGovernor.plant` (state `(Δω, ΔP_m)`,
@@ -14,26 +14,6 @@ Model boundary.
   the model input (shedding at `t = 0`, the most favourable timing).
 * No turbine, AGC, PLL, delay, dead-band, voltage dynamics or frequency-dependent load beyond
   `D`.
-
-Source: internal notes §1.1 (single-stage threshold shedding), §1.2 (staged
-shedding with confirmation delay), §1.4 ("切赢了" condition), §1.5 (load estimate from RoCoF).
-
-Results.
-* `postShed_steadyState_above_iff` (domain) and `postShed_necessary` (private): the
-  post-shedding frequency can stay above the threshold `−Δf_th` only if
-  `ΔP_L − p P⁰ ≤ (K_R + D) Δf_th / f₀` (strictly: the steady state is above the threshold iff
-  `ΔP_L − p P⁰ < (K_R + D) Δf_th / f₀`).
-* `postShed_not_sufficient` (private): the condition is not sufficient: in the underdamped case
-  there are thresholds for which the steady state is above `−Δf_th` while the frequency nadir
-  (`PowerLib/PowerSystem/Frequency/SwingNadir.lean`) still crosses it (overshoot).
-* `load_eq_of_rocof` (private, §1.5): the initial RoCoF determines the step exactly,
-  `ΔP_L = M |ḟ(0⁺)| / f₀`.
-* Trip logic (foundation, §1.1–§1.2): the latched indicator
-  `1[min_{0 ≤ τ ≤ t} Δf(τ) ≤ −Δf_th]`, i.e. `∃ τ ∈ [0, t], Δf(τ) ≤ −Δf_th`
-  (`latchedTrip_iff_sInf`, `latchedTrip_mono`); the confirmed rule
-  `1[sup_{τ∈[t−τ_d,t]} Δf(τ) ≤ −Δf_i]`, i.e. `∀ τ ∈ [t − τ_d, t], Δf(τ) ≤ −Δf_i`
-  (`confirmedTrip_iff_sSup`, `confirmedTrip_imp`). These window conditions on the record are
-  written out in the statements (behavioural notions are defined only in the semantic layer).
 
 Family and connection conclusions.
 * This module adds no family; the plant is the swing + governor plant of
@@ -47,18 +27,6 @@ Family and connection conclusions.
   and the nadir identities of `Frequency.SwingNadir`). The steady-state inequality and the
   corrected load estimate are domain; the trip logic, stated for an arbitrary signal, is
   foundation.
-
-Corrections.
-* §1.4 states the condition as `ΔP_L − p ΔP_L⁰ < D_eff Δf_th`; the primary response `K_R` is
-  missing and `Δf_th` [Hz] must be converted to per-unit (`/ f₀`).
-* §1.5 (`noteLoadEstimate_ne`): the note's `ΔP_L ≈ M_eff |ḟ| · 2π` is wrong by the factor
-  `2π f₀` (it would only be right for `f₀ = 1/(2π)`).
-* §1.1: the note's single-stage indicator `1[Δf(t) ≤ −Δf_th]` is not latched: it re-connects
-  the load as soon as the frequency recovers (`instantTrip_not_latched`); the corrected latched
-  indicator is the one above.
-* §1.2: the note's confirmation-delay rule `1[inf_{τ∈[t−τ_d,t]} Δf(τ) ≤ −Δf_i]` trips on a
-  single touch of the threshold (`windowInfTrip_single_touch`), i.e. it provides no
-  confirmation; the corrected rule requires the whole window below the threshold (above).
 -/
 
 noncomputable section
@@ -130,10 +98,10 @@ frequency of the forward solution from rest still goes below `−Δf_th/f₀` (a
     rw [hval, this]
     linarith
 
-/-! ## Load estimate from the initial RoCoF (§1.5) -/
+/-! ## Load estimate from the initial RoCoF -/
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.5 corrected: `ΔP_L = M |ḟ(0⁺)| / f₀` for a load increase `ΔP_L ≥ 0`. -/
+`ΔP_L = M |ḟ(0⁺)| / f₀` for a load increase `ΔP_L ≥ 0`. -/
 @[tmio TM, powerlib_domain] private theorem load_eq_of_rocof (hM : 0 < M) (hf : 0 < f₀)
     (hP : 0 ≤ ΔPL)
     {x : ℝ → ℝ²}
@@ -148,7 +116,7 @@ frequency of the forward solution from rest still goes below `−Δf_th/f₀` (a
   rw [hρ', abs_mul, abs_of_pos hf, abs_div, abs_neg, abs_of_nonneg hP, abs_of_pos hM]
   field_simp
 
-/-- Correction: the note's estimate `M |ḟ| · 2π` differs from `ΔP_L > 0` unless `2π f₀ = 1`. -/
+/-- Correction: the uncorrected estimate `M |ḟ| · 2π` differs from `ΔP_L > 0` unless `2π f₀ = 1`. -/
 @[tmio M, powerlib_domain] theorem noteLoadEstimate_ne {ρ : ℝ} (hM : 0 < M) (hf : 0 < f₀)
     (hP : 0 < ΔPL) (hρ : ΔPL = M * |ρ| / f₀) (h2π : 2 * Real.pi * f₀ ≠ 1) :
     M * |ρ| * (2 * Real.pi) ≠ ΔPL := by
@@ -160,16 +128,16 @@ frequency of the forward solution from rest still goes below `−Δf_th/f₀` (a
   have := mul_left_cancel₀ hP.ne' this
   linarith
 
-/-! ## Trip logic (§1.1–§1.2)
+/-! ## Trip logic
 
 Trip rules on a frequency record `Δf` at time `t`, written out in the statements:
 * corrected latched indicator `min_{0 ≤ τ ≤ t} Δf(τ) ≤ −Δf_th`: `∃ τ ∈ [0, t], Δf τ ≤ −th`;
-* the note's §1.2 confirmation rule `inf_{τ ∈ [t−τ_d, t]} Δf(τ) ≤ −Δf_i`:
+* the uncorrected confirmation rule `inf_{τ ∈ [t−τ_d, t]} Δf(τ) ≤ −Δf_i`:
   `∃ τ ∈ [t − τ_d, t], Δf τ ≤ −th`;
 * corrected confirmation rule `sup_{τ ∈ [t−τ_d, t]} Δf(τ) ≤ −Δf_i`:
   `∀ τ ∈ [t − τ_d, t], Δf τ ≤ −th`. -/
 
-/-- The note's §1.1 indicator `1[Δf(t) ≤ −Δf_th]` (not latched). -/
+/-- The uncorrected indicator `1[Δf(t) ≤ −Δf_th]` (not latched). -/
 def InstantTrip (Δf : ℝ → ℝ) (th t : ℝ) : Prop := Δf t ≤ -th
 
 /-- A latched trip stays tripped: `min_{0 ≤ τ ≤ t} Δf(τ) ≤ −Δf_th` persists for `t' ≥ t`. -/
@@ -207,7 +175,7 @@ def InstantTrip (Δf : ℝ → ℝ) (th t : ℝ) : Prop := Δf t ≤ -th
   · intro h τ hτ
     exact h _ (mem_image_of_mem Δf hτ)
 
-/-- The corrected rule (whole window below the threshold) implies the note's rule (some
+/-- The corrected rule (whole window below the threshold) implies the uncorrected rule (some
 instant of the window below it) and, after `τ_d`, the latched trip. -/
 @[tmio T, powerlib_foundation] theorem confirmedTrip_imp {Δf : ℝ → ℝ} {τd t : ℝ} (hτ : 0 ≤ τd)
     (h : ∀ τ ∈ Icc (t - τd) t, Δf τ ≤ -th) :
@@ -215,7 +183,7 @@ instant of the window below it) and, after `τ_d`, the latched trip. -/
   refine ⟨⟨t, ⟨by linarith, le_rfl⟩, h t ⟨by linarith, le_rfl⟩⟩, fun hle => ?_⟩
   exact ⟨t, ⟨hτ.trans hle, le_rfl⟩, h t ⟨by linarith, le_rfl⟩⟩
 
-/-- The note's §1.1 indicator is not latched: a record that dips below the threshold and
+/-- The uncorrected indicator is not latched: a record that dips below the threshold and
 recovers (`Δf(t) = −2 Δf_th + 3 Δf_th t`) trips at `t = 0` and un-trips at `t = 1`, while the
 latched indicator stays tripped. -/
 @[tmio M, powerlib_domain] theorem instantTrip_not_latched (hth : 0 < th) :
@@ -224,7 +192,7 @@ latched indicator stays tripped. -/
       ∃ τ ∈ Icc (0 : ℝ) 1, -2 * th + 3 * th * τ ≤ -th := by
   refine ⟨?_, ?_, ⟨0, ⟨le_rfl, zero_le_one⟩, ?_⟩⟩ <;> (try simp only [InstantTrip]) <;> linarith
 
-/-- The note's `inf` confirmation rule trips on a single touch of the threshold: the record
+/-- The uncorrected `inf` confirmation rule trips on a single touch of the threshold: the record
 `Δf(τ) = −Δf_th + Δf_th |τ − 1|` is at or below `−Δf_th` only at `τ = 1`, yet the `inf` rule
 (some instant of `[t − τ_d, t]` below the threshold) trips at `t = 1 + τ_d`; the corrected `sup`
 rule (the whole window below it) does not. -/

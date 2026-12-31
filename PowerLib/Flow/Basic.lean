@@ -14,21 +14,6 @@ Scope.
 
 Source: the definitions of `PowerLib/Flow/Defs.lean` and LeanForControl's local notions
 (`LeanForControl.Stability.DefsAutonomous`).
-
-Results.
-* `tendsto_of_segment_bound`: an exponential estimate on every segment of a forward-complete
-  solution forces convergence.
-* Global exponential stability: `GloballyExponentiallyStable.exists_decay` (a positive rate),
-  `.exists_constant` (the estimate with an overshoot constant at least one),
-  `.locallyExponentiallyStable`, `.lyapunovStable`, `.globallyAsymptoticallyStable`, `.holds`
-  (every attractive sentence), `.sampledContraction`.
-* Local asymptotic stability: `locallyExponentiallyStable_localAsymptoticStable`,
-  `GloballyAsymptoticallyStable.localAsymptoticStable`, `Property.localAsymptoticStable` (every
-  attractive sentence implies it).
-* Decay rates: `Decay.mono` (a rate gives every smaller rate), `Decay.lyapunovStable` (a
-  nonnegative rate), `Decay.sampledContraction` (a positive rate).
-* Conservation: `Conservative.lyapunovStable` (Lagrange–Dirichlet),
-  `Conservative.not_localAsymptoticStable` (with a solution through every state and `0 < n`).
 -/
 
 noncomputable section

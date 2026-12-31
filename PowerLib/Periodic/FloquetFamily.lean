@@ -32,16 +32,9 @@ Scope.
 
 Source: the map semantics (`PowerLib/Map/Defs.lean`), `PowerLib/Map/LinearReading.lean`
 (`Family.IsAutonomousMap.den_schurStable`, `Map.unstable_op_of_eigenvalue`), Floquet theory
-(`PowerLib/Periodic/Floquet.lean`, `PowerLib/Periodic/Transition.lean`: the monodromy matrix and
-its multipliers; `PowerLib/Periodic/LTI.lean`: `Periodic.monodromy_const`), the translation table
-`Spectral.table` (`PowerLib/Spectral/Local.lean`); internal notes
-§1.6 (`|ρᵢ| < 1` as the stability criterion of a periodic linear system).
-
-Results.
-* `floquetTranslate`, `floquetFamily`, `floquetFamily_isAutonomousMap`.
-* `floquetFamily_system_eq_sampled` — a constant state matrix is exact sampling (that a
-  multiplier outside the unit circle excludes Schur stability is
-  `Periodic.not_schurStable_of_floquetUnstable`, `PowerLib/Periodic/Floquet.lean`).
+(`PowerLib/Periodic/Floquet.lean`, `PowerLib/Periodic/Transition.lean`: the monodromy matrix and its
+multipliers; `PowerLib/Periodic/LTI.lean`: `Periodic.monodromy_const`), the translation table
+`Spectral.table` (`PowerLib/Spectral/Local.lean`).
 
 Family and connection conclusions.
 * `Periodic.floquetFamily A T : Family X Spectral.Requirement n 0`: every complete system read as

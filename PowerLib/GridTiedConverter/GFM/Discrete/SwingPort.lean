@@ -38,27 +38,15 @@ Model boundary.
   `x⁺ = x + h f(x, u)` with the input held over the step, the same output `Δω`, step length `h`,
   exact arithmetic, fixed step.
 
-Source: an internal GFM study note t9 (internal notes, (a): the swing
-port read as the classical machine, explicit Euler never passive; base model internal notes,
-Layer 1); `PowerLib/PowerSystem/Synchronous/PH.lean` (`Synchronous.ClassicalSM.family`,
+Source: `PowerLib/PowerSystem/Synchronous/PH.lean` (`Synchronous.ClassicalSM.family`,
 `Synchronous.ClassicalSM.exact_passive`, `Synchronous.ClassicalSM.chain_le_semantics`),
 `PowerLib/PowerSystem/Synchronous/PortEuler.lean`
 (`Synchronous.ClassicalSM.euler_not_mem_den_passive`), `PowerLib/Numerics/EulerPorts.lean`
 (`Numerics.eulerSystem_conjugate`, `Map.System.passive_conjugate_iff`,
 `Port.System.passive_conjugate_iff`), `PowerLib/Family/Reading.lean`
 (`Spectral.mem_den_flow_iff_of_transport`, `Spectral.realize_subset_den_of_hub`,
-`Spectral.exact_of_hub`); van der Schaft, *L2-Gain and Passivity Techniques in Nonlinear
-Control*, §4 (passivity of port-Hamiltonian systems).
-
-Results.
-* `SwingPort.Params` (the common parameters `SwingLine.Params` with `A > 0`; the power
-  characteristic is `SwingLine.Params.power`), `SwingPort.Model` (`SwingLine.Model` of these
-  parameters), `SwingPort.Params.field` (the port field), `SwingPort.Model.system` (the centred
-  port system), `SwingPort.Model.toClassicalSM` (the machine `⟨M, D, A, P_ref − c₀⟩` at the angle
-  `δ* − α`).
-* `SwingPort.system_eq_conjugate`: the port system is the classical machine's centred pH port
-  system in the coordinates `(δ, Δω) = (δ, p / M)` (`Dynamics.scaleCoord`), input and output
-  unchanged.
+`Spectral.exact_of_hub`); van der Schaft, *L2-Gain and Passivity Techniques in Nonlinear Control*,
+§4 (passivity of port-Hamiltonian systems).
 
 Family and connection conclusions.
 * `SwingPort.family : Family Model ClassicalSM.Requirement 2 1`: every model read as its centred

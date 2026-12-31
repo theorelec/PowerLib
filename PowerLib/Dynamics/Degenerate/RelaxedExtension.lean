@@ -23,17 +23,6 @@ Scope.
 
 Source: Khalil, *Nonlinear Systems* (3rd ed.), Definitions 4.1 (stability, asymptotic stability)
 and 4.5 (exponential stability); the reduction is elementary (the complement solves `ċ = −c`).
-
-Results.
-* `lyapunovStable_relaxed_iff`, `locallyExponentiallyStable_relaxed_iff`,
-  `localAsymptoticStable_relaxed_iff`: `ι u` is Lyapunov stable, locally exponentially stable,
-  or locally asymptotically stable for `g` iff `u` is for `h` (the general drive–node cascade
-  laws, of which the Lyapunov and asymptotic cases are instances, are in
-  `PowerLib/Dynamics/CascadeNode.lean`).
-* `incl23` (`(a, b) ↦ (a, b, 0)`) and `proj32` (`(a, b, c) ↦ (a, b)`), with `incl23_apply`,
-  `proj32_apply_zero`, `proj32_apply_one`, and the hypotheses of the three laws for them:
-  `proj32_incl23`, `norm_incl23`, `norm_proj32_le`, `norm_sub_incl23_proj32_le` (`Dynamics.xin`,
-  `xpart` of `PowerLib/Dynamics/Coordinates.lean` in dimension `2`, and instances of its laws).
 -/
 
 noncomputable section

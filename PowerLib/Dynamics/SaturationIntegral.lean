@@ -15,15 +15,6 @@ Source: V. M. Popov and A. I. Lur'e: the Lyapunov function `x'Px + q ∫₀^{c'x
 loop with a sector nonlinearity (H. K. Khalil, *Nonlinear Systems*, 3rd ed., §7.1, the proof of
 the Popov criterion, Theorem 7.3); the closed form below is that integral for a saturation, built
 from `(max t 0)²` (`Dynamics.hasDerivAt_sq_max_zero`, `PowerLib/Dynamics/Lyapunov.lean`).
-
-Results.
-* `satIntegral a b u = u²/2 − (u − b)₊²/2 − (a − u)₊²/2` (`(x)₊ = max x 0`): for `a ≤ b` it is
-  `u²/2` on `[a, b]`, `b u − b²/2` above and `a u − a²/2` below.
-* `hasDerivAt_satIntegral`: for `a ≤ b`, `Φ' = max a (min u b)`; `contDiff_satIntegral`: `Φ` is
-  `C¹`; `satIntegral_zero`.
-* `satIntegral_nonneg` (`a ≤ 0 ≤ b`), `satIntegral_pos` (`a < 0 < b`, `u ≠ 0`), and the linear
-  lower bound `le_satIntegral`: `m |u| − m²/2 ≤ Φ(u)` for `0 ≤ m ≤ min b (−a)`, so `Φ` grows
-  linearly at infinity.
 -/
 
 noncomputable section

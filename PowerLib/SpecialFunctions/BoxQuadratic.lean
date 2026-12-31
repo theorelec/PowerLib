@@ -29,24 +29,6 @@ Source: elementary constrained optimization of a homogeneous quadratic form (sca
 boundary, the vertex of a parabola); the phase alignment of a complex product; the convexity of
 the rotated second-order cone `‖w‖² ≤ U W`, from `‖w‖ ‖w'‖ ≤ √(U W' · U' W)` and AM–GM; no
 paper.
-
-Results.
-* `edgeQuadMax a b c A B` (the largest `a A² + 2 c A y + b y²` over `0 ≤ y ≤ B`: the vertex value
-  `A² (a − c²/b)` if `b < 0` and `c A < −b B`, else the corner value
-  `a A² + 2 c A B + b B²`), `boxQuadMax a b c A B` (`max 0 (max (edgeQuadMax a b c A B)
-  (edgeQuadMax b a c B A))`).
-* `le_boxQuadMax` (for `c ≥ 0`, every point of the box has
-  `a x² + b y² + 2 c x y ≤ boxQuadMax a b c A B`), `exists_eq_boxQuadMax` (for `c, A, B ≥ 0` a
-  point of the box attains it), `isGreatest_boxQuadMax` (it is the greatest value of the form on
-  the box).
-* `hermitian_le_boxQuadMax` (on the bidisk,
-  `a ‖z₁‖² + b ‖z₂‖² + 2 Re(c z₁ z̄₂) ≤ boxQuadMax a b ‖c‖ A B`), `exists_hermitian_eq_boxQuadMax`
-  (for `A, B ≥ 0` a point of the bidisk attains it), `isGreatest_hermitian_boxQuadMax` (it is the
-  greatest value of the Hermitian form on the bidisk).
-* `bidiskLift A B` (the set `{(U, W, w) | 0 ≤ U ≤ A², 0 ≤ W ≤ B², ‖w‖² ≤ U W}`),
-  `convex_bidiskLift` (it is convex), `lift_mem_bidiskLift` (the lift of a point of the bidisk
-  lies in it), `exists_lift_of_mem_bidiskLift` (for `A, B ≥ 0` every `(U, W, w)` in it is
-  realized by `z₁, z₂` in the bidisk with `‖z₁‖² ≤ U`, `‖z₂‖² = W`, `z₁ z̄₂ = w`).
 -/
 
 noncomputable section

@@ -12,27 +12,15 @@ positive, export-positive per-unit power; `x 12 = Q_f`, `x 13 = v_dc`, `x 14 = �
 at a state, its characteristic determinant and local exponential stability of the family
 `dcFamily` of `PowerLib/GridTiedConverter/GFM/FullModel/DCSaddle.lean`.
 
-Source: GFM counterpart study, full-order model note (t5 (d): the 16-state DC variant); without
-droop the filtered reactive power `Q_f` drives no other state (the EMF is `E₀`), so the field is
-exactly affine along `Q_f` and the Jacobian has the column `−ω_q e_{Q_f}` (a one-way coupling:
-`Q_f` is driven by the AC states and drives nothing); the determinant of a block triangular
-matrix. Sizes of the remaining factor (exact computer algebra, discovery evidence, not
+Source: without droop the filtered reactive power `Q_f` drives no other state (the EMF is `E₀`), so
+the field is exactly affine along `Q_f` and the Jacobian has the column `−ω_q e_{Q_f}` (a one-way
+coupling: `Q_f` is driven by the AC states and drives nothing); the determinant of a block
+triangular matrix. Sizes of the remaining factor (exact computer algebra, discovery evidence, not
 formalized): degree 15; with all parameters and the operating point symbolic (25 symbols, ideal
 design) its division-free (Berkowitz) expansion does not complete within 6.5 GB; with the plant and
 operating point of the witness of `PowerLib/GridTiedConverter/GFM/FullModel/DCWitness.lean` fixed
-and the controller gains `K_pc, K_ic, K_pv, K_iv, M, D, K_pdc, K_idc, ω_f` (and `E₀`) symbolic,
-its coefficients have 1 to 74 terms; its fifteen Hurwitz determinants are not expanded.
-
-Results.
-* `Params.uBridge_add_twelve`, `Params.field_add_single_twelve` (13 states) and
-  **`DCParams.field_add_single_twelve`** (16 states, `n_q = 0`): `f(x + t e_{Q_f}) = f(x) −
-  ω_q t e_{Q_f}` for every state and every `t`.
-* `DCParams.jacobian_col_twelve`: at every state with `v_dc ≠ 0` the `Q_f` column of the Jacobian
-  `DCParams.jacobian` is `−ω_q e_{Q_f}`; `DCParams.jacobianNoQf`: the Jacobian on the fifteen other
-  coordinates; **`DCParams.det_characteristicMatrix_jacobian_of_nq`**: `det(s − J) = (s + ω_q)
-  det(s − J₁₅)` (the column split `LinearAlgebra.det_eq_mul_det_submatrix_of_col`);
-  `DCParams.isHurwitz_jacobian_iff_of_nq`: `J` is Hurwitz iff `ω_q > 0` and `J₁₅`
-  is spectrally stable (the extra real pole of `Linear.spectrallyStable_iff_of_extra_pole`).
+and the controller gains `K_pc, K_ic, K_pv, K_iv, M, D, K_pdc, K_idc, ω_f` (and `E₀`) symbolic, its
+coefficients have 1 to 74 terms; its fifteen Hurwitz determinants are not expanded.
 
 Family and connection conclusions.
 * `dcFamily_mem_den_locallyExponentiallyStable_iff_of_nq` (connection, family `dcFamily`): without

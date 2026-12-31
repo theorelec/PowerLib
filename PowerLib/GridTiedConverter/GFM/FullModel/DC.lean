@@ -21,24 +21,8 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFM/FullModel/DCSaddle.lean`; stability under time-scale
   separation: `PowerLib/GridTiedConverter/GFM/FullModel/TimeScale.lean`).
 
-Source: GFM counterpart study, full-order model note (t5 (d): the 16-state DC variant,
-`P_br = c_br + A_br sin(δ − α_br)`, two angle branches iff `|P_dc − c_br| ≤ A_br`); the DC-link
-model of `PowerLib/GridTiedConverter/GFL/LCLine/FullModelDC.lean` (the GFL counterpart).
-
-Results.
-* `Params.PbrQ_eq`: on the quasi-steady set the bridge power is a single harmonic of `δ`,
-  `P_br = c_br(E) + E |κ| sin(δ + arg(jκ))` (`bridgeOffset`, `bridgeCoeff`): the PCC power plus
-  the filter loss, both quadratic in the phasor `E e^{jδ}`, contain no `2δ` term.
-* `DCParams.field_castAdd`, `DCParams.field_fast`, `DCParams.field_11`, `DCParams.field_natAdd`,
-  `DCParams.field_13`, `DCParams.field_14`, `DCParams.field_15`: the rows of the 16-state field.
-* `DCParams.fastAtRest_iff`: the ten fast rows vanish iff the AC core of the state is the
-  quasi-steady state of `PowerLib/GridTiedConverter/GFM/FullModel/Basic.lean`;
-  `DCParams.Pbr_eq_PbrQ`: there the bridge power is the quasi-steady one.
-* `DCParams.field_eq_zero_iff`: the equilibria are the quasi-steady states with
-  `v_dc = v_f = v_ref`, `P_br(δ*, E*) = P_dc`, the AC balance `P(δ*, E*) = P_ref + K_idc ξ_dc*`
-  and `Q(δ*, E*) = Q*`; `DCParams.exists_equilibrium_iff` (`n_q = 0`, `K_idc ≠ 0`): an equilibrium
-  exists iff `|P_dc − c_br(E₀)| ≤ |E₀ |κ||` — the angle branches are the zeros of one sinusoid
-  (`SpecialFunctions.exists_sinusoid_zero_iff_abs`).
+Source: the DC-link model of `PowerLib/GridTiedConverter/GFL/LCLine/FullModelDC.lean` (the GFL
+counterpart).
 
 Family and connection conclusions.
 The module states no behaviour of the field: it has no Family and every result is static

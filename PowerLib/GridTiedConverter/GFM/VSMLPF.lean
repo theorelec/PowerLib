@@ -20,45 +20,12 @@ Model boundary.
   `δ̇ = ω`, `M ω̇ = P₀ − P_f − D ω`, `Ṗ_f = ω_c (K₀ sin δ − P_f)`,
   with `K₀ = E V_g / X_g` (constant internal EMF, lossless grid reactance), virtual inertia
   `M`, damping `D`, filter bandwidth `ω_c`, active-power set-point `P₀`.  Active power is
-  export-positive (GFM family exception, T-gfm-control §1.0).
+  export-positive (GFM family exception).
 * Excluded: voltage / reactive-power loop (constant `E`), inner current and voltage loops,
   current limiting, PLL, delays, PWM, network dynamics.  `M, D, ω_c` are independent (the
   droop+LPF limit `M → 0` is the separate two-state model `DroopLPF` below).
 * Level: equilibrium set and local exponential stability / instability of an equilibrium, from
   the Jacobian computed by `fderiv` and the three-state Routh–Hurwitz criterion.
-
-Source: internal notes §15–§16; internal notes ("三态局部候选"); internal notes §1.3, §2.4;
-internal notes (推论一, 推论二).
-
-Results.
-* Equilibrium set and existence (`field_eq_zero_iff`, `exists_equilibrium_iff`,
-  `field_equilibrium`, `Model.field_point_eq_zero_iff`): an equilibrium exists iff `|P₀| ≤ K₀`;
-  the selected point `(δ*, 0, P₀)` is one iff `K₀ sin δ* = P₀`; the loading equilibrium is
-  `(atLoading g).point = (δ₀, 0, P₀)`, `δ₀ = arcsin(P₀/K₀)`.
-* With `K = K₀ cos δ₀`: `ω_c > K/D − D/M` ⇒ locally exponentially stable, `ω_c < K/D − D/M` ⇒
-  unstable, and stable ⇔ `K < D ω_c + D²/M` — light loading (large `K`) is
-  the dangerous side.  On the boundary itself the equilibrium is asymptotically, not
-  exponentially, stable (a supercritical Hopf point;
-  `PowerLib/GridTiedConverter/GFM/VSMLPFHopf.lean`). At a fold (`K = 0`, `K₀ ≠ 0`) it is unstable
-  (`PowerLib/GridTiedConverter/GFM/VSMLPFFold.lean`).
-* The characteristic polynomial (`charpoly_jacobian`, and `characteristic_polynomial` for
-  `M det(sI − J)`), and the `u → δ` transfer function at any angle (`angleTransfer`, unit DC gain
-  `angleTransfer_zero`; at the loading angle `Texact`).
-* Static results on this model in other modules: no Bogdanov–Takens point with damping
-  (`VSMLPF.two_le_rootMultiplicity_zero_iff`, `VSMLPF.rootMultiplicity_zero_le_one`), in
-  `PowerLib/GridTiedConverter/GFM/Bifurcation.lean`; the fold `|P₀| = K₀` with the eigenvalues
-  `0, −D/M, −ω_c` (`VSMLPF.fold_characteristic_polynomial`, `VSMLPF.fold_jacobian`), in
-  `PowerLib/GridTiedConverter/GFM/Equilibria.lean`; the Hurwitz region `0 < K₀ cos δ < D ω_c + D²/M`
-  of the Jacobian at any angle and the frozen-coefficient thresholds of the grid-amplitude,
-  `P_ref` and grid-angle channels (`VSMLPF.isHurwitz_jacobian_iff`,
-  `VSMLPF.frozen_hurwitz_forall_iff`, `VSMLPF.frozen_pref_hurwitz_forall_iff`,
-  `VSMLPF.frozen_angle_hurwitz_forall_iff`), in
-  `PowerLib/GridTiedConverter/GFM/VSMLPFAlgebra.lean`;
-  Barbashin's function `VSMLPF.barbashin` with `Ḃ = −(D² + D M ω_c − K₀ M cos δ) ω²`
-  (`VSMLPF.barbashin_lie`), its well potential and well geometry, in
-  `PowerLib/GridTiedConverter/GFM/VSMConvergence.lean`, where under `|K₀| < D ω_c + D²/M` bounded
-  forward solutions are shown to converge to an equilibrium and the well sublevel sets to lie in
-  the region of attraction of the loading equilibrium (private trajectory-level evidence).
 
 Family and connection conclusions.
 * `VSMLPF.family`: a complete system (`VSMLPF.Model`) is a parameter set with a selected angle
@@ -137,11 +104,6 @@ Family and connection conclusions.
   `Model.contDiff_field`).  The transfer functions, the boundary frequency,
   the first-order modulation `A₁`, the periodic time averages and the second-order reduction
   algebra are foundation.
-
-Corrections.
-* internal notes §15:
-  `A₁^GFM = ω_c P₀ e_{P_f} e_δᵀ` is nonzero only when `P₀ ≠ 0` (`A1_ne_zero_iff`); at zero
-  load the grid-angle perturbation does not modulate the Jacobian to first order.
 -/
 
 noncomputable section

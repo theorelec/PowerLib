@@ -22,32 +22,10 @@ Model boundary.
   pair at `ω = 1` for every `(s, w)` of the range, and the Bautin polynomial `bautinSurfNum`
   (the numerator of `ℓ₁` on the family). Level: exact rational-function identities.
 
-Source: study note internal notes (c, the VSM without filter on a dynamic
-R–L line); the normalisation, the critical pair and the polynomial were derived with SymPy and
-python-flint in exact arithmetic over `ℚ(s, w)` (untrusted, discovery evidence only; every
-identity is proved here); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5
-(the critical eigenvectors), §8.3 (Bautin points).
-
-Results.
-* `Line.VSM.bautinSurf`, `bautinSurf_point` (zero current), `bautinSurf_meets` (balanced and
-  physical), `bautinSurf_jac`, `bautinSurf_coeffs` (`a₃ = a₁ = τ`, `a₂ = 1 + Δ`, `a₀ = Δ`),
-  `bautinSurf_boundary` (on the Hopf boundary), `bautinSurf_charpoly`.
-* The critical pair: `bautinSurfDen` (`|u r(i)|²`, a sum of two squares), `bautinSurfQ`,
-  `bautinSurfP`, `bautinSurf_isCriticalPair` (`A q = i q`, `Aᵀ p = −i p`, `⟨p, q⟩ = 1`).
-* `bautinSurfNum` (`N(s², w²)`, up to positive factors the numerator of the first coefficient of
-  the chart jet on the lines `w = const`, `L1V_eq` of the line modules; the same polynomial as the
-  frequency-normalised numerator `ellNum 1 (s²) (w²)` of
-  `PowerLib/GridTiedConverter/GFM/HopfLyapunovSymbolic.lean`, whose Bautin set has the lower
-  branch `w < s` and the upper branch `w > s` in these coordinates).
-* The model about the origin, for every line `w`: `bautinSurf_u_pos` (`u > 0` for `w > 1`),
-  `bautinSurfFnl` (the nonlinear part `f = F − DF(0)`), `bautinSurf_fderiv_zero`,
-  `bautinSurf_fderiv_apply` (the linear part, componentwise), `bautinSurfFnl_apply`
-  (`f = (0, K((cos x₀ − 1) x₂ + sin x₀ x₃), cos x₀ − 1, sin x₀ − x₀)`,
-  `K = −(u² + 4s²)/(w u)`), `critι_bautinSurfQ` (the critical chart); the lines `w = 2`, `w = 3`
-  read them.
-* The stability of Bautin points of the family (second Lyapunov coefficient) along the lines
-  `w = 3` and `w = 2` is decided in `PowerLib/GridTiedConverter/GFM/HopfBautinW3Point.lean` and
-  `PowerLib/GridTiedConverter/GFM/HopfBautinW2Point.lean`.
+Source: the normalisation, the critical pair and the polynomial were derived with SymPy and
+python-flint in exact arithmetic over `ℚ(s, w)` (untrusted, discovery evidence only; every identity
+is proved here); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 (the critical
+eigenvectors), §8.3 (Bautin points).
 -/
 
 noncomputable section

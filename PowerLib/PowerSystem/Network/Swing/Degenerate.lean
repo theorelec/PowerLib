@@ -17,51 +17,6 @@ Model boundary.
   AVR, PLL, converter control, delay or PWM; continuous time. Statements concern the selected angle
   profile `θ*` of a model.
 
-Source: internal notes §1.7 and §2.2 (swing network
-`Mᵢ θ̈ᵢ = P_{m,i} − Dᵢ θ̇ᵢ − ∑ⱼ Bᵢⱼ sin(θᵢ − θⱼ)` and its energy function).
-
-Results.
-* Energy (static, domain): `potential` `U(θ) = −∑ Pₖθₖ − ½∑ₖ∑ⱼ Bₖⱼ cos(θₖ − θⱼ)` with
-  gradient `Pₖ(θ) − Pₖ` (`hasFDerivAt_potential`). The energy is the mechanical energy
-  `Dynamics.Mechanical.energy M (U ∘ ground)` (kinetic energy plus the potential of the absolute
-  angles `angleMap z = ground (pos z)`, `angleMap_eq_ground`, both in
-  `PowerLib/PowerSystem/Network/Swing/Basic.lean`); its balance along the reduced field
-  is `lie_energy` (`Ė = −∑ Dₖωₖ² + ω₀ ∑ Pₖ`, every total power). At a power-balance point the
-  reduced field is mechanical (below) and the energy laws are those of
-  `PowerLib/Dynamics/Mechanical.lean` (`Dynamics.Mechanical.lie_energy_nonpos`, `energy_point`,
-  `energy_sub_point`, with `equilibrium_eq_point`).
-* Mechanical structure (static): `reducedField_eq_mechanical` — with zero total power the reduced
-  field is the damped mechanical field `Dynamics.Mechanical.field relRate M D (U ∘ ground)` of
-  `PowerLib/Dynamics/Mechanical.lean` (positions the relative angles, velocities the frequency
-  deviations, `relRate ω = (ωᵢ₊₁ − ω₀)ᵢ`); `equilibrium_eq_point` (the selected point is the rest
-  point `Dynamics.Mechanical.point (relRate θ)`), `ground_relRate_add`,
-  `potential_ground_relRate_add` (the potential in relative angles about `relRate θ` is
-  `U(θ + ground v)`), `critical_iff_balance` (its critical points along the reachable directions
-  are the power-balance points), `fderiv_potential_comp_ground_relRate`.
-* Edge form and Taylor expansion: `potential_add_sub`
-  (`U(θ + u) − U(θ) = ½∑ Bₖⱼ g(θₖ − θⱼ, uₖ − uⱼ)`, `g = edgeIncrement`, the line potential
-  `CycleMinimum.edgeG (cos φ) (sin φ)` of `PowerLib/PowerSystem/Network/Swing/CycleMinimum.lean`),
-  `edgeIncrement_taylor`, `exists_potential_lt` (a direction with `A₂ < 0`, or `A₂ = 0` and
-  `A₃ ≠ 0`, lowers the potential at arbitrarily small steps); `hessForm_add_const`,
-  `cubicForm_add_const` (the forms see a direction only up to a common shift, with
-  `ground_relRate` of `PowerLib/PowerSystem/Network/Swing/Basic.lean`:
-  `ground (relRate u) = u − u₀`).
-* Hurwitz test with signed weights: the converse direction `exists_hessForm_nonpos` of
-  `jacobian_isHurwitz_of_hessForm` (`PowerLib/PowerSystem/Network/Swing/Basic.lean`, where `A₂` is
-  `hessForm`): a non-Hurwitz Jacobian leaves a grounded direction with `A₂ ≤ 0`.
-* Three-machine arithmetic (static): `triangle_cubic_ne_zero`, `sin_mul_cos_same_sign`,
-  `node_open_or_antiphase`, `balance_line_of_edges`: on at most three machines every singular
-  positive semidefinite Hessian is a fold (nonzero cubic term along the null direction) or comes
-  with a continuum of equilibria.
-* Four machines (`n = 3`): `PowerLib/PowerSystem/Network/Swing/Four.lean` decides every network
-  with at most four lines (`not_localAsymptoticStable_four`; two uncoupled machine pairs: a
-  subgraph of a four-cycle, the cubic term by superadditivity of `tan`, or of a triangle with a
-  pendant line) and the cut and flat-direction tests for every `n`;
-  `PowerLib/PowerSystem/Network/Swing/FourDense.lean` decides the diamond and the complete graph and
-  proves `exact_locallyAsymptoticallyStable_four` (exact for every four-machine network) and
-  `mem_den_locallyAsymptoticallyStable_iff_four_machines`. For five or more machines the
-  translation is not exact (`PowerLib/PowerSystem/Network/Swing/DegenerateRing.lean`).
-
 Family and connection conclusions.
 * The family is `Swing.family`; the public behavioural conclusions are `connection%` statements on
   its generated denotations, with static premises.

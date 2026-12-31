@@ -15,30 +15,9 @@ Model boundary.
   control, delay or PWM; continuous time. Statements concern the selected angle profile `θ*` of
   a model.
 
-Source: internal notes §1.7 and §2.2 (swing network
-`Mᵢ θ̈ᵢ = P_{m,i} − Dᵢ θ̇ᵢ − ∑ⱼ Bᵢⱼ sin(θᵢ − θⱼ)` and its energy function); the potential, the
-Hessian and cubic forms and the characterization of local asymptotic stability are in
-`PowerLib/PowerSystem/Network/Swing/Degenerate.lean`; the cut, flat-direction and four-cycle results
-are in `PowerLib/PowerSystem/Network/Swing/Four.lean`.
-
-Results.
-* Static foundation: `branch_identity`, `branch_nonneg`, `diamond_cubic_ne_zero`,
-  `cubic_pos_of_monotone`, `cubic_pos_three_neg`, `cubic_pos_cross`, `cubic_pos_two_neg`,
-  `tan_neg_of_pi_div_two_lt_of_lt_pi`, `order_of_nonneg`, `order_of_neg_02`,
-  `order_of_neg_02_13`, the four `psd_reduce_*`, `cos_pos_of_nonneg_of_lt`, `flow_eq_tan`,
-  `sorted_case_nonneg`, `sorted_case_neg`, `sorted_case_neg_neg`, `sorted_cubic_pos`,
-  `sorted_cubic_ne_zero` (four coupled machines in sorted lifted angles: the cubic form is
-  nonzero along every non-constant null direction of a positive semidefinite Hessian form with
-  positive cuts), `exists_sorted_lift`, `eq_of_labelled_eq`, `exists_perm_zero_three`.
-* Implementation evidence (private, model level): `not_localAsymptoticStable_diamond`,
-  `not_localAsymptoticStable_complete`, `not_localAsymptoticStable_four_machines` (with the
-  connection statement `not_localAsymptoticStable_four` of
-  `PowerLib/PowerSystem/Network/Swing/Four.lean` for two uncoupled pairs) and the labelled-form
-  helpers `cut_pos_of_localAsymptoticStable`, `labelled_nonneg_of_localAsymptoticStable`,
-  `exists_null_of_localAsymptoticStable`, which use the connection statements of `Four.lean`
-  (`not_localAsymptoticStable_of_cut`, `not_localAsymptoticStable_of_hessForm_neg`,
-  `not_localAsymptoticStable_of_cubicForm_ne_zero`) through the family's autonomous and shift
-  lemmas.
+Source: the potential, the Hessian and cubic forms and the characterization of local asymptotic
+stability are in `PowerLib/PowerSystem/Network/Swing/Degenerate.lean`; the cut, flat-direction and
+four-cycle results are in `PowerLib/PowerSystem/Network/Swing/Four.lean`.
 
 Family and connection conclusions.
 * `exact_locallyAsymptoticallyStable_four` — for four machines the local asymptotic translation

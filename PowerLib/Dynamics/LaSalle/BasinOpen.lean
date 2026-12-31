@@ -12,18 +12,6 @@ Scope.
   solution, so the region of attraction of `x*` is the basin of the forward flow,
   `𝓑(x*) = {x | φ_t x → x* as t → ∞}`.
 * Generic statements about an arbitrary globally Lipschitz field on `State n`; no model family.
-
-Source: internal notes §1.2 (`𝓑(A)`), and its premise "basin of
-attraction 是开集" (proved here for asymptotically stable equilibria of Lipschitz fields).
-
-Results.
-* `regionOfAttraction_eq_setOf_tendsto`: the region of attraction is
-  `{x | Tendsto (fun t : ℝ≥0 => lipschitzFlow hf t x) atTop (𝓝 xs)}`.
-* `basin_isInvariant`: `φ_s(𝓑) ⊆ 𝓑` for every `s ≥ 0` (Mathlib `IsInvariant`).
-* `basin_isOpen`: if some ball around `x*` lies in the basin (local attraction), the basin is
-  open; the proof uses only the continuity of `φ_T` (continuous dependence on initial data).
-* `basin_isOpen_of_localAsymptoticStable`: local asymptotic stability (LeanForControl
-  `LocalAsymptoticStable`) of `x*` gives local attraction, so its basin is open.
 -/
 
 noncomputable section

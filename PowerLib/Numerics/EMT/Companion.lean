@@ -20,31 +20,6 @@ Model boundary.
   at node `k`: the branch currents leaving `k` sum to the external injection `J_k`.
 * Time is discrete (`n : ℕ`); the element laws are the trapezoidal rule applied to
   `L di/dt = v − R i` and `C dv/dt = i − G v` (resistor laws are algebraic at every step).
-
-Source: internal notes §1.2–§1.6, §2.2.
-
-Results.
-* `branch_companion_iff`, `shunt_companion_iff` — the trapezoidal rule on the element ODE is
-  exactly the companion form `i_{n+1} = G v_{n+1} + i_h` with `G_L = h/(2L + hR)`,
-  `i_h^L = ((2L − hR) i_n + h v_n)/(2L + hR)` and `G_C = 2C/h + G`,
-  `i_h^C = -(i_n + (2C/h − G) v_n)` (coefficients checked; `R = 0`, `G = 0` give the ideal
-  inductor `h/(2L)`, `i_n + G_L v_n` and capacitor `2C/h`, `-(i_n + G_C v_n)`).
-* `trapezoidalNetwork_iff_companion` — trapezoidal branch laws + KCL at every step ⇔ the nodal
-  companion equation `G_n V_{n+1} = J_{n+1} - Σ_b i_h,b a_b` plus the branch-current update.
-  The matrix `G_n = Σ_b G_b a_b a_bᵀ` does not depend on the step index (constant matrix).
-* `nodalMatrix_transpose` — `G_n` is symmetric (every branch stamp `G_b a_b a_bᵀ` is).
-* `nodalMatrix_posSemidef` — nonnegative branch conductances ⇒ `G_n ⪰ 0`.
-* `nodalMatrix_posDef` — if additionally every node is joined to ground by a chain of
-  positive-conductance branches, `G_n ≻ 0`; `network_nodalMatrix_posDef` applies this to
-  positive `R, L, C`, nonnegative losses and `h > 0`, so every implicit EMT step is uniquely
-  solvable.
-
-Corrections.
-* T-emt-simulation.md §2.2: the note attributes the symmetry of `G_n^disc` to "`G_L = G_C⁻¹`".
-  That relation is false in general (for ideal elements `G_L G_C = L⁻¹ C`, not `1`) and is
-  irrelevant: `G_n` is
-  symmetric because each branch contributes the symmetric stamp `G_b a_b a_bᵀ`
-  (`nodalMatrix_transpose`), for any real branch conductances.
 -/
 
 noncomputable section

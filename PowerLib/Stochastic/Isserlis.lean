@@ -29,18 +29,6 @@ frequency distribution in any number of variables", Biometrika 12 (1918); G. C. 
 80 (1950); S. Janson, *Gaussian Hilbert Spaces* (1997), Thm. 1.28. Used for the record estimators
 of ambient (noise-driven) data, IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023)
 §3.6, and the ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2026).
-
-Results.
-* `integral_pow_four_linComb` — `E (Σ_r c_r X_{s_r})⁴ = 3 (Σ_{r,q} c_r c_q C_{s_r s_q})²`.
-* `isserlis` — `E[X_a X_b X_c X_d] = C_{ab} C_{cd} + C_{ac} C_{bd} + C_{ad} C_{bc}`.
-* `memLp_mul` — products of two values are square integrable.
-* `covariance_mul_mul` — `Cov(X_a X_b, X_c X_d) = C_{ac} C_{bd} + C_{ad} C_{bc}`;
-  `variance_mul` — `Var(X_a X_b) = C_{aa} C_{bb} + C_{ab}²`.
-* `variance_quadForm` — `Var(Σ_{i,j} A_{ij} X_i X_j) = 2 tr((A C)²)` for symmetric `A`.
-* `integral_pow_three_of_hasLaw`, `integral_mul_mul_eq_zero`, `covariance_mul_eval_eq_zero` —
-  odd (third) moments vanish.
-* `covariance_mul_mul_add` — `Cov((μ_a + X_a)(μ_b + X_b), (μ_c + X_c)(μ_d + X_d))` with the mean
-  terms.
 -/
 
 noncomputable section

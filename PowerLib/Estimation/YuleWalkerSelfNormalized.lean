@@ -29,10 +29,6 @@ R. A. Davis, *Time Series: Theory and Methods* (1991) §8.1 (Yule–Walker estim
 the ambient mode meter of IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §2.1 and
 of the ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2026).
 
-Results.
-* `lintegral_exp_selfNormalized` — `E exp(λ M_N − (λ² q/2) D_N) = 1` for every `λ`, `N`.
-* `measure_abs_ywEst_sub_ge_le` — `P(|μ̂_N − μ| ≥ δ, D_N ≥ d) ≤ 2 e^{−δ² d/(2q)}`.
-
 Corrections.
 * `YuleWalkerExponential` (exponential bounds only for `μ = 0`, Hanson–Wright needed for
   `μ ≠ 0`): on the event `D_N ≥ d` the deviation is exponentially small for every `μ`, by the

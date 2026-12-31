@@ -27,23 +27,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 band-pass Butterworth filter … band of 0.10–2 Hz … A filter order of 6, with slopes of over
 −100 dB/decade", Fig. 5), §5.2 ("sixth-order Butterworth bandpass filter").
 
-Results.
-* Prototype: `bwSq`, `bwDB`, `bwSq_cutoff` (`G_n(ω_c)² = 1/2`, `−3 dB`), `bwSq_strictAntiOn`
-  (strictly decreasing on `ω ≥ 0`), `bwSq_flat` (`G_n² = 1 − (ω/ω_c)^{2n} + r`,
-  `0 ≤ r ≤ (ω/ω_c)^{4n}`: maximal flatness in bound form; the derivative form is not stated).
-* Slopes: `bwDB_drop_eq`, `bwDB_drop_lt` (the drop over any decade is less than `20 n` dB),
-  `tendsto_drop`, `tendsto_bwDB_drop` (it tends to `20 n` dB), `exists_bwDB_drop_gt_iff` (a drop
-  of more than `s ≥ 0` dB per decade occurs iff `s < 20 n`), `slope_over_hundred_iff` (more than
-  `100` dB per decade iff `n ≥ 6`).
-* Realization: `bwPole`, `bwTF` (`H(s) = ω_cⁿ / ∏_{k<n} (s − s_k)`), `bwPole_re_neg` (every pole
-  in the open left half-plane), `conj_bwPole` (conjugate symmetry), `prod_sub_rootsNegOne`
-  (`∏ (x − e^{jπ(2k+1)/n}) = xⁿ + 1`), `normSq_bwTF` (`|H(jω)|² = G_n(ω)²`).
-* Band-pass: `bpArg`, `bpSq`, `bpDB`, `bpSq_edges` (`−3 dB` exactly at `ω_l` and `ω_u`),
-  `bpSq_center` (unit gain at `ω₀ = √(ω_l ω_u)`), `bpSq_symm` (log-symmetry
-  `|H(ω₀²/ω)| = |H(ω)|`), `bpDB_eq`, `tendsto_bpDB_drop_atTop`, `tendsto_bpDB_drop_zero`
-  (`−20 n` dB per decade above and below the band), `bpSq_report_band` (`0.1–2 Hz`: edges at
-  `−3 dB`, centre `√(1/5) Hz`).
-
 Correction (§3.2, §5.2). "Order 6" must be the prototype order `n = 6` (asymptotic slopes
 `±120` dB per decade): the drop per decade of the prototype never exceeds `20 n` dB
 (`bwDB_drop_lt`), so `−100` dB per decade is reached only for `n ≥ 6`

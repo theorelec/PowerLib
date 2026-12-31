@@ -22,24 +22,11 @@ Model boundary.
   inputs. Nonlinear Tikhonov estimates are not claimed here. No definitions; every statement is
   about arbitrary matrices and their solutions.
 
-Source: internal notes §1.1 (main statement, boundary-layer term),
-internal notes §1.5 (finite-horizon approximation); the linear estimate is
-Kokotović–Khalil–O'Reilly (1986) Ch. 2 / Khalil, *Nonlinear Systems*, Thm. 11.1, cited in both
-notes.
+Source: the linear estimate is Kokotović–Khalil–O'Reilly (1986) Ch. 2 / Khalil, *Nonlinear Systems*,
+Thm.
 
-Results.
-* `LinearSP.exists_finiteHorizon_error` — if the boundary-layer matrix `A₂₂` is Hurwitz, then
-  for every horizon `T` there are `ε₀ > 0` and `C` such that for all `ε ∈ (0, ε₀]`, all
-  solutions and all `t ∈ [0, T]`
-```
-|x(t) − x̄(t)|²                       ≤ C ε² (|x(0)|² + |z(0)|²),
-|z(t) − (h(x̄(t)) + z_b(t/ε))|²        ≤ C ε² (|x(0)|² + |z(0)|²),
-```
-  i.e. both errors are `O(ε)` uniformly on `[0, T]`, including the initial layer. Stability of
-  the reduced matrix `A₀` is **not** assumed (finite horizon); `ε₀ = 1/(K + 1)` and `C` are
-  explicit in the proof (`K` from the Lyapunov solution of `A₂₂`).
-
-This is the corrected form of `T-tikhonov` §1.1 (see `PowerLib/SingularPerturbation/Tikhonov.lean`,
+This is the corrected finite-horizon Tikhonov estimate (see
+`PowerLib/SingularPerturbation/Tikhonov.lean`,
 Correction 1: without the boundary-layer term the bound fails at `t = 0`), proved here for the
 general linear system rather than the scalar test system.
 

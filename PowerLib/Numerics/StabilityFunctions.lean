@@ -11,40 +11,6 @@ Model boundary.
   `LinearSchemes` (and the classical RK4 step `rk4Step`, written for an arbitrary vector field)
   to `testField` and are not postulated.
 * All results are general numerical-analysis facts.
-
-Source: internal notes §1.3, §1.7, §2.1, §2.3;
-internal notes §1.5.2–§1.5.3; internal notes §2.3;
-internal notes §2.6.
-
-Results.
-* `forwardEuler_testEquation`, `backwardEuler_testEquation`, `trapezoidal_testEquation`,
-  `rk4Step_testEquation` — derivations: forward Euler `R(z) = 1 + z`, backward Euler
-  `R(z) = (1 - z)⁻¹`, trapezoidal rule `R(z) = (1 + z/2)/(1 - z/2)`, RK4
-  `R(z) = 1 + z + z²/2 + z³/6 + z⁴/24`.
-* `stabTrap_norm_le_one_iff`, `stabTrap_norm_lt_one_iff`, `stabTrap_norm_eq_one_iff`,
-  `trapezoidal_aStable`, `trapezoidal_not_lStable`, `trapezoidal_ringing` — trapezoidal rule:
-  `‖R(z)‖ ≤ 1 ↔ Re z ≤ 0` (exact stability region; A-stable), `‖R(z)‖ < 1 ↔ Re z < 0` and
-  `‖R(z)‖ = 1 ↔ Re z = 0` (the imaginary axis goes to the unit circle, the bilinear transform),
-  `R → -1` at infinity (not L-stable), and the real-axis ringing statement: for
-  `hλ < -2` every nonzero trajectory alternates sign, with per-step multiplier tending to `-1`
-  as `hλ → -∞`.
-* `backwardEuler_aStable`, `backwardEuler_lStable`, `backwardEuler_real_multiplier_mem` —
-  backward Euler: A-stable and `R → 0` at infinity (L-stable); real multiplier in `(0, 1)`.
-* `forwardEuler_stable_iff`, `forwardEuler_imaginary_unstable`, `forwardEuler_real_stable_iff` —
-  forward Euler: for `λ = -α + iω`, `‖1 + hλ‖ ≤ 1 ↔ h ≤ 2α/(α² + ω²)`; purely imaginary nonzero
-  `λ` admits no stable step; real `λ < 0`: `|1 + hλ| < 1 ↔ h < 2/|λ|`.
-* `eulerFirstOrder_closedForm`, `eulerFirstOrder_tendsto_zero_iff` — for the real recursion
-  `e[k+1] = e[k] + T_s(−α e[k])`: `e[k] = (1 − α T_s)^k e[0]`, and every trajectory tends to `0`
-  iff `0 < α T_s < 2`.
-* `rk4_imaginaryAxis_stable_iff` — RK4 on the imaginary axis: `‖R(iy)‖ ≤ 1 ↔ |y| ≤ 2√2`
-  (exact).
-* `polynomial_not_aStable` — a polynomial stability function with `R'(0) = 1` is never
-  A-stable.
-
-Corrections.
-* T-method-of-lines.md §1.5.3 table: the forward-Euler stability region is `|1 + Δtλ| ≤ 1`
-  (disk centred at `-1`), not `|Δtλ| ≤ 1`; the two sets differ in both directions
-  (`forwardEuler_region_ne_unitDisk`). The same table's RK4 value "≈ 2.83" is `2√2` exactly.
 -/
 
 noncomputable section
@@ -299,7 +265,7 @@ trajectory changes sign at every step. -/
   · rintro ⟨h1, -⟩; linarith
   · intro h1; constructor <;> nlinarith
 
-/-- Correction to T-method-of-lines.md §1.5.3: the forward-Euler region `‖1 + z‖ ≤ 1` and the
+/-- Correction: the forward-Euler region `‖1 + z‖ ≤ 1` and the
 unit disk `‖z‖ ≤ 1` differ in both directions. -/
 @[tmio T, powerlib_foundation] theorem forwardEuler_region_ne_unitDisk :
     (∃ z : ℂ, ‖z‖ ≤ 1 ∧ 1 < ‖stabFE z‖) ∧ (∃ z : ℂ, ‖stabFE z‖ ≤ 1 ∧ 1 < ‖z‖) := by

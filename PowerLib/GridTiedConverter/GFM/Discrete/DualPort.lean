@@ -35,19 +35,9 @@ Model boundary.
   `x⁺ = x + h f(x, u)` with the input held over the step, the same output, step length `h`, exact
   arithmetic, fixed step.
 
-Source: an internal GFM study note t9 (internal notes, (a): with the
-grid-frequency port, output `P_ref − P(δ)`, the Euler discretization is passive iff
-`E V/|Z| = 0` and `c₀ = P_ref`; script `s1_swing_euler_energy.py` (4)); base model
-internal notes, Layer 1; `PowerLib/Numerics/EulerPorts.lean`
-(`Numerics.passive_eulerSystem_iff`, `Numerics.eulerPortFamily_mem_den_passive_iff`); van der
-Schaft, *L2-Gain and Passivity Techniques in Nonlinear Control*, §4 (port-Hamiltonian systems).
-
-Results.
-* `DualPort.Params` (the common parameters `SwingLine.Params` with `A ≥ 0`; the power
-  characteristic is `SwingLine.Params.power`), `DualPort.Model` (`SwingLine.Model` of these
-  parameters), `DualPort.Params.field` (the port field), `DualPort.Params.output` (the power
-  mismatch), `DualPort.Model.system` (the centred port system); `DualPort.output_eq_zero_iff`
-  (the output vanishes at every state exactly when `A = 0` and `c₀ = P_ref`).
+Source: `PowerLib/Numerics/EulerPorts.lean` (`Numerics.passive_eulerSystem_iff`,
+`Numerics.eulerPortFamily_mem_den_passive_iff`); van der Schaft, *L2-Gain and Passivity Techniques
+in Nonlinear Control*, §4 (port-Hamiltonian systems).
 
 Family and connection conclusions.
 * `DualPort.family : Family Model Requirement 2 1`: every model read as its centred port system;

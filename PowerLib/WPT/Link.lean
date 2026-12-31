@@ -36,33 +36,6 @@ maximum efficiency `η_max = U²/(1 + √(1 + U²))²` at `R_L = R₂ √(1 + U�
 `U = ωM/√(R₁R₂) = k √(Q₁Q₂)` (Zhong and Hui, *IEEE Trans. Power Electron.* 30 (2015) 4025–4034;
 Kurs et al., *Science* 317 (2007) 83–86, for the coupled-mode figure of merit); the reflected
 impedance of `PowerLib/Passive/Coupled.lean`.
-
-Results.
-* The model: `Link` (`coils`, `load`, `freq`), `Solves`, `determinant`
-  (`Z₁(Z₂ + R_L) + (ωM)²`), `inputPower` (`Re(V Ī₁)`), `outputPower` (`R_L |I₂|²`),
-  `efficiency`, `quality` (`Q = ωL/R`).
-* Solutions: `currents_eq` (with a nonzero determinant every solution is
-  `I₁ = (Z₂ + R_L) V/Δ`, `I₂ = −jωM V/Δ`), `solves_currents` (and these solve the equations);
-  `inputPower_eq` (power balance: `Re(V Ī₁) = R₁|I₁|² + (R₂ + R_L)|I₂|²`).
-* Efficiency: `eta` (`R a/(R₁((R₂ + R)² + X₂²) + (R₂ + R) a)`, `a = (ωM)²`), `efficiency_eq` (the
-  efficiency of every solution with `I₁ ≠ 0` is `eta` at the secondary reactance `X₂(ω)`; it does not
-  depend on the primary reactance or the source), `eta_le_resonant` (tuning the secondary to
-  resonance, `X₂ = 0`, maximizes the efficiency for every load).
-* The optimal load: `fomSq` (`U²`), `optimalLoad`, `maxEfficiency`; `eta_le_maxEfficiency`,
-  `eta_eq_maxEfficiency_iff` (the resonant efficiency never exceeds `η_max` and reaches it exactly
-  at `R_opt`), `optimalLoad_eq_fom` (`R_opt = R₂ √(1 + U²)`), `maxEfficiency_eq_fom`
-  (`η_max = U²/(1 + √(1 + U²))²`), `maxEfficiency_eq_fom'` (`(√(1 + U²) − 1)/(√(1 + U²) + 1)`),
-  `maxEfficiency_lt_one`, `maxEfficiency_strictMono` (the bound grows strictly with `U²`),
-  `fomSq_eq` (`U² = k² Q₁ Q₂`).
-* The maximum power: `outputPower_resonant` (with both coils resonant, `R_L |I₂|² =
-  R_L a |V|²/(R₁(R₂ + R_L) + a)²`), `deliveredPower` and `deliveredPower_le`,
-  `deliveredPower_eq_max_iff` (the delivered power is largest exactly at `R_L = R₂ + a/R₁`),
-  `eta_maxPowerLoad` (there the efficiency is `a/(2(2R₁R₂ + a)) = U²/(2(U² + 2))`),
-  `eta_maxPowerLoad_lt_half`, `optimalLoad_lt_maxPowerLoad` (`R_opt < R₂ + a/R₁`).
-* Resonant operation: `inputImpedance_resonant` (both coils resonant: the input impedance is the
-  real `R₁ + a/(R₂ + R_L)`, zero phase angle for every load), `secondaryCurrent_of_lossless_primary`
-  (a resonant lossless primary, `Z₁(jω) = 0`, gives the load-independent output current
-  `I₂ = −jV/(ωM)`, whatever the secondary and the load).
 -/
 
 noncomputable section

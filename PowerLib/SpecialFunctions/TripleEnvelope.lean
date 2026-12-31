@@ -37,24 +37,6 @@ Source: Helly's theorem (E. Helly, 1923) as `Convex.helly_theorem'` of Mathlib
 `(t + cc')² ≤ (t + c²)(t + c'²)` and AM–GM; the complex form of `reactiveMax`,
 `PowerLib/SpecialFunctions/ComplexProduct.lean`; elementary linear algebra of a real change of
 coordinates; no paper.
-
-Results.
-* `convex_rotatedCone`: for `t ≥ 0` the cone `{(x, y, c) | x, y ≥ 0, t + c² ≤ x y}` is convex.
-* `im_comb_mul_conj_comb`: `Im((p₁z₁ + q₁z₂) conj(p₂z₁ + q₂z₂)) = (p₁q₂ − p₂q₁) Im(z₁ z̄₂)`.
-* `isGreatest_im_mul_conj_of_three` (Helly reduction): if every at most three of the bounds
-  admit a pair with cross term at least `m`, and some subfamily caps the cross term at `m`, then
-  `m` is the largest cross term under all the bounds.
-* `isGreatest_im_mul_conj_of_triples`: for a finite set of index triples covering every set of
-  at most three indices, with largest cross term `v t` under the three bounds of each triple `t`,
-  the largest cross term under all the bounds is the smallest `v t`.
-* `isGreatest_im_mul_conj_pair`: under two bounds with `p₁q₂ − p₂q₁ ≠ 0`, the largest cross term
-  is `r₁r₂/|p₁q₂ − p₂q₁|`.
-* `isGreatest_im_mul_conj_triple`: under three bounds with `p₁q₂ − p₂q₁ ≠ 0`,
-  `(p₃, q₃) = λ(p₁, q₁) + μ(p₂, q₂)` and `λ, μ ≠ 0`, the largest cross term is
-  `√reactiveMax(λ²r₁², μ²r₂², r₃²)/(2|λμ(p₁q₂ − p₂q₁)|)`.
-* `tripleMax` (definition): `√reactiveMax(d₂₃²r₁², d₃₁²r₂², d₁₂²r₃²)/(2|d₁₂d₂₃d₃₁|)`;
-  `isGreatest_tripleMax`: under three bounds with nonzero `d₁₂`, `d₂₃`, `d₃₁` it is the largest
-  cross term.
 -/
 
 noncomputable section

@@ -33,19 +33,6 @@ Source: parity–time symmetric robust wireless power transfer with a saturable 
 (Assawaworrarit, Yu and Fan, *Nature* 546 (2017) 387–390); the eigenvalue condition of a pair of
 coupled resonators with balanced gain and loss; Mathlib `Matrix.exists_mulVec_eq_zero_iff` (a
 nonzero solution exists iff the determinant vanishes).
-
-Results.
-* `Oscillates` (the link `⟨w, R_L, ω⟩` of `PowerLib/WPT/Link.lean` solving its equations with zero
-  source voltage), `loadedMatrix` (`Z(jω) + diag(0, R_L)`), `oscillates_iff_mulVec`,
-  `exists_oscillation_iff_det` (a free oscillation exists iff `det = 0`).
-* `normSq_eq` (balanced gain and loss, equal reactances, `ωM ≠ 0`: `|I₁|² = |I₂|²`),
-  `gainPower_eq` (the gain power `(R₂ + R_L)|I₁|²` is the power dissipated in the secondary),
-  `transferRatio_eq` (the load receives `R_L/(R₂ + R_L)` of the gain power, for every coupling and
-  frequency).
-* `det_loadedMatrix` (balanced gain and loss, equal reactances:
-  `det = (ωM)² − (R₂ + R_L)² − X²`), `exists_pos_root_iff` (the quadratic
-  `(1 − c) w² − (2 − x) w + 1`, `0 < c < 1`, has a positive root iff `x < 2` and `x − x²/4 ≤ c`),
-  `exists_oscillation_iff` (the unbroken phase of identical tuned coils).
 -/
 
 noncomputable section

@@ -22,20 +22,6 @@ Source: generic `Family` laws shared by the families with global certificates (a
 library; the implications between the sentences of `PowerLib/Flow/Basic.lean` and
 `PowerLib/Map/Basic.lean`).
 
-Results.
-* The table: `globalTable Rs Rg Ru Rc Rp Rd` (`Spectral.table` with Lyapunov stability sharing
-  the local sentences' `Rs` and the envelope sentences sent to no requirement: the local sentences
-  to `Rs`, the global sentences and sampled contraction to `Rg`, decay at the rate `a` to `Rd a`,
-  instability to `Ru`, conservation to `Rc`, passivity to `Rp`). It is not the local table when
-  `Rg`, `Rd` and `Rc` are the whole language: the local table sends the envelope sentences to the
-  whole language, the global table to no requirement. `chain_le_semantics_of_globalTable` proves
-  every translation sound from six obligations: `Rs` gives local exponential stability, `Rg`
-  global exponential stability, `Rd a` decay at the rate `a`, `Ru` instability, `Rc` conservation,
-  `Rp` passivity, and every member satisfies the envelope sentences; a set that is the whole,
-  inconsistent, language discharges its obligation by `realize_univ_subset_of_eq_empty`. The
-  denotation inclusions of the global sentences (`den_globallyExponentiallyStable_subset_gas` and
-  its relatives) are in `PowerLib/Spectral/Local.lean`.
-
 Family and connection conclusions.
 * The soundness of the global table is a generic foundation connection. Model modules
   instantiate it for their own engineering conclusions.

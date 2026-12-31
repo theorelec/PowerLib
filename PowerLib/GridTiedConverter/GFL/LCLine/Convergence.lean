@@ -4,7 +4,7 @@ import Mathlib.Topology.MetricSpace.Sequences
 
 /-! # Bounded solutions of the reduced GFL-PLL model converge; node / focus classification
 
-Port current IN-positive (the project conventions §D1), as in
+Port current IN-positive, as in
 `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean`; no statement here involves a current.
 
 Domain module (`vsc-stochastic-stability`, reduced model of
@@ -23,26 +23,6 @@ Model boundary.
 * Solutions are `IsIntegralCurveOn` curves on `[0, ∞)`. Level: trajectory (ω-limit) level for the
   convergence theorem; linearization level for the node / focus classification.
 
-Source: internal notes §4
-("所有有界轨迹被某盆地吸引"), `equilibria-and-bifurcation.md` §3 (结点 / 焦点判据) and §6.
-
-Results.
-* `piPLL_tendsto_of_bounded`: every solution that stays bounded on `[0, ∞)` converges to a
-  single equilibrium `(θ*, 0)` with `h(θ*) = 0`. Proof: the storage
-  `H = ½ K_i η² + V(θ)` is nonincreasing (`Ḣ = −K_p h²`) and bounded below on the bounded
-  trajectory; since `t ↦ h(θ(t))` is Lipschitz in `t`, `h(θ(t)) → 0` (Barbalat-type argument);
-  a cluster point `θ*` of `θ(t)` is a zero of `h`, isolation of the zeros and the intermediate value
-  theorem force `θ(t) → θ*`, and `θ(t + 1) − θ(t) − K_i η(t) → 0` gives `η(t) → 0`.
-  (The LeanForControl LaSalle principle is not used: it needs a compact positively invariant set,
-  and the sublevel sets of `H` are unbounded for `c₀ ≠ 0`.)
-* `Params.reduced_tendsto_equilibrium_of_bounded` (instantiation), with
-  `Params.lipschitzWith_h`, `Params.h_zero_isolated`.
-* Node / focus: the Jacobian of the reduced field (from `fderiv`) is
-  `[[K_p g, K_i], [g, 0]]`, `g = h′(θ*)` (`Params.fderiv_reducedField`,
-  `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`); at a slope `g < 0` it has only real
-  eigenvalues (stable node) iff `|g| ≥ 4 K_i / K_p²`, otherwise a non-real pair (stable focus)
-  (`piPLLJacobian_eigenvalues_real_iff`, `PowerLib/GridTiedConverter/PLL/PIPLLLinear.lean`).
-
 Family and connection conclusions.
 No family and no connection conclusion. The convergence of
 bounded solutions is a trajectory-level result (ω-limit level, on the forward ray of one
@@ -50,13 +30,6 @@ solution) outside the sentence language: `piPLL_tendsto_of_bounded` and its inst
 `Params.reduced_tendsto_equilibrium_of_bounded` are kept as private
 implementation evidence. The Lipschitz bound, isolation of the zeros of `h` and the node / focus
 classification of the Jacobian remain static foundation results.
-
-Correction (`equilibria-and-bifurcation.md` §6, `reduced-2d-equation.md` §4): the notes say every
-bounded trajectory "is attracted by some basin" and that there is no "free divergence" on all of
-`ℝ`. Formally proved here: a solution whose forward orbit is bounded converges to *some*
-equilibrium — possibly a saddle (on its stable manifold) or a fold point, not necessarily a stable
-point. Boundedness of the forward orbit is a hypothesis; the claim that no solution diverges
-(boundedness for every initial condition) is not proved here.
 -/
 
 noncomputable section

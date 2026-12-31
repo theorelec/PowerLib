@@ -19,18 +19,6 @@ Scope.
 Source: the definitions `bilinC`, `trilinC`, `hess`, `third`, `basisVec` of
 `PowerLib/NormalForm/LyapunovCoefficient.lean`; Mathlib's `iteratedFDeriv_comp_add_right` and the
 derivatives of `sin`, `cos`; elementary algebra.
-
-Results.
-* `bilinC_comp_add`, `trilinC_comp_add`: the second- and third-derivative forms of
-  `z ↦ f (z + x₀)` at `0` are those of `f` at `x₀`.
-* `coord_basisVec`: `coord i (basisVec j) = if i = j then 1 else 0`.
-* `iteratedDeriv_affine_sq`, `iteratedDeriv_const_mul_cos`, `iteratedDeriv_const_mul_sin`: the
-  second and third derivatives of `(c − a t)²`, `c cos t`, `c sin t`.
-* `transpose_mulVec_conj_div`: for a real matrix `A`, if `Aᵀ y = ν y` then
-  `Aᵀ (ȳ/z) = ν̄ (ȳ/z)` (the conjugate of a left eigenvector, rescaled, is a left eigenvector for
-  the conjugate eigenvalue; `Modal.mulVec_conj_of_eigvec`, `PowerLib/Modal/RealForm.lean`, for
-  `Aᵀ`).
-* `re_neg_of_eval_X_add_C`: the root of `s + λ` with `λ > 0` lies in the open left half plane.
 -/
 
 noncomputable section

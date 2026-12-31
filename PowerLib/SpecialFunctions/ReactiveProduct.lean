@@ -25,20 +25,6 @@ Source: elementary algebra; no paper. Certificates:
   `4UV − T² − (4uv − t²) = 2α(V − U + K) + 2β(U − V + K) + (α − β)²`; if `t < 0` then
   `4UV − 4uv = α(4v + 2β) + β(4u + 2α) ≥ (α + β) T ≥ T²`;
 * the attained values are `4U(U + K) − (2U)² = 4UK` and `4UV − (K − U − V)²`.
-
-Results.
-* `reactiveMax U V K`: the piecewise maximum of `4 u v − r²` (definition).
-* `reactiveArg U V K`: the maximizing point `(u, v, r)` (definition).
-* `le_reactiveMax`: for `K ≥ 0`, every `(u, v, r)` with `0 ≤ u ≤ U`, `0 ≤ v ≤ V`,
-  `u + v + r ≤ K` has `4 u v − r² ≤ reactiveMax U V K`.
-* `reactiveArg_feasible`: for `U, V, K ≥ 0`, the components of `reactiveArg U V K` satisfy the
-  constraints.
-* `reactiveArg_value`: `reactiveArg U V K` attains `reactiveMax U V K`.
-* `reactiveMax_nonneg`: for `U, V, K ≥ 0`, `0 ≤ reactiveMax U V K`.
-* `isGreatest_reactiveMax`: for `U, V, K ≥ 0`, `reactiveMax U V K` is the greatest value of
-  `4 u v − r²` over the constraint set.
-* `reactiveArg_comm`, `reactiveMax_comm`: for `K ≥ 0`, exchanging `U` and `V` exchanges `u` and
-  `v` in the optimizer and leaves the maximum unchanged.
 -/
 
 noncomputable section

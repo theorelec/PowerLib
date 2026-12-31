@@ -15,47 +15,6 @@ Model boundary.
   `k = m`, `b = 0` of the separable energy `U(x) + (k/2)(v − b)²` (`separableEnergy`).
 * A canonical textbook system with a caller-supplied potential: no model family; foundation
   results.
-
-Source: internal notes §1.1, §1.2, §1.7,
-internal notes §1.2.
-
-Results.
-* Separable energy `E = U(x) + (k/2)(v − b)²` (`separableEnergy`; the mechanical energy, the PI-PLL
-  energy and the classical-machine Hamiltonian read it): derivative and gradient
-  `(U'(x), k (v − b))` (`hasFDerivAt_separableEnergy`, `hasGradientAt_separableEnergy`),
-  smoothness (`contDiff_separableEnergy`, `differentiable_separableEnergy`), and a strict local
-  minimum at `(x*, b)` when `x*` is one of `U` and `k > 0` (`eventually_separableEnergy_lt`).
-* Phase-trajectory slope (`phase_slope`): where a trajectory is locally a graph `v = Φ(x)` with
-  `v ≠ 0`, `Φ'(x) = v̇ / v = f(x, v) / v`.
-* Port-Hamiltonian form (`toPH`, `γ ≥ 0`): `J = [[0, 1/m], [−1/m, 0]]`, `R = diag(0, γ/m²)`,
-  `H = energy`, `∇H = (V'(x), m v)`, no ports; its zero-input field is `field`
-  (`toPH_zeroInputField`, `m ≠ 0`). Static identity between two mathematical models (no family,
-  no connection statement).
-* Energy balance `dE/dt = −γ v²` along every solution (`energy_lie`,
-  `energy_hasDerivWithinAt`); conservation for `γ = 0` (`energy_conserved`), monotone decay for
-  `γ ≥ 0` (`energy_lie_nonpos`; `energy_antitone`, on every convex time set), read from the pH
-  laws of `toPH`.
-* Equilibria are `(x*, 0)` with `V'(x*) = 0` (`field_eq_zero_iff`); those with `x*` in a window
-  `[a, a + T)` are the images of the zeros of `V'` there (`equilibria_window`,
-  `SpecialFunctions.zerosIco`), so the two counts agree (`ncard_equilibria_window`).
-* Linearization: the Jacobian at a point with `V'' = k` is `!![0, 1; −k/m, −γ/m]`
-  (`jacobian`, `hasFDerivAt_field`; `tr = −γ/m`, `det = k/m`: `trace_jacobian`, `det_jacobian`);
-  `m det(sI − J) = m s² + γ s + k` (`characteristic_polynomial_jacobian`), Hurwitz iff `γ, k > 0`
-  (`isHurwitz_jacobian_iff`), damping ratio `γ / (2 √(m k))` (`dampingRatio_jacobian`), real
-  eigenvalues iff `4 m k ≤ γ²` (`eigenvalues_real_iff_jacobian`); the swing-equation and damping
-  class Jacobians are instances.
-  A closed-form Lyapunov matrix for `m, γ, k > 0` (`a = k/m`, `d = γ/m`):
-  `P = [[d/(2a) + (1 + a)/(2d), 1/(2a)], [1/(2a), (1 + a)/(2ad)]]` with `P J + Jᵀ P = −1`
-  (`lyapP`, `lyapP_lyapunov`, `lyapP_symm`), positive trace and determinant
-  (`lyapP_trace_pos`, `lyapP_det_pos`) and the lower bound `det/tr` of its form (`lyapLower`,
-  `lyapLower_pos`).
-  At an equilibrium `(x*, 0)` with `m > 0`: `γ > 0` and `V''(x*) > 0` give local exponential
-  stability (`locallyExponentiallyStable_of_slope_pos`); `V''(x*) < 0` a saddle
-  (`unstable_of_slope_neg`, every `γ`); `γ < 0` instability (`unstable_of_damping_neg`, every
-  `V''`).
-* A strict local minimum `x*` of `V` gives a Lyapunov-stable equilibrium `(x*, 0)` for `γ ≥ 0`
-  (a strict local minimum of the Hamiltonian of `toPH`, `eventually_separableEnergy_lt`,
-  `PH.NonlinearModel.IsStrictLocalMin.lyapunovStable`; `center_lyapunovStable`).
 -/
 
 noncomputable section

@@ -23,13 +23,6 @@ Scope.
 
 Source: the generation theorem (`PowerLib/TMIO/Generate.lean`) and the constructors `cover` and
 `satisfaction` (`PowerLib/TMIO/Relation.lean`).
-
-Results.
-* Order of connections: `generate_le_generate_iff`, `generate_inj`.
-* Relational: `realize_empty`, `mem_satisfaction_iff_subset`, `mem_chain_iff_subset`,
-  `generate_chain_singleton` (the chain's generated value at one sentence is the space of its
-  translation), `chain_eq_satisfaction_iff` (exactness), `chain_le_satisfaction_iff`
-  (soundness).
 -/
 
 namespace PowerLib.TMIO

@@ -15,9 +15,6 @@ Model boundary.
 
 Source: LCL filter: circuit parameters ↔ state-space
 parameters, reusing the RL branch conversion.
-
-Results.
-* `convertLCL` and its endpoint contract `convertLCL_spec`.
 -/
 
 namespace PowerLib.Generated

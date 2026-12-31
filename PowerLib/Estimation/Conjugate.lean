@@ -19,17 +19,6 @@ Scope.
   `gaussianKernel` in `NormalNormal.lean`.
 * Results are stated both for the density-level `bayesPosterior` and, through
   `posterior_ae_eq_bayesPosterior`, for Mathlib's posterior kernel `κ†μ` (a.e. in the data).
-
-Source: internal notes §1.4.1 (Beta–Binomial), §1.4.2
-(Gamma–Poisson), §1.4.3 (Normal–Normal, known variance), §1.4.5 (exponential family).
-
-Results.
-* `bayesPosterior_withDensity_eq` — conjugacy lemma: if prior density × likelihood is (a.e.) a
-  constant multiple of a normalised density `g`, the posterior is `ν.withDensity g`.
-* `bayesPosterior_beta_binomial` — Beta–Binomial conjugacy (density level): after `k` successes
-  in `N` trials, `Beta(α, β) ↦ Beta(α + k, β + N - k)`.
-* `posterior_binomialKernel_betaMeasure` — the same for Mathlib's posterior kernel, a.e. in the
-  data.
 -/
 
 noncomputable section

@@ -22,18 +22,6 @@ Model boundary.
 * pH data: `J = !![0, −1; 1, 0]`, `R = diag(r, 0)`, `g = (1, 0)ᵀ`, i.e. the diagonal data
   `DiagonalPH` with `d = ![r, 0]`, `w = ![1/L, 1/C]`, `B = !![1; 0]`.
 
-Source: internal notes §1.6 (1.11) and §1.2 (energy balance (1.2));
-internal notes §1.4 (normal modes).
-
-Results.
-* `seriesRLC_field_eq_kirchhoff` — the plant's field is exactly the Kirchhoff field (through
-  `DiagonalPH.toPH_field`); `seriesRLC_power_balance` — energy balance `Ḣ = u i − r i²`;
-  `seriesRLCPH_isHurwitz_iff` — the loop is Hurwitz iff `r > 0`.
-* Complex normal modes of an LC pair (T-invariant-coordinates §1.4): `a± = √L Ī ± j √C V̄` give
-  `|a₊|² + |a₋|² = 2(L|I|² + C|V|²) = 2η₊` (`normalMode_sum`) and
-  `|a₊|² − |a₋|² = 4 √(LC) Im(Ī V̄*)` (`normalMode_diff`); identities for arbitrary phasors,
-  foundation.
-
 Family and connection conclusions.
 * The loop is a member of the linear port-Hamiltonian family `Port.PortHamiltonian.family`
   (`PowerLib/Port/PortHamiltonian.lean`) through `seriesRLCPH p : Port.PortHamiltonian 2 1`
@@ -51,14 +39,6 @@ Family and connection conclusions.
 * The lossless case `r = 0` with `L = C = 1` is the loop `losslessLC` of
   `PowerLib/PH/Observability.lean` (same `J`, `R = 0`, `g`, `Q = I`), the counterexample to
   "passive and observable ⇒ asymptotically stable".
-
-Correction (T-invariant-coordinates §1.4).
-* The difference of the normal-mode energies is `|a₊|² − |a₋|² = 4√(L_f C_f) Im(Ī V̄*)`; the
-  note's "∝ Im(L_f Ī V̄*)" has the wrong scale factor (`L_f` instead of `√(L_f C_f)`,
-  `normalMode_diff_ne_note`). The note also labels `|a₊|² + |a₋|² = 2η₊` "conserved": by
-  `normalMode_sum` this is `4H` with `H = ½L|I|² + ½C|V|²`, so it is conserved exactly when `H`
-  is, i.e. (energy balance `Ḣ = P_src − P_conv`, the dq LC model of
-  `PowerLib/Passive/PH/Instances.lean`) only while the port power vanishes, not in general.
 -/
 
 noncomputable section
@@ -87,7 +67,7 @@ abbrev SeriesRLCParams.C (p : SeriesRLCParams) : ℝ := 1 / p.loop.S
 @[tmio M, powerlib_domain] theorem SeriesRLCParams.C_pos (p : SeriesRLCParams) : 0 < p.C :=
   one_div_pos.mpr p.S_pos
 
-/-- The series RLC loop (T-ph (1.11)) as constant-`J`, diagonal-damping, diagonal-quadratic
+/-- The series RLC loop as constant-`J`, diagonal-damping, diagonal-quadratic
 port-Hamiltonian data. State `(φ, q)`, one voltage port. -/
 def seriesRLC (p : SeriesRLCParams) : DiagonalPH (Fin 2) (Fin 1) where
   J := !![0, -1; 1, 0]
@@ -269,7 +249,7 @@ constant for all segments. -/
     Complex.I_re, Complex.I_im, Complex.conj_re, Complex.conj_im]
   ring
 
-/-- The note's scale factor is wrong: with `L ≠ C` (both positive) and `Im(Ī V̄*) ≠ 0`,
+/-- The uncorrected scale factor is wrong: with `L ≠ C` (both positive) and `Im(Ī V̄*) ≠ 0`,
 `|a₊|² − |a₋|²` is not `4 L Im(Ī V̄*)`. -/
 @[tmio T, powerlib_foundation] theorem normalMode_diff_ne_note {L C : ℝ} (hL : 0 < L) (hC : 0 < C)
     (hLC : L ≠ C) {I V : ℂ} (hIV : (I * (starRingEnd ℂ) V).im ≠ 0) :

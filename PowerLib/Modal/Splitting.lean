@@ -22,34 +22,6 @@ Scope.
 * The **stable / center / unstable subspaces** are `rSpec` of `{Re μ < 0}`, `{Re μ = 0}`,
   `{Re μ > 0}` (`stableSubspace`, `centerSubspace`, `unstableSubspace`). The algebraic
   multiplicity of `μ` is its root multiplicity in `charpoly A_ℂ` (`= (charpoly A).map`).
-
-Source: internal notes §1.2 (spectral splitting
-`ℝⁿ = E^s ⊕ E^c ⊕ E^u` of the linearization, `σ(A|_{E^s}) ⊂ {Re λ < 0}` etc.,
-`n_s + n_c + n_u = n`), internal notes §1.1 (algebraic multiplicities).
-
-Results.
-* `stableSubspace_invariant`, `centerSubspace_invariant`, `unstableSubspace_invariant` — each is
-  `A`-invariant (generic: `mulVec_mem_rSpec`).
-* `stable_sup_center_sup_unstable` — `E^s + E^c + E^u = ℝⁿ`;
-  `isInternal_stable_center_unstable`: `ℝⁿ = E^s ⊕ E^c ⊕ E^u` is an internal direct sum
-  (`DirectSum.IsInternal`: independent and spanning).
-* `finrank_stableSubspace`, `finrank_centerSubspace`, `finrank_unstableSubspace` —
-  `dim E^s = Σ_{Re μ < 0} m_a(μ)`, and likewise for `E^c`, `E^u` (sums over the distinct
-  complex eigenvalues in the half-plane / axis of their algebraic multiplicities).
-* `re_lt_of_eigvec_mem_stable`, `re_eq_of_eigvec_mem_center`, `re_gt_of_eigvec_mem_unstable` —
-  `σ(A|_{E^s}) ⊂ {Re λ < 0}`, `σ(A|_{E^c}) ⊂ {Re λ = 0}`, `σ(A|_{E^u}) ⊂ {Re λ > 0}`: every
-  eigenvector of `A_ℂ` in the complexification `span_ℂ E^•` has its eigenvalue in the
-  corresponding set (`span_rSpec_eq_cSpec`: the complexification of `rSpec A S` is `cSpec A S`;
-  `mem_of_eigvec_mem_cSpec`).
-* Generic tools: `rSpec_union` (for conjugation-closed `S`, `T`:
-  `rSpec A S + rSpec A T = rSpec A (S ∪ T)`; proof by taking real parts, since `cSpec A S` is
-  closed under entrywise conjugation: `star_mem_cSpec`), `rSpec_disjoint` (disjoint eigenvalue
-  sets give independent subspaces, Mathlib `Module.End.independent_maxGenEigenspace`),
-  `rSpec_univ` (`= ℝⁿ`, Mathlib `Module.End.iSup_maxGenEigenspace_eq_top` over `ℂ`),
-  `finrank_cSpec` (`dim_ℂ = Σ m_a`, Mathlib `LinearMap.finrank_maxGenEigenspace_eq`),
-  `finrank_rSpec` (`dim_ℝ rSpec = dim_ℂ cSpec` for conjugation-closed `S`: real independence
-  persists over `ℂ` (`linearIndependent_ofRealVec`) and the two complementary dimension counts
-  both add up to `n`), `finrank_biSup_finset`.
 -/
 
 noncomputable section

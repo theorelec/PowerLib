@@ -31,22 +31,6 @@ characteristic, read about one selected operating point:
   is equivalent in the coordinates `(θ, η − δω(t)/K_i + K_p ρ/K_i²)` when `K_i ≠ 0`
   (`ramp_hasDerivAt_iff`).
 
-Source: internal notes §1.7 (boxed 2D ODE), §1.9 (equilibria), §1.10
-(Jacobian and local stability), §1.12 (`Σ_FD`: constant offset and frequency ramp).
-
-Results.
-Static evidence on the members (the behavioural results are the connection conclusions below):
-* `family_isAutonomous`, `Model.hasDerivAt`: the system map is the translated autonomous field.
-* `realize_univ`: the whole requirement language is inconsistent.
-* `srf_deriv`, `linearModel_field`, `cubicDetector_field`, `cubicDetector_slope`: the SRF, linear
-  (`h = −θ`) and cubic (`h = −θ³`) detector members.
-* `cubicEnergy_lie`, `cubicEnergy_contDiff`, `cubicEnergy_pos`, `norm_sq_le_cubicEnergy`: the PLL
-  energy `θ⁴/4 + η²/2` of the cubic detector, the PI-PLL energy `piPLLEnergy` of the potential
-  `θ⁴/4` (its derivative and smoothness are those of the separable energy,
-  `PhasePlane.Conservative.hasFDerivAt_separableEnergy`, `contDiff_separableEnergy`).
-* `Model.ramp`, `Model.ramp_deriv`, `ramp_hasDerivAt_iff`: the ramp model (detector `h − ρ/K_i`,
-  with the slope of `h`, no offset) and the bridge from the loop under a frequency ramp to it.
-
 Family and connection conclusions.
 The requirement language is static: `x*` is an equilibrium (`h θ* = 0`, and `K_i ≠ 0` or
 `δω = 0`); the slope-gain products of the Jacobian `[[K_p g, K_i], [g, 0]]`, `g = h'(θ*)`, are
@@ -65,11 +49,11 @@ synchronous-reference-frame detector `h = −V sin` gives a stable and an unstab
 linearization is a centre (`mem_den_lyapunovStable_of_slope`). At a hyperbolic slope
 (`K_p h'(θ*) ≠ 0`, `K_i h'(θ*) ≠ 0`) local asymptotic stability is decided by the linearization: it
 holds exactly at a phase-locked point with both products negative
-(`mem_den_las_iff_of_nondegenerate`). The frequency-drift boundary `Σ_FD` as `T-gfl-dynamics` §1.12
-first stated it — a constant offset `|δω| > K_p sup |h|` removes phase lock — does not hold: the
+(`mem_den_las_iff_of_nondegenerate`). The frequency-drift boundary `Σ_FD` as commonly stated — a
+constant offset `|δω| > K_p sup |h|` removes phase lock — does not hold: the
 integrator absorbs a constant offset, and the in-phase SRF members are locally exponentially stable
-for every `δω` (`srf_mem_den_locallyExponentiallyStable_inPhase`). The note now states the
-boundary for a frequency ramp `δω(t) = δω + ρ t`, which in the coordinates
+for every `δω` (`srf_mem_den_locallyExponentiallyStable_inPhase`). The boundary holds for a
+frequency ramp `δω(t) = δω + ρ t`, which in the coordinates
 `(θ, η − δω(t)/K_i + K_p ρ/K_i²)` is the member `m.ramp ρ` of this family, with the detector
 `h − ρ/K_i` and no offset (`ramp_hasDerivAt_iff`). Its phase-locked phases are the solutions of
 `h(θ*) = ρ/K_i` (`ramp_phaseLocked_iff`). When `ρ/K_i` leaves the range of `h` — across `Σ_FD`:
@@ -552,7 +536,7 @@ condition on `K_i` remains). -/
   unfold PowerLib.TMIO.Statement
   simp [Meets, Model.ramp, sub_eq_zero]
 
-/-- `Σ_FD` (`T-gfl-dynamics` §1.12) for a frequency ramp: when `ρ / K_i` lies outside the range
+/-- `Σ_FD` for a frequency ramp: when `ρ / K_i` lies outside the range
 of `h` — above every value or below every value, i.e. beyond `ρ = K_i max h` or
 `ρ = K_i min h` — no phase is locked under the ramp (`ramp_phaseLocked_iff`), and every ramp
 model, whatever its selected phase, is unstable (`mem_den_unstable_of_not_phaseLocked`): the PLL

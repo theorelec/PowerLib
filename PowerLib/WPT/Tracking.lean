@@ -34,11 +34,6 @@ splitting in inductive power transfer (Wang, Covic and Stielau, *IEEE Trans. Ind
 scalar linearization wrappers of `PowerLib/NormalForm/Scalar.lean` and the local spectral table of
 `PowerLib/Spectral/Local.lean`, after the pattern of `PowerLib/GridTiedConverter/GFM/PSC.lean`.
 
-Results.
-* `Tracker`, `Tracker.rhs` (`−K N(ω)`), `Tracker.field`, `Tracker.slope`
-  (`K · 2ω₀³((R₂ + R_L)² L₁ − ω₀² M² L₂)`), `rhs_contDiff`, `hasDerivAt_rhs`, `rhs_design`
-  (the design frequency is an equilibrium).
-
 Family and connection conclusions.
 * `Tracking.family : Family Tracker Requirement 1 0` reads a tracker as its scalar field translated
   so that `ω₀` is the origin. Requirements: `lockSlope` (`0 < slope`) and `splitSlope`

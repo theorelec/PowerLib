@@ -16,25 +16,8 @@ Model boundary.
   `Drives.CascadeControl.IMCLoop` (`PowerLib/Drives/CascadeControl.lean`), is read through this
   family at `imc L R α` (`IMCLoop.toPIParams`).
 
-Source: internal notes §1.4.1; internal notes §1.4 (sign
-paragraph and sanity check).
-
-Results.
-IMC tuning (T-gfl-control §1.4.1, Harnefors–Nee 1998):
-* `imc_charPoly`: `L s² + (R + L ω_b) s + R ω_b = (L s + R)(s + ω_b)`.
-* `imc_transfer_eq`: off the two roots the closed-loop transfer is **exactly**
-  `ω_b/(s + ω_b)` (`Dynamics.lagTransfer`; the note writes `≈`): the plant pole `−R/L` is
-  cancelled by the PI zero (`imc_numerator_root`), but it remains a characteristic root of the
-  realization (`imc_cancelled_pole_root`).
-* `imc_mem_den_iff` (connection): internal (state) stability — every attractive sentence —
-  holds iff `R/L > 0`, whatever `ω_b > 0`.
-* `imc_transfer_stable_insufficient` (connection): for `R ≤ 0` the transfer is still the stable
-  first-order lag `ω_b/(s + ω_b)` (`imc_transfer_eq`, static) but the loop satisfies no
-  attractive sentence — the hidden-mode pattern of
-  `Grid.Interconnection.portData_not_certified`.
-
-Sign of the current controller (T-gfl-impedance §1.4):
-* `signedField_correct`: `σ = −1` (the IN translation `−G_ci ε` of the note) is the PI loop
+Sign of the current controller:
+* `signedField_correct`: `σ = −1` is the PI loop
   with gains `V_dc Kp, V_dc Ki`: characteristic polynomial `L s² + (R + V_dc Kp) s + V_dc Ki`.
 * `signedField_copied`: `σ = +1` (the OUT-literature form `+G_ci ε` copied unchanged) is the PI
   loop with gains `−V_dc Kp, −V_dc Ki`: characteristic polynomial

@@ -29,19 +29,6 @@ soundness is proved once); Horner's rule; Bernstein coefficients on a triangle a
 after the barycentric substitution (R. T. Farouki, *The Bernstein polynomial basis: a centennial
 retrospective*, CAGD 29 (2012) §2).
 
-Results.
-* Values and arithmetic: `evalMon`, `eval`, `merge`, `addExp`, `mulT`, `mul`, `lincomb`;
-  `evalMon_addExp`, `eval_merge`, `eval_mulT`, `eval_mul`, `eval_lincomb` and
-  **`lincomb_eq_zero`** (a zero `lincomb` gives a vanishing sum of products at every point).
-* Boolean comparisons: `beqExp_eq`, `isZero_eq`, `intBeq_eq`, `polyBeq_eq`, `optBeq_eq`.
-* Substitution: `takeK`, `dropK`, `horner`, `scaleTop`, `substStep`, `flip0`; `eval_take_drop`,
-  `eval_horner`, `eval_scaleTop`, **`eval_substStep`** (`x₀ = L/c`: the result is `cⁿ` times the
-  polynomial), `eval_flip0`, `eval_substStep_flip`.
-* Splitting and variables: `lowPred`, `lowPart`, `highPart`, `zeroTail`; `eval_low_high`,
-  `evalMon_take`, `eval_take`.
-* Signs: `allNonneg`, `anyPos`; `evalMon_nonneg`, `evalMon_pos`, **`eval_nonneg`**,
-  **`eval_pos`**, `eval_nonneg3`, `eval_pos3`.
-
 Corrections.
 None: new generic infrastructure (multivariate, sparse; the one-variable version is
 `PowerLib/Dynamics/PolyCertificate.lean`).

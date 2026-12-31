@@ -19,20 +19,6 @@ Scope.
 Source: LeanForControl (`LeanForControl.Stability.DefsAutonomous`): the local notions —
 Lyapunov stability, local asymptotic and local exponential stability, instability — are
 LeanForControl's definitions, reused unchanged; Mathlib's `IsIntegralCurveOn`.
-
-Results.
-* A decay rate on every solution segment (`Decay`).
-* The two global notions are defined here because they also assert that every solution exists
-  for all forward time: `ForwardComplete`, `GloballyExponentiallyStable` (decay at some positive
-  rate), `GloballyAsymptoticallyStable`.
-* Two further notions complete the sentence language: contraction of solutions sampled at an
-  integer horizon (`SampledContraction`), and conservation of an energy with a strict minimum at
-  the equilibrium (`Conservative`).
-* The region of attraction of an equilibrium, a set of initial states outside the sentence
-  language (`regionOfAttraction`).
-* The sentences `Property` and their interpretation `Property.Holds`, fixed once; the sentences
-  asserting convergence, `Property.Attractive` (`Property.attractive_locallyAsymptoticallyStable`
-  and the three other attractive cases).
 -/
 
 noncomputable section

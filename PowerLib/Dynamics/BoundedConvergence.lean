@@ -18,33 +18,10 @@ Scope.
 * The conclusion is about one forward solution (trajectory, ω-limit level), outside the sentence
   language of the library; model families read it as implementation evidence.
 
-Source: internal notes §1.4 (LaSalle invariance principle);
-H. K. Khalil, *Nonlinear Systems* (3rd ed.), Lemma 4.1 (a bounded orbit converges to its
+Source: H. K. Khalil, *Nonlinear Systems* (3rd ed.), Lemma 4.1 (a bounded orbit converges to its
 nonempty, compact, connected, invariant ω-limit set) and Theorem 4.4; the GFL counterpart
 `PowerLib/GridTiedConverter/GFL/LCLine/Convergence.lean` (`piPLL_tendsto_of_bounded`, a direct
 Barbalat argument for the PI-PLL).
-
-Results.
-* `exists_tendsto_of_tendsto_nhdsSet`: a curve, continuous on `[0, ∞)` with bounded forward image,
-  that converges to a closed set `Z` whose points in the closure of the curve are isolated in `Z`
-  converges to one point of `Z` (the curve cannot cross an annulus around a cluster point
-  infinitely often).
-* `sinusoid_level_isolated`: the level sets of `c + A sin(θ − α)`, `A ≠ 0`, are discrete.
-* `fderiv_apply_eq_zero_of_const`, `field_apply_eq_zero_of_coord_const`: a differentiable function
-  (a coordinate) constant along a forward solution has zero derivative along the field there.
-* `forwardSolution_mem_closure_orbit`: for a globally Lipschitz field the closure of a forward
-  orbit is forward invariant (continuity of the flow in the initial state).
-* `exists_tendsto_of_bounded_of_lipschitzWith` (globally Lipschitz `f`), `exists_tendsto_of_bounded`
-  (`C¹` `f`, through a cutoff `Flow.exists_lipschitz_cutoff` equal to one on a ball containing the
-  orbit): `V` differentiable, `V̇ = DV·f ≤ 0` along the solution, every forward solution in the
-  closure of the orbit along which `V̇ ≡ 0` starts at an equilibrium, and the equilibria there
-  isolated ⇒ the bounded forward solution converges to an equilibrium
-  (`Dynamics.tendsto_nhdsSet_of_antitone` along the orbit, then
-  `exists_tendsto_of_tendsto_nhdsSet`).
-* `conservative_exists_tendsto_of_bounded`: the damped mechanical field
-  `m ẍ + γ ẋ + V'(x) = 0` (`PhasePlane.Conservative.field`, `m, γ > 0`, `V'` `C¹` with isolated
-  zeros): every bounded forward solution converges to `(x*, 0)` with `V'(x*) = 0` (energy
-  `V(x) + m v²/2`, `Ė = −γ v²`, `V = ∫ V'`).
 -/
 
 noncomputable section

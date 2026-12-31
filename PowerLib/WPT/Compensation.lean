@@ -35,24 +35,6 @@ Source: SS and SP compensation and the primary capacitance `1/(ω²(L₁ − M²
 and Stielau, *IEEE Trans. Ind. Electron.* 51 (2004) 148–157); the double-sided LCC network and its
 tuning (Li, Li, Deng, Nguyen and Mi, *IEEE Trans. Veh. Technol.* 64 (2015) 2261–2273); the review
 of compensation topologies (Zhang and Mi, *IEEE Trans. Veh. Technol.* 65 (2016) 4768–4778).
-
-Results.
-* Tuning: `tunedElastance` (`S = ω² L`); `tuned_reactance` (a branch with the synthesized
-  elastance is resonant, through `Passive.SeriesRLC.reactance_eq_zero_iff`).
-* SS: `tunedCoils` (the coil pair with both capacitors synthesized to resonate at `ω₀`), `ssLink`
-  (the tuned pair operated at its resonance),
-  `ssLink_inputImpedance` (the input impedance is the real `R₁ + (ωM)²/(R₂ + R_L)` for every load:
-  zero phase angle), `ssLink_secondaryCurrent` (with a lossless primary the output current is
-  `−jV/(ωM)` for every load), `ssLink_efficiency_le` (the efficiency of every operating point is at
-  most `η_max`, `PowerLib/WPT/Link.lean`).
-* SP: `spLoad` (the load in parallel with the secondary capacitor), `spPrimaryElastance`
-  (`ω² σ L₁`), `sp_inputImpedance` (with the secondary capacitor resonating `L₂` and the primary
-  capacitor resonating `σ L₁`, the input impedance is the real `R₁ + (M/L₂)² R_L` for every load).
-* Double-sided LCC: `LCC`, `LCC.Solves`, `LCC.Tuned`; `LCC.primaryCurrent_eq` (the primary coil
-  current is `−jV/X₁`, fixed by the source), `LCC.outputCurrent_eq` (the output current is
-  `−j ωM V/(X₁X₂)`, fixed by the source: a load-independent current output),
-  `LCC.inputCurrent_eq` (the source current is `V (R₁/X₁² + (ωM)² R_L/(X₁X₂)²)`, in phase with `V`:
-  zero phase angle for every load and every primary winding resistance).
 -/
 
 noncomputable section

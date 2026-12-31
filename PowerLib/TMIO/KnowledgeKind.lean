@@ -16,18 +16,6 @@ Scope.
 
 Source: the five-category contract in `Rules.md`; the authored-declaration provenance and
 typed-statement checks in `PowerLib/Architecture.lean`; Lean's `ParametricAttribute` interface.
-
-Results.
-* `Kind`, `Kind.label` and `theoremKinds`: the closed five-category schema and persistent
-  `tmio` attribute; `kindOf?` reads local asynchronous updates and imported attributes.
-* `Entry` and `classifiedEntriesInEnvironment`: all explicitly classified authored theorems
-  actually imported from library modules, including ordinary and private theorems.
-* `isLibraryModule`: the library modules, `PowerLib.*` without the umbrella `PowerLib` and the
-  upstream interfaces `PowerLib.Upstream.*`.
-* `entriesInEnvironment`: public typed connections actually imported, with declaration
-  ownership read from Lean; missing attributes are errors only in this coverage scope.
-* `auditEnvironment`: coverage admission for this imported environment. No separate catalog
-  supplies names, kinds or a presumed total.
 -/
 
 namespace PowerLib.Knowledge

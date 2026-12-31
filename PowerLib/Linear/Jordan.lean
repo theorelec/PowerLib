@@ -12,10 +12,6 @@ Scope.
 Source: the solution `ε (w + t v)` of the linear field, which leaves every ball; LeanForControl's
 instability criterion for an eigenvalue with positive real part
 (`unstable_affineLinear_of_eigenvalue_re_pos`), which it complements.
-
-Results.
-* `unstable_of_zero_jordan_chain`: a nontrivial Jordan chain at zero makes the linear field
-  unstable.
 -/
 
 noncomputable section

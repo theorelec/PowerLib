@@ -35,34 +35,13 @@ Model boundary.
   (`PowerLib/GridTiedConverter/GFM/DigitalCascade.lean`), PWM switching, anti-windup, DC-link
   dynamics (`V_dc` constant).
 
-Source: internal notes §1.9 (the inner cascade), internal notes
-(the DC-link voltage as the modulation limit of a grid-forming converter),
-internal notes §1.7 (`V_max = V_dc/√3`, saturation of the PI loops);
-powerlib `PowerLib/Drives/Modulation.lean` (`Drives.Modulation.clampSym_synthesizable`,
+Source: powerlib `PowerLib/Drives/Modulation.lean` (`Drives.Modulation.clampSym_synthesizable`,
 `Drives.Modulation.circle_synthesizable_iff`), `PowerLib/Dynamics/PiecewiseAffine.lean`
-(`Dynamics.holds_congr_nhds`, `Dynamics.holds_iff_of_eventuallyEq_inputField`: a field decided
-near the point by one affine piece), `PowerLib/Dynamics/Locality.lean`; the mirrored GFL platform
+(`Dynamics.holds_congr_nhds`, `Dynamics.holds_iff_of_eventuallyEq_inputField`: a field decided near
+the point by one affine piece), `PowerLib/Dynamics/Locality.lean`; the mirrored GFL platform
 `PowerLib/GridTiedConverter/CurrentControl/VoltageLimit.lean`.
 
-Results.
-* Modulation (static): `abs_applied_le`, `applied_synthesizable` — every bridge voltage the
-  platform applies, at every frame angle, is produced by the inverter
-  (`Drives.Modulation.clampSym_synthesizable`); `V_max` is the largest synthesizable circle, a
-  property of the DC link alone (`Drives.Modulation.circle_synthesizable_iff` at `V_dc`).
-* Saturation (static): `limitedField_eq_of_abs_le` (the platform field is the design field
-  wherever the bridge command is in range), `command_point` (the steady bridge voltage is `v*`).
-* Implementation evidence (private): with headroom `|v*| < V_max` the command at the operating
-  point is in range, so near the point the platform field is the design's linear zero-input field
-  (`field_eventuallyEq_linear`); with overload `V_max < |v*|` the saturation is constant near the
-  point and the point is not an equilibrium (the proof of `mem_den_unstable_of_overload`); the
-  bounded applied voltage bounds `(i, v)` on finite horizons whatever the integrators (the proof of
-  `not_mem_den_globallyExponentiallyStable`).
-* Anti-stable filter (static): `antiEnergy`, the energy
-  `W = (L/2) i² + (1 + ρ² C/(2L)) (C/2) ṽ² − (ρ C/2) i ṽ` (`ρ = −R`, `ṽ = v − v*`), and
-  `antiEnergy_rate`: `Ẇ = (ρ/2) i² + (ρ C/(2L)) ṽ² + (i − (ρ C/(2L)) ṽ) (sat(e) − v*)` along the
-  platform (`L, C ≠ 0`).
-
-Complement (T-gfm-control, the cascade without anti-windup): the modulation limit removes global
+Complement (the cascade without anti-windup): the modulation limit removes global
 exponential stability for every gain and every headroom, while every local sentence of the design
 is inherited exactly once the steady bridge voltage has headroom; global asymptotic stability
 survives the limit on the Popov region (`PowerLib/GridTiedConverter/GFM/LimitedCascadeLure.lean`)

@@ -21,31 +21,9 @@ formulas from the first and second `fderiv` of the field at the operating point;
 transformation, unfolding or criticality is asserted and no family is defined: every result is
 static evidence on the model.
 
-Source: GFM counterpart study, note t3-bifurcation (b) (the BT point with a filter at the same
-`D_BT`, its coefficients and the sign of `a b` computed numerically, script s2b); the closed
-forms below were derived for this module and checked with exact rational arithmetic on 24
-parameter sets (scratch notes outside the repository); Kuznetsov, *Elements of Applied
-Bifurcation Theory* (3rd ed., 2004), §8.4 and §8.7.
-
-Results.
-* `Line.VSMLPF.fderiv_fderiv_field`: the second derivative of the field at every state,
-  `B(u, v) = (0, 0, ω_c (−P_e u₀v₀ − E sin δ (u₀v₃ + u₃v₀) + E cos δ (u₀v₄ + u₄v₀)),
-  −E cos δ u₀v₀/L, −E sin δ u₀v₀/L)`.
-* The effective inertia `n₅ = n + D_line/ω_c` (`Line.VSMLPF.btInertia`, `n = VSM.btInertia`).
-* `Line.VSMLPF.Model.coeff_of_bt`: at a fold with `D = D_line` (`n₅ ≠ 0`), for every normalised
-  chain extending `(q₀, q₁)`, `a = (P(δ*) − c₀)/(2 n₅)` and
-  `b = (P(δ*) − c₀) (2 L² (R² − X²) D_line/|Z|⁴ − M/ω_c)/n₅²`; substituting `L = 0` in these
-  formulas (`n₅ = M`, `D_line = 0`) gives the quasi-static corner values `(P − c₀)/(2M)` and
-  `−(P − c₀)/(M ω_c)` of `PowerLib/GridTiedConverter/GFM/BTCoefficient.lean` (no limit `L → 0` of
-  the model is formalized).
-* `Line.VSMLPF.Model.exists_isBTChain_of_bt`: the chain exists, with
-  `p₁ = (D_line, M, −1/ω_c, L E (X sin δ* − R cos δ*)/|Z|², 0)/n₅`.
-* `Line.VSMLPF.Model.coeff2_of_bt`: at the Bogdanov–Takens point `a₂ = ω_c ρ n₅/M`; the
-  instability of the point (`Line.VSMLPF.mem_den_unstable_of_bt`) is in
-  `PowerLib/GridTiedConverter/GFM/LineVSMLPFFold.lean`.
-* `Line.VSMLPF.Model.coeffA_mul_coeffB_pos_iff`: for `n₅ > 0`, `a b > 0` iff
-  `M/ω_c < 2 L² (R² − X²) D_line/|Z|⁴` and `a b < 0` iff the reverse strict inequality holds
-  (the right side is `≤ 0` when `R ≤ X` and `D_line ≥ 0`, so then `a b < 0` for `M/ω_c > 0`).
+Source: the closed forms below were derived for this module and checked with exact rational
+arithmetic on 24 parameter sets; Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.,
+2004), §8.4 and §8.7.
 -/
 
 noncomputable section

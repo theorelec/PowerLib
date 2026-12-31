@@ -23,30 +23,13 @@ Model boundary.
   anti-windup, DC-link dynamics.
 
 Source: the Lur'e–Postnikov Lyapunov function `x'Px + ∫₀ᵘ φ` and the Popov criterion with the
-multiplier `s` (positive realness of `s W(s)` for the loop transfer `W` from `φ` to `−u`;
-H. K. Khalil, *Nonlinear Systems*, 3rd ed., §7.1, Theorem 7.3, and the positive-real lemma,
-Lemma 6.3); the positive-realness test of a biquadratic `(n₂s² + n₁s + n₀)/(d₂s² + d₁s + d₀)`,
-`n₁ d₁ ≥ (√(n₀ d₂) − √(n₂ d₀))²`; internal notes §1.9 (the inner cascade),
-internal notes §1.7 (saturation and integrator windup of the PI loops);
-the derivation of the certificate below by exact symbolic computation (sympy) in the batch-Q
-study; LaSalle for Lipschitz fields `PowerLib/Dynamics/LaSalleLipschitz.lean`, the saturation
-integral `PowerLib/Dynamics/SaturationIntegral.lean`.
-
-Results.
-* `InnerCascade.popov0`, `InnerCascade.popov1`: `n₀ = K_ic K_pv + K_pc K_iv − R C K_ic K_iv` and
-  `n₁ = C K_ic (1 − K_iv L) + K_pc K_pv − 1`. In the study they are the coefficients of `s⁰` and
-  `s¹` in `s W(s) = (K_pc C s² + n₁ s + n₀)/(L C s² + R C s + 1) + K_ic K_iv/s`, and the strict
-  Popov condition below is the biquadratic test for its first term; in Lean they enter only
-  through `lureFunction_rate`.
-* `deviation_eq` (the command about its steady value is linear in the state),
-  `applied_sub_vref` (`φ = sat_{[a,b]}(u)`), `lipschitzWith_field` (the platform field is
-  globally Lipschitz).
-* `lureFunction q`: `V = (K_ic K_iv/2) η² + p₁ i² + 2 p₂ i ṽ + p₃ ṽ² + Φ(u)` with
-  `p₁ = (L n₁/C + K_pc R)/2`, `2 p₂ = K_pc + L n₀ − 2 L q`, `p₃ = (n₁ + C R n₀)/2` and
-  `Φ = Dynamics.satIntegral a b`, `Φ' = sat_{[a,b]}`. `lureFunction_rate` (`L, C, K_pc ≠ 0`,
-  `V_dc ≥ 0`, `L q² = K_pc n₀`): along the platform
-  `V̇ = −(K_pc (φ − R i) − (K_pc − L q) ṽ)²/(L K_pc) − κ i²`, `κ = (R n₁ − K_pc − L n₀ + 2 L q)/C`,
-  whatever the saturation does (the Popov multiplier `s` needs no sector condition).
+multiplier `s` (positive realness of `s W(s)` for the loop transfer `W` from `φ` to `−u`; H. K.
+Khalil, *Nonlinear Systems*, 3rd ed., §7.1, Theorem 7.3, and the positive-real lemma, Lemma 6.3);
+the positive-realness test of a biquadratic `(n₂s² + n₁s + n₀)/(d₂s² + d₁s + d₀)`,
+`n₁ d₁ ≥ (√(n₀ d₂) − √(n₂ d₀))²`; the derivation of the certificate below by exact symbolic
+computation (sympy) in the batch-Q study; LaSalle for Lipschitz fields
+`PowerLib/Dynamics/LaSalleLipschitz.lean`, the saturation integral
+`PowerLib/Dynamics/SaturationIntegral.lean`.
 
 Family and connection conclusions.
 * `mem_den_globallyAsymptoticallyStable_of_popov`: with `L, C, R > 0`, headroom (so `V_dc > 0`),

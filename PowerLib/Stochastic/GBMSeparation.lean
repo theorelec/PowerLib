@@ -14,20 +14,6 @@ Scope.
 * The almost-sure exponent is taken along integer times `t = n` (the discrete-time exponent
   used in `Stochastic.StochStab.as_exponent_le`).
 * A result about an explicit process, not an engineering stability conclusion.
-
-Source: internal notes (almost-sure Lyapunov exponent
-`λ_as = lim (1/t) log |X_t|` versus moment exponent `Λ(p) = lim (1/t) log E|X_t|^p`, `λ_as ≤
-Λ(p)/p`; scalar GBM `dX = a X dt + b X dW` has `λ_as = a − b²/2` and `Λ(2) = 2a + b²`, so for
-`a − b²/2 < 0 < a + b²/2` it is almost surely stable but second-moment unstable).
-
-Results.
-* `brownian_div_tendsto_zero` — `W_n / n → 0` a.s. (strong law of large numbers for the i.i.d.
-  `N(0,1)` unit increments, Mathlib `strong_law_ae`).
-* `gbm_as_exponent` — `(1/n) log |X_n| → a − b²/2` a.s.
-* `gbm_as_stable_moment_unstable` — if `a − b²/2 < 0 < a + b²/2`, then `X_n → 0` a.s. while
-  `E X_n² → ∞` (indeed `Λ(2) = 2a + b² > 0`, `Stochastic.BM.gbm_log_second_moment`): the
-  inequality `λ_as ≤ Λ(2)/2` holds with opposite signs, so a.s. stability does not imply moment
-  stability.
 -/
 
 noncomputable section

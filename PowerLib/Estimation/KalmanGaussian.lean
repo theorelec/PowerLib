@@ -18,22 +18,6 @@ Scope.
   `PowerLib/Estimation/KalmanGaussianVector.lean`, and the three conditioning results are read from
   it: `(X, Y)` is a Gaussian vector of `ℝ¹ × ℝ¹`, the scalar gain solves `K Σ_YY = Σ_XY`, and the
   σ-algebra of `Y` is that of the vector `(Y)`.
-
-Source: internal notes §1.1 (measurement update `K = P Hᵀ S⁻¹`,
-`x̂⁺ = x̂ + K (y − H x̂)`, `P⁺ = (I − K H) P`; "for linear-Gaussian models the Kalman update is
-the exact conditional mean and covariance").
-
-Results.
-* `kalman_innovation_indep` — Gaussian conditioning lemma: the estimation error
-  `Z = X − m − k (Y − h m)` is independent of `Y` (jointly Gaussian and uncorrelated;
-  `gaussian_error_indep`).
-* `kalman_condExp_eq` — `E[X | Y] = m + k (Y − h m)` a.s.: the Kalman update is the conditional
-  mean (`gaussian_condExp_eq`).
-* `kalman_condVar_eq` — `E[(X − E[X|Y])² | Y] = (1 − k h) p` a.s.: the Kalman posterior
-  variance is the (deterministic) conditional variance (`gaussian_condCov_eq`).
-* `kalman_error_memLp`, `kalman_error_integral_eq_zero`, `kalman_error_integral_sq` — the error
-  is square integrable, has mean `0` and second moment `(1 − k h) p`; `cov_lin_indep` computes
-  covariances of linear combinations of independent variables.
 -/
 
 noncomputable section

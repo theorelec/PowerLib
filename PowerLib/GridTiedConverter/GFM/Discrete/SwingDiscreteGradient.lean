@@ -33,40 +33,12 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFM/Discrete/SwingPort.lean`; other discrete gradients (the results
   are stated for the separable one).
 
-Source: an internal GFM study note t9 (internal notes, (c):
-nonlinear discrete gradient passive iff `P_ref = c₀`; script `s5_dg_nonlinear_and_sims.py`);
-`PowerLib/Numerics/DiscreteGradient.lean` (`Numerics.separableDiscreteGradient`,
+Source: `PowerLib/Numerics/DiscreteGradient.lean` (`Numerics.separableDiscreteGradient`,
 `Numerics.discreteGradient_dissipation`), `PowerLib/Numerics/EulerPorts.lean`
 (`Numerics.discreteGradient_passiveWith`, `Map.System.not_passive_of_feedback_supply_unbounded`);
-Gonzalez, "Time integration and discrete Hamiltonian systems", J. Nonlinear Sci. 6 (1996);
-Celledoni and Høiseth, "Energy-preserving and passivity-consistent numerical discretization of
+Gonzalez, "Time integration and discrete Hamiltonian systems", J. Nonlinear Sci. 6 (1996); Celledoni
+and Høiseth, "Energy-preserving and passivity-consistent numerical discretization of
 port-Hamiltonian systems" (2017).
-
-Results.
-* `SwingPort.swingJ`, `SwingPort.Params.swingR`, `SwingPort.swingG` (the structure matrices),
-  `SwingPort.Params.potential`, `SwingPort.Params.potentialDeriv`, `SwingPort.Params.dg` (the
-  separable discrete gradient of the energy); `SwingPort.dg_self` (consistency: on the diagonal
-  the discrete-gradient right-hand side is the swing field in momentum coordinates).
-* `SwingPort.dg_passive`: with `P_ref = c₀`, every such discretization with a step `h ≥ 0` is
-  passive (storage `H ≥ 0`, `Numerics.discreteGradient_passiveWith`).
-* `SwingPort.dg_not_passive`: with `P_ref ≠ c₀`, every such discretization with a step `h > 0`
-  whose relation determines the step is not passive
-  (`Map.System.not_passive_of_feedback_supply_unbounded` along the discrete slow spin).
-* The implicit step. `SwingPort.Params.DGRelation` (the relation), `SwingPort.Params.dgPhi` (its
-  scalar form): `SwingPort.dg_zero_eq_integral` (`∇̄₁H = −(P_ref − c₀) + A ∫₀¹ sin(δ − α +
-  t (δ⁺ − δ)) dt` on and off the diagonal), `SwingPort.dgRelation_iff` (the relation is
-  `p⁺ = 2 M (δ⁺ − δ)/h − p` and `Φ(δ⁺ − δ) = 2 p + h u`,
-  `Φ(d) = (2 M/h + D) d + h (−(P_ref − c₀) + A ∫₀¹ sin(θ + t d) dt)`).
-  Existence: `SwingPort.exists_dgRelation` (every `h > 0`, every state and input: `Φ` is
-  continuous and within `h (|P_ref − c₀| + A)` of `(2 M/h + D) d`, intermediate value theorem),
-  `SwingPort.exists_dg_system` (a discrete system realizing the method exists for every `h > 0`).
-  Uniqueness, exactly: `SwingPort.dgRelation_unique` (`A h² ≤ 4 M + 2 D h`: `Φ` is strictly
-  increasing, `|sin a − sin b| < |a − b|` for `a ≠ b` under the integral),
-  `SwingPort.exists_dgRelation_ne` (`A h² > 4 M + 2 D h`: two solutions from `δ = α + π`, the
-  maximum of the electrical potential, `h A (1 − cos d) = (2 M/h + D) d²` with `d > 0`),
-  `SwingPort.dgRelation_unique_iff` (unique for every state and input iff
-  `A h² ≤ 4 M + 2 D h`). Hence `SwingPort.dg_passive_iff`: for `0 < h` with `A h² ≤ 4 M + 2 D h`
-  a discrete system realizing the method is passive iff `P_ref = c₀`.
 -/
 
 noncomputable section

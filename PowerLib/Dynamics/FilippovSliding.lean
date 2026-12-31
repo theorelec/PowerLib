@@ -27,36 +27,9 @@ Scope.
   whose switching lines are degenerate (both modes have the normal component `ω`): there the
   equivalent control is undefined and the only motions on the surface are pseudo-equilibria.
 
-Source: A. F. Filippov, *Differential Equations with Discontinuous Righthand Sides* (Kluwer,
-1988), §2.4 (motion along a surface of discontinuity, the convex combination tangent to it);
-V. I. Utkin, *Sliding Modes in Control and Optimization* (Springer, 1992), §2.3 (equivalent
-control); internal notes §1.9 (Filippov solutions of the limiter's
-mode switch).
-
-Results.
-* Closed form and tangency (static): `smul_slidingField`
-  (`(⟪n, f₋⟫ − ⟪n, f₊⟫) f_s = ⟪n, f₋⟫ f₊ − ⟪n, f₊⟫ f₋`), `inner_slidingField` (`⟪n, f_s⟫ = 0`
-  where the normal components differ).
-* Filippov's segment (static): `slidingField_mem_segment` — in the closed sliding region
-  `⟪n, f₊⟫ ⟪n, f₋⟫ ≤ 0` (normal components different) `f_s` lies in `[f₋, f₊]`;
-  `eq_slidingField_of_mem_segment` — it is the only tangent velocity of the segment;
-  `mul_inner_nonpos_of_mem_segment` — a tangent velocity exists only in the closed sliding
-  region; `inner_eq_of_mem_segment` — where both pieces have the same normal component every
-  velocity of the segment has it (a degenerate surface is crossed, except where that component
-  vanishes).
-* Solutions on the surface: `inner_eq_zero_of_mem_surface` (a curve on `Σ` on an open time set
-  has tangent velocities) and `hasDerivAt_eq_slidingField` (a Filippov solution on `Σ` moves with
-  the sliding field and stays in the closed sliding region).
-* Existence: `exists_slidingSolution` — for `C¹` pieces at a strict sliding point
-  (`⟪n, f₊⟫ ⟪n, f₋⟫ < 0`) there is a solution of `ẋ = f_s(x)` through it that stays on `Σ` and in
-  the strict sliding region, with velocities in Filippov's segment: a sliding solution.
-* The plane (`State 2`, switching line `x₀ + y n^⊥`): `eq_smul_perp` (a tangent vector is a
-  multiple of `n^⊥`), the reduced sliding field `lineField` on the line, `hasDerivAt_line` (a
-  solution of `ẏ = G(y)` is a sliding motion) and `hasDerivAt_coord` (a sliding motion has its line
-  coordinate solving `ẏ = G(y)`); stability on the surface:
-  `locallyExponentiallyStable_lift_lineField_iff` — for `C¹` pieces a point of the line where the
-  normal components differ is a locally exponentially stable point of the sliding motion exactly
-  when it is a pseudo-equilibrium `G(y*) = 0` with `G'(y*) < 0`.
+Source: A. F. Filippov, *Differential Equations with Discontinuous Righthand Sides* (Kluwer, 1988),
+§2.4 (motion along a surface of discontinuity, the convex combination tangent to it); V. I. Utkin,
+*Sliding Modes in Control and Optimization* (Springer, 1992), §2.3 (equivalent control).
 -/
 
 noncomputable section

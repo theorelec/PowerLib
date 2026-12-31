@@ -25,7 +25,7 @@ Model boundary.
   `portField_eq`): state matrix the model's Jacobian (`Line.VSM.jacobian`,
   `Line.VSMLPF.jacobian`, derived by `fderiv` there; `hasFDerivAt_portField`), input matrix
   `portB` (`−1/L` on the current rows), output the IN-positive port current `−i` (`portC`,
-  the project conventions §D1, as the GFL admittance), no feedthrough.
+  as the GFL admittance), no feedthrough.
   `Q_c = Q_e(δ₀, i₀) = E (sin δ₀ i_d0 − cos δ₀ i_q0)` is the reactive power at the source,
   `v_c = E (cos δ₀, sin δ₀)` (`Network.emfC`), `J = [[0, −1], [1, 0]]`.
 * Excluded: reactive / voltage loop (constant `E`; the Q–V droop law and the PCC-measured powers
@@ -34,43 +34,7 @@ Model boundary.
   realization of `PowerLib/GridTiedConverter/GFM/Port/CascadeAdmittance.lean`), limits, PLL,
   PWM. Frequency-domain statements at a fixed `s`; no time-domain or stability claim.
 
-Source: GFM port-structure study note (t1-port, §(a) closed form, §(b) passivity; derivation and
-symbolic checks `a1_closed_form.py`); the GFL counterpart
-`PowerLib/GridTiedConverter/GFL/Impedance/Admittance.lean`; internal
-internal notes §1.7 (network side).
-
-Results.
-* The two-channel port law `PH.syncY` of `PowerLib/PH/PositiveRealFinTwo.lean` (used by every
-  layer of the port): a source behind its line with `N i + T v = B c` and channels
-  `c = −K (C_i i + C_v v)` has the admittance `(N + B K C_i)⁻¹ (T + B K C_v)`
-  (`PH.syncY_spec`). Layer 0 (this module)
-  is the one-channel instance `N = Z_oc`, `T = I`, `B = J v_c v_cᵀ`, `K = g I`, `C_i = I`,
-  `C_v = 0` (`Network.inv_portZ_eq_syncY`, `Network.portZ_mul_syncY`, through which
-  `VSM.transfer_portModel` and `VSMLPF.transfer_portModel` are proved); the Q–V droop and the
-  inner cascade are the instances of `PowerLib/GridTiedConverter/GFM/Port/DroopAdmittance.lean`
-  and `PowerLib/GridTiedConverter/GFM/Port/CascadeAdmittance.lean`.
-* `Network.portZ δ γ s = Z_oc(s) + γ J v_c v_cᵀ` (`Z_oc` the dq impedance of the line branch,
-  `Passive.SeriesRLC.dqImpedance`). Passivity at one frequency (`PH.PositiveRealAt`,
-  `Re uᴴ (Z + Zᴴ) u ≥ 0`): in the frame of the source angle the impedance is
-  `Z_oc + γ E² J e₁ e₁ᵀ`, the Hermitian part at `jω` is `2R + (traceless part)` with eigenvalues
-  `2R ± E² |γ|`, so `Network.portZ δ γ (jω)` is positive real iff `E² |γ| ≤ 2R`, for every `E`
-  (`Network.positiveRealAt_portZ_iff`, from the generic laws `PH.positiveRealAt_orthogonal_iff`
-  and `PH.positiveRealAt_complexSymm_add_iff` of `PowerLib/PH/PositiveRealFinTwo.lean`).
-* VSM (four states): `VSM.portField_eq`, `VSM.portField_grid`, `VSM.hasFDerivAt_portField`;
-  `VSM.portModel` and `VSM.transfer_portModel`: off the poles (`M s² + D s ≠ Q_c`,
-  `det (Z_oc + Z_c) ≠ 0`, `det (sI − A) ≠ 0`) the transfer matrix is `VSM.portY`, the closed form
-  with `g(s) = 1/(M s² + D s − Q_c)` (`VSM.syncGain`). On a network: `VSM.gfmOnNetwork`,
-  `VSM.gfmOnNetwork_returnDifference` (with the network realization of
-  `PowerLib/Grid/GridImpedance.lean` as source, the return difference is `det (I + Z_ext Y)`).
-  Passivity: `Y(jω)` is positive real iff `E² |g(jω)| ≤ 2R` (`VSM.positiveRealAt_transfer_iff`);
-  `g` depends on the operating point only through `Q_c`, not the exported power, so the
-  non-passivity is load-sign independent (unlike the GFL's negative conductance when exporting).
-  At DC `g(0) = −1/Q_c`: passive iff `E² ≤ 2R |Q_c|` (`VSM.positiveRealAt_transfer_zero_iff`); a
-  lossless line is non-passive at every frequency (`VSM.not_positiveRealAt_transfer_of_lossless`).
-* VSM + power filter (five states): `VSMLPF.portField_eq`, `VSMLPF.portField_grid`,
-  `VSMLPF.hasFDerivAt_portField`, `VSMLPF.portModel`, `VSMLPF.transfer_portModel` with the filtered
-  gain `g(s) = F/(M s² + D s − F Q_c)`, `F = ω_c/(s + ω_c)` (`VSMLPF.syncGain`), and
-  `VSMLPF.positiveRealAt_transfer_iff`.
+Source: the GFL counterpart `PowerLib/GridTiedConverter/GFL/Impedance/Admittance.lean`.
 
 Family and connection conclusions.
 * None: realization identities and frequency-wise static facts (static evidence). The behaviour

@@ -19,45 +19,7 @@ Scope.
 * The single-input single-output plant algebra the converter modules use with these templates is
   in `PowerLib/LTI/Plant.lean`.
 
-Source: generic `Family` templates for the converter modules (internal notes
-§1.4, internal notes §1.4–§1.5, internal notes §1.4).
-
-Results.
-* `Spectral.linearFamily plant S U` reads every complete system as the port system of its linear
-  plant (`Family.IsLinear`). Its translation sends the attractive sentences, sampled contraction
-  and Lyapunov stability to `stable`, instability to `unstable`, and decay at a prescribed rate,
-  conservation and passivity — which these conditions do not decide — to the whole (inconsistent)
-  language: unavailable coverage, not a usable translation. `linear_chain_le_semantics` proves
-  every translation sound when `S` gives a Hurwitz matrix and `U` a right-half-plane root;
-  `linear_exact` proves the attractive and contractive translations exact when `S` is equivalent
-  to the Hurwitz property.
-* `Spectral.localFamily field S U` reads every complete system as the autonomous field `field x`
-  (already translated so that the selected operating point is the origin). Its translation sends
-  the local sentences to `stable`, instability to `unstable`, passivity to nothing and the global
-  sentences, decay rates, sampled contraction and conservation to the whole language.
-  `local_chain_le_semantics` proves every translation sound when `S` gives local exponential
-  stability and `U` instability of the field at the origin; passivity is exact
-  (`(localFamily_isAutonomous field S U).exact_passive`). `local_exact_locallyExponentiallyStable`
-  proves the local exponential translation exact when `S` is equivalent to local exponential
-  stability at the origin, and `local_exact_of_jacobian` when, for `C¹` fields, `S` is equivalent
-  to an equilibrium at the origin with a Hurwitz Jacobian (converse linearization,
-  `Dynamics.locallyExponentiallyStable_iff_isHurwitz_jacobian`). A stability condition that also
-  fixes physical signs (positive inertia, capacitance, …) is not of this form; such families
-  publish the exact membership within the physical range and a witness that the translation itself
-  is not exact. Within a range `D` implied by `S`: the generated space of a local sentence is its
-  denotation cut by `D` when `S` is equivalent to the sentence on `D`
-  (`local_realize_eq_den_inter_of_iff`), and is not when a member of `D` satisfies the sentence
-  without meeting `S` (`local_realize_ne_den_inter_of_witness`).
-* Both translations are instances of the one table `Spectral.table` of
-  `PowerLib/Spectral/Local.lean`: `linear_chain_le_semantics` is `chain_le_semantics_of_table`, and
-  the local laws are the two-requirement instance of the named-requirement template (`localTable`,
-  `chain_le_semantics_of_localTable_same`, `realize_univ_eq_empty_of`), which families with their
-  own requirement languages use directly.
-* Inexactness passes along translations (`Spectral.not_exact_of_den_subset`): if a sound
-  translation of `s` is not exact and a sentence `s'` with the same translation has a larger
-  denotation, the translation of `s'` is not exact either; for local families a boundary witness
-  of the local exponential translation is one of the local asymptotic and Lyapunov translations
-  (`Spectral.local_not_exact_of_not_exact_les`).
+Source: generic `Family` templates for the converter modules.
 
 Family and connection conclusions.
 * The module defines the two family templates `Spectral.linearFamily` and `Spectral.localFamily`

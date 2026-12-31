@@ -26,22 +26,6 @@ its generated conversion `PowerLib/Generated/Conversion.lean`; the linear family
 (`PowerLib/Linear/Family.lean`), KYP certificates (`PowerLib/Port/Linear.lean`) and realization
 theory (`PowerLib/Linear/Realization.lean`).
 
-Results.
-* Representations: `reciprocal` on `SpecialFunctions.Positive` (`reciprocal_involutive`,
-  `scale_cancel`),
-  `Impedance`, `StateSpace`, `toImpedance` and `toStateSpace` (the generated conversion),
-  `state_roundtrip`, `impedance_roundtrip`, `modelEquiv`, `toStateSpace_decay`,
-  `toStateSpace_inputGain`.
-* The plant: `StateSpace.plant`, `Impedance.plant`, `plant_toImpedance`, `plant_A`,
-  `isHurwitz_plant_iff` (static: `−R/L` is Hurwitz exactly when the resistance is positive) and
-  its family reading `isHurwitz_iff`.
-* Certificates: `synthesize` (the closed-form Lyapunov certificate `P = L / (2 R)` for a positive
-  resistance), `kyp` (the physical energy `L i² / 2` for a nonnegative resistance),
-  `Impedance.energy_pos`.
-* Frequency domain: `transfer_eq` (the admittance `1 / (R + L s)`), `minimal` (no hidden mode).
-* Static evidence: `field_hold`, `supply_hold` (a constant current `c` held by the terminal
-  voltage `R c` draws the power `R c²`), `family_isLinear`.
-
 Family and connection conclusions.
 * `Passive.RL.family : Family Impedance Requirement 1 1`: every branch read as the port system
   of its plant. Requirements: positive, nonnegative or negative resistance, lossless, a decay rate

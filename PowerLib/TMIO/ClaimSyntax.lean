@@ -24,17 +24,6 @@ Source: the closed grammar `Endpoint`, `Condition`, `ConnectionClaim`, `Statemen
 (`PowerLib/TMIO/Claim.lean`) and the semantic constructors of `PowerLib/TMIO/Relation.lean`; the
 admission rules of `Rules.md` §3a (`connection% (ordinary proposition)` constructs the
 certificate, which Lean's kernel checks).
-
-Results.
-* `endpoint?`: an `Endpoint` certificate for a value, if one exists.
-* `endpointInputs?`: the inputs and structural maps of an endpoint, derived from its certificate,
-  so that an identity map cannot launder a behavioural set.
-* `condition`: a `Condition` certificate of a side condition (comparisons of numbers, `¬`, `∧`,
-  `∨`; `≥`, `>`, `≠` by unfolding).
-* `encode`: a `ConnectionClaim` certificate of a proposition.
-* The term elaborator `connection% P`: the `TMIO.Statement` of `P` with its generated certificate,
-  checked again by the kernel; the trace class `PowerLib.claim`.
-* `connection_proof%`: a definitionally equal proof type for tactics that match an iff syntactically.
 -/
 
 open Lean Meta Elab Term

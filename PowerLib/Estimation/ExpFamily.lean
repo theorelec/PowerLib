@@ -15,16 +15,6 @@ Scope.
   `d : Fin N → 𝓧` are conditionally i.i.d. (product likelihood `expFamLik`). The conjugate prior
   is `conjPrior ν η A χ n ∝ exp(η(θ)·χ - n A(θ)) ν(dθ)`. The normalising constant of the prior
   is assumed positive and finite.
-
-Source: internal notes §1.4.5 (general exponential family →
-conjugate family, update `χ_N = χ₀ + ∑ T(dᵢ)`, `ν_N = ν₀ + N`), §1.3 (exponential families have
-the finite-dimensional sufficient statistic `∑ T(dᵢ)`).
-
-Results.
-* `expFamLik_eq`, `expFamLik_factorizesThrough` — exponential-family likelihoods factorise
-  through the sufficient statistic `∑ T(dᵢ)` (Fisher–Neyman).
-* `bayesPosterior_conjPrior` — conjugate update of an exponential family:
-  `(χ, n) ↦ (χ + ∑ T(dᵢ), n + N)`.
 -/
 
 noncomputable section

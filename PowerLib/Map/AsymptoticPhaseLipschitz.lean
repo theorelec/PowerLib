@@ -75,23 +75,6 @@ Ergodic Theory Dynam. Systems 19 (1999); Carr, *Applications of Centre Manifold 
 Ch. 2 (the asymptotic phase); the open item of `PowerLib/Map/AsymptoticPhaseRegularity.lean`
 (Scope: "Lipschitz continuity of the phase is not proved").
 
-Results.
-* The dichotomy estimate `dichotomy_centre_le` (`s₀ ≤ ε t₀/(a − ρ) + 2c/(a − ρ − ε)` for a
-  centre component expanding by `a` and a stable one contracting by `b`, both `O(ρⁿ)`).
-* Second differences: `norm_secondDiff_le` (Lipschitz derivative), `norm_secondDiff_pairs_le`
-  (along two pairs of points).
-* The constant: `phaseLipConst` (`((a − ρ)² − ε²)/((a − ρ − ε)² − 2K(a − ρ))`),
-  `phaseLipConst_nonneg`; the weight `exists_weight`.
-* **The theorem** `norm_asymptoticPhase_sub_le_mul`: `‖φ(p) − φ(p')‖ ≤ phaseLipConst a ρ ε K ·
-  ‖p − p'‖`, `K = L₂ (1 + ε/(a − b − 3ε)) Z`, `‖p'₂ − h(p'₁)‖ ≤ Z`; far from the graph
-  `norm_asymptoticPhase_sub_le_mul_iterate` (the factor `((α + ε)/(a − ε))ᴺ`, `K_N = (b + 2ε)ᴺ K`);
-  `lipschitzOnWith_asymptoticPhase` (Lipschitz on `{‖p₂ − h(p₁)‖ ≤ Z}` for every `Z`),
-  `locallyLipschitz_asymptoticPhase` (`f`, `g` with Lipschitz derivatives).
-* The flip instance `flip_asymptoticPhase_lipschitz` (`A = −id`, `0 < ε ≤ (1 − b)/8`: `8`-Lipschitz
-  where `L₂ ‖p'₂ − h(p'₁)‖ ≤ (1 − b)/20`, and locally Lipschitz).
-* Sharpness: `kinkMap`, `lipschitzWith_kinkMap`, `kink_asymptoticPhase` (`φ(0, 1) = 0`,
-  `φ((b/(a + ε))ᵏ, 1) ≥ (b/a)ᵏ`), `not_locallyLipschitz_kink_asymptoticPhase`.
-
 Corrections.
 `PowerLib/Map/AsymptoticPhaseRegularity.lean` (Scope) expected a Lipschitz phase to need `C¹`
 graphs and fibres and a bunching condition of the type `(b + 2ε)(α + ε) < (a − ε)²`. The

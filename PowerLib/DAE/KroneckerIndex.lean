@@ -34,37 +34,6 @@ Model boundary.
   differentiable inputs, equal states and equal input jets `f^(r)(t)`, `r ≤ μ`, at an instant
   force equal velocities there (`velocity_eq_of_oneFull`); otherwise a polynomial solution with
   the data of the zero solution and nonzero velocity exists (`exists_solution_of_not_oneFull`).
-
-Source: internal notes §1.1, §1.6;
-internal notes §1.3 (index as number of differentiations), §1.6.2. Source claim
-(T-pantelides-index-reduction §1.1, §1.6): "`ν` (the nilpotency index of `N`) is the Kronecker
-index, and for linear DAEs it coincides with the differentiation index." Formalized with the
-regularity premise of `PowerLib/DAE/Weierstrass.lean` and the derivative-array definition above.
-
-Results.
-* `oneFull_zero_iff` — the undifferentiated system is 1-full iff `E` is invertible; hence
-  `isDiffIndex_zero_iff` (index `0` = explicit ODE).
-* `oneFull_equiv_iff` — 1-fullness is invariant under `(E, A) ↦ (P E Q, P A Q)` with invertible
-  `P`, `Q` (rectangular index sets allowed).
-* `oneFull_blocks_iff` — on the Weierstrass form `(diag(I, N), diag(J, I))`, 1-fullness of
-  order `μ` holds iff `N ^ μ = 0`.
-* **`WeierstrassForm.isDiffIndex_iff`** — Kronecker index = differentiation index: for every
-  Weierstrass form of `(E, A)`, `IsDiffIndex E A ν ↔ ν = nilpotencyClass N`.
-  `kroneckerIndex_eq` (the nilpotency class does not depend on the chosen Weierstrass form) and
-  `exists_isDiffIndex` (every regular pencil over an infinite field has a differentiation
-  index).
-* `WeierstrassForm.velocity_determined_iff` — on solutions: state and input jet of order `μ`
-  determine the velocity iff `μ ≥ nilpotencyClass N`; the Kronecker index is the least number
-  of differentiations of the DAE that determines `x'`.
-* `LinearDAE.weierstrassForm`, `LinearDAE.isDiffIndex_one` — alignment with
-  `PowerLib/DAE/Linear.lean`: with invertible `Ayy` the Schur reduction is a Weierstrass form with
-  slow block `schurA` and nilpotent block `N = 0` (`oneFull_one`); with `m > 0` algebraic
-  variables `E` is singular (`not_oneFull_zero`), so the differentiation index is exactly `1`,
-  matching the corrected count of that module.
-* `pryceExample_isDiffIndex`, `pryceExample_index_vs_formulas` — alignment with
-  `PowerLib/DAE/Pryce.lean`: the correction example `ẋ₁ = y, ẋ₂ = x₁ - y, ẋ₁ + 2ẋ₂ = 0` (as the
-  linear DAE `pryceExampleE`, `pryceExampleA`, whose signature is `exampleSig`) has
-  differentiation index `1`, equal to Pryce's corrected formula and not to the note's formula.
 -/
 
 noncomputable section
@@ -542,7 +511,7 @@ linear DAE. -/
     simp [oneFull_zero_iff, pryceExampleE, det_fin_three] at hμ'
 
 /-- The differentiation index `1` of the counterexample equals Pryce's corrected formula and
-differs from the note's formula (`0`). -/
+differs from the uncorrected formula (`0`). -/
 @[tmio M, powerlib_foundation] theorem pryceExample_index_vs_formulas :
     IsDiffIndex pryceExampleE pryceExampleA (exampleSig.pryceIndex exampleC exampleD) ∧
       ¬ IsDiffIndex pryceExampleE pryceExampleA (exampleSig.noteIndex exampleC) := by

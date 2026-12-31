@@ -35,71 +35,7 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFM/Port/CascadeAdmittance.lean`, built on the same port law
   `PH.syncY`.
 
-Source: GFM port-structure study note (t1-port, §(a) closed form with Q–V droop and the
-PCC-measured variant; the study's symbolic check was unfinished; the closed forms are derived
-here, by the response-vector argument of `PowerLib/GridTiedConverter/GFM/Port/Admittance.lean`);
-the droop law of `PowerLib/GridTiedConverter/GFM/QVDroop.lean` (quasi-static line there).
-
-Results.
-* Source-measured (`portField`, `jacobian`, `portB`, `portModel`): `portField_eq`,
-  `hasFDerivAt_portField`; with the loop matrix
-  `W(s) = diag(M s² + D s, s + ω_q) + K_n C_v B_c` (`chanW`) the synchronization impedance is
-  `Z_c(s) = B_c W(s)⁻¹ K_n C_i` (`droopZc`) and off the poles (`det W ≠ 0`,
-  `det (Z_oc + Z_c) ≠ 0`, `det (sI − A) ≠ 0`) the transfer matrix is
-  `Y(s) = (Z_oc(s) + Z_c(s))⁻¹` (`droopY`, `transfer_portModel`; `Z_oc` the line's
-  `Passive.SeriesRLC.dqImpedance`). At `n_q = 0` (and `s ≠ −ω_q`) the reactive channel
-  decouples and `Z_oc + Z_c = Z_oc + g(s) J v_c v_cᵀ`, `g = 1/(M s² + D s − Q_c)`: the port
-  impedance `Network.portZ` of the constant-EMF VSM (`droopZ_of_nq_eq_zero`).
-* Traceless structure: `trace Z_c(s) = 0` at every `s` and every operating point
-  (`trace_droopZc`), as for the rank-one constant-EMF term.
-* PCC-measured (`pccField`, `pccJacobian`, `pccB`, `pccModel`): `pccField_eq`,
-  `hasFDerivAt_pccField`; with `K(s) = diag(1/(M s² + D s), −ω_q/(s + ω_q))` (`pccGain`), off
-  the poles the transfer matrix is
-  `Y(s) = (Z_oc(s) + B_c K C_p)⁻¹ (I + B_c K C_v)` (`pccY`, `transfer_pccModel`): the powers do
-  not see the EMF, so the loop does not close through `B_c`, and the PCC voltage enters the
-  channels directly (`I + B_c K C_v`).
-* The two-channel port law `PH.syncY` of `PowerLib/PH/PositiveRealFinTwo.lean`:
-  the PCC-measured admittance is its instance `(N, T, B, K, C_i, C_v) =
-  (Z_oc, I, B_c, pccGain, C_p, curC)` (`pccY_eq_syncY`, through which `transfer_pccModel` is
-  proved), the source-measured one `(Z_oc, I, B_c, W⁻¹ K_n, C_i, 0)` (`droopY_eq_syncY`).
-* **Positive-real criterion of the source-measured droop admittance** (exact, at every `s` off
-  the poles, every operating point): with `P_c`, `Q_c` the powers at the source,
-  `E' = E(Q_f)` and `ρ = R + L Re s`, the admittance is positive real at `s` iff `ρ ≥ 0` and
-  `E'² ((2 n_q ω_q P_c)² + |n_q ω_q (M s² + D s − 2 Q_c) − E' (s̄ + ω_q)|²) ≤ 4 ρ² |det W(s)|²`
-  (`hermDefect`, `positiveRealAt_droopZ_iff`, `positiveRealAt_transfer_iff`). In the frame of
-  the source angle (`rot_droopZ`) `Z_c = (det W)⁻¹ N̂` with `det N̂ = n_q ω_q E'³ det W`; the
-  proof reads the generic positive-real laws of `PowerLib/PH/PositiveRealFinTwo.lean`.
-  Instances: `n_q = 0` gives `E² |g(s)| ≤ 2 ρ`, `g = 1/(M s² + D s − Q_c)`
-  (`positiveRealAt_transfer_iff_of_nq_eq_zero`, at `s = jω` the constant-EMF criterion
-  `Line.VSM.positiveRealAt_transfer_iff`); DC: `R ≥ 0` and `E'⁴ (E'² + 4 n_q σ) ≤ 4 R² σ²`,
-  `σ = E' Q_c + n_q (P_c² + Q_c²)` (`dcSigma`, `positiveRealAt_transfer_zero_iff`; at `n_q = 0`
-  `E'² ≤ 2R |Q_c|`); a lossless line is non-passive at every `jω ≠ 0` with
-  `n_q ω_q D + E' ≠ 0` (`not_positiveRealAt_transfer_of_lossless`). The loop determinant in
-  closed form: `det_chanW`.
-* **The PCC-measured port in the frame of the source angle** (`chanDen`, `chanScaledB`,
-  `pccA`, `pccN`, `pccA_apply`, `pccN_apply`): clearing the channel denominators
-  `diag(s + ω_q, M s² + D s)` gives polynomial matrices `Â(s)`, `N̂(s)` in the PCC voltage
-  `(v_a, v_b) = Rᵀ v₀` and the current `(i_a, i_b) = Rᵀ i₀` along and across the EMF;
-  `det Â(s) = L² M det (sI − A)` (`det_pccA`), and with `E' ≠ 0`, `s + ω_q ≠ 0`,
-  `det (sI − A) ≠ 0` the transfer matrix is
-  `R Â(s)⁻¹ N̂(s) Rᵀ` (`transfer_pccModel_eq_rot`), at `s = 0` too, where `pccY` is not defined
-  (`M s² + D s = 0`). Both realizations of the PCC-measured law go through one response
-  argument (`transfer_pccModel_of_response`).
-* **Positive-real criterion of the PCC-measured droop admittance** (exact, every operating
-  point, off the poles): the admittance `A⁻¹ N` is not the inverse of an impedance; it is
-  positive real at `s` iff `N̂(s) Â(s)ᴴ` is (`positiveRealAt_transfer_pcc_iff_mul`, by the
-  generic laws `PH.positiveRealAt_orthogonal_iff` and `PH.positiveRealAt_inv_mul_iff` of
-  `PowerLib/PH/PositiveRealFinTwo.lean`). At `s = jω`, with `x = ω²`, the Hermitian part has
-  diagonal `h₀(x) = ω_q² (R − n_q (R i_b + X i_a − v_b) − n_q² P_p) + x (R + n_q ω_q L i_b)`,
-  `h₁(x) = E'² P_p + x b₁ + x² M² R` and off-diagonal defect `β_r(x) + jω β_i(x)`
-  (`pccHerm0`, `pccHerm1`, `pccHerm1Lin`, `pccDefRe`, `pccDefIm`; `P_p = pccPower` the PCC
-  power), and the admittance is positive real at `jω` iff `h₀ + h₁ ≥ 0` and
-  `β_r² + x β_i² ≤ 4 h₀ h₁` (`positiveRealAt_transfer_pcc_iff`, through the trace–determinant
-  test `PH.positiveRealAt_fin_two_iff_trace`). Instance `n_q = 0` (`ω_q ≠ 0`): `R ≥ 0`,
-  `h₁ ≥ 0` and `E² ((R i_a − X i_b + v_a)² + ω² L² i_a²) ≤ 4 R h₁`
-  (`lineEmfD`, `positiveRealAt_transfer_pcc_iff_of_nq_eq_zero`).
-* Passivity on the whole imaginary axis of both admittances (exact iff in the parameters):
-  `PowerLib/GridTiedConverter/GFM/Port/DroopPassivity.lean`.
+Source: the droop law of `PowerLib/GridTiedConverter/GFM/QVDroop.lean` (quasi-static line there).
 
 Family and connection conclusions.
 * None: realization identities and frequency-wise static facts (static evidence). The model is

@@ -19,39 +19,6 @@ Model boundary.
 * Statements concern the semi-discrete system only; no claim of convergence to the PDE.
 * Stability is concluded in the Flow semantics through the linear hub
   (`Linear.globallyExponentiallyStable_of_isHurwitz`).
-
-Source: internal notes §1.2 + §1.2.1 (central-difference MoL of
-`u_t = ν u_xx` with Dirichlet data, tridiagonal `T`, eigenvalues `−4 sin²(kπ/2N)`, stiffness
-ratio `O(N²)`), §1.4.1 (stencil table), §1.7.2 (Neumann ghost cell / one-sided closure), §1.7.4
-(port coupling ⇒ DAE), §2.3 (Cauer RC chain = lumped 1-D heat MoL).
-
-Results.
-* `lapT_mulVec_eigvec` — `T vₖ = μₖ vₖ`, `(vₖ)_j = sin((j+1)kπ/N)`, `μₖ = −4 sin²(kπ/2N)`;
-  `eigenvalue_lapT`: every complex eigenvalue of `T` is one of `μ₁, …, μ_M` (the `M`
-  eigenvectors have distinct eigenvalues, so no further eigenvalue fits in dimension `M`);
-  `lapT_isHurwitz`, `heatMOL_exponentiallyStable` (`ν > 0`; global exponential stability of the
-  linear field `u ↦ (ν/Δx²) T u` in the Flow semantics).
-* `stiffness_ratio_bounds` — `|μ_M|/|μ₁| = cot²(π/2N)` lies in `[2N²/π², 4N²/π²]` (`N ≥ 2`).
-* Stencils (`T-method-of-lines` §1.4.1): exactness on polynomials of the stated degree and a
-  monomial of the next degree on which each stencil fails, i.e. the precise polynomial order
-  (`central1_exact`, `central1_cubic`, …, `central2o4_sextic`).
-* `ghost_iff`, `oneSided_iff`, `oneSided_exact` — ghost cell and one-sided Neumann closures
-  (see Corrections); the one-sided closure `u₀ = (4u₁ − u₂ − 2Δx h)/3` is correct and exact on
-  quadratics.
-* `cauer_eq_mol` — a uniform Cauer RC chain (`C = ρc_p AΔx`, `R = Δx/(κA)`) has exactly the MoL
-  dynamics `Ṫ_j = (κ/ρc_p)(T_{j+1} − 2T_j + T_{j−1})/Δx²`.
-* `portCoupled` — interior MoL ODE + linear port constraint
-  `0 = G_x x + G_b u_bnd + G_e u_ext` as a `DAE.LinearDAE`; index 1 when `det G_b ≠ 0`, with
-  solutions one-to-one with the Schur-reduced ODE (`DAE.LinearDAE.isSolution_iff`,
-  `PowerLib/DAE/Linear.lean`).
-
-Corrections.
-* Stencil table (§1.4.1): the second-order upwind stencil `(3u_j − 4u_{j−1} + u_{j−2})/(2Δx)`
-  listed in the "fourth-order" column is only second order (`upwind2_cubic`: error `−2Δx²` on
-  `x³`).
-* Ghost cell (§1.7.2): the central closure is `(u₁ − u₋₁)/(2Δx) = h`, i.e.
-  `u₋₁ = u₁ − 2Δx h` (`ghost_iff`), not `(u₁ − u₀)/(2Δx) = h`: the latter quotient tends to
-  `u'(0)/2` (`note_ghost_tendsto`), so it would impose `u'(0) = 2h`.
 -/
 
 noncomputable section
@@ -323,7 +290,7 @@ def heatMOL (ν Δx : ℝ) (M : ℕ) : Matrix (Fin M) (Fin M) ℝ := (ν / Δx ^
           pow_le_pow_left₀ (by positivity) hcot 2
     _ = 4 * ((M : ℝ) + 1) ^ 2 / π ^ 2 := by rw [hxval]; ring
 
-/-! ## Finite-difference stencils (§1.4.1) -/
+/-! ## Finite-difference stencils -/
 
 /-- Central first difference. -/
 def central1 (u : ℝ → ℝ) (x h : ℝ) : ℝ := (u (x + h) - u (x - h)) / (2 * h)
@@ -392,7 +359,7 @@ with error `−2h²`. -/
     central2o4 (fun t => t ^ 6) x h = 30 * x ^ 4 - 8 * h ^ 4 := by
   unfold central2o4; field_simp; ring
 
-/-! ## Neumann boundary closures (§1.7.2) -/
+/-! ## Neumann boundary closures -/
 
 /-- Central ghost-cell closure at node `0`: `(u₁ − u₋₁)/(2Δx) = h ⇔ u₋₁ = u₁ − 2Δx h`. -/
 @[tmio T, powerlib_foundation] theorem ghost_iff {Δx : ℝ} (hΔ : Δx ≠ 0) (u1 um1 h : ℝ) :
@@ -406,7 +373,7 @@ with error `−2h²`. -/
     (u1 - 2 * u0 + (u1 - 2 * Δx * h)) / Δx ^ 2 = 2 * (u1 - u0 - Δx * h) / Δx ^ 2 := by
   ring
 
-/-- Correction: the note's closure `(u₁ − u₀)/(2Δx) = h` uses a quotient that tends to
+/-- Correction: the closure `(u₁ − u₀)/(2Δx) = h` uses a quotient that tends to
 `u'(0)/2`, so it imposes `u'(0) = 2h`, not `u'(0) = h`. -/
 @[tmio T, powerlib_foundation] theorem note_ghost_tendsto {u : ℝ → ℝ} {d : ℝ} (hu : HasDerivAt u d 0) :
     Filter.Tendsto (fun Δx => (u Δx - u 0) / (2 * Δx)) (nhdsWithin 0 {0}ᶜ) (nhds (d / 2)) := by
@@ -443,7 +410,7 @@ with error `−2h²`. -/
         (a + b * (2 * Δx) + c * (2 * Δx) ^ 2)) / (2 * Δx) = b := by
   field_simp; ring
 
-/-! ## Cauer RC chain (§2.3) -/
+/-! ## Cauer RC chain -/
 
 /-- A uniform Cauer chain with node capacitance `C = ρc_p A Δx` and link resistance
 `R = Δx/(κA)` has the MoL heat dynamics. -/
@@ -454,7 +421,7 @@ with error `−2h²`. -/
   field_simp
   ring
 
-/-! ## Port coupling (§1.7.4) -/
+/-! ## Port coupling -/
 
 /-- Interior MoL ODE `ẋ = A_ii x + A_ib u_bnd + B u_ext` with the linear port constraint
 `0 = G_x x + G_b u_bnd + G_e u_ext`, as a linear semi-explicit DAE. With `det G_b ≠ 0` (the

@@ -5,48 +5,21 @@ import PowerLib.Attributes
 
 Static domain results: algebraic and differential identities between power-system
 frequency-response signals (COI aggregation, droop aggregation, virtual inertia, kinetic energy,
-the current-limited power bound), with the premises the source notes leave implicit.  They do not by themselves claim
+the current-limited power bound), with their premises made explicit. They do not by themselves claim
 stability of any system.
 
 Model boundary.
 * Conventions: Kundur per-unit (`Δω` per-unit, `M = 2H` [s]); generator-side balance
-  `M Δω̇ = ΔP_m − ΔP_e − D Δω` (power delivered to the network positive, as in the source
-  notes).
+  `M Δω̇ = ΔP_m − ΔP_e − D Δω` (power delivered to the network positive).
 * Identities between signals; no network, controller or limiter dynamics beyond the stated
   equations.
-
-Source: internal notes §1.1–§1.4 (single-machine swing, COI
-aggregation, droop aggregation, virtual inertia), internal notes §1.2–§1.3
-(kinetic energy, VSM merged into `M_eff`, current-limit power bound).
-
-Results (and the premises the note leaves implicit).
-* `coi_swing_of_proportional_damping` (§1.2): summing the machine swing equations gives the
-  boxed COI swing `M_sys Δω̇_COI = ΔP_m − ΔP_L − D_sys Δω_COI` **only** under two extra premises
-  that the note uses silently: network power conservation `Σ ΔP_e,k = ΔP_L + ΔP_loss` (the
-  "machine exchanges cancel" step; losses kept explicit) and damping proportional to inertia
-  `D_k = λ M_k` (or all machines at one frequency, `coi_swing_of_common_frequency`).
-  `coi_damping_counterexample` shows the damping step fails without such a premise.
-* `droop_aggregate` (§1.3): with one common `T_g`, the aggregate `ΔP_m = Σ ΔP_m,k` obeys
-  `T_g ΔṖ_m = −ΔP_m − (Σ K_R,k) Δω`.
-* `virtualInertia_merge` (§1.4, `T-synthetic-inertia-ffr.md` §1.3): linear inertia/damping
-  injections `−K_d Δω̇ − K_R^inv Δω` merge into `M_eff`, `D_eff`.
-* `kineticEnergy_expansion` (`T-synthetic-inertia-ffr.md` §1.2): exact
-  `½ J (ω_s + Δω)² = ½ J ω_s² + J ω_s Δω + ½ J Δω²`; the note's "≈" drops the remainder
-  `½ J Δω²`.
-* `activePower_abs_le` (`T-synthetic-inertia-ffr.md` §1.3): from `S̄ = 3 V̄ Ī*`
-  (`|V_LL| = √3 |V̄|`), a current limit `|Ī| ≤ i_max` bounds the **total** active power,
-  `|P| ≤ |S̄| ≤ √3 V_LL i_max`.
-
-Correction (`T-synthetic-inertia-ffr.md` §1.3).
-* The note writes the current-limit bound for `ΔP`; `deltaPower_counterexample` shows a power
-  *change* can reach `2 √3 V_LL i_max`.
 -/
 
 noncomputable section
 namespace PowerLib.Frequency.Aggregation
 open scoped BigOperators
 
-/-! ## COI aggregation (§1.2) -/
+/-! ## COI aggregation -/
 
 section COI
 
@@ -63,7 +36,7 @@ def coi (M ω : ι → ℝ) : ℝ := (∑ k, M k * ω k) / ∑ k, M k
   have h := HasDerivAt.sum (u := Finset.univ) (fun k _ => (hω k).const_mul (M k))
   simpa [Finset.sum_fn] using h.div_const (∑ k, M k)
 
-/-- §1.2 boxed COI swing, under network power conservation and `D_k = λ M_k`. -/
+/-- Boxed COI swing, under network power conservation and `D_k = λ M_k`. -/
 @[tmio M, powerlib_domain] theorem coi_swing_of_proportional_damping
     {M D Pm Pe ω ω' : ι → ℝ} {lam PL Ploss : ℝ} (hMsys : (∑ k, M k) ≠ 0)
     (hswing : ∀ k, M k * ω' k = Pm k - Pe k - D k * ω k)
@@ -79,7 +52,7 @@ def coi (M ω : ι → ℝ) : ℝ := (∑ k, M k * ω k) / ∑ k, M k
   rw [h1, h2, coi]
   field_simp
 
-/-- §1.2 with all machines at one common frequency deviation `Δω`. -/
+/-- With all machines at one common frequency deviation `Δω`. -/
 @[tmio M, powerlib_domain] theorem coi_swing_of_common_frequency
     {M D Pm Pe : ι → ℝ} {w w' PL Ploss : ℝ} (hMsys : (∑ k, M k) ≠ 0)
     (hswing : ∀ k, M k * w' = Pm k - Pe k - D k * w)
@@ -99,7 +72,7 @@ def coi (M ω : ι → ℝ) : ℝ := (∑ k, M k * ω k) / ∑ k, M k
 
 end COI
 
-/-! ## Droop aggregation (§1.3) -/
+/-! ## Droop aggregation -/
 
 /-- With a common governor time constant, the aggregate mechanical power obeys the single
 first-order droop law with `K_R = Σ K_R,k`. -/
@@ -114,7 +87,7 @@ first-order droop law with `K_R = Σ K_R,k`. -/
   · rw [Finset.mul_sum, Finset.sum_congr rfl fun k _ => hgov k, Finset.sum_sub_distrib,
       Finset.sum_neg_distrib, Finset.sum_mul]
 
-/-! ## Virtual inertia (§1.4) -/
+/-! ## Virtual inertia -/
 
 /-- Linear virtual-inertia / virtual-damping injections `ΔP_inv,j = −K_d,j Δω̇ − K_R,j Δω`
 merge into `M_eff = M_sys + Σ K_d,j`, `D_eff = D_sys + Σ K_R,j`. -/
@@ -126,15 +99,15 @@ merge into `M_eff = M_sys + Σ K_d,j`, `D_eff = D_sys + Σ K_R,j`. -/
   simp only [Finset.sum_neg_distrib, neg_mul] at hswing
   linarith
 
-/-! ## Kinetic energy (`T-synthetic-inertia-ffr.md` §1.2) -/
+/-! ## Kinetic energy -/
 
-/-- Exact expansion of `½ J ω²` around `ω_s`; the remainder `½ J Δω²` is what the note's
+/-- Exact expansion of `½ J ω²` around `ω_s`; the remainder `½ J Δω²` is what the
 linear approximation drops. -/
 @[tmio M, powerlib_domain] theorem kineticEnergy_expansion (J ωs Δω : ℝ) :
     J * (ωs + Δω) ^ 2 / 2 = J * ωs ^ 2 / 2 + J * ωs * Δω + J * Δω ^ 2 / 2 := by
   ring
 
-/-! ## Current-limited active power (`T-synthetic-inertia-ffr.md` §1.3) -/
+/-! ## Current-limited active power -/
 
 /-- Three-phase complex power `S̄ = 3 V̄ Ī*` from phase phasors (rms). -/
 def complexPower (V I : ℂ) : ℂ := 3 * V * (starRingEnd ℂ) I

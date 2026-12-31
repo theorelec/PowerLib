@@ -42,21 +42,6 @@ Source: the reflection pattern and the sparse polynomials of
 `eval_pow`, the balanced rounds `pairs`, `sumRounds` and their soundness `eval_sumRounds`); exact
 division of natural-number casts (`Nat.cast_div`).
 
-Results.
-* Expressions: `FExpr`, `FExpr.denote`, `varsLtK`, `varsLt`.
-* Rational values (`RPoly`) and their value `rval`: `rmul`, `rpow`, `rsgn`, `rinv`, `rdiv`,
-  `scaleN`, `radd`, `rpairs`, `rsumRounds`, `rsum`; `rval_rmul`, `rval_rpow`, `rval_rsgn`,
-  `rval_rinv`, `rval_rdiv`, `rval_radd` (the sum of two values over their common denominator),
-  **`rval_rsum`** (the balanced sum of a list is the sum of the values), and the nonvanishing of
-  the codes of the numerators (`pos_rsum` and the other `pos_*`).
-* The flattening `toTerms`; **`rvalSum_toTerms`** (the summands have the value of the
-  expression).
-* The check `check` (variables below `n ≤ 1024`, empty numerator of the normal form of `a − b`)
-  and **`eq_of_check`**: a passed check proves `a.denote ctx = b.denote ctx` in every field of
-  characteristic zero.
-* The tactic `poly_field`: reification of `lhs = rhs` over its atoms (`reify`, `reifyGoal`), the
-  rewriting pass (`closedInv`) and `decide +kernel` on `check` (`polyFieldClose`).
-
 Corrections.
 None: new generic infrastructure (rational numerals on top of `PolyIdentity`).
 

@@ -12,26 +12,6 @@ Scope.
   `A(t) = Df(x_p(t))` written as a matrix (`variationalMatrix`, the autonomous case of the matrix
   `jacobianAlong G x` of `D_xG(t, x(t))` along a curve); it is continuous and
   `T`-periodic, so its transition and monodromy matrices are those of `Periodic/Transition.lean`.
-
-Source: internal notes (trivial multiplier of an
-autonomous periodic orbit); internal notes §2
-(`Φ' = JΦ`, `Φ(0) = I`).
-
-Results.
-* `jacobianAlong`, `jacobianAlong_mulVec`, `continuous_jacobianAlong` — the matrix
-  `A(t) = D_xG(t, x(t))` along a curve; `variationalMatrix` (`jacobianAlong` of a constant field,
-  `jacobianAlong_const`), `variationalMatrix_apply`, `variationalMatrix_mulVec`.
-* `variationalMatrix_continuous`, `variationalMatrix_periodic` — the hypotheses of the Floquet
-  theory hold for `A(t)`.
-* `velocity_solves_variational` — the velocity `y(t) = ẋ_p(t) = f(x_p(t))` solves the
-  variational equation (chain rule).
-* `monodromy_mulVec_velocity` — `Φ(T, 0) f(x_p(0)) = f(x_p(0))`.
-* `one_mem_spectrum_monodromy` — if the orbit is not an equilibrium (`f(x_p(0)) ≠ 0`), `1` is a
-  Floquet multiplier (an eigenvalue of the complexified monodromy matrix). Its consequence for the
-  centre-manifold reduction at `+1` (reduced map the identity, Lyapunov stable, never
-  asymptotically stable) is `FoldOrbit.autonomous_trivial_multiplier`; orbital asymptotic
-  stability with asymptotic phase when the other multipliers lie inside the unit circle
-  (Andronov–Witt) is `AndronovWittRate.andronov_witt_of_multipliers`.
 -/
 
 noncomputable section

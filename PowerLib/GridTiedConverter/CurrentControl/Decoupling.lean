@@ -13,17 +13,6 @@ Model boundary.
   reference `i*`, `L > 0`), read through its family `PIParams.family` (the closed-loop plant as
   a port system).
 
-Source: internal notes §1.3–§1.5, §2.2;
-internal notes §1.4.3; internal notes §2.2 (uses the cancellation).
-
-Results.
-* `residual_general`: the coupling left in the `L`-equation is `(ω L − ω̂ L̂) i_q` on d (and,
-  negated with `i_q ↦ i_d`, `−(ω L − ω̂ L̂) i_d` on q); it is `ω ΔL i` when `ω̂ = ω` (case A,
-  `ΔL = L − L̂`) and `(ω − ω̂) L i` when `L̂ = L` (case B).
-* The decoupling command is `u^dec = −ω̂ L̂ J i`, so it contributes nothing to the bridge power
-  `u·i`: `J` is skew and does no work (`PH.dotProduct_mulVec_self_eq_zero_of_skew` with
-  `Transform.J_transpose`; the OUT-positive convention negates both terms).
-
 Family and connection conclusions.
 * `PIParams.mem_den_unstable_of_Ki_neg` (connection): if `Ki < 0` the loop is unstable — a
   negative monic coefficient `Ki/L` places a real characteristic root in the open right half
@@ -33,10 +22,6 @@ Family and connection conclusions.
 * The trajectory form — with `Ki < 0` some solution with a constant reference has `i(t) ↛ i*`,
   diverging exponentially along a real unstable mode (`PIParams.not_tracks_of_Ki_neg`) — is
   outside the sentence language and is kept as private implementation evidence.
-
-Correction (T-decoupling-control §2.2, T-gfl-control §2.2 "积分项消静差"): "the PI loop drives
-the steady state to `i = i*`" requires closed-loop stability; the notes omit this premise
-(`PIParams.mem_den_unstable_of_Ki_neg` is the counterexample for `Ki < 0`).
 -/
 
 noncomputable section

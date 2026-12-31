@@ -12,16 +12,7 @@ Scope.
   pole forms, which convert `Linear.SpectrallyStable` and a root of `Linear.characteristicMatrix`
   into the eigenpair statements.
 
-Source: internal notes §1.3 (first-order linearization at an
-equilibrium) and internal notes §1.3, §1.6 (local stability from the
-eigenvalues); Khalil, *Nonlinear Systems* (3rd ed.), Theorem 4.7, as formalized in LeanForControl.
-
-Results.
-* Local exponential stability from a spectrally stable Jacobian is LeanForControl's
-  `hurwitz_linearization_locally_exponentially_stable` with `Linear.spectrallyStable_iff_isHurwitz`.
-* `unstable_of_characteristic_root_re_pos`: a root of the characteristic polynomial
-  `det (s I - A)` in the open right half plane gives instability (an eigenvalue: LeanForControl's
-  `unstable_of_exists_complex_eigenvalue_re_pos`).
+Source: Khalil, *Nonlinear Systems* (3rd ed.), Theorem 4.7, as formalized in LeanForControl.
 -/
 
 noncomputable section

@@ -24,38 +24,6 @@ Scope.
   field uses `holds_transport_iff` to identify the denotations of the two families sentence by
   sentence.
 
-Source: internal notes §1.2 / §1.5 (per-unit scaling of states = constant diagonal
-change of coordinates), §1.6 (time base `t̂ = ω_B t`, `d/dt = ω_B d/dt̂`, i.e. the per-unit-time
-field is `ω_B⁻¹ • f`); equilibrium shift to error coordinates as used in
-internal notes / internal notes.
-
-Results.
-* Affine coordinate change `y = φ(x) = T x + c` (`affineCoord`, `PowerLib/Dynamics/SpaceTime.lean`),
-  `T : State n ≃L[ℝ] State n` invertible (every invertible linear map of `ℝⁿ` is continuous), `c`
-  arbitrary. The field in the new coordinates is `g(y) = T f(φ⁻¹ y) = T f(T⁻¹ (y − c))`
-  (`transportField`). Solutions, equilibria, smoothness and the Jacobian (`T ∘ Df(x*) ∘ T⁻¹`) are
-  transported, and **every** behavioural sentence of the library holds for `f` at `x*` exactly
-  when it holds for `g` at `φ(x*)` (`holds_transport_iff`, read for one sentence as
-  `holds_transport_iff T c P`; `P.Holds` unfolds to the sentence). (satisfaction of the sentences by a field at a point, invariant
-  under affine changes of coordinates).
-* Matrix form: `T = P` for an invertible matrix `P` (`IsUnit P`), acting through
-  `Matrix.toEuclideanCLM` (`matrixCoord`). Example: the
-  planar scaling `(θ, v) ↦ (θ, η v)`, `η ≠ 0` (`scaleMatrix`, `scaleMatrix_mul_inv`, `scaleCoord`,
-  `scaleCoord_apply`, `scaleCoord_symm_apply`). Sign changes `x ↦ (σᵢ xᵢ)ᵢ`, `σ : Fin n → ℤˣ`
-  (`signMatrix`, an involution: `signMatrix_mul_self`, `signMatrix_isUnit`, `signMatrix_inv`;
-  `signCoord`, `signCoord_apply`, `signCoord_symm`). A field is the transport of `g` by `T` about
-  the origin exactly when `T` conjugates them (`transportField_zero_eq_iff_comp`). Linear fields:
-  the field of `T A S` (`S = T⁻¹`) is that of `A` in the coordinates `x' = T x`, so every sentence
-  at the origin is invariant (`Linear.holds_conj`), and similar plants satisfy the same sentences
-  (`Linear.Similar.holds_iff`).
-* Time scaling `τ = t / c`, `c > 0` (e.g. a per-unit time base): `holds_timeScale_iff` (`P` of `f`
-  is `P.timeScale c` of `c • f`, every `P` but sampled contraction; `Flow.Property.timeScale c` is
-  the sentence with its decay rate scaled by `c`). Sampled contraction of `c • f` is contraction of
-  `f` over a horizon `c k`, `k` a positive integer (`sampledContraction_spaceTime_iff`); `c k` need
-  not be an integer, so this is not the sentence `contractive` of `f` in general. For linear fields
-  every sentence, sampled contraction included (it is the Hurwitz property):
-  `holds_timeScale_linear_iff`.
-
 Reuse. `holds_transport_iff` (`c = 1`) and `holds_timeScale_iff` (`T = 1`, `b = 0`) are instances
 of `holds_spaceTime_iff`, as is the equilibrium shift `Flow.Property.holds_shift_iff`
 (`PowerLib/Dynamics/Shift.lean`); the per-sentence transports (`*_of_spaceTime`) are not restated.

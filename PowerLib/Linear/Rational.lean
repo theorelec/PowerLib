@@ -23,9 +23,6 @@ pole stability and right-half-plane roots (`PowerLib/Linear/Transfer.lean`,
 `PowerLib/Linear/Family.lean` (`Family.IsLinear.den_hurwitz`) and the linear table
 (`PowerLib/Spectral/LinearNamed.lean`).
 
-Results.
-* Static: `plant`, `Requirement`, `Meets`, `translate`, `family_isLinear`.
-
 Family and connection conclusions.
 * `Linear.Rational.family : Family (Matrix (Fin n) (Fin n) ℚ) Requirement n 0`: requirements
   `hurwitz`, `accepted`, `rightHalfPlaneRoot` and `rate a` (`RateMargin`). The attractive

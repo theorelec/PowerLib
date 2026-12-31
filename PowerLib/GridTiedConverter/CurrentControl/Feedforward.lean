@@ -12,25 +12,6 @@ Model boundary.
   filter `τ dṽ/dt = v − ṽ` with an exact measurement `v^meas = v` (noise excluded).
 * Inputs `(i*, v)`, outputs `(i, ṽ)`; held constant in the tracking statement.
 
-Source: internal notes §1.3, §1.4, §2.2;
-internal notes §1.4.2, §1.4.4; internal notes §1.2.7.
-
-Results.
-* `lpf_transfer`: the first-order filter `τ dṽ/dt = v − ṽ` as a linear plant has transfer
-  `1/(1 + s τ)`; in bandwidth form `τ = 1/ω_c`, `ω_c/(s + ω_c)` (`lpf_inv_transfer`, the GFM
-  power filter of `PowerLib/GridTiedConverter/GFM/Tracking/Measurement.lean`).
-* `residual_transfer`: the net uncancelled disturbance `v − ṽ` that enters the IN-positive
-  closed loop has the high-pass transfer `s τ/(1 + s τ)`; the "LPF view" `ṽ − v` has
-  `−s τ/(1 + s τ)` (`residualLPF_transfer`, the opposite output sign).
-* `residual_norm`: on the imaginary axis the residual gain is `|ω| τ/√(1 + ω² τ²)` (`τ > 0`).
-* `idealFeedforward_field`: with an unfiltered, exact measurement (`v^ff = v`) the disturbance
-  cancels identically — the closed loop does not depend on `v` and equals the PI loop of
-  `PILoop.lean`.
-* `lpf_det_characteristicMatrix`: the closed loop is block triangular; its characteristic
-  polynomial is the PI-loop polynomial times `(s + 1/τ)`, so the spectrum is the PI spectrum
-  together with `−1/τ` (`Linear.spectrallyStable_iff_of_extra_pole`), so the state matrix is
-  Hurwitz iff the PI loop's is and `τ > 0` (read through the denotations in `lpfDen_eq`).
-
 Family and connection conclusions.
 `lpfFamily : Family LPFLoop Spectral.Requirement 3 2` reads a PI loop with filter time constant
 `τ` as the port system of its plant (`Family.IsLinear`, `Spectral.linearFamily`); its

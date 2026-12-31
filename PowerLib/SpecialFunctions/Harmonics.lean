@@ -35,23 +35,6 @@ Source: the Fourier series of the square wave and of the quasi-square wave of a 
 phase-shift control (Mohan, Undeland, Robbins, *Power Electronics*, Wiley 2003, ch. 8, the
 single-phase full-bridge inverter with voltage cancellation); the coefficients and the symmetry
 law `harmonicSin_eq_zero_of_symm` of `PowerLib/SpecialFunctions/Fundamental.lean`.
-
-Results.
-* `quasiSquareWave V T θ t`: the quasi-square wave defined above. The coefficients `harmonicCos`,
-  `harmonicSin`, `harmonicCos_one`, `harmonicSin_one`, `integral_abs_cos_harmonic`,
-  `harmonicCos_mul_cos_add_harmonicSin_mul_sin`, `harmonic_projection_le`, `harmonic_le`,
-  `harmonicSin_eq_zero_of_symm` and `cos_two_pi_div_mul_sub` are in
-  `PowerLib/SpecialFunctions/Fundamental.lean`.
-* Square wave: `squareWave_harmonicCos_odd` (`aₙ = 4V/(nπ) · (−1)^((n−1)/2)` for odd `n`, `T > 0`),
-  `squareWave_harmonicCos_even` (`aₙ = 0` for even `n`, including `n = 0`), `squareWave_harmonicSin`
-  (`bₙ = 0`), `squareWave_harmonic` (amplitude `4|V|/(nπ)` for odd `n`).
-* Quasi-square wave, for `T > 0` and `0 ≤ θ ≤ π`: `quasiSquareWave_harmonicCos_odd`
-  (`aₙ = 4V/(nπ) · sin(nθ/2)` for odd `n`; at `n = 1` with `harmonicCos_one` the fundamental
-  coefficient `cosCoeff = (4V/π) sin(θ/2)`), `quasiSquareWave_harmonicCos_even` (`aₙ = 0` for even
-  `n`), `quasiSquareWave_harmonicSin` (`bₙ = 0`, every `T`, `θ`), `quasiSquareWave_harmonic`
-  (amplitude `4|V|/(nπ) · |sin(nθ/2)|` for odd `n`), `quasiSquareWave_harmonic_le` (amplitude at
-  most `4|V|/(nπ)` for every `n ≠ 0`), `quasiSquareWave_fundamental` (fundamental amplitude
-  `(4|V|/π) sin(θ/2)`).
 -/
 
 noncomputable section

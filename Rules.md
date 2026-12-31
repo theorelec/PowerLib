@@ -22,10 +22,10 @@ The checks are the library structure test (`PowerLibTest/Library/Structure.lean`
 the admission tests (`PowerLibTest/Architecture/`). The meta-rules fix the form of the
 library, not its content: which models and conclusions it contains is chosen from the sources each
 module header cites and from registered metadata. The structure test also checks the module
-headers (`HEADERS`): every module docstring starts with a `# ` title and contains `Source:`,
-`Results` and `Scope.` or `Model boundary.`, and a module defining a family also contains
+headers (`HEADERS`): every module docstring starts with a `# ` title and contains `Scope.` or
+`Model boundary.`, and a module defining a family also contains
 `Family and connection conclusions`; a module split off another for its proof names that module
-in `Source:`.
+in its header.
 
 ## 1. The Lean 4 theorem layer
 

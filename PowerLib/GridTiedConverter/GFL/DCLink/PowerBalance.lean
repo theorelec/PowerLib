@@ -9,37 +9,12 @@ These are domain model identities, not stability statements about a closed loop.
 
 Model boundary.
 One series R–L filter between the PCC and the converter bridge, dq frame rotating at
-`ω`, IN-positive current (the project conventions §D1), per-unit (multiply every power by
+`ω`, IN-positive current, per-unit (multiply every power by
 `3/2` for SI amplitude-invariant quantities):
 `L di_d/dt = v_d − v^conv_d − R i_d + ω L i_q`, `L di_q/dt = v_q − v^conv_q − R i_q − ω L i_d`.
 `P_PCC = v_d i_d + v_q i_q`, `P_bridge = v^conv_d i_d + v^conv_q i_q`.
 DC node (lossless capacitor `C`, no leakage): the source current `i` is injected into the node and
 the converter absorbs the power `P` at the DC voltage `V`, `C dV/dt = i + P/V`.
-
-Source: internal notes §1.1, §1.1.1, §1.5, §2.5.
-
-Results.
-* Along any differentiable current trajectory satisfying the KVL,
-  `P_PCC = P_bridge + R |i|² + L d(|i|²/2)/dt` exactly (the rotation terms
-  `ω L (i_q i_d − i_d i_q)` cancel, T-vsc-dc-voltage-control §1.1.1 boxed): this is the filter
-  branch's own law `Passive.SeriesRLC.dq_power_balance` (its SI form is the same identity times
-  `3/2`). With `v_q = 0` the instantaneous form `Passive.SeriesRLC.dq_power_identity` gives the
-  bridge power `v^conv·i = bridgePower V_d0 R L i_d i_q i_d' i_q'` below.
-* `bridgePower_expansion`: with `v_q = 0`, `I_q0 = 0`, a constant operating current `I_d0` and
-  a stiff `v_d = V_d0`, the bridge power is `P_b = V_d0 i_d − R |i|² − L (i_d i_d' + i_q i_q')`;
-  its perturbation is exactly
-  `ΔP_b = (V_d0 − 2 R I_d0) Δi_d − L I_d0 Δi_d' − [R(Δi_d² + Δi_q²) + L(Δi_d Δi_d' + Δi_q Δi_q')]`,
-  so the linear part has the transfer `ΔP_b/ΔI_d = (V_d0 − 2 R I_d0) − s L I_d0`.
-* `bridgeZero_eq`, `bridgeZero_pos_iff`: the zero of the transfer is
-  `(V_d0 − 2 R I_d0)/(L I_d0)`; with `R = 0` (the note's §1.5 setting, which neglects `R`) the
-  transfer is `V_d0 − s L I_d0` (`bridgeTransfer_R_zero`), its zero is `s_z = V_d0/(L I_d0)`, and
-  for `V_d0 > 0`, `L > 0` it lies in the open right half-plane iff `I_d0 > 0` (rectifier mode;
-  inverter mode `I_d0 < 0` gives a left-half-plane zero).
-* The DC node: `nodeRate C i P V = (i + P/V)/C`, the law of every DC-link model of
-  `GFL.DCLink` (`openField`, `DCParams.closedField`, `CascadeParams.field`, the `basin-guard`
-  carrier); it is `C^m` along `C^m` data where `V ≠ 0` (`contDiffOn_nodeRate`) with the derivative
-  `(i' + P'/V − P V'/V²)/C` (`hasFDerivAt_nodeRate`). `posDC k` is the open set where the DC
-  voltage, coordinate `k` of the state, is positive (`isOpen_posDC`).
 -/
 
 noncomputable section

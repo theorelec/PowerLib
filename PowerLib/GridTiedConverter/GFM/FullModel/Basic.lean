@@ -20,7 +20,7 @@ Model boundary.
   `Transform.toComplex_park_mulVec`).
 * Directions: currents OUT of the converter (bridge → capacitor → grid) positive and active
   power export-positive, the GFM convention of `PowerLib/GridTiedConverter/GFM/VSMLPF.lean` and
-  `PowerLib/GridTiedConverter/GFM/PSC.lean` (the project conventions §D9). Powers are per unit,
+  `PowerLib/GridTiedConverter/GFM/PSC.lean`. Powers are per unit,
   `P_e + j Q_e = v_c i_g*` (`Transform.pq`; SI power `3/2` times it for amplitude-invariant dq).
 * Plant: LC filter and series R–L line, `L_f i̇ = u − v_c − Z_f i`,
   `C_f v̇_c = i − i_g − jω₀C_f v_c`,
@@ -47,42 +47,10 @@ Model boundary.
   separation) and `PowerLib/GridTiedConverter/GFM/FullModel/Counterexample.lean` (no transfer at
   fixed parameters).
 
-Source: GFM counterpart study, full-order model note (t5: the 13-state model, closed-form
-quasi-steady set, exact power on it, equilibria and their existence condition) and equilibria
-note (t6 §c); the cascaded VSM control structure of S. D'Arco, J. A. Suul and O. B. Fosso,
-"A virtual synchronous machine implementation for distributed control of power converters in
-smartgrids", Electr. Power Syst. Res. 122 (2015) 180–197 (virtual impedance, PI voltage and
-current loops, Q–V droop); the mirrored GFL model
-`PowerLib/GridTiedConverter/GFL/LCLine/FullModel.lean`.
-
-Results.
-* `fastAtRest_iff`: the ten fast rows (filter current, capacitor, line, both PI integrators)
-  vanish iff the state is the explicit quasi-steady state `qssState δ Δω Q_f`:
-  `i_g = (E e^{jδ} − V)/(Z_g + Z_v)`, `v_c = V + Z_g i_g`, `i = i_g + jω₀C_f v_c`,
-  `ξ = R_f i^c / K_ic`, `ζ = ((1 − k_ff) i_g^c + (1 − k_dv) jω₀C_f v_c^c)/K_iv`, for every gain.
-* `vcQ_ctrl`: on that set the PI voltage loop tracks exactly, `v_c^c = E − Z_v i_g^c`, for every
-  gain; `vcQ_eq` (`Z_v = 0`): `v_c = E e^{jδ}`.
-* `Pq_eq`, `Qq_eq`: on that set the PCC power is a single harmonic of `δ`,
-  `P = (E²R_g − R_v V² + EV((R_v − R_g) cos δ + X_t sin δ))/|Z_t|²`,
-  `Q = (E²X_g − X_v V² + EV((X_v − X_g) cos δ − R_t sin δ))/|Z_t|²` (`Z_t = Z_g + Z_v`): the
-  filter drops out. `Pq_eq_sinusoid` (`Z_v = 0`): `P = E²R_g/|Z_g|² + (EV/|Z_g|) sin(δ − α_g)`,
-  `α_g = π/2 − arg Z_g` (`Synchronous.electricalPower_eq`); `hasDerivAt_Pq`: the angle slope
-  `∂P/∂δ = powerSlope`; `reactiveSlope` is `∂Q/∂δ` (both partial derivatives of `Q`:
-  `Params.hasFDerivAt_Qq_comp` of `PowerLib/GridTiedConverter/GFM/FullModel/Saddle.lean`).
-  Other metering points: `re_vcQ_mul_conj_iQ`, `im_vcQ_mul_conj_iQ` (converter current: the same
-  `P`, `Q − ω₀C_f |v_c|²`), `virtualPower_eq` (virtual EMF: the line power through
-  `Z_t = Z_g + Z_v`).
-* `reducedField` is *defined* as the slow rows `(δ̇, Δω̇, Q̇_f)` on the quasi-steady set;
-  `reducedField_apply`: it is `(Δω, (P_ref − P(δ, E) − D Δω)/M, ω_q (Q(δ, E) − Q_f))`.
-  `Pq_eq_swing` (`Z_v = 0`): the reduced power–angle curve is that of the swing machine
-  `swingParams` (`k₁ = E₀²R_g/|Z_g|²`, `k₂ = E₀V/|Z_g|`, `k₃ = α_g`), and
-  `reducedField_eq_swing` (`n_q = 0`, `Z_v = 0`): the angle rows of the reduced field are its
-  swing field (the `Q_f` row is then decoupled).
-* `field_eq_zero_iff`: the equilibria are `qssState δ* 0 Q*` with `P(δ*, E*) = P_ref` and
-  `Q(δ*, E*) = Q*`, `E* = E₀ − n_q (Q* − Q_ref)`; `exists_equilibrium_iff` (`n_q = 0`,
-  `Z_v = 0`): an equilibrium exists iff `|P_ref − E₀²R_g/|Z_g|²| ≤ E₀V/|Z_g|`, read from the swing
-  law `Synchronous.SwingParams.exists_equilibrium_iff`; the count per period window is in
-  `PowerLib/GridTiedConverter/GFM/FullModel/Equilibria.lean`.
+Source: the cascaded VSM control structure of S. D'Arco, J. A. Suul and O. B. Fosso, "A virtual
+synchronous machine implementation for distributed control of power converters in smartgrids",
+Electr. Power Syst. Res. 122 (2015) 180–197 (virtual impedance, PI voltage and current loops, Q–V
+droop); the mirrored GFL model `PowerLib/GridTiedConverter/GFL/LCLine/FullModel.lean`.
 
 Family and connection conclusions.
 The module states no behaviour of the field: it has no Family and every result is static

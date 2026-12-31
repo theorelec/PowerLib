@@ -29,12 +29,6 @@ Source: the generic pattern of a spoke read through a hub: exactness and soundne
 correspondence of requirement languages on a context. `Family.comap`
 (`PowerLib/Family/Basic.lean`) is the case of a spoke that keeps the hub's language.
 
-Results.
-* `mem_den_flow_iff_of_transport` (an affine conjugacy of fields is a reading of the flow
-  sentences; a generic foundation connection with hypotheses reading sentences on fields), with
-  the spoke written as the transport of the hub; `mem_den_flow_iff_of_hub_transport` is the same
-  reading with the hub written as the transport of the spoke.
-
 Family and connection conclusions.
 * Transfer laws, connection statements about arbitrary families of `Type` (stated once; model
   modules instantiate them): `realize_subset_den_of_hub` (a requirement obligation

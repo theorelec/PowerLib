@@ -8,23 +8,6 @@ without dissipation and inputs, and a discrete dissipation inequality otherwise.
 Scope.
 * Statements about arbitrary matrices and energies; the continuous-time port-Hamiltonian
   framework is `PowerLib/PH/Nonlinear.lean`.
-
-Source: internal notes §2.5.
-
-Results.
-* `DiscreteGradient` — a discrete gradient of `H : (Fin n → ℝ) → ℝ` is a map `∇̄H(x, y)` with
-  `H y − H x = ∇̄H(x, y) · (y − x)`.
-* `discreteGradient_energy_step` — any discrete gradient makes the implicit step
-  `x⁺ − x = h((J − R) ∇̄H + g u)` (`J` skew) satisfy
-  `H(x⁺) − H(x) = h(uᵀ gᵀ∇̄H − ∇̄Hᵀ R ∇̄H)`; in particular `H` is conserved **exactly** when
-  `R = 0, u = 0` (`discreteGradient_conserves`), and with `h ≥ 0`, `R ⪰ 0` the discrete
-  dissipation inequality holds (`discreteGradient_dissipation`).
-* `midpointDiscreteGradient` — the midpoint (average-vector-field) discrete gradient of a
-  quadratic `H = ½ xᵀ Q x`, `Q` symmetric, is `Q (x + y) / 2`.
-* `separableDiscreteGradient` — the discrete gradient of a planar separable energy
-  `H(x) = U(x₀) + (k/2) x₁²`: the slope of `U` (a supplied `U'` on the diagonal) and the mean
-  `k (x₁ + y₁)/2`, for any `U`; consistent on the diagonal
-  (`separableDiscreteGradient_dg_self`).
 -/
 
 noncomputable section

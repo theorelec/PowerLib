@@ -15,21 +15,6 @@ Scope.
 
 Source: the port semantics of `PowerLib/Port/Defs.lean` (passivity as dissipativity with respect
 to the supplied power) and the flow semantics of `PowerLib/Flow/Defs.lean`.
-
-Results.
-* Proving passivity: `System.passiveWith_of_rate`, `System.passive_of_noPorts` (every
-  `System.autonomous f` has no ports).
-* Refuting passivity: `System.not_passive_of_cycle`, `System.not_passive_of_equilibrium` (an
-  equilibrium held by a constant input that draws energy out of the ports).
-* Consequences of a storage: `System.PassiveWith.zeroInput_le`,
-  `System.PassiveWith.lyapunovStable`.
-* Simplification: `System.supply_zero`, `System.autonomous_zeroInput`, and the interpretation of
-  the sentences on every kind of system, `Sentence.holds_flow`, `Sentence.holds_passive`,
-  `Sentence.holds_flow_discrete`, `Sentence.holds_passive_discrete`, `Sentence.holds_envelope`,
-  `Sentence.holds_envelope_discrete` (a system read without an envelope satisfies every envelope
-  sentence), `Sentence.holds_flow_disturbed`, `Sentence.holds_passive_disturbed`,
-  `Sentence.holds_safe_disturbed`, `Sentence.holds_meanSquare_disturbed`.
-* Reachable sets: `System.reach_mono` (a later horizon reaches more states).
 -/
 
 noncomputable section

@@ -14,44 +14,6 @@ Scope.
 * Connectivity is the reflexive-transitive closure of the relation `0 < W i j`.
 * These are algebraic statements; no power-flow or dynamic claim is made here (the lossless
   power-flow map and its Laplacian Jacobian are in `PowerLib/Grid/PowerFlow.lean`).
-
-Source: internal notes §1.1 (weighted Laplacian, `L𝟙 = 0`,
-positive semidefinite), internal notes §1.4 and §2.7 (nonsingularity of `B_bb`),
-internal notes §1.4.1 (EMTP nodal matrix), internal notes §2.1
-(no-shunt admittance matrix), internal notes §1.6.bis (signed incidence),
-internal notes §1.7 (Kron reduction).
-
-Results.
-* Discrete minimum principle (absent from Mathlib): if every node reaches a grounded node
-  through positive-weight edges then `(L + diag g) x ≥ 0` forces `x ≥ 0`
-  (`nonneg_of_grounded_mulVec_nonneg`). Consequences: `L + diag g` is invertible
-  (`grounded_isUnit`, `grounded_det_ne_zero`), its inverse is entrywise nonnegative (the
-  M-matrix special case, `grounded_inv_nonneg`), and, for symmetric weights, it is positive
-  definite exactly when every node has such a path to ground (`grounded_posDef_iff`). Without
-  such a path the indicator of the node's component lies in the kernel
-  (`grounded_mulVec_component_eq_zero`), so for symmetric weights `L + diag g` is nonsingular
-  exactly when every node reaches ground (`grounded_det_ne_zero_iff`).
-* Null directions of a nonnegative Laplacian form with weights of any sign satisfy every node
-  balance `(L g)ᵢ = 0` (`node_balance_eq_zero_of_form_eq_zero`).
-* The Laplacian over any commutative ring: rows `(L x)ᵢ = ∑ⱼ Wᵢⱼ (xᵢ − xⱼ)`
-  (`laplacian_mulVec_apply`), `L𝟙 = 0` (`laplacian_mulVec_const`), zero column sums for symmetric
-  weights (`sum_laplacian_mulVec`), and `laplacian_map` (real weights read as complex ones: the
-  eigenvector manipulations of the networked swing Jacobian).
-* A bus admittance matrix built from branch admittances with no shunt (ground) branch
-  (`ybusNoShunt`, the Laplacian of the branch admittances) has `Y 𝟏 = 0`
-  (`laplacian_mulVec_const`), hence is singular for every topology
-  (`ybusNoShunt_det_eq_zero`; two-bus counterexample `ybus_two_bus_singular`, the correction of
-  internal notes §2.1).
-* The signed node–branch incidence matrix `signedIncidence tail head` of a directed multigraph
-  (`+1` at the tail, `−1` at the head) satisfies KVL, `(𝓑ᵀ v)_k = v(tail k) − v(head k)`
-  (`signedIncidence_transpose_mulVec`), and KCL, `(𝓑 c)_j` is the total current leaving node `j`
-  (`signedIncidence_mulVec`); every column sums to zero
-  (`signedIncidence_col_sum`). The RL-network pH models built on it are in
-  `PowerLib/Grid/RLNetwork.lean`, the multi-area tie-line graph in
-  `PowerLib/PowerSystem/Frequency/LFCNetwork.lean`.
-* Kron reduction: eliminating internal nodes with zero injection from a linear resistive network
-  `Y` gives `i_b = (Y_bb − Y_bi Y_ii⁻¹ Y_ib) v_b` (`kron_current`), conserves the port power
-  (`kron_power`), and (Mathlib Schur complement) keeps a PSD network PSD (`kron_posSemidef`).
 -/
 
 noncomputable section

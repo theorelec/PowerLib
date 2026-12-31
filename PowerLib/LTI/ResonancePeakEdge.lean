@@ -23,18 +23,6 @@ Corrections and sharpenings.
 * (2-24) is a resonance only when `u* > 0`, i.e. exactly when `1 + 2(1 − 2ζ²)c² > 0`
   (`peakSq_nonpos_iff`); otherwise the amplitude decreases from `ν = 0` and the "resonance
   frequency" of the report does not exist (`ampSq_antitoneOn`, `norm_resonanceResp_antitoneOn`).
-
-Results.
-* `peakSq_nonpos_iff` — `u* ≤ 0 ↔ 1 + 2(1 − 2ζ²)c² ≤ 0`; `ne_zero_of_peakSq_nonpos` — then
-  `ζ ≠ 0` (since `u* = 1` at `ζ = 0`).
-* `ampSq_cross` — `(c² + u) q(v) − (c² + v) q(u) = (v − u)(uv + c²(u + v) − (1 + 2(1 − 2ζ²)c²))`.
-* `ampSq_antitoneOn`, `ampSq_zero`, `ampSq_le_zero` — for `u* ≤ 0`: `f` is non-increasing on
-  `[0, ∞)`, `f(0) = c²` and `f(u) ≤ f(0)` for all `u ≥ 0`.
-* `ampSq_le_max` — for every `c` and `ζ ≠ 0`: `f(u) ≤ f(max(u*, 0))` for all `u ≥ 0`
-  (with `LTI.ampSq_le_peak` for `u* > 0`).
-* `norm_resonanceResp_antitoneOn`, `norm_resonanceResp_le_max` — amplitude form: for `b ≠ 0` and
-  `u* ≤ 0` the amplitude `|H(ν)|` is non-increasing on `ν ≥ 0`; for `b ≠ 0`, `ζ ≠ 0` it is
-  maximal at `ν = √(max(u*, 0))`.
 -/
 
 noncomputable section

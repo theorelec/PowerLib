@@ -16,43 +16,11 @@ Scope.
   discrete time); no SDE is involved. The stability notions are written out in the statements
   (behaviour is defined only in the semantic layer); the theorems are measure-theoretic or ODE
   facts, not a stability theorem for a particular power system.
-* The Itô step of §1.2 (`d/dt E V(X_t) = E LV(X_t)`) is **not** formalized: only the
+* The Itô step (`d/dt E V(X_t) = E LV(X_t)`) is **not** formalized: only the
   deterministic Gronwall step from `m' ≤ −c m` is (wrapper of Mathlib
   `le_gronwallBound_of_liminf_deriv_right_le`).
 * The explicit GBM example where `λ_as < 0 < Λ(2)/2` (a.s. stable, second-moment unstable) is
   `GBMSeparation.lean`.
-
-Source: internal notes §1.1 (three stability notions),
-§1.2 (`L V ≤ −c V ⇒ E V(X_t) ≤ V(X₀) e^{−ct}`, "by Itô + Gronwall"), §1.3 (`Λ(p) = limsup (1/t)
-log E‖X_t‖^p` is convex in `p`), §1.4 (`λ_a.s. ≤ Λ(p)/p`).
-
-Results.
-* Stability notions (§1.1) for a family `X x₀ : ℝ≥0 → Ω → E` of processes indexed by the
-  initial state `x₀`:
-  - **stability in probability** of the zero solution: small initial states keep the whole path
-    in a ball with high probability,
-    `∀ ε > 0, ∀ r > 0, ∃ δ > 0, ∀ x₀, ‖x₀‖ < δ → P {ω | ∃ t, r ≤ ‖X x₀ t ω‖} ≤ ε`;
-  - **almost-sure attractivity** of the path started at `x₀`:
-    `∀ᵐ ω ∂P, Tendsto (fun t => X x₀ t ω) atTop (𝓝 0)`;
-  - **almost-sure asymptotic stability** (Khasminskii / Mao): stable in probability **and**
-    a.s. attractive for all small initial states (`∃ δ > 0, ∀ x₀, ‖x₀‖ < δ →` a.s. attractive);
-  - **`p`-th moment stability** of the path started at `x₀`: `E‖X x₀ t‖^p → 0`, i.e.
-    `Tendsto (fun t => ∫⁻ ω, ‖X x₀ t ω‖ₑ ^ p ∂P) atTop (𝓝 0)`.
-* `moment_exp_decay` — §1.2, Gronwall step.
-* `moment_holder`, `moment_growth_convex` — §1.3: `E f^{θp+(1−θ)q} ≤ (E f^p)^θ (E f^q)^{1−θ}`
-  (Lyapunov's inequality, from Mathlib's Hölder `ENNReal.lintegral_mul_le_Lp_mul_Lq`); hence
-  exponential growth bounds of moments are convex in `p` — the content of "`Λ(p)` is convex"
-  (stated with eventual bounds, which avoids `limsup` arithmetic in `EReal`).
-* `as_exponent_le` — §1.4, discrete time: if `E‖X_n‖^p ≤ e^{an}` eventually, then almost surely
-  `‖X_n‖ ≤ e^{γn}` eventually for every rational `γ > a/p` — i.e. `λ_a.s. ≤ Λ(p)/p` (Markov's
-  inequality + first Borel–Cantelli lemma).
-* `attractive_not_stableInProbability` — attractivity alone is not stability (see Corrections).
-
-Corrections.
-* §1.1: the note defines a.s. stability by attractivity alone.
-  `attractive_not_stableInProbability`: a (deterministic) family whose every member tends to `0`
-  but with unit excursions from arbitrarily small initial states — attractivity does not give
-  stability in probability, so the standard a.s. asymptotic stability needs both halves.
 -/
 
 noncomputable section
@@ -63,7 +31,7 @@ open scoped ENNReal NNReal Topology
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-! ## Attractivity without stability in probability (§1.1) -/
+/-! ## Attractivity without stability in probability -/
 
 /-- Unit bump `t e^{1−t}` (peak `1` at `t = 1`, tends to `0`). -/
 def bump (t : ℝ) : ℝ := t * exp (1 - t)
@@ -77,7 +45,7 @@ def bump (t : ℝ) : ℝ := t * exp (1 - t)
   rw [this]
   simpa using h.const_mul (exp 1)
 
-/-- **Correction (§1.1)**: attractivity does not imply stability in probability.  The
+/-- **Correction**: attractivity does not imply stability in probability.  The
 deterministic family `X x₀ t = bump t` for `x₀ ≠ 0` (and `0` for `x₀ = 0`) is a.s. attractive for
 every initial state, but every nonzero initial state produces an excursion of size `1`.
 
@@ -111,7 +79,7 @@ probability: `∀ ε > 0, ∀ r > 0, ∃ δ > 0, ∀ x₀, ‖x₀‖ < δ → P
     rw [hall, measure_univ] at h
     norm_num at h
 
-/-! ## Gronwall step (§1.2) -/
+/-! ## Gronwall step -/
 
 /-- **Exponential decay of a moment** (deterministic Gronwall step): if `m` is continuous on
 `[0, T]`, right-differentiable with `m' ≤ −c m`, then `m(t) ≤ m(0) e^{−ct}` (Mathlib
@@ -127,7 +95,7 @@ probability: `∀ ε > 0, ∀ r > 0, ∃ δ > 0, ∀ x₀, ‖x₀‖ < δ → P
     (fun x hx => by rw [add_zero]; exact hbound x hx) t ht
   rwa [gronwallBound_ε0, sub_zero] at this
 
-/-! ## Moment Lyapunov exponents: convexity (§1.3) -/
+/-! ## Moment Lyapunov exponents: convexity -/
 
 /-- **Lyapunov's inequality** (Hölder): for `f ≥ 0`, `θ ∈ (0, 1)`, `p, q ≥ 0`,
 `∫ f^{θp+(1−θ)q} ≤ (∫ f^p)^θ (∫ f^q)^{1−θ}`. -/
@@ -151,7 +119,7 @@ probability: `∀ ε > 0, ∀ r > 0, ∃ δ > 0, ∀ x₀, ‖x₀‖ < δ → P
   simp_rw [e2, e3] at h
   simpa [one_div, inv_inv] using h
 
-/-- **Convexity of moment growth rates (§1.3)**: if `E‖X_t‖^p ≤ e^{at}` and `E‖X_t‖^q ≤ e^{bt}`
+/-- **Convexity of moment growth rates**: if `E‖X_t‖^p ≤ e^{at}` and `E‖X_t‖^q ≤ e^{bt}`
 eventually, then `E‖X_t‖^{θp+(1−θ)q} ≤ e^{(θa+(1−θ)b)t}` eventually; i.e. `Λ(θp+(1−θ)q) ≤
 θΛ(p) + (1−θ)Λ(q)`. -/
 @[tmio T, powerlib_foundation] theorem moment_growth_convex {ι : Type*} {l : Filter ι}
@@ -172,7 +140,7 @@ eventually, then `E‖X_t‖^{θp+(1−θ)q} ≤ e^{(θa+(1−θ)b)t}` eventuall
   rw [e]
   gcongr
 
-/-! ## `λ_a.s. ≤ Λ(p)/p` in discrete time (§1.4) -/
+/-! ## `λ_a.s. ≤ Λ(p)/p` in discrete time -/
 
 /-- **Almost-sure exponent bound** (discrete time): if `E‖X_n‖^p ≤ e^{an}` for all large `n`
 (`p > 0`), then almost surely, for every rational `γ > a/p`, `‖X_n‖ ≤ e^{γn}` for all large `n`

@@ -21,23 +21,23 @@ Model boundary.
 * Single-phase concentric cable: core radius `r_c`, insulation outer radius `r_in`
   (= screen inner radius), screen outer radius `r_sh`, jacket outer radius `r_j`; all
   radii positive and increasing. Loop quantities (Wedepohl–Wilcox): loop 1 = core–screen,
-  loop 2 = screen–earth; currents along `+x` (through convention, conventions §D10).
+  loop 2 = screen–earth; currents along `+x` (through convention).
 * Quasi-TEM, uniform, constant-per-frequency parameters; Carson earth-return depth `D_e`
   enters only through `ln(D_e/·)`.
-* §1.8 port relation: ideal-screen limit `η → 0` (the loop impedance matrix is diagonal, so
+* Port relation: ideal-screen limit `η → 0` (the loop impedance matrix is diagonal, so
   the two loops propagate independently with `(γₖ, Z_{ck})`), single-point bonding: screen
   open at end 1 (`I_s(0) = 0`), bonded through `R_b` at end 2, core loaded by `Z_L` at end 2.
   The theorems are algebraic identities of this closed-form model; the `O(η)` error with
   respect to the coupled 4-state model is *not* formalized.
-* Bessel impedances: the solid-conductor surface impedance `ρm/(2πr) · I₀(mr)/I₁(mr)`
-  (§1.2.1), its low-frequency limit (DC resistance plus internal inductance `μ/(8π)`, with an
+* Bessel impedances: the solid-conductor surface impedance `ρm/(2πr) · I₀(mr)/I₁(mr)`, its
+  low-frequency limit (DC resistance plus internal inductance `μ/(8π)`, with an
   `O(m⁴)` remainder) and its high-frequency (skin-effect) limit (`Z/(ρm/(2πr)) → 1`,
   `Z = ρm/(2πr) + O(1)` along `m = (1 + j)s`) are in `PowerLib/Passive/Line/CableBessel.lean`
   (modified Bessel functions defined by their power series, integral representation, Laplace
   estimate in `PowerLib/SpecialFunctions/BesselI.lean`). The exact tubular (Schelkunoff) impedances,
   with `K₀`, `K₁` from `PowerLib/SpecialFunctions/BesselK.lean`, are in
   `PowerLib/Passive/Line/CableSchelkunoff.lean`.
-* Tubular conductor (§1.2.2): the note's Wedepohl–Wilcox formulas `Z_in`, `Z_out`, `Z_mut`
+* Tubular conductor: the Wedepohl–Wilcox formulas `Z_in`, `Z_out`, `Z_mut`
   (`tubeZin`, `tubeZout`, `tubeZmut`; inner radius `a = r_in`, outer radius `b = r_sh`,
   `t = b − a`, any complex `m`, `coth = cosh/sinh`, `csch = 1/sinh`) are taken as given
   engineering formulas; their limits are proved here. Their relation to the exact Bessel
@@ -46,41 +46,8 @@ Model boundary.
   transfer ratio tends to `(a + b)/(2√(ab)) > 1` (Correction there). High frequency is the physical
   ray `m = (1 + j)s`, `s = 1/δ → ∞`.
 
-Source: internal notes §1.2.1, §1.2.2, §1.2.3, §1.4, §1.5, §1.6, §1.8, §1.8.1,
-§1.9, §2.3.
-
-Results.
-* GMR: `ln D_s(r_in, r_sh) → ln r_sh - 1/4` as `r_in → 0` (solid conductor) and
-  `→ ln r_sh` as `r_in → r_sh` (thin tube; the two `O(1/ε)` terms cancel exactly);
-  `D_s` is homogeneous of degree one, i.e. the expanded coefficients satisfy `A + B = 1`
-  (the hidden reference distance of a bare logarithm).
-* `ln(r_j/r_sh) + ln(D_e/r_j) = ln(D_e/r_sh)`: `r_j` cancels in `Z₂₂`.
-* Naive ladder ⇒ `η ≡ 1` (`ladder_eta_eq_one`; hence no ladder represents a loop matrix with
-  `η ≠ 1`, e.g. a real cable, `η ≈ 10⁻³`).
-* `Z₁₁^ext Y₁ = -ω²μ₀ε₀ε_r` independently of the geometry (lossless dielectric, real `ε_r`).
-* Closed form `I_c(0) D̂ = I_c(ℓ) N̂` (`port_relation`; on the loops' phasor line models
-  `Phasor.Params`, `port_relation_phasor`); `R_b = 0` cancellation; `N̂` on `D̂ = 0` and the
-  load at which the pole is cancelled.
-* `Y₂ = 0` ⇒ `det(ZY) = 0` (`det_ZY`) and a size-2 Jordan chain for the zero mode.
-* Cable charging power `Q = -ωC₁ℓ|V|²` (absorb-positive) from `S = V I*`; lumped `LC`
-  resonance at `ω² L C = 1`.
-* Tube impedances, low frequency (`m → 0`): `tubeZin_tendsto_dc`, `tubeZout_tendsto_dc`,
-  `tubeZmut_tendsto_dc` — all three tend to the tube DC resistance `ρ/(π(b² − a²))`
-  (`tube_dc_eq`; the transfer impedance gives no screening at DC); from
-  `tendsto_sinh_div_self`, `tendsto_div_sinh_mul` (`m/sinh(mt) → 1/t`); the outer limit is the
-  inner one at swapped radii (`tubeZout_eq_neg_tubeZin`: `Z_out(a, b) = −Z_in(b, a)`).
-* Tube impedances, high frequency (`m = (1 + j)s`, `s → ∞`): `tubeZmut_tendsto_zero`
-  (`Z_mut → 0`, complete screening), `tubeZin_tendsto_surface`, `tubeZout_tendsto_surface`
-  (`Z_in/(ρm/(2πa)) → 1`, `Z_out/(ρm/(2πb)) → 1`, surface impedances); from
-  `tendsto_cosh_div_sinh` (`coth w → 1`) and `tendsto_exp_div_sinh` (`csch w · e^w → 2`) as
-  `Re w → ∞`.
-
 Family and connection conclusions.
 * None: static identities and limits of a closed-form model (no model family).
-
-Correction.
-* §1.2.2 writes `csch(mt) ∼ e^{−mt}` at high frequency; the asymptotic equivalent is
-  `csch(mt) ∼ 2e^{−mt}` (`tendsto_exp_div_sinh`). The conclusion `Z_mut → 0` is unaffected.
 -/
 
 noncomputable section
@@ -89,7 +56,7 @@ open Filter Topology Real
 
 /-! ## Geometric mean radius -/
 
-/-- `ln D_s` of a tube with inner radius `a` and outer radius `b` (§1.2.3). -/
+/-- `ln D_s` of a tube with inner radius `a` and outer radius `b`. -/
 def lnGMR (a b : ℝ) : ℝ :=
   Real.log b - a ^ 4 / (b ^ 2 - a ^ 2) ^ 2 * Real.log (b / a) +
     a ^ 2 / (2 * (b ^ 2 - a ^ 2)) - 1 / 4
@@ -278,7 +245,7 @@ def Nhat (c₁ s₁ Y₁ c₂ s₂ Y₂ Rb ZL : ℂ) : ℂ :=
 /-- `D̂ = A + R_b sinh γ₁ℓ / Z_{c1}`; it does not involve `Z_L`. -/
 def Dhat (_c₁ s₁ Y₁ c₂ s₂ Y₂ Rb : ℂ) : ℂ := Aterm c₂ s₂ Y₂ Rb + Rb * s₁ * Y₁
 
-/-- **Closed-form port relation** (§1.8). Loop `k` propagates with `cₖ = cosh γₖℓ`,
+/-- **Closed-form port relation**. Loop `k` propagates with `cₖ = cosh γₖℓ`,
 `sₖ = sinh γₖℓ`, `Z_{ck}` (`Yₖ = 1/Z_{ck}`); sending-end data `U₁(0) = a₁`, `U₂(0) = a₂`,
 `I₁(0) = I₂(0) = I₀` (screen open at end 1). If the receiving end satisfies the bonding
 condition `U₂(ℓ) = R_b (I₂(ℓ) - I₁(ℓ))` and the load condition `U₁(ℓ) + U₂(ℓ) = Z_L I₁(ℓ)`,
@@ -435,21 +402,21 @@ element). -/
   · field_simp
     linear_combination h
 
-/-! ## Wedepohl–Wilcox tubular-conductor impedances (§1.2.2): frequency limits -/
+/-! ## Wedepohl–Wilcox tubular-conductor impedances: frequency limits -/
 
 /-- Inner-surface impedance of a tube (inner radius `a`, outer radius `b`, thickness
 `t = b − a`, resistivity `ρ`), Wedepohl–Wilcox form
-`Z_in(m) = (ρ m/(2π a)) coth(m t) − ρ/(2π a (a + b))` (§1.2.2). -/
+`Z_in(m) = (ρ m/(2π a)) coth(m t) − ρ/(2π a (a + b))`. -/
 def tubeZin (ρ a b : ℝ) (m : ℂ) : ℂ :=
   (ρ : ℂ) * m / (2 * Real.pi * a) * (Complex.cosh (m * (b - a)) / Complex.sinh (m * (b - a))) -
     (ρ / (2 * Real.pi * a * (a + b)) : ℝ)
 
-/-- Outer-surface impedance `Z_out(m) = (ρ m/(2π b)) coth(m t) + ρ/(2π b (a + b))` (§1.2.2). -/
+/-- Outer-surface impedance `Z_out(m) = (ρ m/(2π b)) coth(m t) + ρ/(2π b (a + b))`. -/
 def tubeZout (ρ a b : ℝ) (m : ℂ) : ℂ :=
   (ρ : ℂ) * m / (2 * Real.pi * b) * (Complex.cosh (m * (b - a)) / Complex.sinh (m * (b - a))) +
     (ρ / (2 * Real.pi * b * (a + b)) : ℝ)
 
-/-- Transfer (screening) impedance `Z_mut(m) = (ρ m/(π (a + b))) csch(m t)` (§1.2.2). -/
+/-- Transfer (screening) impedance `Z_mut(m) = (ρ m/(π (a + b))) csch(m t)`. -/
 def tubeZmut (ρ a b : ℝ) (m : ℂ) : ℂ :=
   (ρ : ℂ) * m / (Real.pi * (a + b)) / Complex.sinh (m * (b - a))
 

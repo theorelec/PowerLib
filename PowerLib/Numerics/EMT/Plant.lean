@@ -31,21 +31,6 @@ Model boundary.
 * Sign convention: the plant modules' own convention (branch currents flowing from the converter
   terminal towards the grid terminal; voltages are inputs).
 
-Source: internal notes §1.3–§1.5, §2.3 (trapezoidal companion
-discretization in EMT); internal notes §1.3, §2.7 (A-stability,
-`x_{n+1} = R(hA) x_n`).
-
-Results.
-* `rlPlant_discretization_wellPosed`, `rlPlant_discretization_exponentiallyStable` — for a
-  positive resistance, every `h > 0` and both implicit methods, the implicit step is uniquely
-  solvable and every discrete trajectory decays geometrically.
-* `rlPlant_trapezoidalDiscretization_exponentiallyStable_iff` — for a well-posed trapezoidal
-  step, geometric decay of the discretized RL model holds exactly when `R > 0`.
-* `idealLCLPlant_discretization_wellPosed`, `idealLCLPlant_discretization_exponentiallyStable` —
-  same for a passive, damped ideal LCL plant (`R₁, R₂ ≥ 0`, not both zero).
-* `idealLCLPlant_trapezoidalDiscretization_exponentiallyStable_iff` — for a passive plant and a
-  well-posed trapezoidal step, discrete geometric decay holds exactly when the plant is damped.
-
 Family and connection conclusions.
 * `rlFamily method` and `lclFamily method` (`method` trapezoidal or backward Euler) read the
   actual matrix step through `Behaviour.discrete`. Their realizations `rlRealization method`,
@@ -60,7 +45,6 @@ Family and connection conclusions.
   and geometric decay of the discrete trajectories are the generic θ-method laws
   `theta_existsUnique` and `theta_exponentiallyStable_of_isHurwitz` (`θ = ½` trapezoidal, `θ = 1`
   backward Euler) of `PowerLib/Numerics/LinearSchemes.lean`.
-
 -/
 
 noncomputable section

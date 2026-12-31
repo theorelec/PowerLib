@@ -36,11 +36,7 @@ Model boundary.
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
 `not_eulerStep_realizationSoundUnder_local`),
 `PowerLib/GridTiedConverter/CurrentControl/VoltageLimit.lean` (`family_isAutonomous`,
-`contDiffAt_field`, `mem_den_iff`, `unloaded`); internal notes §1.2,
-§2.7.
-
-Results.
-* No static result beyond the family definitions.
+`contDiffAt_field`, `mem_den_iff`, `unloaded`).
 
 Family and connection conclusions.
 * `LimitedPI.eulerFamily : Family LimitedPI.Euler LimitRequirement 2 0`: every integration read as

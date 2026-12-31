@@ -19,8 +19,8 @@ Model boundary.
   rational arithmetic. No behavioural sentence is concluded here: the instability of every
   boundary point with `ℓ₁ > 0` and the local asymptotic stability of every boundary point with
   `ℓ₁ < 0` (centre-manifold reduction), and their instances at the witnesses, are in
-  `PowerLib/GridTiedConverter/GFM/HopfLineInstability.lean`. The `ε = 1/ω_b` law of the source
-  note — the boundary damping `D_line(1 + O(ε²))` and `sign ℓ₁ = sign((X² − R²)(5K² − P''²))` on
+  `PowerLib/GridTiedConverter/GFM/HopfLineInstability.lean`. The `ε = 1/ω_b` law
+  — the boundary damping `D_line(1 + O(ε²))` and `sign ℓ₁ = sign((X² − R²)(5K² − P''²))` on
   every line of time scale `ε` below an `ε₀` — is
   `PowerLib/GridTiedConverter/GFM/HopfLineScale.lean` (`Line.VSM.Model.exists_atScale_hopf`,
   `Line.VSM.Model.exists_atScale_sign_firstLyapunov`), with the leading coefficient
@@ -31,37 +31,7 @@ Model boundary.
   `Dynamics.HopfCycle.exists_hopfCycle` at every boundary point with `𝔅_δ ≠ 0` (private
   evidence); uniqueness and orbital stability of the cycles are not proved.
 
-Source: study note internal notes (c, "Subcritical EXISTS: VSM without
-filter on dynamic RL line") and its scripts `s5b_dynline.py`, `s5f_slow_manifold.py` (discovery
-evidence only; the witness was found with exact rational search outside the library; the
-supercritical witness was found by a SymPy search of the zero-current boundary, untrusted);
-Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5.
-
-Results.
-* `Line.VSM.field_eq_pieces`: for every parameter set the field is an affine field plus the four
-  nonlinear terms `(E/L) cos δ e₂`, `(E/L) sin δ e₃`, `−(E/M) cos δ i_d e₁`, `−(E/M) sin δ i_q e₁`
-  (`NormalForm.LyapunovCoefficient.ridge`, `prodRidge`), each `C³`
-  (`Line.VSM.contDiff_field_pieces`), so the second and third derivatives are computed by the
-  generic laws: `Line.VSM.bilinC_field_zero`, `Line.VSM.trilinC_field_zero`
-  (`B(u, w) = (0, −(E/M)(u₀w₃ + u₃w₀), −(E/L) u₀w₀, 0)`,
-  `C(u, w, z) = (0, (E/M)(u₀w₀z₂ + u₀w₂z₀ + u₂w₀z₀), 0, −(E/L) u₀w₀z₀)` at the state `0`);
-  `Line.VSM.Model.jacobianC_field` (the complexified Jacobian of the model field is that of
-  `Line.VSM.Model.jac`).
-* `Line.VSM.hopfWitness_charpoly`: at the witness
-  `det(sI − J) = (s² + 1)(s² + 29s/7 + 200/7)`: eigenvalues `±i` and a stable pair, a Hopf point
-  at `ω₀ = 1`.
-* `Line.VSM.hopfWitness_isCriticalPair`: `q = (1, i, 7/4 − i/4, 3/4 + i/4)` and the explicit
-  `p` (`hopfWitnessP`) form a critical pair.
-* `Line.VSM.hopfWitness_firstLyapunov`: `ℓ₁ = 1478182/156873665 > 0`
-  (`Line.VSM.hopfWitness_firstLyapunov_pos`): a subcritical Hopf point of a physical model,
-  whereas every boundary point of the quasi-static (phasor) models is supercritical
-  (`VSMLPF.firstLyapunov_neg`, `VSMLPFLossy.firstLyapunov_neg`).
-* The supercritical witness: `Line.VSM.hopfWitnessSup_coeffs` (`a₃ = 4`, `a₂ = 6`, `a₁ = 4`,
-  `a₀ = 5`, on the Hopf boundary), `Line.VSM.hopfWitnessSup_charpoly`
-  (`(s² + 1)(s² + 4s + 5)`), `Line.VSM.hopfWitnessSup_isCriticalPair` (`q = (1, i, 1 − 2i, 3 − i)`),
-  `Line.VSM.hopfWitnessSup_firstLyapunov` (`ℓ₁ = −73/416 < 0`,
-  `Line.VSM.hopfWitnessSup_firstLyapunov_neg`): both signs occur on the boundary of the full
-  model.
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5.
 -/
 
 noncomputable section

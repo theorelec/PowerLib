@@ -36,28 +36,6 @@ reductions). Sanity check (untrusted, outside the proof): the closed form reprod
 witnesses of `HopfLineLPF.lean`, `ℓ₁ = −14341/14450` and
 `ℓ₁ = 795686360348046533/264278927960175000`.
 
-Results.
-* The rotated reading `Line.VSMLPF.angleRead` and its frame `Line.VSMLPF.Internal.agT` (defined in
-  `HopfLineLPFSliceModelData.lean`, where the zero-current slice reads them at the angle `0`,
-  `Line.VSMLPF.angleRead_zero`); the conjugation laws `Line.VSMLPF.star_angleVecQ`,
-  `Line.VSMLPF.star_angleVecP`; the coefficients in the atoms `Line.VSMLPF.Model.coeff_atoms`;
-  the critical pair at every operating angle
-  `Line.VSMLPF.Model.critQ`, `Line.VSMLPF.Model.critP` (**`Line.VSMLPF.Model.isCriticalPair_crit`**,
-  every balanced physical model, `R ≥ 0`).
-* **`Line.VSMLPF.Model.firstLyapunov_crit`** (closed form, `R > 0`): at a Hopf point `ω`,
-  `ℓ₁ = Λ 𝔅 / (64 σ⁴ ω₀² ω a₀ |ĉ(iω)|² |ĉ(2iω)|²)`, `σ = R/L`, `Λ = (σ² + ω₀² − ω²)² + 4σ²ω²`,
-  `𝔅 = Line.VSMLPF.angleBautin ω_c (D/M) (P_ref/M) σ ω₀ ω`, `a₀` the constant coefficient of the
-  quintic; **`Line.VSMLPF.Model.sign_firstLyapunov_crit`** (sign law, every critical pair):
-  `sign ℓ₁ = sign 𝔅`.
-* **`Line.VSMLPF.Model.firstLyapunov_crit_lossless`** (closed form, `R = 0`; there `ω₀² ≠ ω²` and
-  `ω_c D/M = ω²`): `ℓ₁ = −(ω₀² − ω²)³ 𝔅_L / (4 ω_c⁴ ω₀² ω a₀ |ĉ(iω)|² |ĉ(2iω)|²)`,
-  `𝔅_L = Line.VSMLPF.lossBautin ω_c (Q/M) (P_ref/M) ω₀ ω`;
-  **`Line.VSMLPF.Model.sign_firstLyapunov_crit_lossless`**: `sign ℓ₁ = −sign((ω₀² − ω²) 𝔅_L)`.
-* On the zero-current slice (`δ* = 0`, `V = E`)
-  `PowerLib/GridTiedConverter/GFM/HopfLineLPFSlice.lean` proves a separate closed form by a
-  different elimination (there `ω_c` is eliminated, here `Q/M`); no theorem relates the two
-  expressions.
-
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSMLPF.family`.
 * **`Line.VSMLPF.mem_den_locallyAsymptoticallyStable_of_angleBautin_neg`** (supercritical,

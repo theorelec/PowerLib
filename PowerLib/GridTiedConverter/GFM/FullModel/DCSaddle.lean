@@ -14,32 +14,8 @@ field is `C¹` only where `v_dc ≠ 0` (the row `v̇_dc = (P_dc − P_br)/(C_dc 
 Jacobian determinant at an equilibrium and local instability; no stability statement here (the
 time-scale statement is in `PowerLib/GridTiedConverter/GFM/FullModel/TimeScale.lean`).
 
-Source: GFM counterpart study, full-order model note (t5 (d): the 16-state DC variant) and the
-G5 follow-up note "det-sign instability, `det J_red6 = ω_f ω_q K_idc (B_δ(1 + n_q Q_E) −
-n_q B_E Q_δ)/(M C_dc v_ref)`" (hand derivation, checked here); Schur determinant identity
-(Horn–Johnson, *Matrix Analysis*, §0.8.5); the GFL counterpart
+Source: Schur determinant identity (Horn–Johnson, *Matrix Analysis*, §0.8.5); the GFL counterpart
 `PowerLib/GridTiedConverter/GFL/LCLine/FullModelDC.lean`.
-
-Results.
-* `splitDC`: the fast phasor coordinates `0 … 9` and the slow ones `(δ, Δω, Q_f, v_dc, ξ_dc, v_f)`;
-  `DCParams.graph`: the quasi-steady graph over the slow coordinates (`DCParams.graph_slow`,
-  `DCParams.core_graph_qss`; its fast rows vanish, `DCParams.fast_graph`, from
-  `DCParams.fastAtRest_iff`), `C¹` (`DCParams.contDiff_graph`); `DCParams.hasDerivAt_fast`: the
-  fast block of the 16-state field is the AC fast block `Params.fastBlock`.
-* `Params.bridgeSlope`, `Params.bridgeSlopeE`: the partials `B_δ`, `B_E` of the quasi-steady
-  bridge power (`Params.hasFDerivAt_PbrQ_comp`, from the single harmonic `Params.PbrQ_eq`).
-* `DCParams.reducedField_apply`: the reduced field (the slow rows on the graph) is
-  `(Δω, (P_ref(x) − P − DΔω)/M, ω_q (Q − Q_f), (P_dc − P_br)/(C_dc v_dc), v_f − v_ref,
-  ω_f (v_dc − v_f))` with the quasi-steady powers at the droop EMF;
-  `DCParams.hasFDerivAt_reducedField`: at a point with `P_br = P_dc`, `v_dc ≠ 0` its Jacobian is
-  `DCParams.reducedJacobian`; `DCParams.det_reducedJacobian`:
-  `det J_red = K_idc ω_f ω_q dcSlope/(M C_dc v_dc)`, `dcSlope = B_δ (1 + n_q Q_E) − n_q B_E Q_δ`
-  (`DCParams.dcSlope`; without droop `B_δ`, `DCParams.dcSlope_of_nq_eq_zero`).
-* `DCParams.contDiffOn_field`: the 16-state field is `C¹` on `v_dc ≠ 0`.
-* Instability (`dcFamily_mem_den_unstable` below): at an equilibrium with
-  `K_idc ω_f ω_q dcSlope/(M C_dc v_ref) < 0`, `det J = det fastBlock · det J_red < 0` in the even
-  dimension 16 gives a positive real eigenvalue, for every choice of the AC controller gains (the
-  generic local law `SingularPerturbation.unstable_of_det_fast_mul_det_reduced`).
 
 Family and connection conclusions.
 * `dcFamily : Family DCModel Spectral.Requirement 16 0`: a complete system is a parameter set with

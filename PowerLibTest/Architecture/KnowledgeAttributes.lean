@@ -11,15 +11,6 @@ Scope.
 
 Source: `PowerLib/TMIO/KnowledgeKind.lean`, `PowerLib/Attributes.lean`, and the five-category
 contract in `Rules.md`.
-
-Results.
-* All five source attributes and an attributed private helper are observable through `kindOf?`
-  in the current module; ordinary theorems need not acquire a `tmio` kind.
-* Expected diagnostics check the attribute's type, value and uniqueness boundaries.
-* Combined attribute blocks update both registries in either order. Compatibility permits
-  foundation T/M/TM and domain M/TM/MI/IO, without requiring both tags to be present.
-* Rejected pairs are tested in temporary environments, including delayed and private cases.
-* The final query checks that rejected assignments neither replace nor add classifications.
 -/
 
 namespace KnowledgeAttributeCases

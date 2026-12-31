@@ -3,7 +3,7 @@ import PowerLib.PH.Nonlinear
 import PowerLib.Potential.Barrier
 import PowerLib.SpecialFunctions.TrigZeros
 
-/-! # Port-Hamiltonian form of the reduced GFL PI-PLL (`T-gfl-ph`)
+/-! # Port-Hamiltonian form of the reduced GFL PI-PLL
 
 Model boundary.
 The system is `piPLLField h K_p K_i δω` of
@@ -18,34 +18,6 @@ through the port (incoming-positive, matching `PowerLib/PH/Nonlinear.lean`). Ins
 `PLLPH.family`) and `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean` (`pHModel` of the reduced
 2-state GFL-PLL, detector `h(θ) = c₀ − A sin(θ + φ)`).
 
-Source: internal notes (1.1)–(1.4), §1.2 "复用 [[T-pll-ph]] 的所有结构性结论",
-§1.3 bare-PLL degeneration; parent internal notes assumption 3.
-
-Results.
-pH data (T-gfl-ph (1.2)), with an integrator set point `η*` (T-pll-ph (1.3)):
-`H(θ, η) = V(θ) + (K_i / 2)(η − η*)²` (`PLL.piPLLEnergy`, the separable energy
-`PhasePlane.Conservative.separableEnergy`), `∇H = (−h(θ), K_i (η − η*))`
-(`PhasePlane.Conservative.hasGradientAt_separableEnergy`),
-`J = [[0, 1], [−1, 0]]` (`pllJ`), `R = diag(K_p, 0) ⪰ 0` (`pllR`, `pllR_posSemidef`),
-`B = (−1, 0)ᵀ` (`pllB`), output `y = Bᵀ ∇H = h(θ)`. Every PI-PLL pH model of the library is this
-model: the SRF-PLL `PLL.pllPH` (`PowerLib/GridTiedConverter/PLL/PH.lean`, `h = srfPD V`), the
-reduced GFL-PLL `GFL.LCLine.Params.pHModel` and the form-B model `formBPHModel`; `GFL.Noise` uses
-the same matrices.
-* `gflPH_field`: `(J − R) ∇H + B u` is exactly the PI-PLL field with offset `K_i η* + u`;
-  `gflPH_zeroInputField`: under zero input, the PI-PLL with offset `K_i η*`.
-* `gflPH_output`, `gflPH_supply`, `gflPH_dampingPower`: `y = h(θ)`, `u y = h(θ) u`,
-  `∇Hᵀ R ∇H = K_p h(θ)²`. The energy rate `Ḣ = −K_p h(θ)² + h(θ)(δω − K_i η*)` is the PI-PLL's
-  `PLL.piPLL_energy_rate` (`PowerLib/GridTiedConverter/PLL/PIPLL.lean`), for any local primitive;
-  along input/state solutions it is the generic `PH.NonlinearModel.trajectory_energy_derivative`.
-* Form-B characteristic `h = (1/(ω_g C_f)) [c₀ + c₁ sin θ + c₂ cos θ + c₃ sin 2θ + c₄ cos 2θ]`
-  (`formBH`, the scaled trigonometric polynomial `SpecialFunctions.trigPoly2 c₀ c₂ c₁ c₄ c₃`), its
-  potential (1.4) (`formBPotential`, proved to be a primitive of `−h` and equal to `−∫₀^θ h`), and
-  the fact that for `c₀ ≠ 0` the Hamiltonian is **unbounded below**
-  (`formBHamiltonian_not_bddBelow`: it lies below a tilted line,
-  `Potential.Barrier.not_bddBelow_of_le_tilt`); hence for no constant `c` is `H − c` a nonnegative
-  storage, which passivity with the storage `H − c` would need. This violates assumption 3
-  (`H ≥ H_min`) of the parent note `T-ph`, which `T-gfl-ph` §1.2 claims to inherit.
-
 Family and connection conclusions.
 No family is defined here (and none may take
 `PH.NonlinearModel` itself as its model type): the autonomous behaviour of this model with
@@ -53,11 +25,6 @@ constant `δω` is the PI-PLL family `PLL.PIPLL.family` (`gflPH_field` identifie
 field identities (`gflPH_field`, `gflPH_zeroInputField`), the port quantities and the
 unboundedness of the form-B Hamiltonian
 (`formBHamiltonian_not_bddBelow`) are static evidence on the model, not connection conclusions.
-
-Correction (§1.2): "能量平衡与无源…无需重新证明" — the power balance holds, but passivity with a
-nonnegative storage fails whenever `c₀ ≠ 0`: `H` contains `−c₀ θ / (ω_g C_f)`.
-Correction (§1.3): the bare-PLL degeneration `c₁ = −V_g` gives `h = −V_g sin θ / (ω_g C_f)`, not
-`−V_g sin θ`; the correct choice is `c₁ = −V_g ω_g C_f` (`formBH_barePLL`).
 -/
 
 noncomputable section
@@ -100,8 +67,8 @@ variable {h V : ℝ → ℝ} {hV : ∀ θ, HasDerivAt V (-h θ) θ} {Kp Ki ηs :
 @[tmio M, simp, powerlib_domain] theorem gflPHModel_H :
     (gflPHModel h V hV Kp Ki ηs hKp).H = piPLLEnergy V Ki ηs := rfl
 
-/-- `(J − R) ∇H + B u` equals the PI-PLL field with offset `K_i η* + u`: T-gfl-ph (1.1) ⇔ (1.2)
-(T-pll-ph (1.3) for the SRF detector). Static evidence on the model, not a connection
+/-- `(J − R) ∇H + B u` equals the PI-PLL field with offset `K_i η* + u`. Static evidence on the
+model, not a connection
 conclusion. -/
 @[tmio M, powerlib_domain] theorem gflPH_field (x : State 2) (u : ℝ) :
     (gflPHModel h V hV Kp Ki ηs hKp).field x ![u] = piPLLField h Kp Ki (Ki * ηs + u) x := by
@@ -138,9 +105,9 @@ conclusion. -/
     dotProduct, Fin.sum_univ_two, Matrix.diagonal]
   ring
 
-/-! ## Form-B characteristic and its potential (T-gfl-ph (1.3)–(1.4)) -/
+/-! ## Form-B characteristic and its potential -/
 
-/-- `h(θ) = (1/(ω_g C_f)) [c₀ + c₁ sin θ + c₂ cos θ + c₃ sin 2θ + c₄ cos 2θ]` (T-gfl-ph (1.3)):
+/-- `h(θ) = (1/(ω_g C_f)) [c₀ + c₁ sin θ + c₂ cos θ + c₃ sin 2θ + c₄ cos 2θ]`:
 the trigonometric polynomial `SpecialFunctions.trigPoly2` (order constant, `cos θ`, `sin θ`,
 `cos 2θ`, `sin 2θ`) scaled by `1/(ω_g C_f)`. -/
 def formBH (ωg Cf c₀ c₁ c₂ c₃ c₄ : ℝ) (θ : ℝ) : ℝ :=
@@ -192,7 +159,7 @@ def formBPotential (ωg Cf c₀ c₁ c₂ c₃ c₄ : ℝ) (θ : ℝ) : ℝ :=
   field_simp
   ring
 
-/-- The note's choice `c₁ = −V_g` gives `h = −V_g sin θ / (ω_g C_f)`. -/
+/-- The choice `c₁ = −V_g` gives `h = −V_g sin θ / (ω_g C_f)`. -/
 @[tmio M, powerlib_domain] theorem formBH_barePLL_note (ωg Cf Vg θ : ℝ) :
     formBH ωg Cf 0 (-Vg) 0 0 0 θ = -Vg * Real.sin θ / (ωg * Cf) := by
   simp only [formBH, SpecialFunctions.trigPoly2]

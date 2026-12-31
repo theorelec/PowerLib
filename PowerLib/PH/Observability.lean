@@ -23,31 +23,6 @@ Model boundary.
 * The corrected statement uses the output feedback `u = −k y` (`k > 0`), closed loop
   `phOutputFeedback` with dissipation `R + k g gᵀ`.
 
-Source: internal notes Part 2, "Passivity 不等于稳定": "(1.4) 给的是 input-output
-passivity … 需配合 zero-state observability + detectability（Khalil 2002 §6）才推出渐近稳定".
-
-Results.
-* The lossless loop is passive (`losslessLC_mem_den_passive`) and observable
-  (`losslessLC_observable`), but `x(t) = (cos t, sin t)` is an unforced trajectory that keeps
-  its energy (`losslessLC_trajectory`, `losslessLC_not_tendsto`), and its state matrix is not
-  Hurwitz (`losslessLC_not_mem_den_locallyAsymptoticallyStable`).
-* Corrected statement (`phOutputFeedback_isHurwitz`,
-  `phOutputFeedback_mem_den_globallyExponentiallyStable`): with damping injection `u = −k y`
-  (`k > 0`; the closed loop is the pH system with dissipation `R + k g gᵀ`, i.e. output strictly
-  passive, `Ḣ ≤ −k |y|²`) and `(A, C)` observable, the closed loop is Hurwitz, hence
-  exponentially stable. The proof is spectral (an eigenvector on the imaginary axis would have
-  `C v = 0` and be an eigenvector of `A`, contradicting observability,
-  `phCx_eq_zero_of_isObservable`, from `Modal.eq_zero_of_isObservable`); for linear systems this
-  replaces the LaSalle argument.
-* Nonlinear LaSalle version: for an arbitrary passive system `ẋ = F(x, u)`, `y = H(x)` with a
-  `C¹` positive definite storage, zero-state detectability (or observability) and an output
-  feedback `u = −ψ(y)` with `⟪ψ(y), y⟫ > 0` give local / global asymptotic stability of the
-  closed loop (Khalil, *Nonlinear Systems*, 3rd ed., Lemma 6.7); these generic results are in
-  `PowerLib/Dynamics/LaSalle/Passivity.lean`. Together with the counterexample above, this is the
-  corrected nonlinear reading of the note: passivity and zero-state observability/detectability
-  give asymptotic stability once the output is fed back (or, equivalently, the system is output
-  strictly passive), not for the unforced passive system.
-
 Family and connection conclusions.
 * No new family: the lossless loop and the damped closed loop are linear port-Hamiltonian
   plants (`losslessLC`, `phOutputFeedback`, via `toPortHamiltonian`), read through
@@ -175,7 +150,7 @@ equivalently its state matrix is not Hurwitz (trace zero). -/
     losslessLC_stateMatrix, Criteria.isHurwitz_fin_two_of_iff] at h
   linarith [h.1]
 
-/-- Correction of T-ph Part 2: passivity together with zero-state observability does **not**
+/-- Correction: passivity together with zero-state observability does **not**
 give asymptotic stability, on the semantics connection of the linear port-Hamiltonian family. -/
 @[tmio TM, powerlib_foundation] theorem passive_observable_not_asymptotic :
     connection% (¬ ∀ h : Port.PortHamiltonian 2 1,

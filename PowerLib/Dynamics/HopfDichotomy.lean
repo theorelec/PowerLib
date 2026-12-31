@@ -39,35 +39,6 @@ splitting and the reduction principle, both halves); Kuznetsov, *Elements of App
 Theory* (3rd ed.), §3.5 and §5.4 (the critical pair, the projection formula);
 Hirsch–Smale–Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*,
 §6 (exponential decay of a Hurwitz flow).
-
-Results.
-* Flows: `LyapunovPerron.norm_expFlow_le_of_hurwitz` (a map whose complexified matrix is Hurwitz
-  has `‖e^{tB}‖ ≤ K e^{−at}`, `a > 0`, from `Linear.globallyExponentiallyStable_of_isHurwitz`),
-  `LyapunovPerron.expFlow_mul_eq_of_mul_eq` (`AB = BA`, `BS = AS` give `e^{tA}S = e^{tB}S`).
-* Linear algebra: `NormalForm.LyapunovCoefficient.cmat_sub`, `X_sq_add_C_sq_eq_mul`
-  (`X² + ω² = (X − iω)(X + iω)`), `eq_smul_of_charpoly` (a simple
-  root of the characteristic polynomial has a one-dimensional eigenspace),
-  `isUnit_det_of_charpoly` (`A`, `2iω − A` invertible), `eval_charpoly_eq_zero_of_mulVec_eq_smul`
-  (an eigenvalue is a root of the characteristic polynomial).
-* Commuting projections (shared by every reduction at a non-hyperbolic equilibrium):
-  `IsCommutingProjection.stablePart_hurwitz` (if every eigenvector of `A` in `ker P` has its
-  eigenvalue in the open left half plane, `A(1 − P) − P` is Hurwitz),
-  `IsCommutingProjection.exists_dichotomy` (a Hurwitz stable part completes every centre bound
-  `‖e^{tA}P‖ ≤ K₁ e^{ε|t|}` to the dichotomy, with a stable rate `β > 0` fixed in advance).
-* The critical chart: `IsCritical.q_ne_zero`, `IsCritical.cmat_critP_mulVec` (`P q = q`),
-  `IsCritical.rotation_critP` (`(A² + ω²) P = 0`), `IsCritical.eq_smul` (every eigenvector of
-  `iω` is a multiple of `q`), `IsCritical.stablePart_hurwitz`,
-  **`IsCritical.exists_dichotomy`** (the dichotomy of the centre-manifold theorem with `ε = 0`),
-  instances of the commuting-projection laws.
-* The coefficient is well defined: `exists_isCritical_of_charpoly` (a critical pair exists),
-  `sign_firstLyapunov_eq_of_charpoly` (its sign does not depend on the critical pair).
-* Analytic fields: `taylor3_isBigO` (`F(x) − T₃F(x) = O(‖x‖⁴)`),
-  `iteratedFDeriv_two_eq_of_analytic`, `iteratedFDeriv_three_eq_of_analytic` (the symmetric
-  forms `Q = D²F(0)/2`, `C = D³F(0)/6`).
-* **`unstable_of_firstLyapunov_pos_of_charpoly`**: `F` `C¹`, analytic at `0`, a critical pair at
-  `0`, `charpoly = (s² + ω²) r(s)`, `r` Hurwitz, `firstLyapunov F 0 ω q p > 0` ⇒ `Unstable F 0`;
-  **`localAsymptoticStable_of_firstLyapunov_neg_of_charpoly`**: the same with
-  `firstLyapunov F 0 ω q p < 0` ⇒ `LocalAsymptoticStable F 0`.
 -/
 
 noncomputable section

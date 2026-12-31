@@ -14,17 +14,6 @@ Scope.
   scalar parameter); the action `a ∈ ℝ` is a point estimate; the posterior expected loss is
   `∫ ℓ(θ, a) dν(θ)`.
 
-Source: internal notes §1.9 and §1.13 (squared loss → posterior mean,
-absolute loss → posterior median).
-
-Results.
-* `integral_sq_sub_eq`, `integral_sq_sub_mean_le`, `integral_sq_sub_eq_iff` — squared loss:
-  `∫ (θ - a)² dν = ∫ (θ - m)² dν + (m - a)²` with `m = ∫ θ dν`, so the posterior mean is the
-  unique minimiser (needs a finite second moment).
-* `integral_abs_sub_median_le` — absolute loss: any median `m` (`ν(-∞, m] ≥ 1/2` and
-  `ν[m, ∞) ≥ 1/2`) minimises `∫ |θ - a| dν` (needs a finite first moment). Medians need not be
-  unique, so no uniqueness is claimed.
-
 Not formalized.
 * The 0–1 loss / MAP statement (it needs a density and a limit argument).
 -/

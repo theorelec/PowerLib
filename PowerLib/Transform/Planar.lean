@@ -12,30 +12,6 @@ Scope.
 * Generic: planar vectors `Fin 2 → ℝ` (components `0`, `1`), 2 × 2 matrices over a commutative
   ring, and the dot-product invariance of orthogonal coordinate changes in any dimension; no
   model, no axis, sign or normalization convention of an electrical transform.
-
-Source: internal notes §1.2 (complex form of a planar vector, the
-rotation generator as multiplication by `j`).
-
-Results.
-* `J = [[0, -1], [1, 0]]`, the rotation generator (counter-clockwise quarter turn): `J_mulVec`,
-  `J_mul_J` (`J² = −1`), `J_transpose` (`Jᵀ = −J`: `J` is skew; it is the interconnection of
-  the lossless `LC` loop of `PowerLib/PH/Observability.lean`).
-* Complex form `toComplex x = x₀ + j x₁` and its inverse `ofComplex` (`toComplex_ofComplex`,
-  `ofComplex_toComplex`, `toComplex_eq`), the real linear equivalence `complexEquiv`
-  (`toComplex_add`, `toComplex_sub`, `toComplex_smul`), and `toComplex_J_mulVec` (`J` is
-  multiplication by `j`).
-* Complex-symmetric matrices `complexSymm a b = [[a, −b], [b, a]]` over any commutative ring:
-  the matrix of multiplication by `a + jb` (`toComplex_complexSymm_mulVec`); closed under sum,
-  difference and product (`complexSymm_add`, `complexSymm_sub`, `complexSymm_mul`, `a + jb`
-  arithmetic; commutative, `complexSymm_mul_comm`), scalars `s • 1 = complexSymm s 0`, ring maps
-  (`complexSymm_map`), trace `2a` (`trace_complexSymm`), determinant `a² + b²`
-  (`det_complexSymm`) and, over a field, inverse
-  `complexSymm (a/(a² + b²)) (−b/(a² + b²))` (`complexSymm_inv`). The rotation `rot θ` is
-  `complexSymm (cos θ) (sin θ)` (`rot_eq_complexSymm`, `PowerLib/Transform/Park.lean`); dq
-  impedances, transfer functions, the line matrices of the GFL models and the linear part of the
-  Hopf normal form (`NormalForm.Hopf.linPart`) are instances.
-* `orthogonal_dotProduct`: a coordinate change `A` with `Aᵀ A = 1` preserves the dot product,
-  `(A v)·(A w) = v·w` (power invariance of the orthogonal Park, Clarke and frame rotations).
 -/
 
 noncomputable section

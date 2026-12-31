@@ -28,45 +28,6 @@ Source: the cascade (drive–node) argument for asymptotic stability, Khalil, *N
 node); Definitions 4.1 and 4.5; the comparison principle for scalar differential inequalities
 (Mathlib's `image_le_of_deriv_right_lt_deriv_boundary'`) and the norm bound by a derivative
 bound (Mathlib's `image_norm_le_of_norm_deriv_right_le_deriv_boundary`).
-
-Results.
-* Scalar comparison: `le_max_of_hasDerivWithinAt_le` (`w' ≤ −a w + b` keeps `w` below
-  `max (w t₀) (b/a)`), `tendsto_zero_of_hasDerivWithinAt_le` (`w' ≤ −a w + β(t)`, `β → 0`,
-  `w ≥ 0` gives `w → 0`).
-* **Cascade laws.** `lyapunovStable_cascade`: a Lyapunov stable drive at `π x` with a contracting
-  node makes `x` Lyapunov stable for `f`; `localAsymptoticStable_cascade`: a locally
-  asymptotically stable drive makes `x` locally asymptotically stable (the node's square obeys
-  `w' ≤ −c w + (L²/c) ‖π φ − π x‖²`). `lyapunovStable_cascade_of_exponential`: a locally
-  exponentially stable drive with a node that need not contract but whose rate is bounded by the
-  drive's distance, `‖Q f(y)‖ ≤ L ‖π y − π x‖` (it vanishes at the drive's equilibrium), makes `x`
-  Lyapunov stable (the node moves by at most `(L C/a) ‖π φ(t₀) − π x‖`).
-  `lyapunovStable_cascade_of_firstIntegral`: a Lyapunov stable drive with a node pinned near `x`
-  by a differentiable first integral `I` of `f`, `‖Q(y − x)‖ ≤ K (|I(y) − I(x)| + ‖π y − π x‖)`,
-  makes `x` Lyapunov stable (neither contraction of the node nor a decay rate of the drive; the
-  bootstrap `Dynamics.forall_norm_sub_lt_of_bootstrap` and `Dynamics.eq_of_lie_eq_zero_along`).
-* **Converse laws.** `lyapunovStable_drive_of_cascade`, `localAsymptoticStable_drive_of_cascade`:
-  if `f` is `C¹` near `x`, `h` is `C¹` near `π x`, and `x` is Lyapunov stable (locally
-  asymptotically stable) for `f`, so is `π x` for `h`: a solution of the drive is the projection
-  of the solution of `f` started at its lift (forward solutions exist near a Lyapunov stable
-  point, `Dynamics.exists_forward_of_lyapunovStable`; the drive's solutions are unique where `h`
-  is Lipschitz, `Dynamics.CenterManifold.eqOn_of_lipschitzOnWith`). No node estimate is needed.
-* **Invariant slice.** `lyapunovStable_of_invariantSlice`: if `g (ι u + c) = ι (h u)` (`ι` an
-  isometry), Lyapunov stability of `ι u₀ + c` for `g` passes to `u₀` for `h` (solutions of `h`
-  carried into the slice solve `g`).
-* Relation to `PowerLib/Dynamics/Degenerate/RelaxedExtension.lean`: its relaxed extension
-  `g(y) = ι h(π y) − (y − ι π y)` is the cascade with the node `Q g(y) = −Q y` (`c = 1`, `L = 0`
-  in `hnode`); the directions `⇐` of `Degenerate.lyapunovStable_relaxed_iff` and
-  `Degenerate.localAsymptoticStable_relaxed_iff` are instances of `lyapunovStable_cascade` and
-  `localAsymptoticStable_cascade`, and the direction `⇒` of the first is an instance of
-  `lyapunovStable_of_invariantSlice` (`c = 0`). They are kept there as self-contained `iff`
-  statements, proved directly from the explicit solution `e^{−t}` of the complement and together
-  with the exponential case `Degenerate.locallyExponentiallyStable_relaxed_iff`.
-* `incl34` (`incl34_apply`, `norm_incl34`); `incl45`, `proj54` with `proj54_incl45`,
-  `norm_incl45`, `norm_proj54_le`, `norm_sub_incl45_proj54_le`, and the node of `ℝ⁵` read as its
-  fifth coordinate: `sub_incl45_proj54`, `norm_sub_incl45_proj54`, `inner_sub_incl45_proj54`.
-  These are `Dynamics.xin`, `xpart` of `PowerLib/Dynamics/Coordinates.lean` in dimensions `3, 4`
-  and the instances of its laws `xin_apply`, `norm_xin`, `xpart_xin`, `norm_xpart_le`,
-  `sub_xin_xpart`, `norm_sub_xin_xpart`, `inner_sub_xin_xpart`, `norm_sub_xin_xpart_le`.
 -/
 
 noncomputable section

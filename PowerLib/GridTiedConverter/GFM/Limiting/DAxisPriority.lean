@@ -3,26 +3,15 @@ import Mathlib.Basic.Real.Sign
 
 /-! # d-axis-priority current limiting
 
-Static current-reference limiter (domain), with a Correction of the note's rule.
+Static current-reference limiter (domain), with a Correction of the uncorrected rule.
 
 Model boundary.
 Current reference `(i_d, i_q)` in the dq frame, limit `I ≥ 0`; a static map, no converter
-dynamics. The note's rule (T-current-limiting §1.2 table): `i_d ← min(i_d, I)`,
+dynamics. The uncorrected rule: `i_d ← min(i_d, I)`,
 `i_q ← sgn(i_q) √(I² − i_d²)` (`dPriorityNote`). The corrected rule (`dPriority`) clamps `i_d`
 to `[−I, I]` and then clamps `i_q` to `[−r, r]`, `r = √(I² − i_d'²)`.
 
-Source: internal notes §1.1, §1.2; the symmetric clamp
-`SpecialFunctions.clampSym` (`PowerLib/SpecialFunctions/Clamp.lean`).
-
-Results.
-* `dPriority_norm_le`: `i_d'² + i_q'² ≤ I²` always;
-* `dPriority_of_within`: the limiter is the identity inside the disc `i_d² + i_q² ≤ I²`;
-* d-axis priority: `(dPriority I i_d i_q).1 = clampSym I i_d = i_d` whenever `|i_d| ≤ I`
-  (`SpecialFunctions.clampSym_of_abs_le`);
-* `dPriority_snd_sign`: the sign of `i_q` is kept.
-* `clamp_not_rotation_invariant`: component-wise clipping in dq does not commute with a frame
-  rotation (unlike the circular limiter, `radialLimit_isometry`), which is the formal content of
-  "dq 系按分量硬截断会引入波形畸变" (T-current-limiting §1.1).
+Source: the symmetric clamp `SpecialFunctions.clampSym` (`PowerLib/SpecialFunctions/Clamp.lean`).
 
 Correction. As written the rule (a) always overwrites `i_q` with the remaining capacity, even
 when the reference is already inside the limit (`dPriorityNote_overwrites`: `(0, 1/2)` with
@@ -41,7 +30,7 @@ open PowerLib.SpecialFunctions
 def dPriority (I id iq : ℝ) : ℝ × ℝ :=
   (clampSym I id, clampSym (Real.sqrt (I ^ 2 - clampSym I id ^ 2)) iq)
 
-/-- The note's d-axis-priority rule, literally (`sgn` is `Real.sign`, `sgn 0 = 0`). -/
+/-- The uncorrected d-axis-priority rule, literally (`sgn` is `Real.sign`, `sgn 0 = 0`). -/
 def dPriorityNote (I id iq : ℝ) : ℝ × ℝ :=
   (min id I, Real.sign iq * Real.sqrt (I ^ 2 - (min id I) ^ 2))
 
@@ -71,7 +60,7 @@ def dPriorityNote (I id iq : ℝ) : ℝ × ℝ :=
   ⟨fun h => clampSym_nonneg (Real.sqrt_nonneg _) h,
     fun h => clampSym_nonpos (Real.sqrt_nonneg _) h⟩
 
-/-- Correction (a): the note's rule changes a reference that is inside the limit. -/
+/-- Correction (a): the uncorrected rule changes a reference that is inside the limit. -/
 @[tmio M, powerlib_domain] theorem dPriorityNote_overwrites :
     (0 : ℝ) ^ 2 + (1 / 2) ^ 2 ≤ 1 ^ 2 ∧ dPriorityNote 1 0 (1 / 2) ≠ (0, 1 / 2) := by
   refine ⟨by norm_num, ?_⟩
@@ -79,7 +68,7 @@ def dPriorityNote (I id iq : ℝ) : ℝ × ℝ :=
   have h2 := congrArg Prod.snd h
   simp [dPriorityNote, Real.sign_of_pos (two_pos : (0 : ℝ) < 2)] at h2
 
-/-- Correction (b): the note's rule does not limit a negative `i_d` (exported power). -/
+/-- Correction (b): the uncorrected rule does not limit a negative `i_d` (exported power). -/
 @[tmio M, powerlib_domain] theorem dPriorityNote_exceeds :
     1 ^ 2 < (dPriorityNote 1 (-2) 0).1 ^ 2 + (dPriorityNote 1 (-2) 0).2 ^ 2 := by
   simp [dPriorityNote]

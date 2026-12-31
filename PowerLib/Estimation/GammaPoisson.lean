@@ -8,13 +8,6 @@ Scope.
 * General probability, not an engineering result.
 * Rate `θ ∈ ℝ` with prior `gammaMeasure a b` (shape `a > 0`, rate `b > 0`, supported on
   `[0, ∞)`); data `d : Fin N → ℕ`, i.i.d. `Po(max θ 0)` given `θ` (`poissonIIDKernel N`).
-
-Source: internal notes §1.4.2.
-
-Results.
-* `bayesPosterior_gamma_poisson` — the posterior is `Gamma(a + ∑ dᵢ, b + N)` at density level.
-* `posterior_poissonIIDKernel_gammaMeasure` — the same for Mathlib's posterior kernel, a.e. in
-  the data.
 -/
 
 noncomputable section

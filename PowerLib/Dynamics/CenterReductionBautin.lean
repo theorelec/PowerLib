@@ -29,27 +29,6 @@ sign of `l₂`). The constructed centre manifold and its transfers are
 `PowerLib/Dynamics/CenterReductionStability.lean` (`exists_centerManifold_stable`) and
 `PowerLib/Dynamics/CenterReduction.lean`; the planar laws
 `PowerLib/Dynamics/Degenerate/PlanarFocus2.lean`.
-
-Results.
-* `chartField_sub_isLittleO_of_isOrder`: if `h − φ = O(‖u‖^k)` on `range P` (`h`, `φ` tending to
-  `0`) and `f` has strict derivative `0` at `0`, the chart fields of `h` and `φ` differ by
-  `o(‖y‖^k)`.
-* `exists_centerManifold_chartField_sub`: under the dichotomy with `5ε < β`, a locally invariant
-  Lipschitz centre manifold `h` whose chart field differs from that of every approximate manifold
-  `φ` (defect `O(‖u‖⁵)`) by `o(‖y‖⁵)`, in every chart: the 5-jet of the reduced field is that of
-  the chart field of `φ`.
-* `localAsymptoticStable_of_dichotomy_reduced_l2_neg`,
-  `unstable_of_dichotomy_reduced_l2_pos`: if the chart field of `φ` has a 5-jet `J` in the
-  rotation coordinates of `L₂` with `l₁ = 0`, then `l₂ < 0` gives local asymptotic stability and
-  `l₂ > 0` instability of the full field (the planar laws
-  `Degenerate.PlanarFocus.localAsymptoticStable_of_l2_neg`, `unstable_of_l2_pos` on the chart field
-  of the constructed centre manifold, transferred by the reduction principle).
-* At a Hopf point of a `C¹` field (`det(sI − DF(0)) = (s² + ω²) r(s)`, `r` Hurwitz, a critical
-  pair `(q, p)`): `localAsymptoticStable_of_l2_neg_of_charpoly`, `unstable_of_l2_pos_of_charpoly`
-  — the same laws in any chart `ι`, `π` of `range critP q p` and the rotation coordinates of any
-  `L₂` with `L₂² = −ω²` (for instance the critical chart `critι q`, `critπ p` with `rotL ω`,
-  coordinates `y₀`, `y₁`, `frameY_rotL`), the dichotomy (with `ε = 0`) from
-  `IsCritical.exists_dichotomy` (`PowerLib/Dynamics/HopfDichotomy.lean`).
 -/
 
 noncomputable section

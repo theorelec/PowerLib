@@ -28,21 +28,6 @@ intermediate value theorem for the factor `Q` without positive roots; the root-z
 Mathlib `Polynomial.le_rootMultiplicity_iff` and `Polynomial.X_pow_dvd_iff`; the extremum law from
 the extreme value theorem on a compact period and the intermediate value theorem
 (`intermediate_value_Ioo`): a level just below a second peak is crossed three times.
-
-Results.
-* `ncard_pos_isRoot_le_countP`: the number of distinct positive roots is at most the number of
-  positive roots counted with multiplicity (`P ≠ 0`).
-* `countP_pos_roots_le_two_of_quartic`: the quartic `a₄ X⁴ + a₃ X³ + a₂ X² + a₁ X + a₀` with
-  `a₄ > 0`, `a₃ ≥ 0`, `a₀ ≥ 0` has at most two positive roots counted with multiplicity: its
-  coefficient list has at most two sign variations (Descartes).
-* `even_countP_pos_roots_iff`: for `P(0) ≠ 0` the number of positive roots counted with
-  multiplicity is even iff the leading coefficient and `P(0)` have the same sign.
-* `two_le_rootMultiplicity_zero_iff`: a nonzero polynomial over a commutative ring has the root
-  `0` with multiplicity at least two iff its linear and constant coefficients vanish (`X² ∣ P`).
-* `existsUnique_isLocalMax_of_levels`, `existsUnique_isLocalMin_of_levels`: a continuous
-  `T`-periodic real function (`T > 0`) that takes no value at three points `x < y < z < x + T`
-  has exactly one local maximum and exactly one local minimum in every window `[a, a + T)`; the
-  local maximum is the global one.
 -/
 
 noncomputable section

@@ -11,17 +11,6 @@ library are interpreted.
 Scope.
 * Generic foundation, independent of any model: autonomous fields `f : ℝⁿ → ℝⁿ` on
   `ℝⁿ = EuclideanSpace ℝ (Fin n)`, read through the Flow semantics.
-
-Source: internal notes §1.3 (deviation coordinates `ξ = x − x*` about
-an equilibrium).
-
-Results.
-* `Flow.Property.holds_shift_iff`: every behavioural sentence is invariant under moving the
-  equilibrium to the origin. It keeps the namespace of the semantic-layer type `Flow.Property` it
-  extends (dot notation). It is the instance `c = 1`, `T = 1`, `b = −e` of the space-time law
-  `Dynamics.holds_spaceTime_iff` (`PowerLib/Dynamics/SpaceTime.lean`), where every sentence is
-  transported once.
-* `Dynamics.globallyExponentiallyStable_shift_iff`: its reading for global exponential stability.
 -/
 
 noncomputable section

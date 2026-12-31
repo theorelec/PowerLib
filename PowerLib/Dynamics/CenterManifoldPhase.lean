@@ -22,34 +22,6 @@ Source: Carr, *Applications of Centre Manifold Theory* (1981), Ch. 2, Lemma 1 an
 Theorem 2 (exponential attraction to the centre manifold and asymptotic phase); Vanderbauwhede,
 "Centre manifolds, normal forms and elementary bifurcations" (1989), §2 (Lyapunov–Perron operators
 in exponentially weighted spaces); Kelley (1967); Pliss (1964) (the reduction principle).
-
-Results.
-* Estimates for a forcing `b` with `‖b(s)‖ ≤ M e^{−γs}` (`s ≥ 0`): `nonneg_of_center_bound`,
-  `integrableOn_center_Ioi` (the centre integrand `e^{−sA}P b(s)` on `(0, ∞)`),
-  `norm_center_Ioi_le` (`‖e^{tA}∫_t^∞ e^{−sA}P b‖ ≤ K M e^{−γt}/(γ − ε)`), `norm_stable_conv_le`
-  (`‖∫₀ᵗ e^{(t−s)A}(1 − P) b‖ ≤ K M e^{−γt}/(β − γ)`), `norm_phase_le` (the transform
-  `e^{tA}(c − ∫_0^∞ e^{−sA}P b + ∫₀ᵗ e^{−sA} b)`, `P c = 0`, decays like `e^{−γt}`),
-  `hasDerivAt_phase` (it solves `ẋ = A x + b`).
-* `exists_phase`: for a continuous `x`, a solution `w` on `[0, ∞)` of
-  `ẇ = A w + g(x + w) − g(x)` with `x(0) + w(0)` on the graph of `h` and
-  `‖w(t)‖ ≤ K/(1 − θ) e^{−γt} ‖(1 − P)x(0) − h(P x(0))‖` (contraction on bounded continuous
-  functions with the weight `e^{γt}`).
-* `exists_phase_of_isIntegralCurveOn`: the same from time `t₀` for a forward solution `φ` of
-  `ẋ = A x + g(x)`: a forward solution of the same field starting on the graph of `h` (any
-  Lipschitz map into `ker P`) at distance `≤ C e^{−γ(t−t₀)}` from `φ`.
-* `exists_graph_phase`: through every graph point passes a whole-line solution on the graph
-  (the hypothesis supplied by `exists_graph_of_lipschitz`); then every forward solution of
-  `ẋ = A x + g(x)` from time `t₀` has an asymptotic phase on the graph.
-* `exists_lipschitz_graphMap_cutoff`: a graph map with strict derivative `0` at `0` agrees, where
-  `‖P x‖ ≤ r`, with a globally Lipschitz graph map `h' = (1 − P) h₁ P`.
-* `exists_tangentGraph_phase`: for `f` and any graph map `h` with strict derivative `0` at `0`,
-  cutoffs `g` of `f` and `h'` of `h` (`exists_lipschitz_graphMap_cutoff`) for which the previous
-  item holds; with local invariance of the graph of `h` this gives the reduction principle for
-  any tangent centre manifold (`PowerLib/Dynamics/CenterReductionStability.lean`).
-* `lipschitzWith_of_globalSolutions`: the graph map of the construction is Lipschitz with the
-  explicit constant `‖1 − P‖ K ‖P‖/(1 − Kδκ)` (from `norm_sub_fixedPoint_le`).
-* `exists_centerManifold_phase`: the construction of `exists_centerManifold_data`, for `δ` small,
-  with the asymptotic phase of every forward solution of the cutoff field.
 -/
 
 noncomputable section

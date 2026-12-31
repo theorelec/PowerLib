@@ -11,20 +11,6 @@ Model boundary.
   `Conservative.field 1 0 (ω₀² sin)`, i.e. `θ̇ = ω`, `ω̇ = −ω₀² sin θ`, with potential
   `V(θ) = ω₀² (1 − cos θ)` (engineering convention `V_min = 0`) and energy `E = ω²/2 + V(θ)`.
 * A canonical textbook system, not a power-system model: no model family; foundation results.
-
-Source: internal notes §1.2–1.3, internal notes
-(codes example: pendulum equilibria, energy).
-
-Results.
-* Energy is conserved along every solution: `Conservative.energy_conserved` with `m = 1`,
-  `V = ω₀²(1 − cos θ)` (`hasDerivAt_potential`), used by `libration` and `rotation`.
-* `(0, 0)` is Lyapunov stable (strict minimum of `V` on `(−π, π)`; `origin_lyapunovStable`).
-* `(π, 0)` is unstable: `V''(π) = −ω₀² < 0`, a saddle of the conservative linearization
-  (`Conservative.unstable_of_slope_neg`; `top_unstable`).
-* Separatrix energy `E(π, 0) = 2ω₀²` (`separatrix_energy`).
-* Libration/rotation dichotomy on every solution segment: if `E < 2ω₀²` and `|θ(a)| < π` then
-  `|θ(t)| < π` throughout (`libration`); if `E > 2ω₀²` then `ω` never vanishes, keeps its sign,
-  and `|θ(t) − θ(a)| ≥ √(2(E − 2ω₀²)) (t − a)` (the angle runs away linearly; `rotation`).
 -/
 
 noncomputable section

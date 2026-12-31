@@ -21,14 +21,6 @@ Model boundary.
   `V K_i > 0`, the linear hub `Linear.globallyExponentiallyStable_of_isHurwitz`); the Laplace
   final-value theorem is not used.
 
-Source: internal notes §1.3, §1.4.
-
-Results.
-* Phase step: `Δθ̂ → Δφ` (zero phase error).
-* Frequency step `w ≡ c`: `θ̃ → 0`, `η → c/K_i`, frequency error `Δω̂ − w → 0`.
-* Frequency ramp `w = ρ t` (ROCOF): `θ̃ → −ρ/(V K_i)`, frequency error `→ 0`.
-* Second-order frequency ramp `w = α t²`, `α ≠ 0`: `|θ̃| → ∞`.
-
 Family and connection conclusions.
 The stability of the linearized PLL is the family
 `LinearPLL.family` of `PowerLib/GridTiedConverter/PLL/Linear.lean`. The tracking limits here are
@@ -41,10 +33,6 @@ passivity) cannot express: the tracking results (`phaseStep_tracking`,
 lemma `LTI.tendsto_sub_of_isHurwitz` (any plant with Hurwitz state matrix,
 `PowerLib/LTI/Plant.lean`) remains foundation. The explicit particular solutions for the selected
 PLL are domain model evidence.
-
-Correction (§1.4 table, ramp row): the steady-state phase error for a frequency ramp
-`Δω_g = ρ t` is `θ̃(∞) = −ρ/(V K_i)` (the PLL lags a rising grid frequency, `θ̂ < θ_g`), not
-`+ρ/(V K_i)`; `frequencyRamp_limit_ne_note` refutes the table value for `ρ ≠ 0`.
 -/
 
 noncomputable section
@@ -235,7 +223,7 @@ Implementation evidence: trajectory-level result outside the sentence language (
   field_simp
   ring
 
-/-- The table value `+ρ/(V K_i)` of T-pll-dynamics §1.4 is not the steady-state phase error:
+/-- The table value `+ρ/(V K_i)` is not the steady-state phase error:
 the particular trajectory has the constant phase error `−ρ/(V K_i) ≠ ρ/(V K_i)` (`ρ ≠ 0`).
 Implementation evidence: trajectory-level result outside the sentence language (Rules §3a). -/
 @[tmio TM, powerlib_domain] private theorem frequencyRamp_limit_ne_note {V Kp Ki ρ : ℝ} (hVKp : 0 < V * Kp)

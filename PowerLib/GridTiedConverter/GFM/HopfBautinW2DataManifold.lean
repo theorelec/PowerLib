@@ -32,23 +32,6 @@ below is checked by the kernel (`Dynamics.PolyCertificate.PExpr.val_eq_zero`, `d
 every sign on an interval by a Möbius-transform certificate (`Dynamics.PolyCertificate.zmob`).
 Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §8.3 (Bautin points); Carr,
 *Applications of Centre Manifold Theory* (1981), §2.5.
-
-Results.
-* `bases`, `zeval_bases_pos`, `bases_ne_zero`; the atoms `CM1_ij`, `CM2_ij`, `CA_ij`
-  (manifold), `KA`, `W10`, `W11`, `W20`, `W21`, `A10`, `A11` (line), `PV0_k`, `PV1_k`, `DETV`
-  (chart), `TVk_ij` (truncations), `JA_ij`, `JB_ij` (jet), `LY_*`, `L1V`, `L2V` (Lyapunov
-  polynomial); the coefficient expressions `S*_ij`, `T1_ij`, `T2_ij`, `T3_ij`, `jet`, `Hom2_ij`,
-  `Hom3_ij`, `highD2`, `highD3`.
-* The manifold and the line: `CA_ij_eq`, `KA_eq` … `A11_eq` (closed forms), `Tk_ij_val`.
-* Chart: `PV0_k_eq`, `PV1_k_eq`, `DETV_eq`, `piw1_0`, `piw1_1`, `piw2_0`, `piw2_1`.
-* The jet: `JA_ij_eq`, `JB_ij_eq`.
-* **The homological equations**: `Hom2_ij_eq`, `Hom3_ij_eq` (for every `s > 0`).
-* The Lyapunov polynomial: `jet_c30` … `jet_k6`, `jet_l1`, `jet_l2`; `zeval_nNN`, `L1V_eq`
-  (`l₁(J)` is a multiple of the path polynomial), `A10_W10`, `A11_W20`, the root localisations
-  `root_upper`, `root_lower` (Möbius covers of the complement of the isolating intervals), their
-  existence `exists_root_upper`, `exists_root_lower` (intermediate values), and the signs
-  `L2V_upper`, `L2V_lower` of `l₂(J)` on the isolating intervals (Möbius certificates on its
-  numerator).
 -/
 
 noncomputable section

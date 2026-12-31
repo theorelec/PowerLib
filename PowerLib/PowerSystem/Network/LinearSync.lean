@@ -20,22 +20,6 @@ Scope.
     ‖euclidean (X t i - X t j)‖ ≤ K * Real.exp (-(r * t)) * ∑ l, ‖euclidean (X 0 l)‖`.
   Both are written out in the statements (behaviour is defined only in the semantic layer).
 
-Source: internal notes §1.3 (variational equation decoupled by
-the Laplacian spectrum), §1.4–§1.5 (synchronization ⇔ every transverse mode `k ≥ 2` stable; for
-linear nodes the Master Stability Function reduces to the Hurwitz property of
-`A − σ μ_k Γ`).
-
-Results.
-* `expSync_iff`: the network synchronizes exponentially (uniformly over all solutions,
-  `‖xᵢ(t) − xⱼ(t)‖ ≤ K e^{−rt} Σₗ ‖xₗ(0)‖`) iff `A − σ μ_k Γ` is Hurwitz for every transverse
-  mode `k ≠ k₀`. Together with `transverse_isHurwitz_of_threshold`
-  (`PowerLib/PowerSystem/Network/Synchronization.lean`, `Γ = I`) this gives the threshold
-  `σ μ₂ > a`.
-* The two linear facts used per mode, for global solutions of `ẏ = M y` on `Fin d → ℝ`, are
-  `LTI.linear_decay_of_isHurwitz` and `LTI.isHurwitz_of_linear_decay` (`PowerLib/LTI/Decay.lean`,
-  from the linear hub `Linear.globallyExponentiallyStable_of_isHurwitz` and the non-decaying
-  eigenmodes `Linear.eigenmode`).
-
 Family and connection conclusions.
 * None: foundation module (generic in `A`, `Γ`, `L`, `σ`), no family, no connection statement.
   The synchronization notion concerns pairwise differences of network solutions, outside the

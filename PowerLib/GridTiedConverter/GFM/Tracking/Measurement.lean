@@ -28,48 +28,11 @@ Model boundary.
   model). The grid-forming loop is not closed here: `δ`, `E` are constants, the power `e · i`
   is the three-phase instantaneous power (`3/2` times the per-unit dq power of the VSM models).
 
-Source: GFM counterpart study note t8 (tracking): derivation with the SymPy/SciPy checks
-`s2_frequency_response.py`, `s4_filter.py`, and for the origin of the ripple
-`s5_ripple_origin.py` (outside the repository); Ogata, *Modern Control
-Engineering* (5th ed. 2010) §5-3, §7-2 (second-order low-pass: resonance, bandwidth); Akagi,
-Watanabe, Aredes, *Instantaneous Power Theory and Applications to Power Conditioning* (2007),
-Ch. 3 (the oscillating instantaneous power of a negative-sequence component); Fortescue,
-*Method of symmetrical co-ordinates applied to the solution of polyphase networks* (AIEE Trans.
-1918) (a balanced series impedance does not couple the sequences).
-
-Results.
-* `|H(jω)|² = K²/((K − Mω²)² + (Dω)²)` (`normSq_transferFn`). −3 dB bandwidth: for `M, K > 0`
-  and `ω ≥ 0`, `|H(jω)|² = 1/2` exactly at `ω_b = ω_n √(1 − 2ζ² + √((1 − 2ζ²)² + 1))`
-  (`normSq_transferFn_eq_half_iff`; the pure second-order low-pass formula, which the PLL note
-  wrongly used for the PLL), `|H|² > 1/2` below and `< 1/2` above (`D ≠ 0`,
-  `normSq_transferFn_cmp_half`).
-* Phase: `arg H(jω) = −π/2 + arctan((K − Mω²)/(Dω))` for `D, K, ω > 0`, at every frequency
-  (`arg_transferFn`); exactly `−π/2` at `ω_n` (`arg_transferFn_naturalFrequency`).
-* No amplification: `|H(jω)| ≤ 1` at every `ω` iff `ζ² ≥ 1/2` (`M, K > 0`,
-  `normSq_transferFn_le_one_iff`); below that damping the converter frequency amplifies a band
-  of grid-frequency oscillations. The PLL amplifies the band `0 < ω² < 2ω_n²` at every damping
-  (`PLL.one_lt_normSq_closedLoopTF_iff`, `PowerLib/GridTiedConverter/PLL/Measurement.lean`).
-* ROCOF: the derivative-output model `rocofPlant` (`LTI.derivModel` of the frequency channel)
-  has transfer `s H(s)` (`transfer_rocofPlant`; three states: `transfer_filterRocofPlant`),
-  `|jω H(jω)|² = ω² |H(jω)|²` (`normSq_rocof`), and its gain never exceeds `K/D`
-  (`normSq_rocof_le`), with equality at `ω_n` (`normSq_rocof_naturalFrequency`).
-* Power filter `Ṗ_f = ω_c (P_e − P_f)`: the low-pass plant `CurrentControl.lpf ω_c⁻¹`, with
-  `F(s) = ω_c/(s + ω_c)` (`CurrentControl.lpf_inv_transfer`),
-  `|F(2jω₀)|² = ω_c²/(ω_c² + 4ω₀²)` (`normSq_powerFilter_ripple`), and the forced response
-  `P + R (ω_c² cos(2ω₀t + ψ) + 2ω₀ω_c sin(2ω₀t + ψ))/(ω_c² + 4ω₀²) =
-  P + R Re(F(2jω₀) e^{j(2ω₀t + ψ)})` is a trajectory (`rippleResponse_isTrajectory`,
-  `rippleResponse_eq`).
-* Origin of the ripple: the sinusoidal current whose sequence phasors satisfy the per-sequence
-  line laws `(R + jX) I⁺e^{jφ⁺} = E e^{jδ} − V`, `(R + jX) I⁻e^{jφ⁻} = −V⁻e^{jφ_v}` solves the
-  line (`lineCurrent_hasDerivAt`): the negative-sequence current is driven by the grid's
-  negative-sequence voltage, with amplitude `I⁻ = V⁻/|Z|`. The instantaneous power of the source is
-  `(3/2) E I⁺ cos(δ − φ⁺) + (3/2) E I⁻ cos(2θ + δ + φ⁻)` (`instantaneousPower_negSeq`): the
-  ripple input of the filter, with `R = (3/2) E I⁻ = (3/2) E V⁻/|Z|` (`negSeqCurrent_amplitude`),
-  `ψ = δ + φ⁻`, is produced by the negative sequence alone.
-* Convergence (implementation evidence, private, as the tracking results of
-  `PowerLib/GridTiedConverter/GFM/Tracking/Synchronism.lean`): for `ω_c > 0` every forward
-  trajectory of the filter driven by the power of the source minus `rippleResponse` tends to `0`
-  (`filter_tendsto_rippleResponse`, through `LTI.tendsto_sub_of_isHurwitz`).
+Source: Ogata, *Modern Control Engineering* (5th ed. 2010) §5-3, §7-2 (second-order low-pass:
+resonance, bandwidth); Akagi, Watanabe, Aredes, *Instantaneous Power Theory and Applications to
+Power Conditioning* (2007), Ch. 3 (the oscillating instantaneous power of a negative-sequence
+component); Fortescue, *Method of symmetrical co-ordinates applied to the solution of polyphase
+networks* (AIEE Trans. 1918) (a balanced series impedance does not couple the sequences).
 
 Family and connection conclusions.
 No family and no connection conclusion: every result is a frequency-response identity on the

@@ -35,56 +35,10 @@ Fixed parameters (`ε = 1`) are not covered: see
 spectrally stable fast block) is not implied by positive gains; it follows from them under a
 faster current loop: `PowerLib/GridTiedConverter/GFM/FullModel/BoundaryLayer.lean`.
 
-
-
-Source: GFM counterpart study, full-order model note (t5: "UNPROVED: stability of δ+ in full
-model; Tikhonov error; DC stability") and equilibria note (t6 §c); Kokotović–Khalil–O'Reilly,
-*Singular Perturbation Methods in Control* (1986), Ch. 2 (two-time-scale stability) and Ch. 7
-(region of attraction independent of `ε`); Khalil, *Nonlinear Systems* (3rd ed., 2002),
-Thm. 11.4; Sauer–Pai,
-*Power System Dynamics and Stability* (1998), §6 (network transients as the fast subsystem,
-`ε ∝ 1/ω₀`).
-
-Results.
-* The `ε`-system (`Params.scaledField`): at a quasi-steady equilibrium whose fast block
-  `Params.fastBlock δ*` is spectrally stable (the boundary layer) and whose reduced Jacobian
-  `Params.reducedJacobian δ* Q*` is Hurwitz, there is `ε* > 0` such that the `ε`-system is
-  locally exponentially stable at the equilibrium for every `ε ∈ (0, ε*)` (the generic law
-  `SingularPerturbation.exists_epsStar_locallyExponentiallyStable_of_graph`, applied to the
-  quasi-steady graph `Params.graph` with `Params.graph_slow`, `Params.fast_graph`,
-  `Params.slowRows_graph`). Explicitly: `Params.epsStar δ* Q* P₀ P₂` (`Params.epsStar_pos`), the
-  bound `1/(2c + 1)` of `SingularPerturbation.graphEpsStar` for the blocks of the Jacobian
-  `Params.jacobian` (`Params.hasFDerivAt_jacobian`) at the equilibrium, with positive definite
-  Lyapunov matrices `P₀ R + Rᵀ P₀ = −1` of the reduced Jacobian and `P₂ A + Aᵀ P₂ = −1` of the
-  fast block: every `ε ∈ (0, epsStar)` works. The Jacobian in closed form, hence `epsStar` as a
-  closed formula of the parameters, `P₀` and `P₂`: `Params.jacobian_eq_jacobianClosed`,
-  `Params.epsStar_eq_closed` in `PowerLib/GridTiedConverter/GFM/FullModel/Jacobian.lean`.
-* Region of attraction and decay uniform in `ε` (private implementation evidence, the generic
-  law `SingularPerturbation.uniform_basin_of_lt_basinEpsStar` on the quasi-steady graph):
-  `Params.uniform_basin_of_lt_basinEpsStar` — at a quasi-steady equilibrium with positive definite
-  Lyapunov matrices `P₀` of the reduced Jacobian and `P₂` of the fast block there are `r > 0`,
-  `C ≥ 1`, `a > 0` such that for every `ε ∈ (0, Params.basinEpsStar δ* Q* P₀ P₂)` the ball of
-  radius `r` about the equilibrium lies in the region of attraction of the `ε`-system and every
-  solution segment from it satisfies `|x(t) − x*| ≤ C e^{−a(t − t₀)} |x(t₀) − x*|`, with `r`,
-  `C`, `a` independent of `ε`; `Params.basinEpsStar` (`Params.basinEpsStar_pos`) is the explicit
-  `SingularPerturbation.basinEpsStar` of the field, the graph and the reduced Jacobian (operator
-  norms of `P₀`, `P₂`, of the Jacobian of the field and of the graph at the equilibrium and of the
-  reduced Jacobian); `Params.exists_epsStar_uniform_basin`: the same with a spectrally stable fast
-  block and a Hurwitz reduced Jacobian, for some `ε* > 0`.
-* `Params.timeScaled_field`, `Params.timeScaled_qssState`: the time-scaled model is the
-  `ε`-system in the coordinates `(εξ, εζ)` (`FullModel.integratorCoord`, one rescaling
-  `FullModel.integratorScale N` for the 13- and the 16-state vector; `Params.scaledField_apply`),
-  so the same stability holds for the time-scaled parameters (`Dynamics.holds_transport_iff`).
-* `Params.isHurwitz_reducedJacobian_of_noDroop` (`n_q = 0`): the reduced Jacobian is Hurwitz at
-  an angle with positive power–angle slope and `M, D, ω_q > 0`;
-  `Params.isHurwitz_reducedJacobian_of_swing` (`n_q = 0`, `Z_v = 0`): the same with a positive
-  synchronizing coefficient of `Params.swingParams`.
-* DC variant: `DCParams.scaledField`, `DCParams.timeScaled`, `DCParams.timeScaled_field`; the same
-  transfer with the six-state reduced Jacobian `DCParams.reducedJacobian δ* Q* v_ref` (the field
-  being `C¹` only on `v_dc ≠ 0`), with the explicit bound `DCParams.epsStar` (`DCParams.jacobian`,
-  `DCParams.hasFDerivAt_jacobian`, `DCParams.epsStar_pos`).
-* The saddle branch needs no time-scale separation: `FullModel.mem_den_unstable` holds for every
-  parameter set.
+Source: Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods in Control* (1986), Ch. 2
+(two-time-scale stability) and Ch. 7 (region of attraction independent of `ε`); Khalil, *Nonlinear
+Systems* (3rd ed., 2002), Thm. 11.4; Sauer–Pai, *Power System Dynamics and Stability* (1998), §6
+(network transients as the fast subsystem, `ε ∝ 1/ω₀`).
 
 Family and connection conclusions.
 * `mem_den_LES_of_lt_epsStar` (connection, family `FullModel.family`): at a balanced quasi-steady

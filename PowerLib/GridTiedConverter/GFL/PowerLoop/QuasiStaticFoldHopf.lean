@@ -3,8 +3,7 @@ import PowerLib.Dynamics.Degenerate.WeakFocus
 
 /-! # Quasi-static three-state GFL: a supercritical Hopf point (gains of arbitrary sign)
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Model boundary.
 The model of `PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStatic.lean`, unchanged: a single
@@ -18,24 +17,8 @@ delay or limiter. `QuasiStatic.family` admits every real
 parameter set; the statements below concern one explicit member (with `k_p < 0`), locally, through
 the field translated to its selected point.
 
-Source: internal notes (推论二 准静态无 Hopf: stated for positive gains; the
-witness shows that the positivity of the gains is essential for both the absence of a Hopf pair
-and the exactness of the Routh–Hurwitz translation); the source's Python model class
-GFLQuasiStatic in `.../archive/simulation/src/gfl_gfm_contrast_sim/models.py`. The first
-Lyapunov coefficient of the witness (`l₁ ≈ −0.51 < 0`, Kuznetsov's formula) and the normal form
-were computed in SymPy; only the Lyapunov argument is formal.
-
-Results.
-Witness. `supercriticalQS`: `V = √5`, `X_g = 1`, `k_p = −1/4`, `k_i = 21/4`, `k_P = 4/3`,
-`P_ref = −3` (an exporting converter), `(θ*, 0, i_d*) = (arctan(1/2), 0, −1)` (the OUT-positive
-source point `P_ref,exp = 3`, `I_d* = 1`; `supercriticalQS_trig`: `V cos θ* = 2`,
-`V sin θ* = 1`; `supercriticalQS_isEq`). Its characteristic polynomial is
-`s³ + (7/2)s² + 9s + 63/2 = (s + 7/2)(s² + 9)`: eigenvalues `±3i`, `−7/2`
-(`supercriticalQS_routh_boundary`: `tr J · m₂(J) = det J`, the strict Routh–Hurwitz condition
-fails). In the eigen-coordinates `c = M z` (`hopfQS_c1`, `hopfQS_c2`, `hopfQS_c3`, unfolded by
-`hopfQS_c1_apply`, `hopfQS_c2_apply`, `hopfQS_c3_apply`; `z = T c`, `hopfQS_z0_eq`,
-`hopfQS_z1_eq`, `hopfQS_z2_eq`) the linear part is a rotation of `(c₁, c₂)` with frequency `3`
-and the decay `ċ₃ = −(7/2)c₃`.
+Source: The first Lyapunov coefficient of the witness (`l₁ ≈ −0.51 < 0`, Kuznetsov's formula) and
+the normal form were computed in SymPy; only the Lyapunov argument is formal.
 
 Normal form (static, SymPy-generated, kernel-checked). `hopfQS_W` is the Lyapunov polynomial
 `(c₁² + c₂²)/2 + W₃ + W₄ + 32 (c₃ − h₂(c₁, c₂))²` with the quadratic centre-manifold approximation

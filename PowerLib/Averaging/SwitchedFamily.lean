@@ -22,7 +22,6 @@ period map with a multiplier below `−1` (`Averaging.slowSwitching_counterexamp
 period-doubling instability). The dimension boundary is exact: without a constraint the
 realization is sound for the attractive sentences (and sampled contraction) exactly when `n ≤ 1`.
 
-
 Scope.
 * Model layer (M): the continuous linear family `LTI.continuousFamily`
   (`PowerLib/LTI/ExactSampling.lean`): `ẋ = Ā x` on `ℝⁿ = EuclideanSpace ℝ (Fin n)`, no ports.
@@ -42,11 +41,7 @@ Source: `PowerLib/Averaging/SwitchedStability.lean` (`periodMap_schurStable_of_i
 `periodMap_eq_exp_of_commute`, `slowSwitching_counterexample_of_two_le`),
 `PowerLib/Averaging/StateSpaceAveraging.lean` (`avgMatrix`, `periodMap`),
 `PowerLib/Map/LinearReading.lean`, `PowerLib/LTI/ExactSampling.lean` (`sampledFamily`,
-`sampled_reading`), `PowerLib/Stack/Implementation.lean`; internal
-internal notes §1.5, §1.8, §2.4.
-
-Results.
-* Static: `switchedFamily_isAutonomousMap`.
+`sampled_reading`), `PowerLib/Stack/Implementation.lean`.
 
 Family and connection conclusions.
 * `Averaging.switchedFamily : Family (Switched n) Switched.Requirement n 0`: every switched system

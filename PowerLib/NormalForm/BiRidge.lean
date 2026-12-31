@@ -16,15 +16,6 @@ Scope.
 
 Source: the locality of derivatives (Mathlib's `Filter.EventuallyEq.iteratedFDeriv`); the
 complexified forms of Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5.
-
-Results.
-* `hess_congr`, `third_congr`, `bilinC_congr`, `trilinC_congr`, `jacobianC_congr`,
-  `firstLyapunov_congr`, `isCriticalPair_congr`: the forms, the complexified Jacobian, Kuznetsov's
-  coefficient and critical pairs at a point depend only on the field near it.
-* `recipSmooth`: a `C^∞` function equal to `(1 + t)⁻¹` for `t > −1/4` (`recipSmooth_eq`,
-  `contDiff_recipSmooth`), with its value and derivatives `1, −1, 2, −6` at `0`
-  (`recipSmooth_derivs`, `hasDerivAt_recipSmooth_chain`): the reciprocal `1/V` near `V = 1` as an
-  input of `bilinC_biRidge`, `trilinC_biRidge`.
 -/
 
 noncomputable section

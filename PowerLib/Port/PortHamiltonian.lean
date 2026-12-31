@@ -17,13 +17,6 @@ Source: the KYP certificates of `PowerLib/Port/Linear.lean` (`KYP.passiveWith`,
 `KYP.lyapunovStable_of_pos`) and the linear family laws of `PowerLib/Linear/Family.lean`
 (`Family.IsLinear.mem_den_passive`, `Family.IsLinear.den_hurwitz`).
 
-Results.
-* Static: `PortHamiltonian` (`J`, `R`, `Q`, `B` and their structure), `PortHamiltonian.plant`,
-  `PortHamiltonian.lyapunov` (the Lyapunov identity `Aᵀ Q + Q A = −2 Q R Q` of `A = (J − R) Q`,
-  for any skew `J` and symmetric `R`, `Q`), `PortHamiltonian.energy_rate` (`xᵀ Q A x =
-  −(Q x)ᵀ R (Q x)`), `PortHamiltonian.kyp` (the energy matrix is a KYP certificate),
-  `Requirement`, `Meets`, `translate`, `family_isLinear`.
-
 Family and connection conclusions.
 * `Port.PortHamiltonian.family : Family (PortHamiltonian n p) Requirement n p`: requirements
   `hurwitz` and `impossible` (the structure fields already enforce passivity and positive stored

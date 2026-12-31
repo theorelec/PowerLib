@@ -35,70 +35,7 @@ Model boundary.
   (filter limits); the first two orders of the four-state boundary (`Asymptotics.IsBigO`); no
   global or transient claim.
 
-Source: study note internal notes ("Exact linear structure", (c) mechanisms 1 and
-3, (d)) and its scripts `t4_02_charpoly.py`, `t4_04_vsm_boundary.py`, `t4_06_lpf_boundary.py`,
-`t4_07_filter_timescale.py` (discovery evidence only); the quintic Routh–Hurwitz criterion
-(`PowerLib/Criteria/Routh5.lean`).
-
-Results.
-* `VSMLPF.det_characteristicMatrix`: at every state
-  `det(sI − J) = (s³ + (D/M + ω_c) s² + (D ω_c/M) s − ω_c Q_e/M)(s² + 2σ s + ρ) + ω_c E² X/(L² M)`;
-  expanded (`VSMLPF.det_characteristicMatrix_quintic`) the monic quintic with coefficients
-  `a₄ = 2σ + D/M + ω_c`, `a₃ = ρ + 2σ (D/M + ω_c) + D ω_c/M`,
-  `a₂ = (D/M + ω_c) ρ + 2σ D ω_c/M − ω_c Q/M` and `a₁`, `a₀` equal to `ω_c` times those of the
-  four-state model (`VSMLPF.coeff4` … `VSMLPF.coeff0`); at the operating point
-  (`VSMLPF.Model.det_characteristicMatrix`) `a₀ = ω_c ρ K/M` (`VSMLPF.Model.coeff0_eq`).
-* Sum and product rules (`VSMLPF.Model.trace_jac`, `VSMLPF.Model.det_jac`): the trace and the
-  determinant of the five-state Jacobian at the operating point are those of the reduced
-  three-state Jacobian (`GFM.VSMLPF.jacobian` of the lossless parameters at `δ* − α`) and of the
-  uncoupled line block, added and multiplied.
-* `VSMLPF.reducedField_eq_lossy`: the slow rows on the quasi-steady set are the lossy three-state
-  field `GFM.VSMLPFLossy ⟨M, D, ω_c, P_ref, c₀, A, α⟩` (lossless line:
-  `VSMLPF.reducedField_eq_vsmlpf` of the model module).
-* Filter limits of the reduced model (`filter_charPoly_values`):
-  `p(−ω_c) = p(−D/M) = ω_c K`, `p(−(ω_c + D/M)) = ω_c (K − D ω_c − D²/M)` for
-  `p(s) = M det(sI − J)`; hence (`filter_real_root`) for `M, D, ω_c, K > 0` and the stable side
-  `K < D ω_c + D²/M` the cubic has a real root `λ ∈ (−(ω_c + D/M), −max(ω_c, D/M))` (faster than
-  both limits) and the complementary pair has real-part sum `−b` with `0 < b < min(ω_c, D/M)`:
-  the slow pair is less damped than both limits (swing `ω_c → ∞`, droop + LPF `M → 0`).
-* Fast-line limit of the four-state boundary: with `D_line(ε) = ε · 2 E² R X²/|Z|⁴`
-  (`VSM.Model.DlineAt`, the line damping of the scaled model, `VSM.Model.atScale_Dline`) there
-  are `C, ε₀ > 0` such that for `ε ∈ (0, ε₀)` every damping `D ≥ D_line(ε)(1 + C ε²)` meets the
-  quartic Routh conditions and every positive `D ≤ D_line(ε)(1 − C ε²)` strictly violates them
-  (`VSM.Model.exists_routh_sandwich`); hence the critical damping `VSM.Model.Dcrit` (infimum of
-  the positive dampings meeting them) has `D_crit/D_line − 1 = O(ε²)` as `ε → 0⁺`
-  (`VSM.Model.isBigO_Dcrit`).
-* Second order of the fast-line limit: with the study's coefficient
-  `c₂ = 2 (K/M)(1 − r²)/(1 + r²)²`, `r = R/X` (`VSM.Model.DcritCoeff`), every positive
-  `D ≥ D_line(ε)(1 + c₂ ε² + C ε⁴)` meets the quartic Routh conditions and every positive
-  `D ≤ D_line(ε)(1 + c₂ ε² − C ε⁴)` strictly violates them for `ε ∈ (0, ε₀)`
-  (`VSM.Model.exists_routh_sandwich_two`; the first-order sandwich is its corollary), so
-  `D_crit/D_line − 1 − c₂ ε² = O(ε⁴)` (`VSM.Model.isBigO_Dcrit_sub`): on a fast line the
-  critical damping exceeds `D_line` when `R < X` and falls below it when `R > X`.
-* Hopf points of the five-state model (`PowerLib/GridTiedConverter/GFM/HopfLineLPF.lean`): the
-  family laws `VSMLPF.mem_den_unstable_of_firstLyapunov_pos`,
-  `VSMLPF.mem_den_locallyAsymptoticallyStable_of_firstLyapunov_neg`, a supercritical and a
-  subcritical witness and the non-exactness of the local asymptotic and instability translations.
-  On the zero-current slice `δ* = 0`, `V = E`: the closed form of `ℓ₁`, its sign law and the
-  complete local asymptotic membership (`PowerLib/GridTiedConverter/GFM/HopfLineLPFSlice.lean`).
-  Not decided: a closed form of `ℓ₁` for all parameters (the exact real-part numerator in the
-  frame rotated with `δ*` has thousands of terms before the Gröbner reduction modulo the two
-  frequency relations; the four-state and the PSC laws are in
-  `PowerLib/GridTiedConverter/GFM/HopfLyapunovCurrent.lean` and
-  `PowerLib/GridTiedConverter/GFM/HopfLinePSC.lean`).
-* The fold `K = 0` of the five-state model (`PowerLib/GridTiedConverter/GFM/LineVSMLPFFold.lean`):
-  the null pair, the fold coefficient `(P(δ*) − c₀)/(2 (D − D_line))` (nonzero off
-  `D = D_line`), `det(sI − J) = s (s⁴ + a₄ s³ + a₃ s² + a₂ s + a₁)`; its zero–Hopf points
-  `Δ₃ = 0`, `a₁ ≠ 0` are decided in `PowerLib/GridTiedConverter/GFM/LineVSMLPFZeroHopf.lean`
-  (`a(a − c) > 0` everywhere, unstable), so the undecided fold points
-  `Line.VSMLPF.Model.FoldDegenerate` are only the codimension-two points at the
-  Bogdanov–Takens damping `D = D_line` with a triple zero (`a₂ = 0`) or a double zero with a
-  Hopf pair (`a₂ = a₄ a₃`), none on the lossless line.
-* Hopf cycles along the damping and the inverse inertia
-  (`PowerLib/GridTiedConverter/GFM/LineVSMLPFHopfCycle.lean`): both families, their transversality
-  coefficients in closed form on the zero-current slice (`sign τ_D = −sign 𝔗`, no fixed sign;
-  `sign τ_M = sign 𝔍`; never both zero) and at both witnesses; the cycles at every slice Hopf
-  point with `ℓ₁ ≠ 0` are private evidence (uniqueness and orbital stability not proved).
+Source: the quintic Routh–Hurwitz criterion (`PowerLib/Criteria/Routh5.lean`).
 
 Family and connection conclusions.
 * `Line.VSMLPF.family`: static requirements `balanced` (`P(δ*) = P_ref`), `physical`

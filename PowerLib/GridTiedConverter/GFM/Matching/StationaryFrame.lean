@@ -30,26 +30,6 @@ matching, angle tracking, and energy shaping techniques", IEEE Trans. Power Elec
 stationary-frame model (4), (11)–(13), the stiff grid of Fig. 5 (`θ_g' = ω₀`), and the transform
 to the grid frame of §III-B (`θ_dq = θ − θ_g`, `i_dq = R_{θ_g}ᵀ i_s`); Khalil, *Nonlinear
 Systems*, 3rd ed., §8.4 (orbital stability), for the reading of the result.
-
-Results.
-* Static: `frame_contDiff`, `hasDerivAt_frame_line`, `fderiv_frame_field` (**the frame map is a
-  semiconjugacy** from the stationary-frame loop to the grid-frame loop
-  `MatchingStiffGrid.Model.field`; with `θ_g` kept, `(θ_g, frame)` conjugates it to the skew
-  product `(ω₀, field)`), `stationaryField_ne_zero` (**no equilibrium** for `ω₀ ≠ 0`, so no flow
-  sentence about a point of this model holds: the decision is that the stationary frame is read
-  through the grid frame), `frame_orbitPoint` (the orbit lies over the grid-frame operating
-  point), `norm_sub_orbitPoint` (the distance to the orbit point of the same grid phase is the
-  grid-frame distance to the operating point).
-* Trajectory level (private implementation evidence, Rules §3a: periodic orbits and orbital
-  stability are not sentences of the library): `orbit_hasDerivAt` (**existence**: for every grid
-  phase `φ₀`, `t ↦ orbitPoint m (φ₀ + ω₀ t)` is a solution, periodic of period `2π/ω₀` modulo
-  `2π` in the angles), `orbit_exponentiallyStable` (**transversal exponential stability** under
-  the source's strict condition: every solution starting within `r` of the orbit point of its
-  grid phase stays within `C e^{−a(t − t₀)}` times the initial distance of the orbit point of its
-  current grid phase; the phase is the grid angle itself).
-* Not proved: orbital stability as a library sentence (no such sentence exists), and the global
-  (LaSalle) picture in the stationary frame beyond its grid-frame reading in
-  `PowerLib.GridTiedConverter.GFM.Matching.LaSalle`.
 -/
 
 noncomputable section

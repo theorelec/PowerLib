@@ -21,24 +21,6 @@ Source: the linear stability hub (`PowerLib/Linear/Stability.lean`), certificate
 (`PowerLib/Linear/Certificate.lean`), pole stability (`PowerLib/Linear/Transfer.lean`) and KYP
 certificates (`PowerLib/Port/Linear.lean`); the family interface of `PowerLib/Family/Basic.lean`.
 
-Results.
-* Plants: `Linear.holds_input_iff` (at any constant input with an equilibrium, an attractive
-  sentence holds there exactly when the plant is Hurwitz), `Linear.isHurwitz_one_iff`,
-  `Linear.exists_eigenpair_one_of_pos` (a positive `1 × 1` matrix has a right-half-plane
-  eigenpair).
-* `Family.IsLinear`, a family of port systems (`Family.IsPort`): the generic laws
-  `Family.IsPort.den_envelope` (read without an envelope), `Family.IsPort.den_passive` (without
-  ports every member is passive), `Family.IsPort.comap` and `Family.IsPort.extend` apply.
-  `IsLinear.mem_den_flow` (a flow sentence holds for a member exactly when it holds for the
-  zero-input field of its plant), `IsLinear.den_hurwitz`,
-  `IsLinear.not_isHurwitz_of_mem_den_conservative`, `IsLinear.mem_den_conservative`,
-  `IsLinear.mem_den_passive`.
-* Constant inputs: `Family.constantInput F plant u e` reads every member under the constant
-  input `u` of its plant, translated about the selected point `e x` (the forced field
-  `z ↦ A (z + e x) + B u`, no ports), with the family's requirements and translation.
-  `Family.mem_den_constantInput_iff`: when `e x` is an equilibrium of the forced field, an
-  attractive sentence holds for `x` exactly when its plant is Hurwitz.
-
 Family and connection conclusions.
 * `Family.constantInput` is a generic construction over an arbitrary family and plant map, not a
   model family; its only connection law is `Family.mem_den_constantInput_iff` (a generic

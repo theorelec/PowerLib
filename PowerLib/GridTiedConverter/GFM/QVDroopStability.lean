@@ -21,42 +21,12 @@ Model boundary.
   (`QVDroop.hasFDerivAt_field`) and the cubic Routh–Hurwitz criterion, both directions; local
   asymptotic and Lyapunov stability off the fold and Hopf surfaces.
 
-Source: study note GFM equilibrium counting (topic t6 (b): the ascending-branch and `E < 0`
-observations, sampled there, decided here); the cubic Routh–Hurwitz criterion through the
-droop-loop pattern (`PowerLib/Criteria/DroopJacobian.lean`);
-converse linearization (`Dynamics.locallyExponentiallyStable_iff_isHurwitz_jacobian`). The
-symbolic identities below (the Jacobian entries at a balanced point, the fold polynomial and its
-relation to the droop quartic, the Hopf polynomial) were derived with exact computer algebra
-(rational-function simplification) and are proved here by `field_simp`/`ring`.
-
-Results.
-* The generic laws used here are `PowerLib/Criteria/DroopJacobian.lean` (the Routh conditions of
-  the pattern `Criteria.droopJacobian M D ω a b c k = [[0, 1, 0], [−a/M, −D/M, b/M],
-  [ω c, 0, −ω k]]`: `Criteria.isHurwitz_droopJacobian_iff`,
-  `Criteria.exists_root_re_pos_droopJacobian`, `Criteria.droopJacobian_routh_or_violation`) and
-  `PowerLib/Criteria/RootDerivativeSigns.lean` (`Criteria.derivative_eval_neg_pos_of_two_roots`:
-  `p(0) > 0`, at most two positive roots, `p(a) = p(b) = 0`, `0 < a < b` ⇒ `p'(a) < 0 < p'(b)`).
-* The Q–V droop Jacobian is this pattern (`jacobian_eq_droopJacobian`) with the voltage-loop gain
-  `K = 1 + n_q Q_E` (`gain`), the P–Q coupling `h = n_q P_E Q_δ` (`coupling`) and the Routh
-  quantities `A = D + M ω_q K` (`routhTrace`), `C = K P_δ − h` (`routhFold`, `det J = −(ω_q/M) C`,
-  `det_jacobian_eq_routhFold`) and `G = D (P_δ + D ω_q K + M ω_q² K²) + M ω_q h` (`routhHopf`):
-  `isHurwitz_jacobian_iff`. On the physical branch `C = K P̃'` (`routhFold_eq_slope`).
-* Explicit form at a balanced point with EMF `E ≠ 0` (`P = P_ref`, `Q = Q_ref + (E₀ − E)/n_q`):
-  `E |Z|² K = n_q X E² + c |Z|²` (`gain_of_balance`), `n_q |Z|² P_δ = n_q X E² + |Z|² E − c |Z|²`
-  (`Pδ_of_balance`), `E |Z|² P_E = R E² + |Z|² P_ref` (`PE_of_balance`),
-  `|Z|² Q_δ = |Z|² P_ref − R E²` (`Qδ_of_balance`), so
-  `E |Z|⁴ h = n_q (|Z|⁴ P_ref² − R² E⁴)` (`coupling_of_balance`); the Routh quantities are
-  `E |Z|² A = tracePoly E` (`routhTrace_of_balance`), `E n_q |Z|² C = foldPoly E`
-  (`routhFold_of_balance`) and `n_q E² |Z|⁴ G = hopfPoly E` (`routhHopf_of_balance`), with
-  `foldPoly E = n_q² E⁴ + n_q X E³ + c |Z|² E − |Z|² (c² + n_q² P_ref²)` (independent of `V`) and
-  explicit polynomials `tracePoly`, `hopfPoly`. The fold polynomial is the droop quartic's
-  derivative at its roots: `2 foldPoly E = n_q² (E f'(E) − 2 f(E))` (`two_mul_foldPoly`).
-  In the physical range it is strictly increasing on `E > 0` (`foldPoly_lt_foldPoly`) and negative
-  at `0` (`foldPoly_zero_neg`), so the ascending branch is the EMF range above its unique positive
-  root: at a physical equilibrium `P̃'(δ*) > 0 ⇔ foldPoly E* > 0` (`slope_pos_iff_foldPoly_pos`).
-* Stable/saddle alternation: of two positive roots `E₁ < E₂` of the droop quartic,
-  `foldPoly E₁ < 0 < foldPoly E₂` (`foldPoly_neg_pos_of_two_roots`); so of two physical
-  equilibria of one parameter set the one with the larger EMF ascends (`slope_pos_of_lt_emf`).
+Source: the cubic Routh–Hurwitz criterion through the droop-loop pattern
+(`PowerLib/Criteria/DroopJacobian.lean`); converse linearization
+(`Dynamics.locallyExponentiallyStable_iff_isHurwitz_jacobian`). The symbolic identities below (the
+Jacobian entries at a balanced point, the fold polynomial and its relation to the droop quartic, the
+Hopf polynomial) were derived with exact computer algebra (rational-function simplification) and are
+proved here by `field_simp`/`ring`.
 
 Family and connection conclusions.
 No new family: connection conclusions on `QVDroop.family`.
@@ -91,7 +61,7 @@ No new family: connection conclusions on `QVDroop.family`.
 
 Witness values (`lossyNoLoad`, `negativeEMF`) are exact rationals computed by `norm_num` from the
 trigonometric values `cos 0 = 1` and `cos δ* = −5/13`, `sin δ* = −12/13`; floating-point
-eigenvalues were used only as a labelled sanity check outside the repository.
+eigenvalues are not used.
 
 The boundary, where the linearization decides nothing, is decided in two further modules: the
 fold `C = 0` (a simple zero eigenvalue; unstable when the fold coefficient `𝔉 ≠ 0`) in

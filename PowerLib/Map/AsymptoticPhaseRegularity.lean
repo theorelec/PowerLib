@@ -45,14 +45,6 @@ Theory Dynam. Systems 19 (1999); Carr, *Applications of Centre Manifold Theory* 
 (the asymptotic phase); the open item of `PowerLib/Map/AsymptoticPhase.lean` (Scope: "Lipschitz
 dependence of the phase on `p` is not proved").
 
-Results.
-* `holderExponent` (`θ`), `holderExponent_pos_le_one` (`0 < θ ≤ 1`), `tendsto_holderExponent`
-  (`θ(ε) → log(a/b)/log(α/b)` as `ε → 0`; `→ 1` for an isometric centre part `a = α`).
-* `norm_splitMap_sub_le` (`F` is `(α + ε)`-Lipschitz), `norm_iterate_splitMap_sub_le`,
-  `norm_phaseApprox_sub_phaseApprox_le` (`(a − ε)ᴺ ‖φ_N(p) − φ_N(p')‖ ≤ (α + ε)ᴺ ‖p − p'‖`).
-* **The theorem** `norm_asymptoticPhase_sub_le_rpow`:
-  `‖φ(p) − φ(p')‖ ≤ (2εZ/(a − b − 3ε) + (α + ε)/(a − ε)) ‖p − p'‖^θ`.
-
 Corrections.
 None: an extension (the regularity of the asymptotic phase beyond continuity, which
 `PowerLib/Map/AsymptoticPhase.lean` left open).

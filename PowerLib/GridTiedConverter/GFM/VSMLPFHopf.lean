@@ -12,13 +12,7 @@ grid reactance, export-positive active power; no voltage / reactive-power loop, 
 voltage loops, current limiting, PLL, delay, PWM or network dynamics. `K = K₀ cos δ*`
 (`VSMLPF.Model.K`). The physical range is `M, D, ω_c > 0` (requirement `.physical`).
 
-Source: internal notes ("三态局部候选"); internal notes §1.3. This module
-settles the Hopf-boundary case of `PowerLib/GridTiedConverter/GFM/VSMLPF.lean`.
-
-Results.
-* The translated field in coordinates: `VSMLPF.Model.field_apply_zero` (`δ̇ = ω`),
-  `VSMLPF.Model.field_apply_one` (`M ω̇ = −(P_f − P₀) − D ω`), `VSMLPF.Model.field_apply_two`
-  (`Ṗ_f = ω_c (K₀ sin(z₀ + δ*) − P_f)`).
+Source: This module settles the Hopf-boundary case of `PowerLib/GridTiedConverter/GFM/VSMLPF.lean`.
 
 On the Hopf boundary `K = D ω_c + D²/M` (at a balanced angle) the Jacobian has the eigenvalues
 `±j√(D ω_c / M)` and `−(ω_c + D/M)`, so local exponential stability fails

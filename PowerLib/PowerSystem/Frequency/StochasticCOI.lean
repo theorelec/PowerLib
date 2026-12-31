@@ -24,40 +24,11 @@ Model boundary.
 * The COI aggregation and the linearization themselves are taken as given; no PLL, delay,
   limiter or network detail is modelled.
 
-Source: internal notes §1.3 (linearization (1.5),
-`ω_n`, `ζ` (1.6), Lyapunov equation (1.7), closed forms (1.8)–(1.9)), §1.4 (moment equations
-(1.11) and their limit), §1.5 (lag covariance of `ω̃` and the windowed ROCOF (1.12));
-internal notes §2.2.2 (noisy swing as an OU process).
-
-Results.
-* `swingA` is the mechanical (swing) Jacobian `PhasePlane.Conservative.jacobian M D k`
-  (`PowerLib/PhasePlane/Conservative.lean`; the swing Jacobian `Synchronous.SwingParams.jacobian` at
-  synchronizing coefficient `k`); `swingA_isHurwitz` is its Hurwitz criterion
-  (`PhasePlane.Conservative.isHurwitz_jacobian_iff`) for `M, D, k > 0`.
-* `swingCov_solves`, `swingCov_unique`: for `M, D, k > 0` the unique solution of (1.7) is
-  `p₁₂ = 0`, `p₂₂ = s²/(2MD)`, `p₁₁ = s²/(2Dk)` with `s² = σ_ω² + σ_v²` ((1.8), (1.9);
-  `swingCov` is the diagonal matrix of the two variances); `swingCov_angle_eq`:
-  `Var δ̃ = Var ω̃ / ω_n²`.
-* `swing_cov_tendsto`, `swing_mean_tendsto`: every solution of the moment ODEs converges to
-  `(0, P∞)`.
-* The matrix exponential tools `LTI.exp_smul_eq_of_hasDerivAt` (uniqueness of the matrix
-  exponential as the solution of `Ė = A E`, `E 0 = 1`) and `LTI.exp_smul_of_sq_eq` (closed form
-  when `(A + a I)² = −w² I`) are in `PowerLib/LTI/Oscillator2.lean`.
-* `swing_lagCov_speed`: for the underdamped case `D² < 4Mk`,
-  `(e^{τA} P∞)_{ω ω} = Var(ω̃) e^{−ζω_n τ} [cos ω_d τ − (ζω_n/ω_d) sin ω_d τ]`, the boxed formula
-  of §1.5 (`ζω_n = D/(2M)`, `ω_d² = k/M − D²/(4M²)`).
-* `variance_rocof`, `variance_rocof_stationary`: the variance of the windowed ROCOF
-  `(ω(t+Δt) − ω(t))/Δt` from the speed variance and lag covariance (see the correction).
-* `swing_ouStatVar`, `swing_ouVar_tendsto` (internal notes §2.2.2): the scalar noisy
-  swing `M dΔω = −DΔω dt + β dW` read as an Ornstein–Uhlenbeck process (`θ = D/M`, `σ = β/M`,
-  the OU moment functions of `PowerLib/Stochastic/OUMoments.lean`) has stationary variance
-  `β²/(2DM)`, and its variance function tends to it for `D, M > 0`.
-
 Family and connection conclusions.
 * None: everything here is a statement about deterministic moment objects, not a
   stochastic stability theorem.
 
-Correction (§1.5, eq. (1.12)).
+Correction (eq. (1.12)).
 * The windowed ROCOF is `(ω(t+Δt) − ω(t))/Δt`, so
   `Var(ROCOF) = (2 Var ω̃ − 2 Cov(ω̃(t), ω̃(t+Δt)))/Δt²` (`variance_rocof`,
   `variance_rocof_stationary`).  Formula (1.12) carries an extra factor `1/M_COI`; the speed
@@ -171,7 +142,7 @@ stationary covariance (1.8)–(1.9). -/
   rw [tendsto_zero_iff_norm_tendsto_zero]
   exact squeeze_zero (fun t => norm_nonneg _) (fun t => abs_entry_le_norm _ i j) hE
 
-/-! ## Lag covariance of the speed (§1.5) -/
+/-! ## Lag covariance of the speed -/
 
 /-- `B = A + (D/2M) I` squares to `−ω_d² I` with `ω_d² = k/M − D²/(4M²)`. -/
 @[tmio M, powerlib_domain] theorem swingA_shift_sq {M D k : ℝ} (hM : M ≠ 0) :
@@ -183,7 +154,7 @@ stationary covariance (1.8)–(1.9). -/
     simp [swingA, PhasePlane.Conservative.jacobian, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.one_apply] <;> field_simp <;> ring
 
-/-- **Speed lag covariance (§1.5, boxed)**, underdamped `D² < 4 M k`:
+/-- **Speed lag covariance (boxed)**, underdamped `D² < 4 M k`:
 `(e^{τA} P∞)_{ωω} = Var(ω̃) e^{−aτ} [cos(ω_d τ) − (a/ω_d) sin(ω_d τ)]`, `a = ζω_n = D/(2M)`,
 `ω_d = √(k/M − a²)`. -/
 @[tmio M, powerlib_domain] theorem swing_lagCov_speed {M D k : ℝ} (hM : 0 < M)
@@ -228,7 +199,7 @@ stationary covariance (1.8)–(1.9). -/
   rw [variance_rocof hX hY, hvX, hvY, covariance_comm, hc]
   ring
 
-/-! ## Noisy swing equation (T-sde-systems §2.2.2) -/
+/-! ## Noisy swing equation -/
 
 section NoisySwing
 

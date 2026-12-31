@@ -19,50 +19,13 @@ Scope.
 * The statements are about given functions (`h`, `f`, `w`); no solution concept or behaviour is
   defined here.
 
-Source: the variation-of-constants formula for `ż = ω(h − z)` (any ODE text, e.g. Hespanha,
-*Linear Systems Theory*, Ch. 5); the tracking certificate is an exact polynomial identity (checked
-with sympy in the audit scratch notes); used by
+Source: the variation-of-constants formula for `ż = ω(h − z)` (any ODE text, e.g. Hespanha, *Linear
+Systems Theory*, Ch. 5); the tracking certificate is an exact polynomial identity; used by
 `PowerLib/GridTiedConverter/GFM/Noise/EscapeExponent.lean` for the fast-filter limit and the
 first-order deficit of the escape exponent, and by `PowerLib/Stochastic/LagLimit.lean` and
-`PowerLib/Stochastic/OUSDE.lean` for the lag (3-29) of TR-110; the transfer function `β/(β + s)`
-is the IMC current loop of `PowerLib/GridTiedConverter/CurrentControl/IMC.lean` and the lag kernel
-of `PowerLib/Stochastic/SpectralDensity.lean`.
-
-Results.
-* `lagFilter ω z₀ h t = e^{−ωt}(z₀ + ω ∫₀ᵗ e^{ωs} h(s) ds)`: `hasDerivAt_lagFilter`
-  (`ż = ω(h − z)` for continuous `h`), `lagFilter_zero`, `lagFilter_eq_integral`
-  (`z(t) = e^{−ωt} z₀ + ω ∫₀ᵗ e^{−ω(t−s)} h(s) ds`), `eq_lagFilter_of_hasDerivAt` (uniqueness:
-  every differentiable solution with `z(0) = z₀` is `lagFilter`), `abs_lagFilter_sub_le`
-  (`|z(t) − h(t)| ≤ |z₀ − h(0)| + 2G/ω` on `[0, T]` when `h` is `G`-Lipschitz there, `ω > 0`).
-* `integral_sq_add_le`: `½∫₀ᵀ (f + w/σ)² ≤ ½∫₀ᵀ f² + T (U E/|σ| + E²/σ²)` for `|f| ≤ U`,
-  `|w| ≤ E`.
-* `lagFilter_const` (`z(t) = c + (z₀ − c) e^{−ωt}` for a constant signal) and
-  `lagFilter_tracking`: for the lag `e = z − h` (`h` of right derivative `g`) and a weight `w`
-  (right derivative `w'`), `e(T)² ≤ e(0)² + ∫g²/ω` and
-  `∫(w + e)² ≤ ∫w² − (2/ω)∫w g + ∫w'²/ω² + 2∫g²/ω² + (2/ω)(w(0)e(0) − w(T)e(T))
-  + (2/ω)(e(0)² − e(T)²)` (certificate `(w'/ω − e)² + 2(e + g/ω)² ≥ 0`, integration by parts):
-  the action of a control perturbed by the lag is the unperturbed action minus `(2/ω)∫w g` up to
-  `O(1/ω²)`.
-* `abs_sq_sub_sq_le`: `|x(b)² − x(a)²| ≤ λ∫x² + ∫x'²/λ` on `[a, b]`, every `λ > 0`;
-  `sq_le_of_zero_end`: `x(a)² ≤ λ∫x² + ∫x'²/λ` when `x(b) = 0`.
-* `lagFilter_const_add_mul` (`z_{c + k f} = z_c + k z_f`, the last from `z₀ = 0`),
-  `lagFilter_endBump_ge` (`z_b(1) ≥ ω e^{−ω}/30` from rest, `∫₀¹ b = 1/30`).
-* `lagFilter_eq_add` (`z(t) = e^{−ωt} z₀ + z_{z₀ = 0}(t)`), `lagFilter_mono` (`h ≤ k` on `[0, t]`
-  gives `z_h(t) ≤ z_k(t)`), `abs_lagFilter_sub_const_le` (`|z(t) − c| ≤ |z₀ − c| + ωtB` for
-  `|h − c| ≤ B`).
-* `hasDerivAt_vec_two`, `hasDerivWithinAt_vec_three`: derivatives of `![f, g]`, `![f, g, k]`
-  from those of the components.
-* `endBump t = t²(1 − t)²` with `endBumpVel`, `endBumpAcc` (`hasDerivAt_endBump`,
-  `hasDerivAt_endBumpVel`), `endBump_bounds` (on `[0, 1]`: `0 ≤ b ≤ 1`, `|b'| ≤ 1`, `|b''| ≤ 2`),
-  `integral_exp_mul_endBump_ge` (`∫₀¹ e^{ωs} b(s) ds ≥ e^ω/(36 ω³)`, `ω ≥ 2`).
-* `cubicHermite x₀ v₀ x₁ v₁` (the cubic on `[0, 1]` with values `x₀, x₁` and slopes `v₀, v₁` at
-  the ends) with `cubicHermiteVel`, `cubicHermiteAcc` (`hasDerivAt_cubicHermite`,
-  `hasDerivAt_cubicHermiteVel`): the connecting profiles of the escape-exponent constructions.
-* `lagTransfer β s = β/(β + s)` (the transfer function of the lag), `one_sub_lagTransfer`
-  (`1 − β/(β + s) = s/(β + s)`), `tendsto_mul_one_sub_lagTransfer` (`β (1 − β/(β + s)) → s` as
-  `β → ∞`: the lag error is of exact order `β⁻¹`).
-* `sin_add_sub_sin_bounds`: for `|x| ≤ −cos θ/2`, `sin(θ + x) − sin θ ≤ (cos θ/2) x` when `x ≥ 0`
-  and `≥ (cos θ/2) x` when `x ≤ 0`.
+`PowerLib/Stochastic/OUSDE.lean` for the lag (3-29) of TR-110; the transfer function `β/(β + s)` is
+the IMC current loop of `PowerLib/GridTiedConverter/CurrentControl/IMC.lean` and the lag kernel of
+`PowerLib/Stochastic/SpectralDensity.lean`.
 -/
 
 noncomputable section

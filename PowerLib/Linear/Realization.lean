@@ -26,25 +26,11 @@ Source: LeanForControl's controllability and observability (`IsControllable`, `I
 (the flow sentences of similar plants, `Similar.holds_iff`, `PowerLib/Dynamics/Transport.lean`);
 certification by an observation (`TMIO.certify`, `PowerLib/TMIO/Relation.lean`).
 
-Results.
-* Transfer functions and Markov parameters: `transfer_eq_adjugate`,
-  `mul_resolvent` (`A (sI − A)⁻¹ = s (sI − A)⁻¹ − I`), `markov`,
-  `exists_det_characteristicMatrix_ne_zero`, `markov_eq_of_transfer_eventually_eq`,
-  `transfer_eventually_eq_of_markov_eq`, `transfer_eq_of_eventually_eq`,
-  `transfer_eq_iff_markov_eq`.
-* Minimal plants: `obsv`, `ctrb`, `ctrb_eq`, `obsv_eq`, `similar_of_markov_eq`,
-  `similar_iff_transfer_eq`, `basisMatrix`, `reduce_uncontrollable`, `Plant.dual`, `markov_dual`,
-  `isObservable_iff_isControllable_transpose`, `exists_minimal_markov`,
-  `exists_minimal_realization`, `controllable_observable_iff_minimal`, `Plant.Minimal`.
-* What the observation decides: `isHurwitz_iff_of_transfer_eq`, `transfer_certified` (on minimal
-  plants the transfer function certifies every behavioural sentence), `hiddenMode_not_minimal`
-  (the observation misses exactly such modes).
 Family and connection conclusions.
 * `minimalFamily` reads each minimal plant as its port system, using the generic spectral
   requirement language and translation.
 * `transfer_certified` certifies the family's denotation through the transfer observation.
   Both its hypothesis and the certified set use that semantic interface.
-
 -/
 
 noncomputable section

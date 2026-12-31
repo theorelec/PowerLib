@@ -23,31 +23,8 @@ Realization soundness reduces to static obligations on requirements
 (`realizationSoundUnder_of_requirements`). An implementation realizing its design model through a
 map `design : Y → X` uses `ofDesign`.
 
-Source: TMIO v0.3 (`PowerLib/TMIO/Derived.lean`, `PowerLib/TMIO/Relation.lean`); the model family
-interface (`PowerLib/Family/Basic.lean`).
-
-Results.
-* The composite connection `uTI` and its generated value at a sentence
-  (`generate_uTI_singleton`).
-* Realization soundness, completeness and exactness (`RealizationSoundUnder`,
-  `RealizationCompleteUnder`, `RealizationExactUnder`, `realizationExactUnder_iff`), their
-  monotonicity in the constraints (`RealizationSoundUnder.mono`, `RealizationCompleteUnder.mono`,
-  `RealizationExactUnder.mono`), and their reading as comparisons of generated connections
-  (`realizationSoundUnder_empty_iff_generate`, `realizationCompleteUnder_empty_iff_generate`).
-* The reduction of realization soundness to an exact model translation, a sound implementation
-  translation and an implication between the requirement languages
-  (`realizationSoundUnder_of_requirements`, `realizationSoundUnder_of_exact`), and the dual
-  reduction of completeness (`realizationCompleteUnder_of_requirements`).
-* Realization by a design map (`ofDesign`, `certify_ofDesign`,
-  `certify_realizes_of_design`); pointwise soundness obligations and witnesses against soundness
-  and completeness (`realizationSoundUnder_of_design`, `not_realizationSoundUnder_of_design`,
-  `not_realizationCompleteUnder_of_design`); vacuous soundness and completeness when no model,
-  respectively no implementation, satisfies the sentence
-  (`realizationSoundUnder_of_forall_not_mem_den`, `realizationCompleteUnder_of_forall_not_mem_den`);
-  exactness of a realization whose implementation
-  family satisfies the model family's sentences pulled back along the design map, within the
-  constraints or without them (`realizationExactUnder_of_design`,
-  `realizationExactUnder_of_den_eq_preimage`). -/
+Source: the model family interface (`PowerLib/Family/Basic.lean`).
+-/
 
 noncomputable section
 

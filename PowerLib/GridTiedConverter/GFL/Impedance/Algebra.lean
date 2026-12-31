@@ -6,40 +6,13 @@ import PowerLib.Transform.Planar
 /-! # dq impedance algebra of the GFL port
 
 Algebraic model identities of the dq impedances of the GFL port, with a Correction of the
-note's load model.
+uncorrected load model.
 
 Model boundary.
-Single L filter, grid line and shunt load of the GFL port; conventions: IN-positive port current
-(the project conventions §D1), dq frame rotating counter-clockwise at the constant speed `ω` with
-generator `J = [[0, −1], [1, 0]]` (§D4, `Transform.J`), complex 2×2 transfer matrices evaluated at a
+Single L filter, grid line and shunt load of the GFL port; conventions: IN-positive port current, dq
+frame rotating counter-clockwise at the constant speed `ω` with
+generator `J = [[0, −1], [1, 0]]` (`Transform.J`), complex 2×2 transfer matrices evaluated at a
 fixed Laplace variable `s`.
-
-Source: internal notes §1.1, §1.3, §1.7, §2.2;
-internal notes §2.12; internal notes §1.4.
-
-Results.
-* The filter open-circuit impedance `Z_oc(s) = (sL + R) I + ωL J` is the dq impedance of the
-  filter branch, `Passive.SeriesRLC.dqImpedance` (`PowerLib/Passive/Dq.lean`, with its determinant
-  and inverse); `Gid_eq`: `G_id = −V_dc Z_oc⁻¹` in closed form (T-gfl-impedance §1.1 boxed).
-* PLL frame projections (T-gfl-impedance §1.3, without any property of `G_pll`):
-  `Transform.hasDerivAt_park_mulVec` (`PowerLib/Transform/Park.lean`, at `θ = id`, constant `x`,
-  `t = 0`): `d/dθ (park θ · x)|₀ = −J x`; hence to first order `x^pll = x^sys − Δθ J x₀` and
-  `x^sys = x^pll + Δθ J x₀`. With `Δθ = G_pll ΔV_q`: `pllVoltage_proj` gives
-  `G_v^pll = [[1, V_q0 G], [0, 1 − V_d0 G]]`, `pllCurrent_proj` gives
-  `G_i^pll = [[0, −I_q0 G], [0, I_d0 G]]` (the same form is `G_d^pll` for duty cycles).
-* dq ↔ complex-vector (sequence) form (T-gfl-control §2.12): `Transform.toSeq` and its
-  entries, decoupling criterion and return-difference invariance are in
-  `PowerLib/Transform/ComplexImpedance.lean`.
-* `noteLoad_ne`: the corrected shunt load (Correction below). The load admittance is the dq
-  admittance of the shunt, `Passive.ParallelRLC.dqAdmittance`; the network-side impedance
-  `Z_ext = (Z_line⁻¹ + Y_load)⁻¹` is `Zext` in `PowerLib/Grid/GridImpedance.lean`.
-* `Y^IN = −Y^OUT` is `LTI.transfer_negOutput` (`PowerLib/LTI/Plant.lean`).
-
-Correction (T-gfl-impedance §1.7 parallel RC load): a shunt capacitor in the dq frame obeys
-`C dv/dt = i − ω C J v` (`Passive.ParallelRLC.capacitor_dq`, derived from `C dv_αβ/dt = i_αβ` with
-Park), so the dq admittance of the load `G_l ∥ C` (`G_l = 1/R_l`) is `(G_l + sC) I + ωC J`
-(`Passive.ParallelRLC.dqAdmittance`); the note's `Z_load = R/(1 + sRC) I` omits the cross term
-`ωC J`. `noteLoad_ne`: for a load without shunt inductor (`Γ = 0`) the two differ whenever `ωC ≠ 0`.
 -/
 
 noncomputable section
@@ -78,7 +51,7 @@ def Gid (b : Passive.SeriesRLC) (ω Vdc : ℝ) (s : ℂ) : Matrix (Fin 2) (Fin 2
 
 /-! ## Shunt capacitor in the dq frame (Correction) -/
 
-/-- The note's load admittance `(G_l + sC) I` (cross term missing). -/
+/-- The uncorrected load admittance `(G_l + sC) I` (cross term missing). -/
 def YloadNote (load : Passive.ParallelRLC) (s : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   load.admittance s • (1 : Matrix (Fin 2) (Fin 2) ℂ)
 

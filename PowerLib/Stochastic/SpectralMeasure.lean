@@ -53,42 +53,6 @@ Corrections and sharpenings.
   forced density `psdX β σ₂ (psdQ λ α 0)` three times; they are now stated on
   `Periodogram.outputCov`, `Periodogram.modelPSD` (`Periodogram.modelPSD_forced`);
   `integrable_psdX_psdQ` is `integrable_modelPSD`.
-
-Results.
-* `spectralMeasure_unique` — a covariance function determines its finite spectral measure
-  (`Measure.ext_of_charFun`); `charFun_add_measure`, `integrable_cexp_mul_I`.
-* `lineMeasure`, `charFun_lineMeasure`, `lineMeasure_real_singleton`,
-  `le_lineMeasure_real_singleton` — `m(δ_α + δ_{−α})` is the spectral measure of `2m cos(ατ)`; its
-  atom at `α` has mass `m` (`α ≠ 0`), at least `m` always.
-* `integral_randomPhase_mul`, `integral_randomPhase_mul_eq_charFun` — `E[A cos(αt + U) A cos(αs +
-  U)] = (A²/2) cos(α(t − s))` for uniform `U`, the characteristic function of
-  `(A²/4)(δ_α + δ_{−α})`.
-* `acMeasure`, `isFiniteMeasure_acMeasure`, `acMeasure_absolutelyContinuous`,
-  `charFun_acMeasure_eq`, `charFun_acMeasure` — **Fourier inversion**: a continuous integrable
-  covariance with a real, nonnegative, integrable spectral density `S` has the spectral measure
-  `S(ω) dω/(2π)` (`Integrable.fourierInv_fourier_eq`).
-* `lineAverage`, `lineKernel`, `continuous_lineKernel`, `lineKernel_zero`,
-  `norm_lineKernel_le_one`, `norm_lineKernel_le`, `tendsto_lineKernel`, `lineAverage_charFun`,
-  `tendsto_lineAverage_charFun` — **Wiener's line formula**
-  `(1/2T) ∫_{−T}^{T} φ_μ(τ) e^{−iω₀τ} dτ → μ{ω₀}`; `measureReal_singleton_eq_zero`,
-  `nullSingletonClass_of_integrable` — an integrable covariance has an atomless spectral measure.
-* The model `Q` of (3-36): `qAutocov_forced`, `charFun_lineMeasure_qAutocov` (forced: lines
-  `(λ²/4)(δ_α + δ_{−α})`); `continuous_qAutocov`, `integrable_lorentzian`, `integrable_F`,
-  `integrable_psdQ`, `charFun_acMeasure_psdQ` (limit cycle: absolutely continuous with density
-  (3-38)); `acMeasure_psdQ_forced`, `charFun_spectralMeasure_Q` (both at once).
-* `continuous_spectralDensity`, `charFun_acMeasure_filteredCov` — **filtering law for spectral
-  measures**: a filter `h` maps the absolutely continuous spectrum `S dω/2π` to
-  `|ĥ|² S dω/2π` (from `Periodogram.spectralDensity_filteredCov`).
-* The observed output, stated on the output covariance `Periodogram.outputCov p` and the report's
-  density `Periodogram.modelPSD p` of a parameter set `p : Periodogram.Params`:
-  `filteredCov_cos` — a filter maps the line covariance `c cos(ατ)` to
-  `c|ĥ(α)|² cos(ατ)`; `forcedOutputCov_eq`, `continuous_ouAutocov`, `integrable_ouAutocov`,
-  `integrable_ouDensity`, `charFun_acMeasure_ou`, `charFun_spectralMeasure_forcedOutput`,
-  `le_measureReal_forcedOutput` (forced: line of mass `λ²β²/(4(β² + α²))` at `α` plus the
-  density `σ₂²/(β² + ω²)`); `continuous_filteredCov`, `abs_qAutocov_le`, `integrable_modelPSD`,
-  `charFun_acMeasure_limitCycleOutput`, `nullSingleton_limitCycleOutput` (limit cycle: absolutely
-  continuous, no atoms); `charFun_spectralMeasure_output` (both at once);
-  `forcedOutput_ne_limitCycleOutput` (the line separates the two exact models).
 -/
 
 noncomputable section

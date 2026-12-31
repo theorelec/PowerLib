@@ -12,7 +12,6 @@ exactly below a step threshold, and not soundly without a step constraint. Passi
 realized at any step: both circuits read their port currents, which do not depend on the port
 voltages (`D = 0`), so one Euler step with a large voltage draws energy without bound.
 
-
 Model boundary.
 * Model layer (M): `Passive.RL.family` (one series RL branch `L i' = v − R i`, port voltage `v`,
   port current `i`, `PowerLib/Passive/RL.lean`) and `Passive.LCL.family` (converter branch,
@@ -29,14 +28,9 @@ Model boundary.
   origin; passivity of the discretized port system.
 
 Source: `PowerLib/Numerics/EulerPorts.lean` (`eulerPorts_exact_small_step_linear`,
-`eulerPorts_realizationCompleteUnder_linear`,
-`not_eulerStepPorts_realizationSoundUnder_linear`,
+`eulerPorts_realizationCompleteUnder_linear`, `not_eulerStepPorts_realizationSoundUnder_linear`,
 `eulerPortFamily_not_mem_den_passive`, `not_eulerPorts_realizationSoundUnder_passive`) and the
-circuit modules (linearity, Hurwitz criteria, KYP certificates); internal
-internal notes §1.2, §2.7.
-
-Results.
-* No static result beyond the family definitions.
+circuit modules (linearity, Hurwitz criteria, KYP certificates).
 
 Family and connection conclusions.
 * For `N` = `Passive.SeriesRLC` and `Passive.LCL`: `N.eulerFamily` (every discretization read as the

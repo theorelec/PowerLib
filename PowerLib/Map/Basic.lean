@@ -8,22 +8,7 @@ The general facts about the discrete-time notions of `PowerLib/Map/Defs.lean`, p
 Scope. Arbitrary maps `F : ℝⁿ → ℝⁿ` and discrete-time systems with ports; no model.
 
 Source: the map semantics (`PowerLib/Map/Defs.lean`).
-
-Results.
-* `Map.System.autonomous_passive`: a discrete system without ports is passive.
-* `Map.LyapunovStable.fixed`: a Lyapunov stable point is fixed.
-* `Map.LocallyExponentiallyStable.lyapunovStable`, `.localAsymptoticStable`: geometric decay
-  gives Lyapunov and local asymptotic stability.
-* `Map.GloballyExponentiallyStable.exists_constant`: a positive decay rate `a` gives the geometric
-  estimate `C ρ^k` with `C ≥ 1` and `ρ = e^{-a} < 1`.
-* `Map.GloballyExponentiallyStable.locallyExponentiallyStable`, `.globallyAsymptoticallyStable`,
-  `.sampledContraction`: a global geometric estimate gives the local one, global asymptotic
-  stability and sampled contraction (the discrete counterparts of `PowerLib/Flow/Basic.lean`).
-* `Map.GloballyAsymptoticallyStable.localAsymptoticStable`;
-  `Map.GloballyExponentiallyStable.holdsMap`: a global geometric estimate gives every attractive
-  sentence and sampled contraction, for every step length;
-  `Flow.Property.localAsymptoticStable_of_holdsMap`: every attractive sentence of a map gives
-  local asymptotic stability. -/
+-/
 
 noncomputable section
 

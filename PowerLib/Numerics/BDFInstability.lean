@@ -21,37 +21,6 @@ Model boundary.
   `range k`; the method is `bdfLMM k` of `PowerLib/Numerics/BDF.lean`, with
   `α_i = [ζⁱ] bdfRhoSum k / H_k`).
 
-Source: internal notes §1.5 (0-stability: all roots of `ρ` in
-`|ζ| ≤ 1`, those on `|ζ| = 1` simple), §1.6 (BDF table row "k ≥ 7: 0-不稳定") and §2.4
-("BDF7+ 不存在（0-不稳定）"). The note's claim is formalized for every `k ≥ 7`.
-
-Results.
-* Any LMM. The complex-polynomial root bounds used below — the Schur–Cohn necessary condition
-  `Criteria.norm_eval_le_of_roots_norm_le_one` and the second power-sum bound
-  `Criteria.norm_coeff_sq_sub_le_of_roots_norm_le_one` with its contrapositive
-  `Criteria.exists_root_norm_gt_one_of_coeff` — are in `PowerLib/Criteria/SchurCohn.lean`.
-  - `LMM.norm_rho_le_norm_rhoRev`: all roots of `ρ` in the closed unit disk (in particular a
-    zero-stable method) ⇒ `‖ρ(w)‖ ≤ ‖ρ*(w)‖` for `0 < ‖w‖ ≤ 1`, where `ρ*(w) = Σᵢ αᵢ w^{k-i}`
-    (`LMM.rhoRev`); contrapositive `LMM.exists_root_norm_gt_one_of_norm_rhoRev_lt`: one point
-    `0 < ‖w‖ ≤ 1` with `‖ρ*(w)‖ < ‖ρ(w)‖` exhibits a root of `ρ` outside the closed unit disk
-    (which violates the root condition, `LMM.not_rootCondition_of_root`).
-  - The Schur–Cohn bound for the BDF polynomial for every `k ≥ 1`:
-    `bdfRhoSum_exists_root_norm_gt_one_of_lt`, with reversed polynomial
-    `bdfRevSum k w = Σ_{j=1}^{k} (1 - w)^j / j` (`bdfRevSum_eq`); `bdfPoly_natDegree`,
-    `bdfLMM_rho_eq` (`ρ(bdfLMM k) = bdfRhoSum k / H_k` for every `k`).
-  - Top coefficients of `bdfRhoSum k`: `bdfPoly_coeff` (`c_k = H_k`), `bdfPoly_coeff_pred`
-    (`c_{k-1} = -k`), `bdfPoly_coeff_pred_pred` (`c_{k-2} = k(k-1)/4`).
-* Instability:
-  - `bdfRhoSum_exists_root_norm_gt_one_of_nineteen_le`: for every `k ≥ 19`, `bdfRhoSum k` has
-    a root `ζ` with `1 < ‖ζ‖` (one argument, uniform in `k`).
-  - `bdfRhoSum_exists_root_norm_gt_one`: for every `k ≥ 7`, `bdfRhoSum k` has a root `ζ` with
-    `1 < ‖ζ‖`; hence `bdfLMM_exists_root_norm_gt_one` and `bdfLMM_not_rootCondition`:
-    **the `k`-step BDF is not zero-stable for every `k ≥ 7`**.
-  - `bdf7`, `bdf8`, `bdf9`: role names for `bdfLMM 7`, `bdfLMM 8`, `bdfLMM 9` (coefficients in
-    the docstrings); exact order `k` is `bdfLMM_hasExactOrder`, failure of the root condition
-    `bdfLMM_not_rootCondition` (numerically the unstable roots have
-    `‖ζ‖ ≈ 1.0222, 1.1839, 1.3475` for `k = 7, 8, 9`).
-
 Proof method (exact, kernel-checked; no floating point, Rules §12). Two arguments.
 
 1. `k ≥ 19`, uniformly (second power sum of the roots). Write `ρ = c_k Π (ζ - ζᵢ)` over the `k`

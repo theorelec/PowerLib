@@ -11,37 +11,6 @@ Scope.
 Real and complex 2 × 2 matrices, real linear plants and complex-coefficient state-space models
 (`CModel`) in dq / αβ / sequence coordinates; transfer functions at complex Laplace variables
 that are not poles; continuous time.
-
-Source: internal notes §1.4 (complex transfer function
-`Z(s) = Z_dd(s) + j Z_qd(s)` under `Z_dd = Z_qq`, `Z_dq = −Z_qd`) and §2.2 (frequency shift
-`s ↔ s ± jω₁` between dq and αβ descriptions).
-
-Results.
-* `complexSymm a b = [[a, −b], [b, a]]` and its ring laws (product, determinant, inverse) are
-  the generic planar algebra of `PowerLib/Transform/Planar.lean`; over `ℝ` it is the matrix of
-  multiplication by `a + jb` (Mathlib's `Algebra.leftMulMatrix_complex`, `complexSymm`
-  unfolded). `IsComplexSymm M` (`M_dd = M_qq`, `M_dq = −M_qd`) is closed under sum and product.
-  Over `ℂ` (entries evaluated at a complex Laplace variable) `toSISO M = M₀₀ + j M₁₀` is
-  multiplicative on complex-symmetric matrices and inverts them (`toSISO_complexSymm_inv`).
-* `transfer_csModel`: a real 2 × 2 linear plant whose four matrices are complex-symmetric has
-  a complex-symmetric transfer matrix, and its SISO complex transfer function is
-  `(c + jd)(s − (a + jb))⁻¹(p + jq) + (e + jf)`, at every `s` that is not a pole of the real
-  model. (At the conjugate point `s = a − jb` the real resolvent is singular, so the premise
-  is needed.)
-* `CModel` is a complex-coefficient state-space model. `CModel.shift ω₁` adds `jω₁ I` to the
-  state matrix. `transfer_shift`: `G_{shift}(s) = G(s − jω₁)`. `isTrajectory_shift`: if `z`
-  solves the model with input `u` (a global solution, `∀ t, HasDerivAt z (A z(t) + B u(t)) t`,
-  written out in the statement), then `e^{jω₁t} z` solves the shifted model with input
-  `e^{jω₁t} u`, and the output is multiplied by `e^{jω₁t}`. With `A` the complex dq model and
-  `ω₁` the frame speed, the shifted model is the αβ description, i.e.
-  `G_{αβ}(s) = G_{dq}(s − jω₁)`.
-* dq ↔ complex-vector (sequence) form (`T-gfl-control.md` §2.12): `toSeq Y = A Y A⁻¹` with
-  `A = [[1, j], [1, −j]]` (`seqMatrix`, inverse `seqMatrixInv`); `toSeq_eq` gives its entries
-  `Y± = ((Y_dd + Y_qq) ± j(Y_qd − Y_dq))/2` on the diagonal and the mirror couplings off it;
-  `toSeq_offDiag_eq_zero_iff`: no ± coupling iff `Y_dd = Y_qq ∧ Y_dq = −Y_qd`;
-  `returnDifference_toSeq`: `det(I + Z Y)` (hence the generalized Nyquist test) is the same in
-  both forms; the sequence form is a complex change of port bases, and this is the port-basis
-  invariance `Rebase.det_one_add_mul_rebase` of `PowerLib/Transform/Rebase.lean`.
 -/
 
 noncomputable section
@@ -126,7 +95,7 @@ variable {R : Type*} [CommRing R]
   field_simp
   ring
 
-/-! ## Complex transfer function of a complex-symmetric real model (§1.4) -/
+/-! ## Complex transfer function of a complex-symmetric real model -/
 
 /-- Real 2 × 2 linear plant whose four matrices are complex symmetric, i.e. one complex state
 `x_d + j x_q`: `A ↔ a + jb`, `B ↔ p + jq`, `C ↔ c + jd`, `D ↔ e + jf`. -/
@@ -143,8 +112,8 @@ def csModel (a b p q c d e f : ℝ) : Linear.Plant 2 2 :=
     smul_one_eq_complexSymm, complexSymm_sub, zero_sub]
 
 /-- The transfer matrix of a complex-symmetric real model is complex symmetric, and its SISO
-complex form is the complex transfer function `(c + jd)(s − (a + jb))⁻¹(p + jq) + (e + jf)`
-(`T-impedance-modeling.md` §1.4: `Z(s) = Z_dd(s) + j Z_qd(s)`), at every `s` that is not an
+complex form is the complex transfer function `(c + jd)(s − (a + jb))⁻¹(p + jq) + (e + jf)`, at
+every `s` that is not an
 eigenvalue of the real state matrix. -/
 @[tmio M, powerlib_foundation] theorem transfer_csModel (a b p q c d e f : ℝ) {s : ℂ}
     (hs : (Linear.characteristicMatrix (complexSymm a b) s).det ≠ 0) :
@@ -169,7 +138,7 @@ eigenvalue of the real state matrix. -/
   congr 3
   ring
 
-/-! ## Complex-coefficient models and the frequency shift (§2.2) -/
+/-! ## Complex-coefficient models and the frequency shift -/
 
 /-- Complex-coefficient continuous-time state-space model `ż = A z + B u`, `y = C z + D u`. -/
 @[ext] structure CModel (ι κ : Type*) where
@@ -239,7 +208,7 @@ def ofReal {n p : ℕ} (m : Linear.Plant n p) : CModel (Fin n) (Fin p) :=
 
 end CModel
 
-/-! ## dq ↔ complex-vector (sequence) form (`T-gfl-control.md` §2.12) -/
+/-! ## dq ↔ complex-vector (sequence) form -/
 
 /-- `A = [[1, j], [1, −j]]`: `(x_d, x_q) ↦ (x_d + j x_q, x_d − j x_q)`. -/
 def seqMatrix : Matrix (Fin 2) (Fin 2) ℂ := !![1, Complex.I; 1, -Complex.I]

@@ -16,18 +16,6 @@ frequency response `L(jω) = (α/(jω)) e^{−jωτ}` (the delay `Delay.pureDela
 `α > 0`, continuous time, linear, no
 saturation.  The phase margin is `PM = π + arg L(jω_c)` at the unique gain crossover `ω_c`.
 
-Source: internal notes §2.4 ("严格 60° PM 上限
-`ω_b ≤ π/(3τ_d)`"), internal notes §1.6.
-
-Results.
-* `imcDelayLoop_norm`, `imcDelayLoop_norm_eq_one_iff`: `|L(jω)| = α/ω`, so the gain
-  crossover is exactly `ω_c = α` (the bandwidth `ω_b`).
-* `imcDelayLoop_arg_crossover`: for `ατ < π/2`, `arg L(jα) = −π/2 − ατ`, i.e.
-  `PM = π/2 − ατ`.
-* `imcDelayLoop_pm60_iff`: `PM ≥ 60°` (with `ατ < π/2`) iff `ω_b = α ≤ π/(6τ)`.
-* `imcDelayLoop_noteBound_pm`: at the note's bound `ω_b = π/(3τ)` the phase margin is
-  `π/6` (30°), not 60°.
-
 Correction: the "strict 60° phase-margin bound `ω_b τ_d ≤ π/3`" is not the 60° bound of the
 FOC current loop: with the IMC loop `α/s` (phase `−π/2`) the delay may only use
 `π/2 − π/3 = π/6`, so the strict bound is `ω_b ≤ π/(6τ_d)` (≈ 3.5 krad/s at
@@ -95,7 +83,7 @@ is `PM = π + arg L(jα) = π/2 − ατ`. -/
     rw [imcDelayLoop_arg_crossover hα hτ.le hs]
     nlinarith [Real.pi_pos]
 
-/-- **The note's bound `ω_b = π/(3τ)` gives only a 30° phase margin.** -/
+/-- **The bandwidth bound `ω_b = π/(3τ)` gives only a 30° phase margin.** -/
 @[tmio M, powerlib_domain] theorem imcDelayLoop_noteBound_pm {τ : ℝ} (hτ : 0 < τ) :
     Real.pi + arg (imcDelayLoop (Real.pi / (3 * τ)) τ (Real.pi / (3 * τ))) = Real.pi / 6 := by
   have hα : 0 < Real.pi / (3 * τ) := by positivity

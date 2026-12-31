@@ -25,31 +25,10 @@ Scope.
   formalized. `ρ` is required positive, not normalized: a refutation covers every positive
   solution, normalizable or not; densities with zeros are not covered.
 
-Source: C. W. Gardiner, *Handbook of Stochastic Methods* (3rd ed., 2004), §5.3.5 (detailed
-balance of a Fokker–Planck equation, conditions (5.3.53), reversible and irreversible drift);
-H. Risken, *The Fokker–Planck Equation* (2nd ed., 1989), §6.4 (detailed balance, the
-irreversible-drift potential condition and the divergence-free reversible current);
-internal notes §1.1, §1.3 (operator, probability flux), whose
-one-dimensional flux is `Stochastic.FP.flux1` (`PowerLib/Stochastic/FokkerPlanck.lean`).
-
-Results.
-* `current_eq_of_drift`: under the drift condition at `x` the probability current is the
-  reversible current, `Jᵢ(x) = A^rev_i(x) ρ(x)` with `A^rev = ½(A(x) − ε A(εx))` (`revDrift`).
-* `fpOp_eq_of_drift`: under the drift condition at every state, `L*ρ = −Σᵢ ∂ᵢ(A^rev_i ρ)`;
-  stationarity is then the divergence-free reversible current. No regularity is assumed.
-* `irrDrift_eq_zero_of_noiseless`: a coordinate without noise (`Bᵢⱼ ≡ 0` for every `j`) carries
-  no irreversible drift, `A^irr_i(x) = ½(Aᵢ(x) + εᵢ Aᵢ(εx)) = 0` (`irrDrift`), wherever
-  `ρ(x) ≠ 0`.
-* Calculus tools: `pd_mul_of_update` (a factor constant along the coordinate leaves the partial
-  derivative), `differentiable_comp_update`, `eq_mul_exp_of_hasDerivAt` (`f' = c f` integrates
-  to `f(t) = f(s) e^{C(t) − C(s)}`, `C' = c`) and `slice_of_affine`: if
-  `∂ₜ r = (a(t) − c z) r`, the slices `r(t₂, ·)`, `r(t₁, ·)` differ by `e^{… − c z (t₂ − t₁)}` and
-  their `z`-derivatives by `− c (t₂ − t₁) r` (the integrated mixed-partial identity, first
-  derivatives only); coordinate lines of `Fin 3 → ℝ` (`update_vec3_zero`, `pd_vec3_zero`, …).
-* `kk_genDetailedBalance` (non-vacuity): the Klein–Kramers system `q̇ = p/M`,
-  `ṗ = −V'(q) − D p/M` (`kkDrift`) with momentum diffusion `2 D T` (fluctuation–dissipation)
-  satisfies generalized detailed balance under the momentum flip `(q, p) ↦ (q, −p)` with the
-  Gibbs density `e^{−H/T}` (`Stochastic.KleinKramers.gibbs`).
+Source: C. W. Gardiner, *Handbook of Stochastic Methods* (3rd ed., 2004), §5.3.5 (detailed balance
+of a Fokker–Planck equation, conditions (5.3.53), reversible and irreversible drift); H. Risken,
+*The Fokker–Planck Equation* (2nd ed., 1989), §6.4 (detailed balance, the irreversible-drift
+potential condition and the divergence-free reversible current).
 -/
 
 noncomputable section

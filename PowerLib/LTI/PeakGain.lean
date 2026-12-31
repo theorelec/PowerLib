@@ -27,18 +27,6 @@ is the `L¹` norm of its kernel: Hölder's inequality for the pairing of `L¹` w
 equality at the sign of the kernel. The change of variables is Mathlib's
 `intervalIntegral.integral_comp_sub_left`; the periodic shift is
 `Function.Periodic.intervalIntegral_add_eq`.
-
-Results.
-* `abs_convolution_le`: for `t ≥ 0`, `h` and `u` interval-integrable on `[0, t]` and
-  `|u τ| ≤ U` on `[0, t]`, `|∫ τ in 0..t, h (t − τ) * u τ| ≤ U * ∫ s in 0..t, |h s|`.
-* `convolution_sign`: for every `h`, `t`, `U`, the bang-bang input `U * sign (h (t − τ))` gives
-  exactly `∫ τ in 0..t, h (t − τ) * (U * sign (h (t − τ))) = U * ∫ s in 0..t, |h s|`.
-* `isGreatest_convolution`: for `t ≥ 0`, `U ≥ 0` and `h` interval-integrable on `[0, t]`,
-  `U * ∫ s in 0..t, |h s|` is the greatest element of the set of values
-  `|∫ τ in 0..t, h (t − τ) * u τ|` over interval-integrable `u` with `|u| ≤ U` on `[0, t]`.
-* `abs_periodic_convolution_le`: the periodic steady-state analogue: for a `T`-periodic kernel
-  `g` (`T > 0`) interval-integrable over one period and an input as above on `[0, T]`, at every
-  time `t`, `|∫ τ in 0..T, g (t − τ) * u τ| ≤ U * ∫ s in 0..T, |g s|`.
 -/
 
 noncomputable section

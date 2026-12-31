@@ -59,30 +59,6 @@ Nonlinear Control*, Prentice Hall 1991, ch. 5); `SpecialFunctions.integral_clamp
 `PowerLib/SpecialFunctions/DescribingFunction.lean`; the peak of a phasor waveform
 (`PowerLib/SpecialFunctions/PhasorPeak.lean`); the linear regime `Saturation.current_eq_linear`;
 the series branch and its resonance `Passive.SeriesRLC.reactance_eq_zero_iff`.
-
-Results.
-* `Curve` (`L`, `Ls`, `Ψs`); `Curve.current` (`h`), `Curve.gain` (`N(A)`),
-  `Curve.effInductance` (`L_eff(A) = 1/N(A)`); `saturatedBranch b c A` (`b` with
-  `L := L_eff(A)`).
-* The curve: `Curve.current_of_abs_le` (`h(ψ) = ψ/L` for `|ψ| ≤ Ψs`), `Curve.current_of_le`
-  (`h(ψ) = ψ/Ls − (1/Ls − 1/L)Ψs` for `ψ ≥ Ψs ≥ 0`), `Curve.current_neg` (odd for `Ψs ≥ 0`),
-  `Curve.current_strictMono` (strictly increasing for `0 < Ls ≤ L`),
-  `Curve.current_phasorWave_of_le` (for `√2 ‖ψ‖ ≤ Ψs` the current waveform is that of the phasor
-  `ψ/L`, by `Saturation.current_eq_linear`).
-* Peak current: `Curve.isGreatest_abs_current` (for `ω ≠ 0`, `0 < Ls ≤ L`, `Ψs ≥ 0`, the largest
-  `|h(ψ(t))|` over all instants is `h(√2 ‖ψ‖)`).
-* Fundamental: `Curve.cosCoeff_current` (no cosine component), `Curve.sinCoeff_current`
-  (`sinCoeff = N(A) · A` for `T ≠ 0`, `Ψs ≥ 0`, `A > 0`), `Curve.fundamental_current` (the
-  fundamental is `A sin(ωt)/L_eff(A)`), `Curve.fundamental_current_phasor` (for the phasor
-  `ψ ≠ 0`, time measured from its zero crossing: `cosCoeff = 0`,
-  `sinCoeff = √2 ‖ψ‖ / L_eff(√2 ‖ψ‖)`).
-* Effective inductance, for `A > 0`: `Curve.effInductance_mem` (`Ls ≤ L_eff(A) ≤ L` for
-  `0 < Ls ≤ L`, `Ψs ≥ 0`), `Curve.effInductance_of_le` (`L_eff(A) = L` for `A ≤ Ψs`),
-  `Curve.effInductance_eq_iff` (`L_eff(A) = L ↔ A ≤ Ψs` for `0 < Ls < L`),
-  `Curve.effInductance_antitoneOn` (nonincreasing on `A > 0`).
-* Detuning: `reactance_saturatedBranch` (`X = −ω(L − L_eff(A))` for `ω ≠ 0`),
-  `reactance_saturatedBranch_nonpos` (`X ≤ 0`), `reactance_saturatedBranch_neg_iff`
-  (`X < 0 ↔ Ψs < A` for `Ls < L`).
 -/
 
 noncomputable section

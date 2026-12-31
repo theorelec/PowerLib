@@ -29,14 +29,6 @@ Source: the stationary covariance of a stable vector autoregression (e.g. Brockw
 *Time Series: Theory and Methods*, 2nd ed., §11.3; Anderson and Moore, *Optimal Filtering*,
 §4.4: `P = F P Fᵀ + G Q Gᵀ`, `P = Σ_j Fʲ G Q Gᵀ (Fʲ)ᵀ` for `|λ_i(F)| < 1`); the discrete
 prediction law `Φ P Φᵀ + Q` of `PowerLib/Estimation/KalmanPredict.lean`.
-
-Results.
-* `steinIter` (`P_k = Mᵏ P₀ (Mᵏ)ᵀ + Σ_{j<k} Mʲ Q (Mʲ)ᵀ`), `steinIter_zero`, `steinIter_succ`
-  (`P_{k+1} = M P_k Mᵀ + Q`), `eq_steinIter` (every solution of the recursion is `steinIter`).
-* `summable_stein`, `statCov` (`Σ = Σ_j Mʲ Q (Mʲ)ᵀ`), `statCov_stein` (`M Σ Mᵀ + Q = Σ`).
-* `tendsto_steinIter` — `P_k → Σ` from every `P₀`; `stein_unique` — every solution of
-  `S = M S Mᵀ + Q` is `Σ`.
-* `statCov_posSemidef` — `Q ⪰ 0` ⇒ `Σ ⪰ 0`.
 -/
 
 noncomputable section

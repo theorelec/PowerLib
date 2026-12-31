@@ -24,17 +24,6 @@ theorem with the Peano remainder (`taylor_isLittleO_univ`). Moved from
 `PowerLib/Map/StrongResonanceFastCurve.lean`, which uses them for the Lipschitz hypotheses of the
 fast curve of the `1:4` resonance (`lipschitz_of_jet` there).
 
-Results.
-* `iteratedFDeriv_comp_perm_of_contDiff` — `Dⁿ g(x)` is symmetric for `g` of class `Cⁿ`
-  (`comp_perm_mul`, private).
-* `eq_zero_of_symm_of_diag` — polarization: a symmetric continuous multilinear map vanishing on
-  the diagonal is zero.
-* `iteratedFDeriv_eq_zero_of_isLittleO` — a `C^N` map that is `o(‖x‖^N)` at `0` has vanishing
-  derivatives of orders `0, …, N` at `0`; `iteratedDeriv_eq_zero_of_isLittleO` — the same on
-  the line.
-* `norm_fderiv_le_of_iteratedFDeriv_eq_zero` — `‖Dg(z)‖ ≤ K ‖z‖^N` on the unit ball for a
-  `C^{N+1}` map whose derivatives of orders `1, …, N` vanish at `0`.
-
 Corrections.
 None.
 

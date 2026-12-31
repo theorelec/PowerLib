@@ -57,41 +57,6 @@ object, as in eddy-current testing; the reflected impedance of `PowerLib/Passive
 (`Link.inputPower_eq`, `Link.efficiency_eq`, `Link.inputImpedance_resonant`), the parts of
 `a/(x + y j)` of `PowerLib/SpecialFunctions/ComplexRectangular.lean`, and the identification
 candidates of `PowerLib/WPT/Identification.lean`.
-
-Results.
-* The model: `Circuit` (`link`, `object`, `Mf`), `Circuit.Zf` (`Z_f(jω)`), `Circuit.mf`
-  (`m_f = ωM_f`), `Circuit.Solves` (the three mesh equations), `Circuit.reflected` (`m_f²/Z_f`),
-  `Circuit.inputImpedance` (the object-free input impedance plus `m_f²/Z_f`), `Circuit.objectLoss`
-  (`R_f‖I_f‖²`), `Circuit.efficiency` (load power over real input power), `Circuit.apparentLoad`
-  (`R_L' = a/(a/(R₂ + R_L) + m_f²/R_f) − R₂`, `a = (ωM)²`).
-* Currents and impedance: `Circuit.solves_iff` (the mesh equations written out),
-  `Circuit.objectCurrent_eq` (`I_f = −j m_f I₁/Z_f` for `Z_f ≠ 0`), `Circuit.input_eq`
-  (`V = Z_in I₁` for `Z_f ≠ 0`, `Z₂ + R_L ≠ 0`), `Circuit.inputImpedance_eq`
-  (`Z_in = Z₁ + (ωM)²/(Z₂ + R_L) + m_f²/Z_f`), `Circuit.reflected_re`
-  (`Re(m_f²/Z_f) = m_f² R_f/(R_f² + X_f²)`), `Circuit.reflected_im`
-  (`Im(m_f²/Z_f) = −m_f² X_f/(R_f² + X_f²)`).
-* Power: `Circuit.objectLoss_eq` (`R_f‖I_f‖² = m_f² R_f ‖I₁‖²/(R_f² + X_f²)` for `Z_f ≠ 0`),
-  `Circuit.objectLoss_eq_reflected` (`R_f‖I_f‖² = Re(m_f²/Z_f)‖I₁‖²`), `Circuit.inputPower_eq`
-  (power balance for every solution, tuned or not:
-  `Re(V Ī₁) = R₁‖I₁‖² + (R₂ + R_L)‖I₂‖² + R_f‖I_f‖²`), `Circuit.efficiency_eq` (with
-  `R₁ > 0`, `R₂ + R_L > 0`, `R_f ≥ 0`, `I₁ ≠ 0`: `η = η₀ (1 − R_f‖I_f‖²/Re(V Ī₁))`, `η₀` the
-  object-free efficiency `Link.eta`), `Circuit.objectLoss_div_inputPower` (the fraction of the
-  input power taken by the object is `Re(m_f²/Z_f)/Re Z_in`, for `Z_f ≠ 0`, `Z₂ + R_L ≠ 0`,
-  `I₁ ≠ 0`).
-* Detection at resonance (`X₁(ω) = X₂(ω) = 0`): `Circuit.inputImpedance_resonant`
-  (`Z_in = R₁ + (ωM)²/(R₂ + R_L) + m_f²/Z_f`), `Circuit.inputImpedance_resonant_im`
-  (`Im Z_in = −m_f² X_f/(R_f² + X_f²)`), `Circuit.inputImpedance_resonant_im_ne_zero_iff`
-  (`Im Z_in ≠ 0 ↔ m_f ≠ 0 ∧ X_f ≠ 0`), `Circuit.inputImpedance_resonant_im_neg` (`m_f ≠ 0`,
-  `X_f > 0`: `Im Z_in < 0`).
-* A resistive object read as a load change: `Circuit.reflected_apparentLoad`
-  (`(ωM)²/(R₂ + R_L') = (ωM)²/(R₂ + R_L) + m_f²/R_f` for `ωM ≠ 0`), `Circuit.apparentLoad_lt`
-  (`R_L' < R_L` for `R₂ + R_L > 0`, `R_f > 0`, `m_f ≠ 0`, `ωM ≠ 0`),
-  `Circuit.inputImpedance_eq_apparentLoad` (resonant coils, `X_f = 0`, `ωM ≠ 0`: the input impedance
-  with the object equals the object-free input impedance of the coil pair with the load `R_L'`),
-  `Circuit.inputImpedance_eq_candidate` (the link `ssLink w R_L ω₀` of
-  `PowerLib/WPT/Compensation.lean`, `X_f(ω₀) = 0`, `ω₀ ≠ 0`, `M ≠ 0`: the input impedance at `ω₀`
-  with the object is that of the identification candidate `(M, R_L')`,
-  `Identification.Candidate.inputImpedance`).
 -/
 
 noncomputable section

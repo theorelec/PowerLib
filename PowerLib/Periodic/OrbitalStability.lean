@@ -16,16 +16,6 @@ Scope.
   differentiable solution; solutions `x` are integral curves on `[s, ∞)`.
 * The statement is local: initial deviations `‖x(s) − x_*(s)‖ ≤ δ`.
 
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §2.2 (Floquet multipliers inside the unit circle as the stability criterion of
-the forced trajectory); [8, 9] of that report (Floquet theory).
-
-Results.
-* `deviation_estimate` — with `‖Φ(t, τ)‖ ≤ K₀ e^{−β₀(t − τ)}` and the deviation below `η` on
-  `[s, t]`: `‖e(t)‖ ≤ K₀ ‖e(s)‖ e^{(K₀Lη − β₀)(t − s)}`.
-* `exp_stable_of_floquet` — `ρ(Φ(T, 0)) < 1` gives `δ > 0`, `K`, `β > 0` with the exponential
-  estimate for every solution starting within `δ`.
-
 Corrections.
 None: an extension (the report stops at the multipliers).
 

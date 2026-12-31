@@ -43,15 +43,6 @@ is not differentiable); smooth bump functions on finite-dimensional spaces (Math
 `C^k` for local centre manifolds); Pugh, Shub and Wilkinson, "Hölder foliations", Duke Math.
 J. 86 (1997) (centre bunching).
 
-Results.
-* `exists_smooth_cutoff`: an `ε`-Lipschitz map, differentiable with Lipschitz derivative, equal to
-  `N` near `0`.
-* `exists_local_asymptoticPhase_lipschitz`: the local asymptotic phase of the smoothly cut-off
-  map is locally Lipschitz under bunching, with the shadowing of `exists_local_asymptoticPhase`.
-* **The theorem** `exists_local_flip_asymptoticPhase_lipschitz`: near a fixed point with the
-  multiplier `−1` the phase is `8`-Lipschitz from a ball `‖p'‖ ≤ δ`, locally Lipschitz, and
-  shadows the local orbits with the constant `6/5` and the rate `(1 + 3b)/4`.
-
 Corrections.
 None: an extension (the local form of `PowerLib/Map/AsymptoticPhaseLipschitz.lean`).
 

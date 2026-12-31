@@ -24,30 +24,6 @@ Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §2.1.1, e
 `ζ_r = α_r/√(α_r² + ω_dr²)`), and §2.2.1–§2.2.2 (the denominator `(ω_nr² − ω²) + j2ζ_rω_nrω` of
 (2-19) and the polar form `λ̃_r = ω_nr e^{jφ_r}` of (2-26), with `φ_r ≈ π/2` for a poorly damped
 mode).
-
-Results.
-* `naturalFreqHz_mk`, `dampedFreqHz_mk`, `dampingRatio_mk` — eqs. (2-5), (2-6) for
-  `λ = −α + jω_d`.
-* `dampingRatio_mul_naturalFreq` — `ζ ω_n = −Re λ` (every `λ`); `naturalFreq_sq`,
-  `naturalFreq_eq_sqrt` — `ω_n² = (Re λ)² + (Im λ)²`, `ω_n = √((Re λ)² + (Im λ)²)`.
-* `sub_mul_sub_conj` — `(s − λ)(s − λ̄) = s² + 2ζω_n s + ω_n²` for every `s, λ ∈ ℂ`; at `s = jω`
-  it is `(ω_n² − ω²) + j 2ζω_n ω` (`I_mul_sub_mul_I_mul_sub_conj`), the denominator of (2-19).
-* `abs_dampingRatio_le_one`, `dampingRatio_sq_add_sq` (`ζ² + (ω_d/ω_n)² = 1`, `λ ≠ 0`),
-  `abs_dampingRatio_lt_one_iff` (`|ζ| < 1 ↔ Im λ ≠ 0`, `λ ≠ 0`), `dampingRatio_pos_iff`
-  (`0 < ζ ↔ Re λ < 0`), `dampingRatio_eq_zero_iff` (`ζ = 0 ↔ Re λ = 0`),
-  `dampingRatio_conj`, `naturalFreq_conj`.
-* `abs_dampedFreq_eq`, `dampedFreq_eq` — `|ω_d| = ω_n √(1 − ζ²)`, and `ω_d = ω_n √(1 − ζ²)` when
-  `Im λ ≥ 0`.
-* `eq_polar`, `eq_exp_arcsin` — for `Im λ ≥ 0`: `λ = ω_n(−ζ + j√(1 − ζ²))` and
-  `λ = ω_n e^{j(π/2 + arcsin ζ)}` (the report's `φ_r = π/2 + arcsin ζ_r`); conversely
-  `naturalFreq_polar`, `dampingRatio_polar`: `ω_n(−ζ + j√(1 − ζ²))` has natural frequency `ω_n`
-  and damping ratio `ζ` (`ω_n > 0`, `|ζ| ≤ 1`);
-  `arcsin_le_pi_div_two_mul` — `0 ≤ arcsin ζ ≤ (π/2) ζ` for `0 ≤ ζ ≤ 1`, so
-  `|φ_r − π/2| ≤ (π/2) ζ_r` quantifies "`φ_r ≈ π/2` for a poorly damped mode".
-* `criteria_dampingRatio_eq`, `criteria_naturalFrequency_eq` — for a real `2 × 2` matrix `A`
-  with a non-real characteristic root `λ`, `Criteria.dampingRatio A = ζ(λ)` and
-  `Criteria.naturalFrequency A = |λ|`: the matrix-level and the eigenvalue-level definitions
-  agree.
 -/
 
 noncomputable section

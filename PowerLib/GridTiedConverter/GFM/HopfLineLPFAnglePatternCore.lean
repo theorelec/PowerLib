@@ -21,18 +21,6 @@ Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and
 eigenvectors are the adjugate rows/columns of `λ − J`, the solutions follow the sparsity of
 `J`; the reductions were found with exact polynomial arithmetic (python-flint, untrusted) and
 every identity is proved here by `ring` / `linear_combination` with its certificate.
-
-Results.
-* The pattern `AnglePattern.jac`, `AnglePattern.bilin`, `AnglePattern.trilin`; the critical
-  vectors `Line.VSMLPF.angleVecQ`, `Line.VSMLPF.angleVecP`; `AnglePattern.right`,
-  `AnglePattern.left` (eigenvector relations under the Hopf relations, every `σ`).
-* The linear systems: `AnglePattern.solveJ` (`AnglePattern.jac_solveJ`), `AnglePattern.solveShift`,
-  `AnglePattern.shiftDet` (`AnglePattern.shift_solveShift`); no relation is used.
-* The reductions (`σ > 0`): `AnglePattern.trilin_pairing`, `AnglePattern.bilin_pairing`,
-  `AnglePattern.shift_pairing`, `AnglePattern.pairing_eq`, `AnglePattern.shiftDet_eq`,
-  `AnglePattern.det_eq`; lossless: `AnglePattern.loss_trilin_pairing`,
-  `AnglePattern.loss_bilin_pairing`, `AnglePattern.loss_shift_pairing`,
-  `AnglePattern.loss_pairing_eq`, `AnglePattern.loss_shiftDet_eq`, `AnglePattern.loss_det_eq`.
 -/
 
 noncomputable section

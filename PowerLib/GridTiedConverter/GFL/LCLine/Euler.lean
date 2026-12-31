@@ -14,7 +14,7 @@ sound; an instance of the generic template
 
 Model boundary.
 * Model layer (M): `LCLine.codeFamily`, the reduced two-state PLL of the LCL-filtered line in the
-  project-code frame, state `(θ_c, η)`, read about its selected point `(θ_c*, 0)`, with the model
+  code frame, state `(θ_c, η)`, read about its selected point `(θ_c*, 0)`, with the model
   boundary of `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`. Its field is `C¹` for every
   parameter set (the reflection of the reduced field, whose phase-detector characteristic is a
   trigonometric polynomial, `Network.contDiff_h`).
@@ -25,17 +25,11 @@ Model boundary.
 * Level: local exponential stability of the selected point.
 
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
-`not_eulerStep_realizationSoundUnder`),
-`PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean` (`codeFamily_isAutonomous`,
-`Params.codeField_eq_transport`, `Params.reducedField_eq`, `codeFamily_den`),
-`PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean` (`Network.contDiff_h`, `Network.h_eq`,
-`Network.deriv_h_eq`), `PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean`
-(`mem_den_locallyExponentiallyStable_of_pos`); internal notes §1.2,
-§2.7.
-
-Results.
-* `LCLine.code_contDiff_field`: the translated code-frame field is `C¹`, the smoothness hypothesis
-  of the generic laws; the witness parameters `unitLine` are private.
+`not_eulerStep_realizationSoundUnder`), `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`
+(`codeFamily_isAutonomous`, `Params.codeField_eq_transport`, `Params.reducedField_eq`,
+`codeFamily_den`), `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean` (`Network.contDiff_h`,
+`Network.h_eq`, `Network.deriv_h_eq`), `PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean`
+(`mem_den_locallyExponentiallyStable_of_pos`).
 
 Family and connection conclusions.
 * `LCLine.codeEulerFamily : Family LCLine.CodeEuler PLL.PIPLL.Requirement 2 0`: every integration

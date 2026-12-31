@@ -4,8 +4,7 @@ import PowerLib.GridTiedConverter.PLL.PIPLLPH
 
 /-! # The 13-state GFL-VSC with DC-link dynamics: constant-power equilibria
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Domain module (`vsc-stochastic-stability`, main-line "M1dc").
 
@@ -21,40 +20,15 @@ Model boundary.
   `C_dc v_dc v̇_dc = P_dc + P_br` (written `v̇_dc = (P_dc + P_br)/(C_dc v_dc)`),
   `ξ̇_dc = v_f − v_dc^ref`, `v̇_f = ω_f (v_dc − v_f)`, bridge power `P_br = (3/2) u^c · i^c`.
 * Direction: currents into the converter (as `FullModel.lean`), `P_br > 0` = power absorbed by
-  the bridge from the AC side, `P_dc > 0` = DC source injection into the DC node. The source
-  project writes the model OUT-positive (`decisions.md` §D1.6: `i_out = −i`, bridge output
+  the bridge from the AC side, `P_dc > 0` = DC source injection into the DC node. The OUT-positive
+  writing of the model has (bridge output
   `P_br,out = −P_br`, reference `i*_d,out = K_p^dc (v_f − v_dc^ref) + K_i^dc ξ_dc`). Text-convention
-  PLL angle (`decisions.md` §D1.1–§D1.3).
+  PLL angle.
 * Constant `P_dc`, no modulation limit, no switching or sampling delay, continuous time,
   `δω_g = 0`. Level: equilibrium set, plus algebraic identities of the bridge power.
 
 Nondegeneracy: `L_f, C_f, L_g ≠ 0`, `ω_g C_f ≠ 0`, `Δ ≠ 0`, `K_i^cc ≠ 0`, `K_i ≠ 0`,
 `K_i^dc ≠ 0`, `ω_f ≠ 0`, `C_dc ≠ 0`, `v_dc^ref ≠ 0`.
-
-Source: internal notes §1, §2,
-§7.2; code reference `simulation/src/.../models_dc.py` (the source's Python functions
-full_dynamics_dc, _alg_chain, _idref_const_power).
-
-Results.
-* Bridge-power invariant: `u = v_c + (R_f + jω L_f) i ⇒ u·i = v_c·i + R_f |i|²` is the filter's
-  power identity `Passive.SeriesRLC.dq_power_identity` at `i' = 0` (with the IN-positive current
-  the bridge voltage is `u = v_c − (R_f + jω L_f) i`).
-* `bridgePower_qss` / `PbrAlg_eq` : on the quasi-steady set the absorbed bridge power is
-  `P_br = (3/2)[−(R_f + R_g/Δ)(i_d*² + i_q*²) +
-  (V_g/Δ)(i_d*((1 − b)cos θ − a sin θ) − i_q*((1 − b) sin θ + a cos θ))]`, a polynomial of degree
-  exactly two in `i_d*` when `R_f + R_g/Δ ≠ 0` (`PbrAlg_quadratic`).
-* `field13_eq_zero_iff` : `x` is an equilibrium iff `x = qss13 θ i` with `h(θ, i) = 0`,
-  `P_br(θ, i) = −P_dc` (constant-power equilibrium: the bridge exports the DC injection;
-  `v_dc = v_f = v_dc^ref`, `ξ_dc = −i/K_i^dc`).
-* `PbrAlg_eq_Pdc_iff` : for fixed `θ` the power balance has no real `i_d*` when the
-  discriminant is negative, and otherwise exactly the two roots `r₊(θ), r₋(θ)`;
-  `field13_exists_equilibrium_iff` : an equilibrium exists iff for some `θ` the discriminant is
-  `≥ 0` and `h(θ, r₊(θ)) = 0` or `h(θ, r₋(θ)) = 0` (union of the two branches).
-* `field13_eq_transport_literatureField13` (§D8): the field is the OUT-positive source field
-  transported by the reversal of the current coordinates, with `i_q*` reversed.
-* On the 2D constant-power layer the PI-PLL field with detector `h_cp(θ) = h(θ, r_±(θ))` has,
-  wherever a local potential `V` with `V′ = −h_cp` exists, `Ḣ_cp = −K_p h_cp² ≤ 0`: the generic
-  energy rate `PLL.piPLL_energy_rate` (no claim where `h_cp` is undefined).
 
 Family and connection conclusions.
 The module states no behaviour of the 13-state field: it has
@@ -274,7 +248,7 @@ def qss13 (θ i : ℝ) : State 13 :=
     (hj : (j : ℕ) < 10) : x j = proj10 x ⟨j, hj⟩ := by
   simp [proj10]
 
-/-- A (`dc-link-dynamics.md` §2): the equilibria of the 13-state field are exactly the
+/-- The equilibria of the 13-state field are exactly the
 constant-power quasi-steady states: `h(θ, i) = 0` and `P_br(θ, i) = −P_dc`, with
 `v_dc = v_f = v_dc^ref` and `ξ_dc = −i/K_i^dc`.
 Static evidence on the model, not a connection conclusion. -/
@@ -357,10 +331,10 @@ Static evidence on the model, not a connection conclusion. -/
     · exact ⟨_, (p.field13_eq_zero_iff d hLf hCf hLg hwC hΔ hKicc hKi hKidc hwf hCdc hvref _).mpr
         ⟨θ, _, hθ, (p.PbrAlg_eq_Pdc_iff d hwC hΔ hA θ _).mpr ⟨hdisc, Or.inr rfl⟩, rfl⟩⟩
 
-/-! ### The OUT-positive form of the source (conventions §D8) -/
+/-! ### The OUT-positive form of the source -/
 
-/-- The OUT-positive form of the source model (`models_dc.py::full_dynamics_dc`; internal
-conventions §D8): rows `0 … 9` are `literatureField10` with the endogenous reference
+/-- The OUT-positive form of the source model: rows `0 … 9` are `literatureField10` with the
+endogenous reference
 `i*_d,out = K_p^dc (v_f − v_dc^ref) + K_i^dc ξ_dc`, and the DC node is
 `v̇_dc = (P_dc − P_br,out)/(C_dc v_dc)` with the bridge output power
 `P_br,out = (3/2) u^c · i^c_out`.
@@ -378,7 +352,7 @@ def literatureField13 (x : State 13) : State 13 :=
 
 end Params
 
-/-- §D8 boundary translation: the IN-positive 13-state field is the OUT-positive source field
+/-- Boundary translation: the IN-positive 13-state field is the OUT-positive source field
 transported by the reversal `diag(−1, −1, 1, 1, −1, −1, −1, −1, 1, 1, 1, 1, 1)` of the current
 coordinates, with the frozen q-axis reference reversed
 (the d-axis reference is endogenous and reverses with the state). -/

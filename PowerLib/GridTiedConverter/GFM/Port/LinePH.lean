@@ -30,35 +30,9 @@ Model boundary.
   no stability statement. Excluded: reactive / voltage loop, power filter, inner loops, limits,
   PLL, delay, PWM, grid-frequency variation.
 
-Source: GFM port-structure study note (t1-port, §(c) "pH form", Layer 0 with line item (ii):
-the candidate energy, `Ḣ = −D ω² − R |ĩ|² − ω ĩ·w(δ)`, `|w|² = E² |Z + jL|²/|Z|²`; symbolic
-checks `c3_ph_layer0.py`; the weighted energy and its existence condition are derived here); van
-der Schaft and Jeltsema, *Port-Hamiltonian Systems Theory: An Introductory Overview* (2014), §2;
-the matching-control analogue `PowerLib/GridTiedConverter/GFM/Matching/StiffGrid.lean`
+Source: van der Schaft and Jeltsema, *Port-Hamiltonian Systems Theory: An Introductory Overview*
+(2014), §2; the matching-control analogue `PowerLib/GridTiedConverter/GFM/Matching/StiffGrid.lean`
 (`MatchingStiffGrid.margin_pos_iff`), where a feedforward removes the `E`-sized coupling.
-
-Results.
-* `H_c` (`phEnergy`) has the gradient `phGrad` (`hasGradientAt_phEnergy`),
-  `∂H_c/∂δ = P(δ) − P_ref − c L ĩ·i_s'(δ)`, `∂H_c/∂ω = M ω`, `∂H_c/∂i = c L ĩ`.
-* With the coupling vector `w_c(δ) = E e^{jδ} + c L i_s'(δ)` of the line (`Network.couplingD`,
-  `Network.couplingQ`, defined for every `Line.Network`), `k = w_c/(2 M c L)` (`phKD`, `phKQ`)
-  and `J₂ = [[0, −1], [1, 0]]`: `J_c = [[0, 1/M, 0, 0], [−1/M, 0, −kᵀ], [0, k, −X/(c L²) J₂]]`
-  (`phJ`, skew: `phJ_skew`), `R_c = diag(0, [[D/M², kᵀ], [k, R/(c L²) I]])` (`phR`), and
-  `(J_c − R_c) ∇H_c = f` (`phField_eq`).
-* `R_c(δ) ⪰ 0 ⇔ |w_c(δ)|² ≤ 4 D c R` (`phR_posSemidef_iff`, `R > 0`); `|w_c|²` does not depend on
-  the angle, `|w_c|² = E² (R² + (X + c L)²)/|Z|²` (`Network.normSq_coupling`), so `R_c ⪰ 0` at
-  every state iff `E² (R² + (X + c L)²) ≤ 4 D c R |Z|²` (`forall_phR_posSemidef_iff`; at
-  `c = 1` the study's `4 D R ≥ |w|²`).
-* Some weight works iff `2 D R ≥ E² L (X + |Z|)/|Z|²`, i.e. `E² L (X + |Z|) ≤ 2 D R |Z|²`
-  (`exists_phR_posSemidef_iff`), and then `c = |Z|/L` works: it is the best weight
-  (`forall_phR_posSemidef_optimal_iff`).
-* The condition belongs to the energy, not to the chosen structure: along the field
-  `⟨∇H_c, f⟩ = −D ω² − c R |ĩ|² − ω ĩ·w_c(δ)` (`phGrad_dotProduct_field`), and some skew
-  `J(x)` and `R(x) ⪰ 0` with `(J − R) ∇H_c = f` exist iff
-  `E² (R² + (X + c L)²) ≤ 4 D c R |Z|²` (`exists_structure_iff`).
-* `phModel`: the pH model (`PH.NonlinearModel 4 1`) given `R_c ⪰ 0` at every state; its field is
-  the VSM field at the shifted set point (`phModel_field`), its zero-input field the VSM field
-  (`phModel_zeroInputField`), its output `ω` (`phModel_output`).
 
 Family and connection conclusions.
 * None: static structure. The behaviour of the VSM is that of the families of

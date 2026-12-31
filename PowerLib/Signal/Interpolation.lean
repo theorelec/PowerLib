@@ -22,19 +22,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 then normalised to per unit (pu) values."), §3.6 (NaN interpolation, normalisation), §5.2 ("the
 production data is normalised with the site exchange agreement").
 
-Results.
-* `lerp`, `lerp_left`, `lerp_right`, `lerp_affine` (exact on affine signals),
-  `lerp_eq_combination` (a convex combination of the endpoint values), `lerp_mem_Icc` (between
-  `min` and `max` of the valid values).
-* `abs_lerp_le_lerp` (`|ŷ| ≤ ℓ̂` when both valid samples are within limits that are interpolated
-  alike), `abs_lerp_le` (a constant limit respected at the valid samples is respected on the whole
-  gap: gap filling never creates a new exceedance).
-* `abs_sub_lerp_le` (`|f(t) − ŷ(t)| ≤ M (t − t₀)(t₁ − t)/2 ≤ M (t₁ − t₀)²/8` for `|f''| ≤ M`, by
-  convexity of `f − ŷ ∓ M (t − t₀)(t₁ − t)/2`, `convexOn_of_hasDerivWithinAt2_nonneg`).
-* `lt_abs_div_iff` (`a < |y/P| ↔ a P < |y|`), `isLocalMaxAbs_div`, `peakExceeds_div` (per-unit
-  normalization of record and limit keeps the peaks and the exceedance pattern, hence every
-  envelope and verdict).
-
 Family and connection conclusions.
 * None: this module defines no family; every result is an identity or inequality of explicit
   interpolants and of records.

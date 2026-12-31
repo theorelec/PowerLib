@@ -23,34 +23,6 @@ Model boundary.
 * The realizations are `Linear.Plant` values and their zero-input behaviour is the generic Flow
   semantics of the affine linear field.
 
-Source: internal notes §1.1 (cascade, 1.5 Tₛ), §1.2 (pure delay),
-§1.3 (Padé(1,1), Padé(2,2)), §1.7 (dq delay matrix `G_del · I₂`);
-internal notes §1.2 (Padé(1,1) used with the delay realization).
-
-Results.
-* `pureDelay_add`, `prod_pureDelay`, `pureDelay_three_half_periods` — delay cascade:
-  `pureDelay (τ₁ + τ₂) = pureDelay τ₁ · pureDelay τ₂`, the finite-product version, and the
-  "1.5 Tₛ" total of three half-period delays.
-* `pade11_eq_stabTrap` — `pade11 τ s` is the trapezoidal stability function at `z = −τ s`
-  (`Numerics.stabTrap`, `PowerLib/Numerics/StabilityFunctions.lean`).
-* `norm_pureDelay_jω`, `norm_pade11_jω`, `norm_pade22_jω` — frequency response on the imaginary
-  axis `s = jω` (`ω : ℝ`): `|e^{-jωτ}| = 1`, `|pade11 τ (jω)| = 1`, `|pade22 τ (jω)| = 1`
-  (all-pass: the numerators are the denominators at `−s`, and the denominators have real
-  coefficients, so `N(jω) = conj D(jω)`).
-* `pade11Num_eq_zero_iff`, `pade22Num_factor`, `pade11_rhp_zero`, `pade22_rhp_zeros` —
-  non-minimum phase: the Padé(1,1) numerator vanishes exactly at `s = 2/τ`; the Padé(2,2)
-  numerator factors as `(τs - (3 + √3 j))(τs - (3 - √3 j))/12`; every such zero lies in the
-  open right half-plane when `τ > 0`, while the denominators do not vanish there.
-* `norm_exp_neg_sub_pade11_le`, `norm_exp_neg_sub_pade22_le` — Taylor matching orders with
-  explicit constants on the unit disc `‖z‖ ≤ 1`, `z = τ s`: `‖e^{-z} - pade11‖ ≤ 2 ‖z‖³` and
-  `‖e^{-z} - pade22‖ ≤ ‖z‖⁵ / 10` (i.e. `O((τ s)³)` and `O((τ s)⁵)`), with the Padé forms
-  written in `z` (`pureDelay`, `pade11`, `pade22` unfold to them at `z = τ s`).
-* `transfer_pade11Model`, `pade11Model_exponentiallyStable`, `transfer_pade11DqModel` — the
-  realization `pade11Model τ` has `Linear.transfer = pade11 τ s` for `s ≠ -2/τ`, and its
-  zero-input dynamics (the affine linear field of its state matrix, Flow semantics) are
-  globally exponentially stable for `τ > 0`; the dq version has transfer `pade11 τ s • I₂`
-  (per-axis delay, no cross coupling).
-
 Scope notes.
 * The GFL impedance module `PowerLib/GridTiedConverter/GFL/Impedance/Admittance.lean` does not use
   `pade11`: it defines its own delay factor `Gdel` with `G_del = (1 − a s)/(1 + a s)`, `a = τ_d/2`

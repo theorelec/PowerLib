@@ -27,39 +27,6 @@ Scope.
 
 Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.6.1–§3.6.2,
 eqs. (3-30)–(3-35) and Table 3-1 (forced-oscillation row).
-
-Results.
-* `forcedPhasor`, `forcedResp`, `forcedPhasor_eq` — `c = F/(γ + i(Ω − ω₀))` in Cartesian form.
-* `forcedResp_hasDerivAt`, `eq_forcedResp_add`, `tendsto_sub_forcedResp` — `z_c(t) = c e^{iΩt}`,
-  `c = F/(γ + i(Ω − ω₀))`, solves the forced equation; every solution is
-  `z_c(t) + e^{(−γ+iω₀)t}(z(0) − z_c(0))`, so all solutions converge to `z_c` for `γ > 0`. The
-  report's integral `∫₀ᵗ e^{(t−s)M} F[cos Ωs, sin Ωs]ᵀ ds` in (3-32) is the solution from
-  `z(0) = 0`, i.e. `z_c(t) − e^{(−γ+iω₀)t} z_c(0)`: it equals the steady state only as `t → ∞`.
-* `re_forcedResp`, `re_forcedResp_eq_cos` — `x_c(t) = F(γ cos Ωt + (Ω−ω₀) sin Ωt)/(γ² + (Ω−ω₀)²)
-  = F cos(Ωt − ψ)/√(γ² + (Ω−ω₀)²)` with `ψ = arctan((Ω − ω₀)/γ)`.
-* **Correction of (3-32)**: `report_xc_iff` — the report's `x_c = F cos(Ωt)/√(γ² + (Ω−ω₀)²)`
-  (phase `ψ` omitted) holds for all `t` iff `Ω = ω₀` (`F ≠ 0`).
-* (3-34)/(3-35) deterministic part: `forcedQ`, `re_forcedResp_hasDerivAt` — `ẋ_c = −γ(x_c − Q)`
-  with `Q(t) = Re((1 + iΩ/γ) z_c(t))`; `forcedQCoeff`, `forcedQ_eq` — `Q(t) = |q| cos(Ωt + arg q)`,
-  `q = (1 + iΩ/γ) c`; `lamForced`, `norm_forcedQ_coeff` —
-  `|q| = |λ|`, `λ = (F/γ)√((γ² + Ω²)/(γ² + (Ω − ω₀)²))`, exactly the Table 3-1
-  `λ` of a forced oscillation (the report's (3-34) omits the phase of `Q`, irrelevant for the
-  spectral density). With `σ₁ = 0` the classifier gives `V_PS = 1` for every `λ`
-  (`Periodogram.vps_forced`), so in particular for this one.
-* Noise part: `rotMat` (the report's `M`, `Transform.complexSymm (−γ) ω₀`),
-  `rotMat_stationaryCov` — the covariance Lyapunov equation has the unique solution
-  `Σ = σ²/(2γ) I`; `exp_rotMat` — `e^{τM} = e^{−γτ}(cos(ω₀τ) I + sin(ω₀τ) J)`
-  (`LTI.exp_smul_complexSymm`); `lagCov_rotMat` — `(e^{τM}Σ)₀₀ = rotOUAutocov`, i.e.
-  `Cov(x(t+τ), x(t)) = σ²/(2γ) e^{−γτ} cos(ω₀τ)`.
-* **Correction of (3-33)–(3-35)**: `rotOUAutocov` (the `x`-autocovariance
-  `σ²/(2γ) e^{−γ|τ|} cos(ω₀τ)`); `rotOUAutocov_zero` — the one-time variance is the scalar OU
-  variance `σ²/(2γ)` (so (3-33) holds for one-time marginals); `rotOUAutocov_eq_ouAutocov_iff` —
-  the autocovariances agree for all lags iff `ω₀ = 0`; `rotOUAutocov_not_ou` — for `ω₀ ≠ 0` the
-  `x`-component autocovariance is not `c e^{−θ|τ|}` for any `θ, c`, so `x_ou` is not a scalar OU
-  process and (3-34)/(3-35) (a scalar SDE `ẋ = −γ(x − Q) + σξ`) is an approximation.
-* `spectralDensity_rotOU`, `spectralDensity_rotOU_zero` — the exact noise spectral density is the
-  Lorentzian pair `(σ²/2)[1/(γ² + (ω−ω₀)²) + 1/(γ² + (ω+ω₀)²)]`; at `ω = 0` it is
-  `σ²/(γ² + ω₀²)`, strictly below the value `σ²/γ²` of (3-37) with `β = γ` when `ω₀ ≠ 0`.
 -/
 
 noncomputable section

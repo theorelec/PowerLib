@@ -53,17 +53,6 @@ Pseudospectra*, §2, Thm. 2.1); Mathlib `Commute.mul_geom_sum₂`, `minpoly.aeva
 `minpoly.degree_le_of_ne_zero`, `Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd`;
 `Defective.eigenvalues_of_resolvent_growth`, `SpectralCount.rootsIn_congr`.
 
-Results.
-* `numerator`, `sub_mul_numerator`, `continuous_numerator`, `isUnit_of_aeval`.
-* `resolvent_growth_of_aeval`, `resolvent_growth` — `‖(zI − E)⁻¹‖ ≤ C_r/|z − e|^q`.
-* `index_pos_iff`, `resolvent_lower_bound`, `index_le_of_resolvent_bound` — the order is exactly
-  the index `eigIndex E e` (the root multiplicity in the minimal polynomial,
-  `PowerLib/LinearAlgebra/EigenIndex.lean`).
-* `ker_pow_index`, `index_le_iff` — the index as the stabilization exponent of
-  `ker (E − e)^k`; `index_fromBlocks`, `index_conj`.
-* `eigenvalues_of_aeval`, `eigenvalues_of_index` — the unconditional `O(‖F − E‖^{1/q})` bound
-  with the count; `exists_perturbation_of_index` — the rate is attained.
-
 Corrections.
 None: the residual is proved as stated, for an arbitrary annihilating polynomial.
 

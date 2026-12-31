@@ -15,35 +15,6 @@ Model boundary.
 * These are steady-state / algebraic statements (no dynamics, no controller; the voltage
   equations relate the currents and their derivative at one instant); saturation,
   cross-saturation and temperature effects are excluded.
-
-Source: internal notes §1.6 (torque, SPMSM, IPMSM MTPA),
-§1.7 (voltage ellipse).
-
-Results.
-* `torque_eq_spaceVector`: the torque is the space-vector torque `SpaceVector.torque`
-  (`(3/2) np Im(conj ψ · i)`) of the rotor-frame flux `statorFlux = (L_d i_d + ψ_f) + j L_q i_q`
-  and current `i = (i_d, i_q)` (`PowerLib/Transform/SpaceVector.lean`).
-* Electrical model: `Params` (`r_s, L_d, L_q, ψ_f`), the dq voltage equations `VoltageEquation`
-  (the winding equation `SpaceVector.VoltageEquation` of the flux `statorFlux`) and their
-  solution for the current derivative `currentDeriv` (`voltageEquation_iff`), read by the
-  predictive controller (`PowerLib/Drives/PredictiveControl.lean`).
-* SPMSM (`L_d = L_q`): torque `(3/2) np ψ_f i_q` (`torque_surface`); on the current disk
-  `|i| ≤ I` the torque is maximised exactly at `(0, I)` (`spmsm_mtpa`), and a given torque is
-  produced with least current exactly at `i_d = 0` (`spmsm_minCurrent`). Hence `i_d* = 0`.
-* IPMSM (`ΔL = L_q − L_d > 0`, `ψ_f > 0`): the MTPA point is
-  `i_d = ψ_f/(4ΔL) − √(ψ_f²/(16ΔL²) + I²/2)`, `i_q = √(I² − i_d²)` (`mtpaId`, `mtpaIq`); it is
-  the **unique** torque maximiser on the disk `i_d² + i_q² ≤ I²` (`ipmsm_mtpa_unique_max`), and
-  in terms of `i_q` it is `i_d = ψ_f/(2ΔL) − √(ψ_f²/(4ΔL²) + i_q²)` (`ipmsm_mtpa_id_of_iq`).
-* Voltage ellipse: in steady state with `r_s = 0`, `v_d² + v_q² ≤ V²` iff
-  `(L_d i_d + ψ_f)² + (L_q i_q)² ≤ (V/ω)²` (`voltageEllipse_iff`).
-
-Correction (FOC note §1.6).
-* The note's MTPA formula `i_d = ψ_f/(2(L_q − L_d)) − √(ψ_f²/(4(L_q − L_d)²) + i_s²/2)` mixes
-  the `|i_s|`-form and the `i_q`-form. The correct `|i_s|`-form is
-  `ψ_f/(4ΔL) − √(ψ_f²/(16ΔL²) + i_s²/2)` and the correct `i_q`-form is
-  `ψ_f/(2ΔL) − √(ψ_f²/(4ΔL²) + i_q²)`. `noteMTPA_not_optimal` exhibits `ψ_f = ΔL = 1`,
-  `|i_s| = 2`, where the note's formula gives `i_d = −1` while the MTPA value is
-  `(1 − √33)/4 ≈ −1.186`, and the note's point produces strictly less torque.
 -/
 
 noncomputable section
@@ -313,10 +284,10 @@ the unique maximiser. -/
     rw [← hsq, Real.sqrt_sq hpos]
   linarith
 
-/-- The note's MTPA formula. -/
+/-- The uncorrected MTPA formula. -/
 def noteMtpaId (ψf ΔL I : ℝ) : ℝ := ψf / (2 * ΔL) - Real.sqrt (ψf ^ 2 / (4 * ΔL ^ 2) + I ^ 2 / 2)
 
-/-- **Correction witness**: for `ψ_f = ΔL = 1`, `I = 2` the note's formula gives `i_d = −1`,
+/-- **Correction witness**: for `ψ_f = ΔL = 1`, `I = 2` the uncorrected formula gives `i_d = −1`,
 which differs from the MTPA value, and the corresponding point on the current circle
 `(−1, √3)` produces strictly less torque than MTPA (`L_d = 1`, `L_q = 2`, `np = 1`). -/
 @[tmio M, powerlib_domain] theorem noteMTPA_not_optimal :

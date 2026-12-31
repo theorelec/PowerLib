@@ -41,21 +41,6 @@ Model boundary.
 Source: the RC charging law of a capacitor fed by a current source; the DC current limit
 `DCSide.isGreatest_dcCurrent` (`PowerLib/WPT/DCSide.lean`); the linear Grönwall inequality
 `Dynamics.le_exp_mul_of_hasDerivWithinAt` (`PowerLib/Dynamics/Calculus.lean`).
-
-Results.
-* `fullCurrent` (`v_Ī(t) = Ī R_L + (v₀ − Ī R_L) e^{−t/(R_L C)}`), `chargeTime`
-  (`t* = R_L C ln((Ī R_L − v₀)/(Ī R_L − v_f))`).
-* `fullCurrent_solves` (`v_Ī(0) = v₀` and `C v_Ī' = Ī − v_Ī/R_L`: the trajectory of `i ≡ Ī`),
-  `tendsto_fullCurrent` (`v_Ī(t) → Ī R_L` as `t → ∞`).
-* `le_fullCurrent` (comparison: every trajectory with `i ≤ Ī` on `[0, t]`, `t ≥ 0`, has
-  `v(t) ≤ v_Ī(t)` from the same initial voltage), `lt_of_initial_lt` (`v(0) < Ī R_L` gives
-  `v(t) < Ī R_L` for `t ≥ 0`).
-* `fullCurrent_chargeTime` (`v_Ī(t*) = v_f`), `chargeTime_le` (an admissible trajectory with
-  `v(t) ≥ v_f` has `t ≥ t*`), `isLeast_chargeTime` (for `v₀ ≤ v_f < Ī R_L`, `t*` is the least time
-  at which an admissible trajectory from `v₀` is at `v_f`).
-* `isGreatest_steadyState` (the greatest constant voltage the link holds with `i ≤ Ī` is
-  `Ī R_L`), `eventually_le` (every trajectory admissible on `[0, ∞)` is eventually below
-  `Ī R_L + ε`).
 -/
 
 noncomputable section

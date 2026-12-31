@@ -16,20 +16,6 @@ Scope.
   multiplier `λ`, `g = -λ f`.
 * `klSum p q = ∑ p log (p / q)` is the discrete relative entropy (`0 · log 0 = 0` holds by
   Lean's convention `0 * x = 0`). `shannon p = ∑ -p log p`.
-
-Source: internal notes head (boxed MaxEnt form with reference measure
-`m`), §1.3 (Boltzmann–Gibbs), §1.6 (exponential family); internal notes uses the
-same statement on a finite path space (see `PowerLib/Information/MaxCaliber.lean`).
-
-Results.
-* `klSum_nonneg`, `klSum_eq_zero_iff` — Gibbs inequality on a finite set.
-* `klSum_eq_klSum_gibbsVec_add_sub` — `klSum p q = klSum p gibbs + E_p[g] − log Z` for every
-  `p` with `∑ p = 1`; `klSum_eq_klSum_gibbsVec_add` — Pythagorean identity (equal moments).
-* `klSum_gibbsVec` — `klSum gibbs q = E_gibbs[g] − log Z`.
-* `klSum_gibbsVec_le`, `klSum_eq_klSum_gibbsVec_iff` — unique MaxEnt solution.
-* `shannon_le_shannon_boltzmann`, `shannon_eq_shannon_boltzmann_iff` — Boltzmann–Gibbs
-  maximises Shannon entropy at fixed mean energy.
-* `shannon_boltzmann` — `S = β⟨E⟩ + log Z`.
 -/
 
 noncomputable section

@@ -32,45 +32,14 @@ Model boundary.
   evidence `Line.VSM.Model.exists_hopfCycle_of_bautinFormAngle_ne`). Not stated: uniqueness and
   orbital stability of the cycles, the stability of the degenerate points `𝔅 = 0` off the lines
   `w = 1, 2, 3` (second Lyapunov coefficient: `HopfBautinPoint`, `HopfBautinW2Point`,
-  `HopfBautinW3Point`). The `ε = 1/ω_b` law of the source note is
+  `HopfBautinW3Point`). The `ε = 1/ω_b` law is
   `PowerLib/GridTiedConverter/GFM/HopfLineScale.lean`.
 
-Source: study note internal notes (c, the VSM without filter on a dynamic
-R–L line); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and §5.4;
-Descartes' rule of signs (`Polynomial.roots_countP_pos_le_signVariations`). The closed forms were
-derived with SymPy in exact rational arithmetic (exact polynomial division, factorisation over
-`ℚ`, exact real-root isolation; untrusted discovery); every identity is proved here by
-`linear_combination` or `ring` with its polynomial certificate.
-
-Results.
-* The slice: `Line.VSM.zeroCurrent`, `zeroCurrent_point`, `zeroCurrent_balanced`, `zeroCurrent_Q`,
-  `zeroCurrent_coeffs`, `zeroCurrent_eq_angleZero`.
-* **The Hopf boundary in closed form**: `zeroCurrent_hopf_iff` (`a₃a₂a₁ = a₁² + a₃²a₀` iff
-  `2σ d ρ (ρ + 2σd + d²) L M = (2σ + d)² E² ω₀`), `zeroCurrent_hopf_iff_inertia` (iff
-  `M = hopfInertia E R L ω₀ (D/M) = E² ω₀ (2σ + d)²/(2σ d ρ (ρ + 2σd + d²) L)`: the inertia solved
-  from the damping ratio), the explicit boundary family `zeroCurrentHopf E R L ω₀ d`
-  (`zeroCurrentHopf_meets`), `zeroCurrent_R_pos`.
-* **`ℓ₁` in closed form** at the critical pair (`angleZeroQ`, `angleZeroP`) with `κ = 0`:
-  `zeroCurrent_firstLyapunov_eq_bautinForm`,
-  `ℓ₁ = −4 a² d σ ω 𝔅(D/M, R/L, ω₀) / ((2σ + d)⁴ |r(iω)|² |r(2iω)|²)` with the Bautin form
-  `𝔅 = bautinForm` (degree 11, irreducible; `bautinFormQ_zero`: `𝔅_Q(·, 0) = 𝔅`), and
-  `zeroCurrent_firstLyapunov`, `ℓ₁ = a² d⁴ N(ω², σ², ω₀²) / (16 σ³ ω⁵ |r(iω)|² |r(2iω)|²)`, the
-  frequency-normalised numerator `N = ellNum` (`ellNum_mul_eq`:
-  `(2σ + d)⁷ N(ω², σ², ω₀²) = −64 σ⁴ ρ³ 𝔅(d, σ, ω₀)`).
-* **The symbolic boundary between sub- and supercritical**: `zeroCurrent_sign_firstLyapunov`
-  (every critical pair of every physical boundary model: `sign ℓ₁ = −sign 𝔅(D/M, R/L, ω₀)`).
-* **The Bautin set `{𝔅 = 0}` exactly** (section docstring): `bautinForm_eq_coeffs`,
-  `bautinPolyY` (the quartic in `ω₀²`), `bautinPolyY_countP_pos_le` (Descartes: at most two
-  positive roots when `bautinHigh < 0`), and the description in
-  `ω₀ > 0` for fixed `d, σ > 0`: `bautinSet_eq_empty` (`bautinLow ≥ 0`, i.e. `d ≥ x₀σ`),
-  `bautinSet_eq_singleton` (`bautinLow < 0 ≤ bautinHigh`: one point `ω_low ∈ (0, σ)`),
-  `bautinSet_eq_pair` (`bautinHigh < 0`, i.e. `d < x₄σ`: two points `ω_low ∈ (0, σ)`,
-  `ω_high ∈ (σ, ∞)`), each with the supercritical set `𝔅 > 0` (`ω_low < ω₀ < ω_high`, resp.
-  `ω₀ > ω_low`); the thresholds `bautinLow_neg`, `bautinLow_pos` (`x₀ ∈ (7/5, 71/50)`),
-  `bautinHigh_neg`, `bautinHigh_pos` (`x₄ ∈ (3/4, 4/5)`), `bautinForm_self_pos` (`X = R` is
-  supercritical), `bautinForm_pos_of_bautinLow`, `exists_bautinForm_neg`,
-  `forall_bautinForm_pos_iff`, `bautinForm_pos_of_one_le`, `bautinMid_pos`,
-  `bautinC3_pos_of_bautinHigh`.
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and §5.4; Descartes'
+rule of signs (`Polynomial.roots_countP_pos_le_signVariations`). The closed forms were derived with
+SymPy in exact rational arithmetic (exact polynomial division, factorisation over `ℚ`, exact
+real-root isolation; untrusted discovery); every identity is proved here by `linear_combination` or
+`ring` with its polynomial certificate.
 
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSM.family`.

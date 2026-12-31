@@ -30,24 +30,6 @@ The IMC current loop:
   around an ideal (transparent) current loop: the branch `R = 0`, `L = J` with gains
   `K_t K_p`, `K_t K_i`. The complex-vector equation is a static algebra result.
 
-Source: internal notes §1.5 (IMC tuning), §1.8 (speed loop),
-§1.9 (forward Euler, complex-vector form); internal notes (same IMC rule).
-
-Results (drive-model identities).
-* The IMC closed loop is **exactly** `α/(s + α)` off its two characteristic roots
-  (`CurrentControl.imc_transfer_eq` at `IMCLoop.toPIParams`); the plant pole `−R/L` is cancelled
-  by the PI zero and stays a characteristic root (`CurrentControl.imc_cancelled_pole_root`).
-* `speedLoop_transfer`: speed PI around an ideal (transparent) current loop and the rigid
-  mechanics `J ω̇ = K_t i_q`: `ω/ω* = K_t (K_p s + K_i) / (J s² + K_t K_p s + K_t K_i)`;
-  `speedLoop_denominator_tuned`: pole placement with `K_p = 2ζω_n J/K_t`, `K_i = ω_n² J/K_t`.
-* Forward-Euler discretization of the target first-order loop `ė = −α e` with period `T_s`
-  converges for every initial error iff `0 < α T_s < 2`
-  (`Numerics.eulerFirstOrder_tendsto_zero_iff`, `PowerLib/Numerics/StabilityFunctions.lean`).
-* `complexVector_iff`: the complex-vector current equation
-  `σL_s di/dt = v − r' i − jω_e σL_s i + e` (the winding equation
-  `Transform.SpaceVector.VoltageEquation` of the flux `σL_s i` driven by `v + e`) is the pair of
-  real dq equations of FOC note §1.5.
-
 Family and connection conclusions.
 * No family of its own: an IMC loop `m : IMCLoop` is read through the converter PI-loop family
   `CurrentControl.PIParams.family` (`PowerLib/GridTiedConverter/CurrentControl/PILoop.lean`) at its
@@ -59,16 +41,6 @@ Family and connection conclusions.
   loop at `m.toPIParams` (its trajectory-level implementation evidence `tracks_reference` in
   `PowerLib/GridTiedConverter/CurrentControl/PILoop.lean`, from `CurrentControl.imc_mem_den_iff`);
   it is not restated here.
-
-Corrections.
-* FOC note §1.8: the "bandwidth-separated" speed loop
-  `(K_p s + K_i)/(J s + K_p s + K_i) · K_t/K_t` is not a valid transfer function of the stated
-  loop; with an ideal current loop the closed loop is
-  `K_t (K_p s + K_i)/(J s² + K_t K_p s + K_t K_i)` (`speedLoop_transfer`), consistent with the
-  note's gain rule `K_p = 2ζω_n J/K_t`, `K_i = ω_n² J/K_t`.
-* FOC note §1.9: the complex form is written with `− e` although §1.5 has `+ e_d, + e_q`;
-  the complex equation equivalent to §1.5 has `+ e` (`complexVector_iff`).
-* "IMC closed loop ≈ α/(s+α)" (§1.5) is in fact exact (`CurrentControl.imc_transfer_eq`).
 -/
 
 noncomputable section
@@ -105,7 +77,7 @@ def IMCLoop.toPIParams (m : IMCLoop) : CurrentControl.PIParams := CurrentControl
 /-! ## Ideal decoupling of the dq current loop -/
 
 /-- With exact cross-coupling and back-EMF feedforward
-(`v = −ω σL i_q − ê + u`, `ê = e`), the d-axis of FOC note §1.5,
+(`v = −ω σL i_q − ê + u`, `ê = e`), the d-axis equation
 `σL_s di_d/dt = v_d − r' i_d + ω σL_s i_q + e_d`, reduces to the RL plant driven by the PI
 output `u`. -/
 @[tmio M, powerlib_domain] theorem decoupled_axis_eq_rl (σL r' ω id iq ed u : ℝ) :
@@ -152,7 +124,7 @@ denominator is `J (s² + 2ζω_n s + ω_n²)`. -/
 winding equation `SpaceVector.VoltageEquation` (frame speed `ω_e`) of the transient flux
 `σL_s i` driven by `v + e`, is equivalent to the real pair
 `σL_s di_d/dt = v_d − r' i_d + ω_e σL_s i_q + e_d`,
-`σL_s di_q/dt = v_q − r' i_q − ω_e σL_s i_d + e_q` (FOC note §1.5). -/
+`σL_s di_q/dt = v_q − r' i_q − ω_e σL_s i_d + e_q`. -/
 @[tmio M, powerlib_domain] theorem complexVector_iff (σL r' ωe : ℝ) (i di v e : ℂ) :
     Transform.SpaceVector.VoltageEquation r' ωe (v + e) i (σL * i) (σL * di) ↔
       σL * di.re = v.re - r' * i.re + ωe * σL * i.im + e.re ∧

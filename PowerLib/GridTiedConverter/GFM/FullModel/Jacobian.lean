@@ -11,33 +11,9 @@ parameters. Level: the Jacobian matrix of the field at an arbitrary state, and t
 `ε*` of the time-scale transfer of `PowerLib/GridTiedConverter/GFM/FullModel/TimeScale.lean`
 written with it; no new behavioural statement.
 
-Source: GFM counterpart study, full-order model note (t5, the fast and slow rows); the blocks of
-the Jacobian on a quasi-steady graph, Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods
-in Control* (1986), §2.1 and Ch. 2 (the explicit `ε* = 1/(2c + 1)` of the composite Lyapunov
-function).
-
-Results.
-* `Params.convRow_eq_ej`, `Params.currentIntRow_eq_ej`, `Params.voltageIntRow_eq_ej`: the fast
-  rows are affine in `e^{jδ}` (filter row) and `e^{−jδ}` (integrator rows);
-  `Params.hasDerivAt_fast_delta`: the angle derivative of the fast rows is `Params.deltaRows`;
-  `Params.hasDerivAt_slow`: the slow rows along any direction (`Params.slowJac`);
-  `Params.fastRows_shift_eq`: the fast rows do not depend on `Δω`, nor on `Q_f` without droop;
-  `Params.phasors_qssState`: the phasors of the quasi-steady state.
-* `Params.sum_fastBlock_mul`: `fastBlock δ` acting on a realified complex vector is `fastMatrix δ`
-  acting on it; `Params.det_smul_one_sub_fastBlock_nonneg`: `det (r • 1 − fastBlock δ) ≥ 0` (a
-  squared modulus: `r • 1 − fastBlock δ` is the real form of `r • 1 − fastMatrix δ`,
-  `SingularPerturbation.realify_scalar_ofReal_sub`, `SingularPerturbation.det_realify`).
-* `Params.qfRows`, `Params.hasDerivAt_fast_qf`: the `Q_f` derivatives of the five complex fast
-  rows, through the droop EMF only (`−n_q K_pc K_pv e^{jδ}/L_f`, `0`, `0`, `−n_q K_pv`, `−n_q`).
-* `Params.jacobianClosed`: the closed-form `13 × 13` matrix — fast–fast block `fastBlock δ`,
-  fast rows against `(δ, Δω, Q_f)` the real and imaginary parts of `deltaRows`, `0`, `qfRows`,
-  slow rows `slowJac` — and `Params.jacobian_eq_jacobianClosed`: it is the Jacobian of the field
-  at every state (`LinearAlgebra.hasDerivAt_line_apply` and uniqueness of derivatives).
-* `Params.epsStar_eq_closed`: the explicit `ε*` of the time-scale transfer
-  (`Params.epsStar`, `FullModel.mem_den_LES_of_lt_epsStar`) is Kokotović's bound
-  `SingularPerturbation.graphEpsStar` for the closed-form Jacobian at the quasi-steady state
-  `qssState δ* 0 Q*` (itself closed form, `Params.phasors_qssState`), the Lyapunov matrices `P₀`
-  of `reducedJacobian δ* Q*` and `P₂` of `fastBlock δ*`.
+Source: the blocks of the Jacobian on a quasi-steady graph, Kokotović–Khalil–O'Reilly, *Singular
+Perturbation Methods in Control* (1986), §2.1 and Ch. 2 (the explicit `ε* = 1/(2c + 1)` of the
+composite Lyapunov function).
 -/
 
 noncomputable section

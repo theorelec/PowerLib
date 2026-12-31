@@ -26,49 +26,11 @@ Model boundary.
   the fault time `t_f`.  Every statement quantifies over every solution of the relevant stage on
   the stated time set.
 
-Source: internal notes §1.1, §1.3–§1.6.
-
-Results.
-All are private implementation evidence (trajectory-level results outside the sentence language
-of `Synchronous.Swing.family`, Rules §3a); the static areas are in
-`PowerLib/PowerSystem/Synchronous/EqualArea.lean`.
-* Single stage (kept next to the switched-model proofs that use them): energy conservation for
-  `D = 0` (`PhasePlane.Conservative.energy_conserved` through `SwingParams.field_eq_conservative`;
-  `SwingParams.energy` is the conservative energy) and the **exact first-swing equal-area
-  criterion** (`firstSwing_iff`, with `firstSwing_le_deltaU`, `exists_gt_deltaU`): a post-fault
-  trajectory starting at `(δ_c, ω_c)`, `ω_c > 0`, `δ_u − 2π < δ_c ≤ δ_u`, never exceeds the unstable
-  equilibrium angle `δ_u` iff `½ M ω_c² ≤ ∫_{δ_c}^{δ_u} (P_e − P_m)`; bolted three-phase fault
-  (`P_e^f ≡ 0`, `D = 0`): explicit during-fault trajectory (`boltedFault_speed`,
-  `boltedFault_angle`) and the exact critical clearing time `t_cc = √(2M(δ_cc − δ₀)/P_m)`
-  (`boltedFault_clearingTime`);
-  general during-fault curve: time spent in `[δ₀, δ_cc]` is at most
-  `√(2M(δ_cc − δ₀)/(P_m − max P_e^f))` (`time_in_window_le`).
-* `exists_faultTrajectory`, `faultTrajectory_unique`: from a pre-fault equilibrium the switched
-  model has a three-stage trajectory resting at the equilibrium before the fault, and every
-  such trajectory agrees with it after the fault (global Lipschitz bound of each stage, generic
-  `Flow.forwardComplete_of_lipschitzWith` and LeanForControl's uniqueness).
-* `clearing_energy` (`D = 0` during the fault): `½ M ω(t_c)² = A_acc(δ(t_c))
-  = ∫_{δ₀}^{δ(t_c)} (P_m − P_e^f)`.
-* `firstSwing_iff_areas`: **equal-area criterion** for the switched model (`D = 0`): the
-  post-fault trajectory never exceeds the post-fault unstable angle `δ_u` iff
-  `A_acc(δ_c) ≤ A_dec(δ_c)`.
-* `boltedFault_firstSwing_iff`: **critical clearing time** of a bolted fault (`P_e^f ≡ 0`,
-  `D = 0`, `P_m > 0`): with `δ_cc` the zero of `g = A_acc − A_dec` in `[δ₀, δ_u]` (where the
-  post-fault curve is positive), the first swing stays below `δ_u` iff
-  `t_c − t_f ≤ √(2M(δ_cc − δ₀)/P_m)`; `boltedFault_firstSwing_iff_classical` discharges the
-  positivity side condition for the classical lossless curve `P_e^post = P_max sin δ`.
-
 Family and connection conclusions.
 * None: no sentence of the library (a flow property of one autonomous field at an equilibrium, or
   passivity) expresses a first-swing bound, a clearing time or a switched trajectory.  The local
   stability of the post-fault equilibria themselves is a connection conclusion of
   `Synchronous.Swing.family` (`Swing.deltaS_mem_den_*`, `Swing.deltaU_mem_den_unstable`).
-
-Corrections (beyond `PowerLib/PowerSystem/Synchronous/EqualArea.lean`).
-* T-transient-stability §1.5–§1.6 present `t_cc` and the equal-area criterion for the switched
-  system without stating the gluing of the three stages; here the trajectory notion is made
-  explicit (the conjunction above) and the criterion is proved for every glued trajectory.  The
-  boundary case `A_acc = A_dec` belongs to the stable ("does not cross `δ_u`") side.
 -/
 
 noncomputable section

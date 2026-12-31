@@ -26,18 +26,7 @@ Scope.
 
 Source: the flow and map semantics (`PowerLib/Flow/Defs.lean`, `PowerLib/Map/Defs.lean`), the linear
 hubs `PowerLib/Linear/Stability.lean` and `PowerLib/Map/LinearReading.lean`, the Hurwitz–Schur
-correspondence `LTI.isHurwitz_iff_schurStable_exp` (`PowerLib/LTI/Sampling.lean`); internal
-internal notes §1.4 (ZOH), internal notes §2.7 (the discrete
-recursion as the sampled semantics).
-
-Results.
-* The sampled map: `op_exp_smul` (`op (e^{sA}) = e^{s op A}`), `op_exp_add_smul` (the flow over
-  `s + τ` is the flow over `s` after the flow over `τ`), `iterate_op_exp` (the `k`-th iterate of
-  `e^{TA}` is the flow over `k T`).
-* Readings, for `T > 0`: `decay_iff_exp` (`Flow.Decay` at the rate `a` iff `Map.Decay` at the rate
-  `a T` per step), `lyapunovStable_iff_exp`, `conservative_iff_exp`, and the main
-  `holds_iff_holdsMap_exp`: `P.holds (affineLinearVectorField A 0) 0 ↔ P.holdsMap T (op e^{TA}) 0`
-  for every sentence `P`.
+correspondence `LTI.isHurwitz_iff_schurStable_exp` (`PowerLib/LTI/Sampling.lean`).
 
 Family and connection conclusions.
 * None: generic laws of linear flows and their samples; the exact-sampling families of

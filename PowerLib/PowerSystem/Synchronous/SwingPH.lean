@@ -19,16 +19,6 @@ Model boundary.
   `R = diag(0, D)`, energy matrix `Q = diag(K, 1/M)` and `B = (0, 1)ᵀ`, i.e.
   `H = ½ K Δδ² + (M Δω)² / (2M)`.
 
-Source: internal notes §2.9 (pH form `H = ½ J ω² + ½ K_E δ²`, `R = D_p`);
-internal notes §2.
-
-Results.
-* `linearPH` — the pH plant; `linearPH_field` — its field reproduces the linearized swing
-  equation `d(Δδ)/dt = Δω`, `d(M Δω)/dt = −K Δδ − D Δω + u`.
-* `stateMatrix_eq_conj` — the pH state matrix is the swing Jacobian under the change of
-  coordinates `diag(1, M)` (`momentumCoord`, the scaling `Dynamics.scaleMatrix M`):
-  `A_pH = diag(1, M) · J_swing · diag(1, 1/M)`.
-
 Family and connection conclusions.
 * No new family: the plant is a member of the port-Hamiltonian family
   `Port.PortHamiltonian.family`. Passivity and Lyapunov stability (for every `D ≥ 0`,

@@ -25,23 +25,6 @@ for the other sign of the parameter); Carr, *Applications of Centre Manifold The
 §2.4 (bounded solutions lie on the centre manifold); Kuznetsov, *Elements of Applied Bifurcation
 Theory* (3rd ed.), §3.4 (Theorem 3.3); Marsden–McCracken, *The Hopf Bifurcation and Its
 Applications* (1976), §3.
-
-Results.
-* `HopfCycle.periodic_amplitude`: for every `η > 0` there is `δ > 0` such that, for `|μ| < δ`,
-  every nonconstant periodic solution of `F(·, μ)` in the ball of radius `δ` has `μ τ l₁ < 0` and
-  `(1 − η) ν ≤ ‖critπ p x(t)‖² ≤ (1 + η) ν` for all `t`. In particular there is no small
-  nonconstant periodic orbit for `μ τ l₁ ≥ 0`, nor at `μ = 0`. Proof: the orbit lies on the
-  centre manifold (`exists_reducedSlice`, `CenterManifold.exists_centerManifold_bounded`), its
-  critical coordinates are a periodic orbit of the reduced slice avoiding `0`
-  (`ne_zero_of_periodic`), and the planar law `PlanarHopf.periodic_amplitude` applies with the
-  uniform remainder of the slices.
-* `HopfCycle.periodic_amplitude_local`: the same for an augmented field `C¹` only on an open set
-  `U ∋ 0` (a small cycle of `F` is a cycle of the cut-off family of `exists_hopfCycle_local`).
-* Parameter-affine families (the glue of the model families unfolded along one parameter):
-  `HopfCycle.hasDerivAt_fderiv_of_eq_add_smul` (`D_z F(0, μ) = J + μ B` gives the
-  transversality datum `B`), `HopfCycle.contDiff_augField_of_eq_add_smul`
-  (`F(z, μ) = G(z + x₀) + μ H(z + x₀)` with `G`, `H` of class `C^k` has a `C^k` augmented
-  field).
 -/
 
 noncomputable section

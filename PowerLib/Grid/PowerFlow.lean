@@ -18,31 +18,6 @@ Model boundary.
   use a lossless branch (`R = 0`) from `V e^{jθ}` to `V_g` (export current
   `Ī = (V e^{jθ} − V_g)/(jX)`).
 * Phasor (steady-state) level: no line or machine dynamics.
-
-Source: internal notes §1.2, §1.5;
-internal notes §1.1; the injection map as in
-internal notes §1.7 and internal notes §1.2–§1.5.
-
-Results.
-* `powerInjection`: the lossless injections `Pᵢ(θ) = ∑ⱼ bᵢⱼ sin(θᵢ − θⱼ)`, linear in the
-  couplings (`powerInjection_sub`); its Jacobian is the weighted Laplacian
-  (`PowerLib/PowerSystem/Network/WeightedLaplacian.lean`) of the linearization
-  weights `flowWeights b θ = bᵢⱼ cos(θᵢ − θⱼ)` (`hasFDerivAt_powerInjection`). Used by the networked
-  swing equations (`PowerLib/PowerSystem/Network/Swing/`) and the frequency divider
-  (`PowerLib/PowerSystem/Network/FrequencyDivider.lean`).
-* `linePower_RX`, `linePower`: the power exported from the source `E ∠ δ` through `R + jX`
-  (for a branch, `Z(jω) = R + jX`) into `V ∠ 0`;
-  its active and reactive parts `lineP`, `lineQ` and their partial derivatives at `δ = 0`,
-  `E = V` (`lineP_deriv_delta`, `lineP_deriv_E`, `lineQ_deriv_delta`, `lineQ_deriv_E`).
-* `rotation_diagonalizes`: the rotation `R(β)`, `β = π/2 − θ_l` (`cos θ_l = R/|Z|`,
-  `sin θ_l = X/|Z|`), diagonalizes that Jacobian; inductive line (`θ_l = π/2`): `R(β) = I`
-  (`rotation_inductive`, classical P–f / Q–V droop); resistive line (`θ_l = 0`):
-  `(P̂, Q̂) = (−Q, P)` (`rotation_resistive`, inverse droop).
-* Lossless line (`R = 0`): the converter-side power `S̄ = V̄_conv Ī*`, `P = V V_g sin θ / X`,
-  `Q_conv = (V² − V V_g cos θ)/X` (`converterSide_power`), and the power received at the grid
-  bus `S̄_g = V̄_g Ī*`, `Q_g = (V V_g cos θ − V_g²)/X` (`gridSide_power`).
-* The rotated droop of `PowerLib/GridTiedConverter/GFM/DroopAlgebra.lean` and the reactive-power
-  correction of `PowerLib/GridTiedConverter/GFM/PSC.lean` refer to these identities.
 -/
 
 noncomputable section
@@ -241,7 +216,7 @@ line power `linePower` at `R = 0`. -/
   rw [linePower V Vg θ ω Z (by rw [hA]; exact pow_ne_zero 2 hX), hA, hR, e1, e2]
 
 /-- Grid-side received complex power `S̄_g = V̄_g Ī*` over a lossless branch `Z(jω) = jX`:
-`P = V V_g sin θ / X`, `Q_g = (V V_g cos θ − V_g²)/X` (the note's `Q₀`). -/
+`P = V V_g sin θ / X`, `Q_g = (V V_g cos θ − V_g²)/X`. -/
 @[tmio M, powerlib_domain] theorem gridSide_power (V Vg θ ω : ℝ) (Z : Passive.SeriesRLC)
     (hR : Z.R = 0) (hX : Z.reactance ω ≠ 0) :
     (Vg : ℂ) * (starRingEnd ℂ) (((V : ℂ) * Complex.exp (θ * Complex.I) - (Vg : ℂ)) /

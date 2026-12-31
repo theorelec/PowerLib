@@ -25,21 +25,6 @@ Source: elementary calculus (mean value theorem, inverse sine); the loop-flow pa
 cycle equilibria follows the lossless power-flow literature (e.g. the winding-cell analysis of
 meshed networks).
 
-Results.
-* Per line: `hasDerivAt_edgeG`, `hasDerivAt_edgeD`, the inverse flow increment `invPos`
-  (positive weight) and its reflection `invNeg = −invPos` (negative weight; `edgeD_neg`:
-  `G'_W(−x) = G'_{−W}(x)`, `invPos_neg`), with `edgeD_invPos`, `edgeD_invNeg`, `invPos_edgeD`,
-  `invNeg_edgeD`, the derivative `1/√(W² − 2fμ − μ²)` of `invPos` (`hasDerivAt_invPos`; `invNeg`
-  has its negative), and the supporting line of a positive-weight line potential (`edgeG_tangent`,
-  mean value theorem).
-* `cycle_strictMin`: if line `0` has negative weight, the others positive weight, and
-  `∑ᵢ 1/√qᵢ(μ) < 1/√q₀(μ)` for `0 < |μ| ≤ ρ` (`qₑ(μ) = Wₑ² − 2fₑμ − μ²`), then `0` is a strict
-  local minimum and an isolated critical point of the cycle potential. The Hessian at `0` may be
-  singular (`∑ₑ 1/Wₑ = 0`). Proof: along the critical curve `xₑ = Xₑ(μ)` the closing angle
-  `closure` decreases strictly through `0` (`closure_neg_of_pos`, `closure_pos_of_neg`) and the
-  curve potential `curvePot` (derivative `−closure`) is positive (`curvePot_pos`); supporting
-  lines bound the potential below by `curvePot` at `μ = G₀'(x₀)`.
-
 Family and connection conclusions.
 * None: domain only; `PowerLib/PowerSystem/Network/Swing/DegenerateRing.lean` applies it to a
   swing network whose coupling graph is a cycle.

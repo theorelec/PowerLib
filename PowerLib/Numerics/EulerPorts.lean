@@ -33,7 +33,6 @@ Euler zero-input map is `I + hA`; a multiplier `1 + hλ` inside the unit disk fo
 (`isHurwitz_of_forwardEuler_schurStable`), so the realization of the attractive sentences is
 complete at every positive step, and with the step threshold exact for small steps.
 
-
 Scope.
 * A generic template, not a model. Model layer (M): an arbitrary family `F : Family X Q n p` of
   continuous-time port systems (`Family.IsPort F sys`: every complete system is `sys x`), read
@@ -58,46 +57,13 @@ Source: `PowerLib/Numerics/EulerRealization.lean` (`eulerMap`, `eulerFamily`, `e
 `euler_sound_small_step_local`, `not_euler_realizationSoundUnder_of_large_step_local`,
 `exists_forwardEuler_schurStable`, `exists_forwardEuler_inverse_schurStable`),
 `PowerLib/Numerics/LinearSchemes.lean` (`forwardEuler_schurStable_iff`),
-`PowerLib/Map/LinearReading.lean` (`Map.holdsMap_op_iff_schurStable`),
-`PowerLib/Linear/Family.lean` (`Family.IsLinear.den_hurwitz`), `PowerLib/Port/Linear.lean` (KYP
-certificates), `PowerLib/Numerics/DiscreteGradient.lean` (`discreteGradient_dissipation`,
+`PowerLib/Map/LinearReading.lean` (`Map.holdsMap_op_iff_schurStable`), `PowerLib/Linear/Family.lean`
+(`Family.IsLinear.den_hurwitz`), `PowerLib/Port/Linear.lean` (KYP certificates),
+`PowerLib/Numerics/DiscreteGradient.lean` (`discreteGradient_dissipation`,
 `midpointDiscreteGradient`), `PowerLib/Linear/Coordinates.lean` (`Port.System.conjugate`,
 `Port.System.passive_conjugate`); Brogliato, Lozano, Maschke and Egeland, *Dissipative Systems
-Analysis and Control* (2007), §3 (KYP lemma, the bilinear transform); the port
-and map semantics (`PowerLib/Port/Defs.lean`, `PowerLib/Map/Defs.lean`); internal
-internal notes §1.2, §2.7 and internal notes §2.5.
-
-Results.
-* `eulerSystem s h` (the Euler discretization of a port system), `eulerSystem_zeroInput` (its
-  zero-input map is `eulerMap s.zeroInput h`).
-* Passivity: `Map.System.not_passive_of_supply_unbounded` (a discrete system that can draw
-  unboundedly much energy in one step from some state is not passive),
-  `Map.System.not_passive_of_feedback_supply_unbounded` (nor one that draws unboundedly much
-  energy over finitely many steps of a closed loop with a state feedback); `not_passive_eulerSystem`
-  (an output independent of the input and nonzero at some state makes the Euler discretization
-  not passive at every step `h > 0`), `passive_eulerSystem_iff` (with an output independent of
-  the input, passive exactly when the output vanishes); the integrator `integrator`
-  (`ẋ = u`, `y = x`),
-  `integrator_passiveWith` (storage `x²/2`, a KYP certificate) and
-  `not_passive_eulerSystem_integrator` (not passive at any step `h > 0`);
-  `discreteGradient_passiveWith` (contrast: a discrete system whose steps solve the
-  discrete-gradient relation of a pH system and whose output is the discrete-gradient output is
-  passive with storage `H`).
-* Changes of coordinates: `Map.System.conjugate` (a discrete system transported through a state
-  coordinate change), `Map.System.passiveWith_conjugate`, `Map.System.passive_conjugate_iff`,
-  `Port.System.passive_conjugate_iff` (an invertible change preserves passivity both ways, in
-  discrete and continuous time); `eulerSystem_conjugate` (the Euler discretization commutes with
-  a linear change of state coordinates).
-* Linear plants: `eulerMap_linear` (`eulerMap (Ax) h` is the linear map of `I + h A`),
-  `isHurwitz_of_forwardEuler_schurStable` (a positive step with a Schur stable `I + h A` forces a
-  Hurwitz `A`); `not_passive_eulerSystem_plant_iff` (with `D = 0` and `h > 0` the Euler
-  discretization is not passive, for any storage, exactly when `C ≠ 0`).
-* The implicit midpoint rule for plants: `midpointStep` (`x⁺` from
-  `(I − (h/2) A) x⁺ = (I + (h/2) A) x + h B u`), `midpointSystem` (output `C x̄ + D u` at the
-  midpoint `x̄ = (x + x⁺)/2`), `midpointStep_sub` (with `I − (h/2) A` invertible the step solves
-  `x⁺ − x = h (A x̄ + B u)`), `midpointSystem_passiveWith` (a KYP certificate makes the midpoint
-  discretization passive with the same storage at every step `h ≥ 0`, through the midpoint
-  discrete gradient `midpointDiscreteGradient`).
+Analysis and Control* (2007), §3 (KYP lemma, the bilinear transform); the port and map semantics
+(`PowerLib/Port/Defs.lean`, `PowerLib/Map/Defs.lean`).
 
 Family and connection conclusions.
 * The zero-input family `zeroInputFamily F sys : Family X Q n 0`

@@ -12,28 +12,6 @@ Scope.
 * Every statement is about arbitrary matrices; nothing here describes a physical system. Every
   behavioural statement is a generic implication about an arbitrary matrix (Rules §3,
   foundation); no family is defined.
-
-Source: standard linear-systems facts, used by internal notes §1.4,
-internal notes §1.3–§1.4 and the frequency / synchronization /
-internal notes.
-
-Results.
-* Coordinate solutions (`x : ℝ → Fin k → ℝ` with `∀ t, HasDerivAt x (A *ᵥ x t) t`, Euclidean
-  norm through `WithLp.toLp 2`): `isTrajectoryOn_toLp` links them to LeanForControl's affine
-  linear field `affineLinearVectorField A 0`; `hasDerivAt_ofLp_solution`,
-  `exists_linear_trajectory` (every initial state has one).
-* Curves in `ℝⁿ = EuclideanSpace ℝ (Fin n)` with `∀ t, HasDerivAt e (Linear.op A (e t)) t`:
-  `exists_global_bound_of_isHurwitz` (the linear hub
-  `Linear.globallyExponentiallyStable_of_isHurwitz`) and `isHurwitz_of_global_bound` (through
-  `Linear.holds_iff_isHurwitz`); `linear_decay_of_isHurwitz`, `isHurwitz_of_linear_decay` are
-  the same two directions for coordinate solutions, read through `WithLp.toLp 2`.
-* `not_decay_of_eigenvector`: a real eigenvector `A v = μ v`, `v ≠ 0`, with `−a < μ` excludes
-  `Flow.Decay` of the linear field at the rate `a`.
-* Spectral facts: `isHurwitz_sub_smul_one` (if every eigenvalue has real part `< c`, `A − c I` is
-  Hurwitz; the shift is the Möbius map `λ ↦ λ − c`, `Linear.isHurwitz_mobius_iff`);
-  `spectrallyStable_of_real_pairs` (spectral stability from real eigen-pairs);
-  `tendsto_of_spectrallyStable` (on any finite index type, a spectrally stable state matrix makes
-  every constant-input forward solution converge to an equilibrium, by transport to `Fin N`).
 -/
 
 noncomputable section

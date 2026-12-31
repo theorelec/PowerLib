@@ -23,23 +23,6 @@ of Equations*, 1960, Appendix A; the elementary bound `min |z − zᵢ|^N ≤ |p
 `p(z) = ∏ (z − zᵢ)`); Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods in Control*
 (1986), Ch. 2 (the eigenvalues of `[[A₁₁, A₁₂], [A₂₁/ε, A₂₂/ε]]` split into `O(1)` ones near the
 reduced matrix and `O(1/ε)` ones near `eig(A₂₂)/ε`).
-
-Results.
-* `exists_root_norm_lt`: a monic complex polynomial with `‖p(z)‖ < r^{deg p}`, `r ≥ 0`, has a root
-  within `r` of `z`.
-* `eventually_exists_eigenvalue_near`: for a family of complex matrices `X μ` continuous at
-  `μ = 0` and an eigenvalue `λ` of `X 0`, every `X μ` with `μ` near `0` has an eigenvalue within
-  any prescribed distance of `λ`; `eventually_exists_eigenpair_re_pos`: an eigenvalue with
-  positive real part persists.
-* `eventually_not_spectrallyStable_realify_of_fast`: an eigenvalue with positive real part of the
-  fast block of `M` makes `realify (phasorScale σ ε * M)` not spectrally stable for every small
-  `ε > 0` (the family `diag(1 fast, ε slow) M` at `ε = 0`).
-* `eventually_not_spectrallyStable_realify_of_slow`: for invertible `M` with blocks
-  `A H + B = 0`, `C H + D = R`, an eigenvalue with positive real part of `R` does the same (the
-  family `M⁻¹ diag(ε fast, 1 slow)`, the inverse of the scaled matrix, whose eigenvalue
-  `1/λ` at `ε = 0` has eigenvector `(H w, w)`).
-* `exists_complexQuadratic_root_re_pos`: `s² + (a + jb) s + c` (`a, b, c` real) has a root with
-  positive real part if `a < 0`, or `c < 0` and `a ≠ 0` (Vieta, `Criteria.vieta_discriminant`).
 -/
 
 noncomputable section

@@ -29,15 +29,8 @@ Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local
 `not_eulerStep_realizationSoundUnder`, `contDiff_shift`),
 `PowerLib/GridTiedConverter/PLL/PIPLL.lean` (`contDiff_piPLLField`),
 `PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean` (`srf_mem_den_locallyExponentiallyStable_inPhase`
-at `k = 0`),
-`PowerLib/GridTiedConverter/PLL/Multiscale.lean` (`chain_le_semantics`),
-`PowerLib/Linear/Stability.lean` (`Linear.affine_contDiff`); internal
-internal notes §1.2, §2.7.
-
-Results.
-* The smoothness hypotheses of the generic laws: the translated PI-PLL field is `C¹`
-  (`Numerics.contDiff_shift` at `contDiff_piPLLField`), the reduced slow field is affine
-  (`Linear.affine_contDiff`); the module states only the connection conclusions below.
+at `k = 0`), `PowerLib/GridTiedConverter/PLL/Multiscale.lean` (`chain_le_semantics`),
+`PowerLib/Linear/Stability.lean` (`Linear.affine_contDiff`).
 
 Family and connection conclusions.
 * `PIPLL.eulerFamily : Family PIPLL.Euler PIPLL.Requirement 2 0` and

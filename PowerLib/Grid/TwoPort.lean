@@ -19,17 +19,6 @@ Scope.
 Source: the impedance-parameter description of a linear two-port and its termination (standard
 network theory); the T network as the series arms `Z_a`, `Z_b` with the shunt `Z_c` between them;
 the quarter-wave (immittance) inverter as the two-port with `Z₀₀ = Z₁₁ = 0`.
-
-Results.
-* `Equations`, `Terminated`, `inputImpedance` (`Z₀₀ − Z₀₁ Z₁₀ / (Z₁₁ + Z_L)`), `tee`.
-* `terminated_current`: a terminated two-port carries the output current
-  `i₂ = −Z₁₀ i₁ / (Z₁₁ + Z_L)`; `terminated_input`: its input port is the impedance
-  `inputImpedance Z Z_L` (`v₁ = Z_in i₁`).
-* `tee_apply`: the impedance parameters of a T network, `[[Z_a + Z_c, Z_c], [Z_c, Z_b + Z_c]]`.
-* Inverters (`Z₀₀ = Z₁₁ = 0`): `inverter_inputImpedance` (`Z_in = −Z₀₁ Z₁₀ / Z_L`; with
-  `Z₀₁ = Z₁₀ = jX` this is `X² / Z_L`), `inverter_current` (the current `i₂ = v₁ / Z₀₁` into port 2
-  is fixed by the input voltage, whatever the load), `inverter_voltage` (the voltage
-  `v₂ = Z₁₀ i₁` at port 2 is fixed by the input current).
 -/
 
 noncomputable section

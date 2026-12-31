@@ -15,10 +15,7 @@ Scope.
   `LTI.tendsto_equilibrium`, `LTI.tendsto_apply_of_isHurwitz`, `LTI.hasDerivWithinAt_apply_zero`)
   are in `PowerLib/LTI/Plant.lean`, imported here.
 
-Source: library infrastructure (no internal note).
-
-Results.
-* `load` — the constant load-step input `ΔP_L`; `load_apply` — its evaluation.
+Source: library infrastructure.
 
 Family and connection conclusions.
 * None: this module defines no family and states no behaviour (Rules §3, foundation). The model

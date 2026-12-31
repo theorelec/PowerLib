@@ -16,7 +16,7 @@ Model boundary.
 Small-signal, linear, continuous time; all quantities are perturbations around a fixed operating
 point (equilibrium or not); system dq frame rotating at the nominal `ω₀`; per unit, powers
 without `3/2`, export-positive (`Transform.pq`); currents out of the converter positive; the
-port output is the IN-positive line current `−Δi_g` (the project conventions §D1, as the GFL
+port output is the IN-positive line current `−Δi_g` (as the GFL
 admittance and `PowerLib/GridTiedConverter/GFM/Port/Admittance.lean`), the port input the PCC
 voltage `Δv` that replaces the stiff grid `V ∠ 0` of the full model. Parameters: the full-model
 `FullModel.Params` (filter `R_f, L_f, C_f`, line `R_g, L_g`, virtual impedance `Z_v = R_v + jX_v`,
@@ -46,36 +46,9 @@ these are `convCurrent x₀`, `capVoltage x₀`, `lineCurrent x₀`, `uBridge x�
 * Excluded: current / modulation limits, PLL, DC link, sampling other than the Padé delay,
   frequency-dependent decoupling, unbalance; no stability claim.
 
-Source: GFM port-structure study note (t1-port: closed form of the port admittance, extended
-here to the inner cascade); the full-order model of `PowerLib/GridTiedConverter/GFM/FullModel/
-Basic.lean` (D'Arco, Suul, Fosso, Electr. Power Syst. Res. 122 (2015)); internal
-internal notes §1.9 (cascaded voltage + current inner loops), §1.12 (impedance
-path), internal notes §1.6; the mirrored GFL realization
+Source: the full-order model of `PowerLib/GridTiedConverter/GFM/FullModel/ Basic.lean` (D'Arco,
+Suul, Fosso, Electr. Power Syst. Res. 122 (2015)); the mirrored GFL realization
 `PowerLib/GridTiedConverter/GFL/Impedance/Admittance.lean`.
-
-Results.
-* `lin_eq_mulVec`: `model` (`A`, `B`) is exactly the linear map `lin` of the block equations
-  (an instance of the generic `LinearAlgebra.eq_map_mulVec_add_map_mulVec`).
-* Layers of the closed form (definitions): the inner cascade enters only through the
-  complex-scalar Thevenin pair `N = α (I + Y_C Z_g) + β Z_g − G_del F_g`, `T = α Y_C + β`,
-  `α = Z_f − G_del F_i`, `β = I − G_del F_v` (`innerN`, `innerT`; `Y_C` the capacitor's dq
-  admittance `capY`, `F_i, F_v, F_g` the loop gains `Fi`, `Fv`, `Fg`, `G_v`, `G_c` the PI
-  gains `Gv`, `Gc`), the angle through `w = u₀ − F_i i₀ − F_v v_c0 − F_g i_g0` (`angleW`), the
-  EMF through `−n_q G_c G_v e^{jδ₀}`, both behind the delay (`chanB`). Along the state response
-  the bridge row is `N Δi_g + T Δv = B (Δδ, ΔQ_f)` and the outer loop closes it into the port
-  law (the proof of `transfer_eq_Ycasc`).
-* `transfer_eq_Ycasc`: off the poles (`s ≠ 0`, `a ≠ 0`, `1 + a s ≠ 0`, `M s² + D s ≠ 0`,
-  `s + ω_q ≠ 0`, `det (N + B K C_i) ≠ 0`, `det (sI − A) ≠ 0`, nonzero `L_f, C_f, L_g, M`) the
-  transfer matrix of the realization is `Ycasc s = syncY N T B K C_i C_v`
-  `= (N + B K C_i)⁻¹ (T + B K C_v)`, with `K = diag(1/(M s² + D s), −ω_q/(s + ω_q))`
-  (`chanK`), `C_i = C_p + C_v Z_g` (`measCi`; powers measured inside the line).
-* Layer 0 is the same law with the loops removed, `(N, T) = (Z_oc, I)`: the constant-EMF VSM
-  (`Line.Network.inv_portZ_eq_syncY`, one channel), the Q–V droop VSM with powers at the source
-  (`Line.VSMQ.droopY_eq_syncY`) and at the PCC (`Line.VSMQ.pccY_eq_syncY`,
-  `(B, C_i) = (B_c, C_p)`); their realizations `Line.VSM.transfer_portModel`,
-  `Line.VSMLPF.transfer_portModel`, `Line.VSMQ.transfer_pccModel` are proved through
-  `PH.syncY_spec`, as `transfer_eq_Ycasc` is here.
-* On a network: `cascOnNetwork`, `cascOnNetwork_returnDifference`.
 
 Family and connection conclusions.
 * None: realization identities (static evidence); no stability claim. The behaviour of the

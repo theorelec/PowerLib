@@ -16,7 +16,7 @@ Model boundary.
   branch after one period of computation delay (the one-step delay `z⁻¹ = e^{−Tₛ s}`) and the
   zero-order hold of the modulator (half a period on average), a total equivalent delay
   `τ = 3 Tₛ / 2` (`DigitalPI.τ`), the same total as the three half periods (sampling average,
-  computation, PWM) of T-control-delay §1.1. The delay is the Padé(1,1) block `Delay.pade11Model τ`,
+  computation, PWM). The delay is the Padé(1,1) block `Delay.pade11Model τ`,
   `(A, B, C, D) = (−2/τ, 1, 4/τ, −1)`, between the controller output `u` and the voltage `v` applied
   to the branch: `dz/dt = −(2/τ) z + u`, `v = (4/τ) z − u` (`DigitalPI.field`, built from the
   entries of `Delay.pade11Model`).
@@ -33,39 +33,11 @@ Model boundary.
   quantization, voltage and current limits, measurement filters, PLL dynamics, the other axis,
   decoupling and feedforward errors.
 
-Source: internal notes §1.1 (the `1.5 Tₛ` total), §1.3 (Padé(1,1) and its
-accuracy band `ω τ < 1/2`), §1.4 (the ZOH as a half-period delay), §1.5 (the one-step delay), §1.6
-(the bandwidth bound); internal notes §1.4.1 (the PI loop and its IMC tuning). Tools:
-`PowerLib/Delay/Pade.lean` (`pade11Model`, `transfer_pade11Model`, `pureDelay_three_half_periods`),
-`PowerLib/Delay/SampleHold.lean` (`zoh_jω`), `PowerLib/Delay/Phase.lean` (phase error
-of Padé(1,1)), `PowerLib/GridTiedConverter/CurrentControl/LoopDelay.lean` (the IMC loop with the
-pure delay); the layer interface `PowerLib/Stack/Implementation.lean`.
-
-Results.
-* Static, the platform and its delay block: `field_apply`, `model_field` (the plant is the platform
-  field), `isEquilibrium`, `equilibrium_current` (the delay keeps `i = i*` at every equilibrium);
-  `det_characteristicMatrix`: `det (sI − A) = (a₃ s³ + a₂ s² + a₁ s + a₀)/a₃` with `a₃ = L τ/2`,
-  `a₂ = L + (R − Kp) τ/2`, `a₁ = R + Kp − Ki τ/2`, `a₀ = Ki`; `det_characteristicMatrix_pade`: the
-  same polynomial is the return difference `(L s + R) s (1 + τ s/2) + (Kp s + Ki)(1 − τ s/2)` of the
-  design loop closed through the Padé delay (`Delay.pade11Den`, `Delay.pade11Num`); the delay
-  block `Delay.pade11Model τ` has the transfer function `Delay.pade11 τ`
-  (`Delay.transfer_pade11Model`, `τ ≠ 0` for `Tₛ ≠ 0`); `pureDelay_τ`, `computation_zoh_jω`: the
-  one-step delay and the hold make up `e^{−τ s}`, the same total as three half periods
-  (`Delay.pureDelay_three_half_periods`, `τ = 3 Tₛ / 2`), the hold leaving the real factor
-  `Tₛ sinc (ω Tₛ/2)` (`Delay.zoh_jω`).
-* Static, Routh–Hurwitz of the platform: with `L > 0`, `Tₛ > 0` the plant is Hurwitz iff
-  `0 < a₂ ∧ 0 < a₀ ∧ a₃ a₀ < a₂ a₁` (`mem_den_iff`, the cubic Routh law in the coefficients
-  `Criteria.isHurwitz_iff_of_coeffs_cubic`); a strict violation gives a root in the open
-  right half plane (`exists_root_of_lagged`); for every `Tₛ > 0` and every inductance a Hurwitz
-  platform has a stable design (`design_stable_of_isHurwitz`: `a₀ > 0` and `a₁ > 0` give
-  `(R + Kp)/L > (τ/2) Ki/L > 0`); fast sampling and a stable design give the platform conditions
-  (`routh_of_fastSampling`: `a₂ > L/2`, `a₁ ≥ 3 (R + Kp)/4`, `a₃ a₀ ≤ L (R + Kp)/4`); a statically
-  unstable design gives a strict violation (`lagged_of_unstable`).
-* Static, IMC tuning `Kp = L ω_b`, `Ki = R ω_b` (`imcTuned`, the design `imc` of
-  `PowerLib/GridTiedConverter/CurrentControl/IMC.lean`): the characteristic polynomial is
-  `(L s + R)((τ/2) s² + (1 − ω_b τ/2) s + ω_b)`, and with `L, R, Tₛ > 0` the platform conditions are
-  `0 < ω_b ∧ 3 ω_b Tₛ < 4` (`imcTuned_routh_iff`, via `a₂ a₁ − a₃ a₀ = β (L² ω_b + R a₂)`,
-  `β = 1 − ω_b τ/2`).
+Source: Tools: `PowerLib/Delay/Pade.lean` (`pade11Model`, `transfer_pade11Model`,
+`pureDelay_three_half_periods`), `PowerLib/Delay/SampleHold.lean` (`zoh_jω`),
+`PowerLib/Delay/Phase.lean` (phase error of Padé(1,1)),
+`PowerLib/GridTiedConverter/CurrentControl/LoopDelay.lean` (the IMC loop with the pure delay); the
+layer interface `PowerLib/Stack/Implementation.lean`.
 
 Family and connection conclusions.
 * I layer. `DigitalPI.family : Family DigitalPI DigitalRequirement 3 1`. Requirements: the lifted
@@ -100,7 +72,7 @@ Family and connection conclusions.
 Scope (the Padé platform versus the pure delay). The implementation model is itself an
 approximation of the transcendental delay: Padé(1,1) matches `e^{−τ s}` to third order
 (`Delay.norm_exp_neg_sub_pade11_le`) and its relative phase deficit is at most `(ω τ)²/12`
-(`Delay.relPhaseError_pade11_le`; below 5 % for `ω τ < 1/2`, T-control-delay §1.3). For the
+(`Delay.relPhaseError_pade11_le`; below 5 % for `ω τ < 1/2`). For the
 IMC design the delay-free open loop is `ω_b/s`; with the
 pure delay the loop `(ω_b/s) e^{−τ s}` has the phase margin `π/2 − ω_b τ`
 (`LoopDelay.imcDelayLoop_arg_crossover`) and is stable iff `ω_b τ < π/2`, i.e. `ω_b Tₛ < π/3`

@@ -59,21 +59,6 @@ the box–two-ellipse optimum `SpecialFunctions.isGreatest_boxEllipseMax`
 (`PowerLib/SpecialFunctions/EllipseProduct.lean`); the flux budget `JointLimits.fluxBudget` of
 `PowerLib/WPT/JointLimits.lean`; the fundamental-harmonic reading of zero-voltage switching as an
 inductive bridge load, as in `PowerLib/WPT/Gyrator.lean`.
-
-Results.
-* `fluxBudget₂` (`K₂ = Ψ₂² − 2(L₂/ω)Q_min`), `productLimit₂` (the largest current product with the
-  bridges and the secondary flux, the `productMax` of `|M|`, `L₂`, `K₂` and the bridge radii
-  `ρ₂/|ωM|`, `ρ₁/|ωM|`), `softLimit` (the largest current product with the bridges and both flux
-  limits, the `boxEllipseMax` of `L₁`, `|M|`, `K₁`, `|M|`, `L₂`, `K₂` and the bridge radii).
-* `softLimit_eq` (`softLimit` is the smallest of `JointLimits.productLimit`, `productLimit₂` and the
-  `ellipseMax` of the two flux ellipses).
-* Secondary flux: `power_sq_le₂` (every admissible operating point with `|ψ₂| ≤ Ψ₂` and
-  `Q ≥ Q_min ≥ 0` has `P² + Q_min² ≤ (ωM)² productLimit₂²`), `isGreatest_power₂` (the exact largest
-  power `√((ωM)² productLimit₂² − Q_min²)`).
-* Both flux limits: `power_sq_le_soft` (every admissible operating point with `|ψ₁| ≤ Ψ₁`,
-  `|ψ₂| ≤ Ψ₂` and `Q ≥ Q_min ≥ 0` has `P² + Q_min² ≤ (ωM)² softLimit²`), `exists_power_eq_soft`
-  (attained at `Q = Q_min` with `P = √((ωM)² softLimit² − Q_min²)`), `isGreatest_power_soft` (the
-  exact largest power).
 -/
 
 noncomputable section

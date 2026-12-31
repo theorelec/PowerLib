@@ -21,19 +21,6 @@ Scope.
 
 Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.6.1,
 eqs. (3-26)–(3-28) and Table 3-1 (limit-cycle row).
-
-Results.
-* `radialField` — `r ↦ μr + l₁r³`, the radial field of `Hopf.radius_hasDerivWithinAt`, the
-  double-well gradient `Potential.doubleWellGrad (−μ) l₁` of `PowerLib/Potential/DoubleWell.lean`.
-* `radialField_radius`, `hasDerivAt_radialField_radius` — for `l₁ ≠ 0` and `−μ/l₁ ≥ 0` the cycle
-  radius `R = √(−μ/l₁)` is an equilibrium of the radial field and its linearization rate there
-  is `−2μ` (exactly, not to leading order): `Potential.doubleWellGrad_of_sq`,
-  `Potential.hasDerivAt_doubleWellGrad_of_sq` at `a = −μ`, `b = l₁`.
-* `tr110Params`, `tr110_limitCycle`, `tr110_radialRate` — for (3-26) without noise, `ż = (γ + iω_h) z − |z|² z`
-  (`μ = γ`, `ω₀ = ω_h`, `l₁ = −1`, `κ = 0`) and `γ > 0`: radius `√γ`, cycle frequency `ω_h`, and
-  radial rate `−2γ = −2(√γ)²`, i.e. `λ = √γ`, `α = ω_h` and the OU rate `2λ²` of (3-36). With
-  `ω_h ≠ 0` the cycle is an attracting limit cycle by `Hopf.supercritical_isAttractingLimitCycle`
-  (`μ = γ > 0`, `l₁ = −1 < 0`).
 -/
 
 noncomputable section

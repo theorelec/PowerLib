@@ -22,35 +22,6 @@ Source: Carr, *Applications of Centre Manifold Theory* (1981), §2.5 (the invari
 candidate graph); Mathlib's `Complex.exp_bound` (the remainder of the exponential series, read at
 `x i` for the real and imaginary parts); `Dynamics.isBigO_mul_pow`, `Dynamics.isBigO_comp_pow`
 (`PowerLib/Dynamics/Calculus.lean`) for the products of pieces.
-
-Results.
-* `IsChart.isOrder_of_isBigO`: `G ∘ ι = O(‖y‖^k)` at `0` gives `G = O(‖u‖^k)` on `range P`.
-* `invarianceDefect_comp_chart`: for `φ = H ∘ π`, the invariance defect at `ι y` is
-  `DH(y) (chart field of φ at y) − normalField(ι y)`.
-* `Degenerate.dxTerm`, `Degenerate.dyTerm` (the monomials of the two partial derivatives) and
-  `Degenerate.dpoly3_eq_partials` (`dpoly3` in the plane as `∂ₓp · dx + ∂ᵧp · dy`).
-* The terms `y ↦ poly3 L y₀ y₁ 0 • w` of a polynomial graph `H` over a chart:
-  `Degenerate.hasFDerivAt_poly3_smul` (their derivative is `dpoly3 L y₀ y₁ 0 v₀ v₁ 0 • w`) and
-  `Degenerate.contDiff_poly3_smul_comp` (composed with chart coordinates `π` they are `C¹`).
-* Polynomial graphs `Degenerate.polyGraph T` (`H(y) = Σⱼ pⱼ(y₀, y₁) wⱼ`), `polyGraph_nil`,
-  `polyGraph_cons`, `hasFDerivAt_polyGraph`, `contDiff_polyGraph_comp`, `isBigO_polyGraph`
-  (weight `≥ k` gives `O(‖y‖^k)`), `polyGraph_zero`, `map_polyGraph`, and
-  **`Degenerate.polyGraph_data`**: `φ = R ∘ H ∘ π` with terms of weight at least two and
-  `P R wⱼ = 0` is a `C¹` graph with `φ(0) = 0`, `Dφ(0) = 0`, `P φ = 0` (the hypotheses on the
-  approximate centre manifold of the second-coefficient laws).
-* `abs_cos_sub_taylor_le`, `abs_sin_sub_taylor_le` (`|x| ≤ 1`: the remainders of
-  `1 − x²/2 + x⁴/24` and `x − x³/6 + x⁵/120` are at most `(7/4320)|x|⁶`),
-  `cos_sub_taylor_isBigO`, `sin_sub_taylor5_isBigO` (both remainders are `O(x⁶)` at `0`).
-* The weight-five truncations of the trigonometric nonlinearities on a polynomial graph:
-  `IsWeightPieces` (pieces `p₁, …, p₄` of weights one to four along a filter, measured by a
-  vanishing size `s`; `IsWeightPieces.sum`, `.tail2`, `.tail3`), the truncations `cosLow`,
-  `sinLow`, `cosMulLow`, `sinMulLow`, `sqLow` (the parts of weight at most five of `C₄(u) − 1`,
-  `S₅(u) − u`, `(C₄(u) − 1) x`, `S₅(u) x`, `x²` in the pieces of `u` and `x`), and
-  `cos_sub_cosLow_isBigO`, `sin_sub_sinLow_isBigO`, `cos_mul_sub_cosMulLow_isBigO`,
-  `sin_mul_sub_sinMulLow_isBigO`, `sq_sub_sqLow_isBigO` (`cos u − 1`, `sin u − u`,
-  `(cos u − 1) x`, `sin u · x`, `x²` minus their truncations are `O(s⁶)`). Every Bautin point of
-  `PowerLib/GridTiedConverter/GFM/` (`HopfBautinPoint.lean` … `QVDroopVirtualBautin.lean`) reads
-  its chart field through them.
 -/
 
 noncomputable section

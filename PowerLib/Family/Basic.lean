@@ -38,31 +38,6 @@ Source: the TMIO framework: satisfaction, translation tables and relational obse
 `chain_eq_satisfaction_iff`, `chain_le_satisfaction_iff`) and seeds
 (`PowerLib/TMIO/Derived.lean`); the single semantics `Sentence.Holds` (`PowerLib/Port/Defs.lean`).
 
-Results.
-* `Family` (`system`, `meets`, `translate`), `Holds`, `semantics`, `den` (`mem_den`,
-  `den_eq_generate`), `chain`, `seed` (the family's seed for an observation, `seed_uTI`),
-  `generate_chain_singleton`.
-* `Exact`, `Sound`, `ExactUnder`, `SoundUnder`; `exact_iff_generate`, `sound_iff_generate`,
-  `chain_eq_semantics_iff`, `chain_le_semantics_iff`, `Exact.sound`, `Sound.soundUnder`,
-  `ExactUnder.soundUnder`, `exactUnder_empty_iff`.
-* Sentences without a translation: `exact_of_translate_eq_univ`, `exact_of_translate_eq_empty`.
-* Observations: `certified` (with an exact translation, the certified observations are those
-  whose every possible source satisfies the sentence), `certifies`, `refutes`.
-* Readings: `Sound.of_reading`, `Exact.of_reading`, `exact_iff_of_reading` (soundness and
-  exactness pass to a family whose translated requirement space and denotation are pulled back
-  along a map of complete systems; for a surjective map exactness is the same).
-* Changes of representation: `den_comap`, `realize_comap`, `den_extend`, `realize_extend_inl`,
-  `Exact.comap`, `Sound.comap`, `Exact.extend`, `Sound.extend` (instances of the readings).
-* Families of port systems: `IsPort` (its instances `Family.IsLinear`, `Family.IsNonlinearPH`
-  and `IsAutonomous` are abbreviations), `IsPort.mem_den_flow` (a flow sentence holds for a member
-  exactly when it holds for the zero-input field of its port system), `IsPort.mem_den_passive_iff`,
-  `IsPort.den_passive` and `IsPort.exact_passive` (without ports: a system without ports is
-  passive; exact when passivity translates into nothing), `IsPort.comap`, `IsPort.extend`;
-  `IsAutonomous.mem_den_flow` (read on the field itself).
-* Autonomous maps: `IsAutonomousMap.mem_den_flow`, `IsAutonomousMap.den_passive`.
-* Families read without an envelope: `IsPort.den_envelope`, `IsAutonomousMap.den_envelope` (every
-  envelope sentence denotes the whole family).
-
 Family and connection conclusions.
 * `Family.comap g : Family Y Q n p` (the family read in another representation, through a map of
   complete systems) and `Family.extend g extra : Family Y (Q ⊕ R) n p` (its requirement language

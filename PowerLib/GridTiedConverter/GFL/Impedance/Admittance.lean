@@ -8,50 +8,33 @@ import PowerLib.LinearAlgebra.JointlyLinear
 
 /-! # 10-state small-signal GFL port realization and its closed-form dq admittance
 
-Realization of the block diagram of internal T-gfl-impedance §1.1–§1.5 as a `Linear.Plant`, and
+Realization of the GFL impedance block diagram as a `Linear.Plant`, and
 proof that its transfer matrix is exactly the boxed closed form
 `Y_dq^gfl = [I − G_id G_del Φ_full K]⁻¹ [Z_oc⁻¹ + G_id G_del Θ_full K]` with `K = I`.
 
 Model boundary.
 Small-signal, linear, continuous time; all quantities are perturbations around a fixed operating
-point; system dq frame rotating at the constant `ω = ω_s`; port current IN-positive, internal
-the project conventions §D1; per-unit P/Q Jacobians without `3/2`.
+point; system dq frame rotating at the constant `ω = ω_s`; port current IN-positive; per-unit P/Q
+Jacobians without `3/2`.
 * State order `(I_d, I_q, z_d, z_q, Δθ, η, ξcc_d, ξcc_q, ξpc_P, ξpc_Q)` (`lin`): filter current
   in the system frame, the two Padé(1,1) delay states, the PLL angle deviation and integrator,
   the current-loop and power-loop PI integrators. Input `ΔV^sys = (ΔV_d, ΔV_q)` (PCC voltage),
   output `ΔI^sys = (ΔI_d, ΔI_q)`; no feedthrough (`model_D`).
-* Filter (§1.1): `L İ = ΔV − ΔV^c − R I − ω L J I` (single `L` with `R`; no LCL capacitor).
-* PWM and delay (§1.1–§1.2): `ΔV^c = V_dc · y`, `y = G_del ΔD^sys` realized by
+* Filter: `L İ = ΔV − ΔV^c − R I − ω L J I` (single `L` with `R`; no LCL capacitor).
+* PWM and delay: `ΔV^c = V_dc · y`, `y = G_del ΔD^sys` realized by
   `a ż = ΔD − z`, `y = 2 z − ΔD`, i.e. `G_del = (1 − a s)/(1 + a s)` (`Gdel_eq`), `a = τ_d/2`;
   `V_dc` constant (no DC-link dynamics).
-* PLL (§1.3): linearized SRF-PLL `Δθ' = Kpl ΔV_q^pll + η`, `η' = Kil ΔV_q^pll`,
+* PLL: linearized SRF-PLL `Δθ' = Kpl ΔV_q^pll + η`, `η' = Kil ΔV_q^pll`,
   `ΔV_q^pll = ΔV_q − V_d0 Δθ`, so `Δθ = G_pll ΔV_q` (`G_pll = PLL.portTF` at `V_d0`); first-order
   frame projections `ΔI^pll = ΔI − Δθ J I₀`, `ΔV^pll = ΔV − Δθ J V₀`, `ΔD^sys = ΔD^pll + Δθ J D₀`
   (`G_i^pll`, `G_v^pll`, `G_d^pll`; cf. `pllVoltage_proj`, `pllCurrent_proj`).
-* Current loop (§1.4, IN-positive form): `ΔD^pll = −G_ci (ΔI_ref − ΔI^pll) − G_dei ΔI^pll`,
-  `G_ci = Kpc + Kic/s`, `G_dei = gdei · J` (the note's value is `gdei = 3 ω L / V_dc`).
-* Power loop (§1.5): `ΔI_ref = −G_cpq (G_i^pq ΔI^pll + G_v^pq ΔV^pll)`, `G_cpq = Kpp + Kip/s`,
+* Current loop (IN-positive form): `ΔD^pll = −G_ci (ΔI_ref − ΔI^pll) − G_dei ΔI^pll`,
+  `G_ci = Kpc + Kic/s`, `G_dei = gdei · J`.
+* Power loop: `ΔI_ref = −G_cpq (G_i^pq ΔI^pll + G_v^pq ΔV^pll)`, `G_cpq = Kpp + Kip/s`,
   references `P*, Q*` frozen; `G_i^pq`, `G_v^pq` are the P/Q Jacobians of
   `PowerLib/Transform/ComplexPower.lean`.
 * Excluded: current / modulation limits, DC-link and source dynamics, LCL resonance, grid
   frequency variation, large-signal PLL behaviour.
-
-Source: internal notes §1.1–§1.5, §1.7;
-internal notes §1.5–§1.6; internal notes §1.11 (`G_pll`).
-
-Results.
-* `lin_eq_mulVec`: `model` (`A`, `B`) is exactly the linear map `lin` of these block equations
-  (an instance of the generic `LinearAlgebra.eq_map_mulVec_add_map_mulVec`).
-* `Ygfl_spec`: the closed form `Ygfl` solves `Z_oc Y + V_dc G_del (Φ Y + Θ) = I`.
-* `transfer_eq_Ygfl`: off the poles (`s ≠ 0`, `1 + a s ≠ 0`, PLL denominator, `det Z_oc`,
-  `det [I − G_id G_del Φ]`, `det (sI − A)` nonzero) the transfer matrix of the realization is
-  `Ygfl s`. This confirms the boxed §1.5 formula (with `K = I`) exactly; no correction needed.
-* `gflOnNetwork`, `gflOnNetwork_returnDifference`: with the network realization of
-  `GridImpedance.lean` as source (its input is the IN-positive converter current, its output
-  `−v_PCC`), the GFL realization is an admissible strictly proper load of `Grid.Interconnection`
-  and the return difference of the GFL–grid interconnection is `det (I + Z_ext Y_gfl)`.
-These are realization identities (foundation, static evidence); no stability claim is made. The
-behaviour of the interconnection is that of the family `Grid.Interconnection.family`.
 -/
 
 noncomputable section
@@ -195,7 +178,7 @@ namespace GFLParams
 
 variable (p : GFLParams)
 
-/-! ## Closed-form blocks (T-gfl-impedance §1.1–§1.5) -/
+/-! ## Closed-form blocks -/
 
 /-- Padé(1,1) delay, written `2/(1 + a s) − 1`. -/
 def Gdel (s : ℂ) : ℂ := 2 / (1 + p.a * s) - 1

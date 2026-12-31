@@ -54,17 +54,6 @@ and the eigenvalues of modulus one are semisimple)); the open item of
 a Jordan block; neither is proved)"); the correction of `PowerLib/Numerics/StabilityRegion.lean`
 (bounded trajectories need the eigenvalues on the unit circle to be semisimple).
 
-Results.
-* `le_mul_pow_of_le_mul_add` — the scalar recursion `a_{k+1} ≤ r a_k + c ρᵏ`, `0 ≤ r < ρ`.
-* `mem_spectrum_of_pow_sub_mulVec_eq_zero`, `sub_mulVec_eq_zero_of_pow`,
-  `maxGenEigenspace_eq_eigenspace_iff` — generalized eigenvectors and index one.
-* `exists_bound_pow_mulVec`, `norm_pow_le_of_semisimple` — sufficiency; semisimplicity
-  `ker (A − μ)² = ker (A − μ)` is `LinearAlgebra.SemisimpleAt A μ`
-  (`PowerLib/LinearAlgebra/EigenIndex.lean`).
-* `norm_le_of_norm_pow_le`, `sub_mulVec_eq_zero_of_norm_pow_le` — necessity.
-* **The theorem** `exists_norm_pow_le_iff` (complex), `exists_norm_pow_le_iff_real` (real).
-* `semisimple_of_sub_mem_span`, `semisimple_iff_of_sub_mem_span` — invariance under a deflation.
-
 Corrections.
 None: the general form of the boundary case that `PowerLib/Numerics/StabilityRegion.lean` proves
 for diagonalizable matrices only.

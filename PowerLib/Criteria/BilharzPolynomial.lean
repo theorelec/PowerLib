@@ -24,20 +24,6 @@ used below is checked here by `ring`. The proof is the complex Routh step
 determinants of `f` are those of its Routh-reduced polynomial times powers of `Re a_{n−1}`, and
 multiplying a polynomial by `c ≠ 0` multiplies `Δ_{2k}` by `|c|^{2k}`.
 
-Results.
-* Polynomials (`BilharzPoly`, in the parts `cr, ci, x_k, y_k` of `c` and `a_k = x_k + j y_k`):
-  `cubic2`, `cubic4`, `cubic6` (`c s³ + a₂ s² + a₁ s + a₀`; 2, 11, 34 terms), `quartic2`, …,
-  `quartic8` (`c s⁴ + a₃ s³ + … + a₀`; 2, 11, 72, 219 terms), `quintic2`, …, `quintic10`
-  (`s⁵ + a₄ s⁴ + … + a₀`; 1, 4, 28, 181, 549 terms; the larger ones are sums of parts of at most
-  40 terms). Their complex forms `cubicBilharz2` … `quinticBilharz10`.
-* **Complex cubic, complex leading coefficient**: `complexCubicHom_roots_re_neg_iff` (`c ≠ 0`);
-  for `c = 1` the three determinants are the conditions of
-  `Criteria.complexCubic_roots_re_neg_iff` (`Δ₆ = complexCubicDet`).
-* **Complex quartic**: `complexQuartic_roots_re_neg_iff` (monic: `Δ₂ = Re a₃`, `Δ₄`, `Δ₆`, `Δ₈`
-  positive) and `complexQuarticHom_roots_re_neg_iff` (`c ≠ 0`).
-* **Complex quintic**: `complexQuintic_roots_re_neg_iff` (monic: `Δ₂ = Re a₄`, `Δ₄`, …, `Δ₁₀`
-  positive).
-
 Family and connection conclusions.
 * None: static algebra. Model families read the criteria through their characteristic
   polynomials (`PowerLib/GridTiedConverter/GFM/FullModel/BoundaryLayerRouth.lean`).

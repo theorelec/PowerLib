@@ -19,12 +19,6 @@ Scope.
 Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 (the projection
 formula for the first Lyapunov coefficient); the identity is checked by `field_simp; ring`.
 
-Results.
-* `projZ`: the real numerator `Z(c, d, y₁, y₂, y₃, b)` of the combination.
-* `re_projCombination_eq`: `Re(c⁻¹ y₁ − 2 b⁻¹ c⁻¹ y₂ + d⁻¹ c⁻¹ y₃) = Z / (b |c|² |d|²)`.
-* `projZ_split`: `Z` is linear in the pairings `y₂`, `y₃`, so a response quadratic in a parameter
-  `ν` splits `Z` by the degree in `ν`.
-
 Read by the closed forms of the first Lyapunov coefficient of the four-state VSM on an R–L line
 (`PowerLib/GridTiedConverter/GFM/HopfLyapunovCurrentAlgebraBase.lean` and its successors) and of
 the PSC on an R–L line (`PowerLib/GridTiedConverter/GFM/HopfLinePSCBautinKey.lean` and its

@@ -33,25 +33,6 @@ existence, reduction, approximation; the invariance defect `(Mφ)(u)` of Theorem
 "The stable, center-stable, center, center-unstable and unstable manifolds" (1967);
 Vanderbauwhede, "Centre manifolds, normal forms and elementary bifurcations" (1989), §2;
 Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §5.1.
-
-Results.
-* Definitions: `fullField`, `IsCommutingProjection`, `IsGraphMap`, `graph`, `reducedField`
-  (`g(u) = PAu + Pf(u + h u)`), `normalField` (`(1 − P)A h(u) + (1 − P) f(u + h u)`, the
-  field normal to `range P` along the graph), `invarianceDefect` (`Dφ(u) g(u) − normalField`),
-  `IsInvariantGraph` (the defect vanishes and `h` is differentiable near `0` in `range P`),
-  `IsChart` / `chartField` (linear coordinates `ι : F → E`, `π : E → F` of `range P`,
-  `π ι = 1`, `ι π = P`, and the reduced field read in them), `IsOrder`, `IsLittleOrder`
-  (`O(‖u‖^q)`, `o(‖u‖^q)` on `range P`), `HasQuadraticPart` (`h(u) = H(u, u) + O(‖u‖³)`).
-* Algebra of the splitting: `IsCommutingProjection.proj_compl`, `compl_proj`;
-  `IsGraphMap.lift_mem_graph`, `proj_lift`, `eq_lift_of_mem_graph`,
-  `norm_lift_le` (`‖u + h u‖ ≤ (1 + K)‖u‖` for a `K`-Lipschitz `h`), `reducedField_zero`;
-  `fullField_lift`: on the graph the full field splits as `g(u) + normalField(u)`.
-* Coordinates: `IsChart.idem`, `IsChart.proj_ι`, `IsChart.π_proj`, `IsChart.ι_chartField`
-  (`ι (chartField y) = g(ι y)`), `IsChart.π_fullField_of_mem_graph` (on the graph, `π` of the
-  full field is the chart field at `π x`).
-* Orders: `isOrder_natCast_iff`, `isLittleOrder_natCast_iff` (natural exponents),
-  `hasQuadraticPart_iff`,
-  `IsOrder.isLittleOrder` (`O(‖u‖^q')` is `o(‖u‖^q)` for `q < q'`).
 -/
 
 noncomputable section

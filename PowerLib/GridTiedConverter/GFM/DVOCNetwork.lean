@@ -26,60 +26,8 @@ Model boundary.
 Source: M. Colombino, D. Groß, J.-S. Brouillon, F. Dörfler, "Global phase and magnitude
 synchronization of coupled oscillators with application to the control of grid-forming power
 inverters", *IEEE Trans. Autom. Control* 64 (2019) 4496–4511 (arXiv:1710.00694): control law (9),
-closed loop (10), (13), feasible set-points Definition 2 / (24), Proposition 3 / (25), Condition 1
-/ (29), Propositions 6–7, Theorems 1–4; G.-S. Seo et al., APEC 2019 (dVOC experiments); internal
-internal notes §1.3, §1.5, internal notes.
-
-Results.
-Static (the model):
-* Set-point consistency (Proposition 3 and its converse): `balanced_zero_iff_powerFlow` — the
-  implementable gains equal the angle gains `K^θ` exactly when the power set-points solve the power
-  flow `p*_k + j q*_k = s_k ī_k(s)` at the profile. `Balanced θ ω`: the gains are `K^θ + jω`, a
-  common frequency shift (consistent set-points for `ω = 0`).
-* The synchronous set (`field_mul_profile`): on the profile line `S = ℂ s` of a balanced network
-  `f(ζ s) = (j(ω₀ + ηω) + α(1 − |ζ|)) ζ s`; the circle `T = {ζ s : |ζ| = 1}` (every magnitude at
-  its set-point, every relative angle at `θ_j − θ_k`) consists of relative equilibria rotating at
-  `ω₀ + ηω`, the origin is an equilibrium.
-* The decay of the phase error (Propositions 6–7): with `u = v − z(v) s`, `z(v) = ⟨s, v⟩/‖s‖²`
-  (`proj`, `err`, `syncError` `V = ‖u‖²`), `sum_re_err_amp_le` (the amplitude feedback expands
-  `u` at most at the rate `α`, Chebyshev's sum inequality, (33)) and `sum_re_err_field_le`
-  (`∑ Re(ū_k f_k) ≤ (α − ημ) V` when the coupling is dissipative at the rate `μ` off `S`,
-  `Dissipative`).
-* The profile component (`proj_field`, `norm_projRem_le`): `ż = (j(ω₀ + ηω) + α(1 − |z|)) z + g`
-  with `|g| ≤ (1 + |z|) h(√V)`, `h(0) = 0`.
-* The stability condition: `angleGain_re`; `ConnectivityBound` (`λ` bounds the Laplacian form
-  from below on the mean-free part), `Condition1` ((29)); `dissipative_of_bounds` (a sharp form of
-  (29)): with
-  symmetric weights, a connectivity bound `λ` and `Re K^θ_k ≤ ρ` the coupling is dissipative at the
-  rate `λγ − ρ`, `γ = |∑ₖ s_k|²/(N‖s‖²)`; `normSq_sum_profile_ge` and `dissipative_of_condition`
-  (Condition 1 — angles within `[0, π/2]`, (29) — gives a rate `μ` with `ημ > α`).
-* Refuted (the remark after Condition 1, "(29) can always be satisfied by a proper choice of control
-  gains and small enough angle set-points" on a connected graph): `twoUnequal_not_condition` — two
-  units on one line with `v* = (1, 2)` violate (29) for every angle profile and all gains, while
-  `twoUnequal_dissipative` gives the sharp condition at the in-phase profile (rate `13/10`), so the
-  conclusion below holds there for `α < 13η/10`.
-* Two units with equal set-points `v` on a line of weight `W`: `two_dissipative` (rate `2W`).
-Trajectory level (private implementation evidence, Rules §3a; every solution on `[0, ∞)`):
-* `syncError_le` (Theorem 2): `V(v(t)) ≤ V(v(0)) e^{2(α − ημ)t}`; for `ημ > α` every solution
-  approaches `S` exponentially.
-* `tendsto_origin_or_sync` (the attractivity half of Theorem 1, `0 < α < ημ`): every solution
-  converges to the origin or to the synchronous set (`V → 0` and `|v_k| → v*_k` for every `k`),
-  through the generic logistic dichotomy `Dynamics.LogisticDichotomy.tendsto_zero_or_one` applied
-  to `|z|²`. The exceptional set is the basin of the origin, which meets the profile line `S` only
-  at the origin (`tendsto_sync_of_profile`: a solution starting on `S \ {0}` stays on `S` and
-  synchronizes); `condition_tendsto_origin_or_sync` is the statement under the paper's own
-  hypotheses (consistent set-points and Condition 1).
-* Two units with equal set-points (`2ηW > α > 0`): the exceptional set is exactly the anti-phase
-  plane `{v₀ + v₁ = 0}` — off it every solution synchronizes (`two_tendsto_sync`), on it every
-  solution converges to the origin (`two_tendsto_origin`); for `2ηW < α` the anti-phase
-  oscillation `v₀ = −v₁ = v(1 − 2ηW/α) e^{j(ω₀+ηω)t}` converges to neither (`two_antiPhase`), so the
-  threshold is exact up to equality. The paper's Condition 1 asks `ηW > α` here (a factor two).
-* Not proved: that the basin of the origin has Lebesgue measure zero for `N ≥ 3` (Proposition 8
-  through Monzón–Potrie): it needs the stable manifold theorem for the hyperbolic origin (its
-  linearization `η(K^θ − L) + αI` has the unstable eigenvalue `α` on `S`), the regularity of the
-  flow map and its measure-theoretic consequences, which the library does not have; and the
-  stability half of Theorem 1 (Theorem 4) as a set-stability statement (no set-stability notion);
-  its local, linearized form is the family of `DVOCNetworkLocal`.
+closed loop (10), (13), feasible set-points Definition 2 / (24), Proposition 3 / (25), Condition 1 /
+(29), Propositions 6–7, Theorems 1–4; G.-S. Seo et al., APEC 2019 (dVOC experiments).
 -/
 
 noncomputable section

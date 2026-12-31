@@ -34,71 +34,7 @@ Model boundary.
 * Solutions are `IsIntegralCurveOn` curves on `[0, ∞)`; convergence concerns one forward solution,
   the basin the region of attraction `Flow.regionOfAttraction`.
 
-Source: GFM port-structure study note (t1-port, §(c) "pH form", Layer 0 with line, the candidate
-energy and `Ḣ = −D ω² − R |ĩ|² − ω ĩ·w(δ)`); the weighted energy and its dissipation condition
-`Line.VSM.exists_structure_iff`; internal notes §1.4 (LaSalle).
-
-Results.
-* `Line.VSM.phEnergy_lie` (`Ḣ_c = −(D ω² + c R |ĩ|² + ω ĩ·w_c(δ))` as a Lie derivative),
-  `Line.VSM.phEnergy_lie_nonpos` (`Ḣ_c ≤ 0` under `E² (R² + (X + c L)²) ≤ 4 D c R |Z|²`) and
-  `Line.VSM.eq_of_phEnergy_lie_eq_zero` (under the strict condition `Ḣ_c = 0` forces `ω = 0` and
-  `i = i_s(δ)`: `4D(−Ḣ_c) = (2Dω + ĩ·w_c)² + 4DcR|ĩ|² − (ĩ·w_c)²` and
-  `(ĩ·w_c)² ≤ |w_c|² |ĩ|²`).
-* `Line.VSM.field_zero_isolated`: the equilibria `(δ*, 0, i_s(δ*))`, `P(δ*) = P_ref`, are isolated
-  (`A > 0`, `Dynamics.sinusoid_level_isolated`).
-* Well geometry: the window `δ_u − 2π < δ < δ_u` of the reduced swing machine
-  `Line.VSM.swingParams` (`Line.VSM.wellWindow`), the potential bound
-  `U(δ) ≤ H_c` (`Line.VSM.potential_le_phEnergy`), the only equilibrium in it is
-  `qss(δ_s, 0)` (`Line.VSM.eq_point_of_field_eq_zero`), and the sublevel sets of `H_c` in it below
-  both saddle levels are compact (`Line.VSM.isCompact_wellSublevel`).
-* Implementation evidence (private): `Line.VSM.exists_tendsto_of_bounded` (strict dissipation:
-  every bounded forward solution converges to an equilibrium, `Dynamics.exists_tendsto_of_bounded`
-  with `H_c`) and `Line.VSM.regionOfAttraction_well` (strict dissipation, `|P_ref − c₀| < A`: every
-  sublevel set `{δ_u − 2π < δ < δ_u, H_c ≤ c₁}` with `c₁` below both saddle levels `U(δ_u)`,
-  `U(δ_u − 2π)` lies in the region of attraction of `qss(δ_s, 0)`; LaSalle
-  `Dynamics.LaSalle.regionOfAttraction_of_lasalle_sublevel`).
-* Line PSC (symbolic derivation: sympy, symbolic parameters, batch N8 log): the energy
-  `Line.PSC.pscEnergy` (`H_c = U(δ) + (c L/2) |ĩ|²`, `U` the potential of
-  `Line.PSC.wellParams = ⟨1, 1, P_ref, c₀, A, α⟩`), its derivative
-  (`Line.PSC.hasFDerivAt_pscEnergy`) and the exact rate
-  `Ḣ_c = −(K_p (y − c L b)(y + a) + c R |ĩ|²)`, `y = P(δ) − P_ref`, `a = P_e − P(δ)`,
-  `b = i_s'(δ)·ĩ` (`Line.PSC.pscEnergy_lie`); with `a + c L b = w_c(δ)·ĩ` (the coupling vector
-  `Line.Network.couplingD`, `Line.Network.couplingQ` of the line, as for the VSM energy) and
-  `4K_p(−Ḣ_c) = (2K_p y + K_p(a − c L b))² + K_p (4 c R |ĩ|² − K_p (w_c·ĩ)²)`:
-  `Ḣ_c ≤ 0` under `K_p E² (R² + (X + c L)²) ≤ 4 c R |Z|²` (`Line.PSC.pscEnergy_lie_nonpos`), and
-  under the strict condition `Ḣ_c = 0` only at equilibria
-  (`Line.PSC.field_eq_zero_of_pscEnergy_lie_eq_zero`); isolated equilibria
-  (`Line.PSC.field_zero_isolated`); well geometry (`Line.PSC.wellWindow`,
-  `Line.PSC.potential_le_pscEnergy`, `Line.PSC.eq_point_of_field_eq_zero`,
-  `Line.PSC.isCompact_wellSublevel`); private `Line.PSC.exists_tendsto_of_bounded` and
-  `Line.PSC.regionOfAttraction_well` (the region of attraction of `qss(δ_s)`). The condition is the
-  VSM condition with `D = 1/K_p`; by the algebra of `Line.VSM.exists_phR_posSemidef_iff` (not
-  restated for the PSC) some weight satisfies its non-strict form iff
-  `K_p E² L (X + |Z|) ≤ 2 R |Z|²`, a gain below the critical droop gain
-  `K_p,crit = 2 R |Z|²/(E² L X)` at zero reactive power (`Line.Network.KpCrit`).
-* Line VSM + power filter (`Line.VSMLPF`, five states; symbolic derivation: sympy, symbolic
-  parameters, batch N8 log): the Lyapunov function with weights `ε, k`
-  `V = (M ω_c + D − ε ω_c) U(δ) + M y ω + (M D/2) ω² − ε ω z + z²/(2 ω_c) + (k/2) |ĩ|²`,
-  `y = P(δ) − P_ref`, `z = ω_c M ω + P_ref − P_f` (`Line.VSMLPF.lyap`; Barbashin's function of the
-  three-state loop with the cross term `−ε ω z` and a magnetic term), its derivative
-  (`Line.VSMLPF.hasFDerivAt_lyap`) and the exact rate
-  `V̇ = −(D² + D M ω_c − M P'(δ) − ε ω_c D) ω² − (ε/M) z² + (ε (M ω_c + D)/M) ω z − (k R/L) |ĩ|²`
-  `− z a + ω (ε ω_c a − k b)`, `a = P_e − P(δ)`, `b = i_s'(δ)·ĩ` (`Line.VSMLPF.lyap_lie`). With
-  `μ = D² + D M ω_c − M A − ε ω_c D − ε (M ω_c + D)²/(2M)`, `ν = k R/L − M E²/(2ε)` and
-  `Γ² = E² (ε² ω_c² − 2 ε ω_c k X/|Z|² + k²/|Z|²)` (`Line.VSMLPF.lyapMu`, `lyapNu`, `lyapGammaSq`;
-  `Γ²` is the angle-independent size of the coupling vector, `Line.VSMLPF.normSq_lyapCoupling`):
-  under `ε > 0`, `μ > 0`, `Γ² < 4 μ ν` the rate is `≤ 0` (`Line.VSMLPF.lyap_lie_nonpos`) and
-  vanishes only at `ω = 0`, `P_f = P_ref`, `i = i_s(δ)` (`Line.VSMLPF.eq_of_lyap_lie_eq_zero`).
-  Isolated equilibria (`Line.VSMLPF.field_zero_isolated`); the well form
-  `V = W(δ) + ((M D − ε² ω_c)/2)(ω + M y/(M D − ε² ω_c))² + (z − ε ω_c ω)²/(2 ω_c) + (k/2)|ĩ|²`,
-  `W = (M ω_c + D − ε ω_c) U − M² y²/(2 (M D − ε² ω_c))` (`Line.VSMLPF.lyapWell`,
-  `Line.VSMLPF.lyap_eq_well`, `Line.VSMLPF.lyapWell_le_lyap`), the window, the equilibrium in it
-  and compact sublevel sets (`Line.VSMLPF.wellWindow`, `Line.VSMLPF.eq_point_of_field_eq_zero`,
-  `Line.VSMLPF.isCompact_wellSublevel`, `M D > ε² ω_c`, `k > 0`); private
-  `Line.VSMLPF.exists_tendsto_of_bounded` and `Line.VSMLPF.regionOfAttraction_well`. The conditions
-  are met (`Line.VSMLPF.witness_conditions`): `E = V = 1`, `R = 3`, `L = 4`, `ω₀ = 1`, `M = 1`,
-  `D = 2`, `ω_c = 1`, `P_ref = c₀ = 3/25`, `ε = 1/2`, `k = 4` give `μ = 51/20`, `ν = 2`,
-  `Γ² = 1/4`.
+Source: the weighted energy and its dissipation condition `Line.VSM.exists_structure_iff`.
 
 Family and connection conclusions.
 No family and no connection conclusion: the convergence of one bounded solution and the region of

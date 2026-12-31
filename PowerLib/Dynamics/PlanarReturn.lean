@@ -33,23 +33,6 @@ Vector Fields* (1983), §1.8 and §3.4 (the return map of a weak focus and the a
 for the Hopf cycle); Hirsch–Smale–Devaney, *Differential Equations, Dynamical Systems, and an
 Introduction to Chaos* (2nd ed.), §10.3 (local sections and the first-return map); Kuznetsov,
 *Elements of Applied Bifurcation Theory* (3rd ed.), §3.4.
-
-Results.
-* `polar_return`: along a solution from `(s, 0)`, `s > 0`, that avoids a disc, the angle integral
-  `Θ(T) = ∫₀ᵀ (φ₀f₁ − φ₁f₀)/‖φ‖² = 2π` puts `φ(T)` on the positive first axis (the complex
-  form `z e^{−(k + iΘ)}` is constant).
-* `hasDerivWithinAt_normSq`, `norm_bounds_of_radNum`: `(‖φ‖²)' = 2 radNum`, and the radial bound
-  confines a solution between `s e^{−2βt}` and `s e^{2βt}` (barrier comparison).
-* `continuousOn_root`: the root `τ(s)` of a jointly continuous, strictly increasing
-  `Θ(s, ·) = v` is continuous; `hasDerivAt_forwardSolution`; `sign_sub_of_lie`.
-* `exists_periodicOrbit_of_return` (any Banach space): a return `φ_T x = x`, `T > 0`, `f x ≠ 0`,
-  gives a nonconstant `T`-periodic solution defined for all time.
-* `exists_return_fixed`: under the annulus hypotheses the return time is continuous, the return
-  map `P` is continuous, `σ(P(s₁) − s₁) > 0 > σ(P(s₂) − s₂)`, and `P` has a fixed point
-  `s ∈ (s₁, s₂)` with return time in `(0, 2π/c]`.
-* `exists_periodicOrbit_of_annulus`: for a field Lipschitz on a disc containing the annulus, a
-  nonconstant periodic orbit through `(s, 0)`, `s₁ < s < s₂`, of period at most `2π/c`, inside
-  the annulus.
 -/
 
 noncomputable section

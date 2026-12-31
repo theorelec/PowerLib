@@ -23,13 +23,8 @@ Scope.
 * Generic mathematics; no model family.
 
 Source: first-order perturbation of a simple eigenvalue (Kato, *Perturbation Theory for Linear
-Operators*, Ch. II §2.2; Lancaster, "On eigenvalues of matrices dependent on a parameter",
-Numer. Math. 6 (1964)); wave-14 brief H4, item 2; `Semisimple.simple_eigenvalue_perturbation`,
-`SpectralCount.rootsIn_eq_zero`.
-
-Results.
-* `hasDerivAt_simple_eigenvalue` — a unique simple eigenvalue near `e` for `r` near `r₀`, and
-  `μ'(r₀) = (w M' v)/(w v)` for every selection.
+Operators*, Ch. II §2.2; Lancaster, "On eigenvalues of matrices dependent on a parameter", Numer.
+Math. 6 (1964)); `Semisimple.simple_eigenvalue_perturbation`, `SpectralCount.rootsIn_eq_zero`.
 
 Corrections.
 None: new generic infrastructure.

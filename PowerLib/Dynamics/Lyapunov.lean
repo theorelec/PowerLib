@@ -16,38 +16,7 @@ Scope.
 
 Source: Khalil, *Nonlinear Systems* (3rd ed.), Theorems 4.1 and 4.3 (local forms); the Hopf and
 saddle-node normal forms (Guckenheimer–Holmes, §3.4, §3.1) only motivate the eventual form of the
-hypotheses; infrastructure for internal notes (four-state GFL weak
-focus) and internal notes §1.4.
-
-Results.
-* `localAsymptoticStable_of_lie_neg`: a `C¹` function `V` vanishing at the point, positive on the
-  punctured ball `0 < ‖x − x₀‖ < R` and strictly decreasing along a field that is only continuous
-  on that ball makes the point locally asymptotically stable. Unlike LeanForControl's
-  `lyapunov_local_asymptotic_stable` (`IsStrictLocalLyapunovFunction`), no global sublevel set of
-  `V` has to be compact, no equilibrium hypothesis is needed and `f` need not be continuous
-  outside the ball: this is the form needed for a composite Lyapunov function (a cascade energy
-  plus an averaging correction plus a quadratic form on the slaved coordinates) that is only valid
-  near the point, and for a physical field with a `1 / V` term regularized away from `V = 0`. The
-  Lyapunov stability part is LeanForControl's `lyapunov_stable`; attractivity is the uniform-decay
-  argument on a compact annulus (`false_of_lie_pos_on_compact`).
-* `false_of_lie_pos_on_compact`: a solution on `[t₀, ∞)` cannot stay in a compact set on which
-  the derivative of a function along the field is continuous and positive (the common exit step
-  of the Lyapunov and Chetaev arguments, `antitoneOn_V_add_linear`).
-* `localAsymptoticStable_of_eventually_lyapunov`: the same with the hypotheses on a punctured
-  neighbourhood (`∀ᶠ x in 𝓝[≠] x_eq`), the form in which normal-form computations at a Hopf point
-  deliver them (`exists_radius_of_eventually` turns such a hypothesis into a ball).
-* `isEquilibrium_of_lyapunovStable_local`: a Lyapunov stable point of a field that is `C¹` on an
-  open neighbourhood is an equilibrium (`isEquilibrium_of_lyapunovStable` for globally `C¹`
-  fields is in `PowerLib/Dynamics/ConverseLinearization.lean`).
-* `exists_forward_of_lyapunovStable`: near a Lyapunov stable point of a `C¹` field every state has,
-  from every initial time, a solution on the whole forward ray staying in any prescribed ball
-  (smooth cutoff, LeanForControl's Picard–Lindelöf, first sphere hit).
-* `lyapunovStable_of_inner_nonpos`: a quadratic energy `‖T x‖²` (`T` injective linear) that does
-  not increase gives Lyapunov stability, also with a singular Jacobian.
-* Composite energies: `hasDerivAt_sq_max_zero`, `contDiff_one_sq_max_zero` (`t ↦ (max t 0)²` is
-  `C¹` with derivative `2 max t 0`, the building block of the "practical" Lyapunov functions
-  `((g − λ E)⁺)² + E` used for cascades of a centre with a contracting state) and the chain rules
-  `fderiv_sq_sub_add_apply`, `fderiv_sq_max_add_apply` for `(V − c)² + E` and `(max g 0)² + E`.
+hypotheses.
 
 The instability counterparts (Chetaev in its classical, local, eventual and exponential forms, and
 the obstructions to local asymptotic stability) are in `PowerLib/Dynamics/Instability.lean`.

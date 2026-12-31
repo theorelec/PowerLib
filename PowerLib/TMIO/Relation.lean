@@ -1,7 +1,7 @@
 import Mathlib.Order.Rel.GaloisConnection
 import PowerLib.TMIO.Representation
 
-/-! # Standard semantic constructors (v0.3 §4, §7, §8)
+/-! # Standard semantic constructors
 
 Instances supply their edges through these constructors. Each constructor provides only the
 semantic map `u`; the forward map is the generated lower adjoint, identified here with the
@@ -11,37 +11,9 @@ Scope.
 * Generic: powerset lattices over arbitrary types of sentences, requirements, complete systems
   and readings, related by arbitrary satisfaction predicates, functions and relations; no model.
 
-Source: TMIO v0.3 §4 (satisfaction), §7 (data analysis), §8 (fibre-universal image); Mathlib's
-relational Galois connections (`Mathlib.Order.Rel.GaloisConnection`, `SetRel.image`,
-`SetRel.core`, `SetRel.equivFixedPoints`) and `GaloisConnection.compl`; the generation theorem
-of `PowerLib/TMIO/Generate.lean` and the seeds of `PowerLib/TMIO/Derived.lean`.
-
-Results.
-* `satisfaction`: requirements and complete systems related by satisfaction (v0.3 §4). The
-  implementation layer is ordered by reverse inclusion; the generated map is the maximal legal
-  implementation space `realize` (`satRel`, `mem_satisfaction`, `generate_satisfaction`,
-  `mem_realize`, maximality `realize_max`, `realize_union`, `realize_antitone`,
-  `exists_realize_iff`, `realizableEquiv`).
-* `preimage`: a deterministic map such as a data analysis (v0.3 §7); generates the direct image
-  (`preimage_apply`, `generate_preimage`, `generate_preimage_comp`).
-* `kern`: the fibre-universal image (v0.3 §8); generates the preimage (`kern_apply`,
-  `generate_kern`).
-* `cover`: a translation relation from theory sentences to requirements; generates its image
-  (translation tables `table`, `image_table_singleton`, `image_table`, `generate_cover`).
-* `possibly`: a relational observation in reverse-inclusion orders; generates certification
-  (`certify`, `mem_certify`, `gc_certify`, `mem_possibly`, `generate_possibly`). Prediction
-  (possible observations) is then derived by complement through Mathlib's
-  `GaloisConnection.compl`, which is available because powerset lattices are Boolean (`predict`,
-  `allPre`, `predict_eq_image`, `mem_allPre`, `gc_predict`).
-* `relationalSeed`: the seed built from `cover`, `satisfaction` and `possibly`; its whole chain
-  translates, realizes and certifies (`relationalSeed_whole`), and soundness of the translation
-  propagates to every certified observation (`relationalSeed_sound`).
-* Applied forms of the generated maps: `congrFun` of `generate_cover`, `generate_possibly`,
-  `generate_preimage`, `generate_kern`.
-* Satisfaction along maps and products: `realize_comap`; exactness relative to a context,
-  `ExactUnder` (`exactUnder_empty_iff`: with an empty context, plain exactness); sums of
-  requirement languages, `SatSum` and `realize_sum` (component requirements carve out a product
-  space).
+Source: Mathlib's relational Galois connections (`Mathlib.Order.Rel.GaloisConnection`,
+`SetRel.image`, `SetRel.core`, `SetRel.equivFixedPoints`) and `GaloisConnection.compl`; the
+generation theorem of `PowerLib/TMIO/Generate.lean` and the seeds of `PowerLib/TMIO/Derived.lean`.
 -/
 
 namespace PowerLib.TMIO
@@ -84,7 +56,7 @@ def realize (sat : X → Q → Prop) (Γ : Set Q) : Set X := ofDual (generate (s
   rw [realize, congrFun (generate_satisfaction sat) Γ]
   exact Iff.rfl
 
-/-- Maximality (v0.3 §4): a family is legal exactly when it guarantees every requirement. -/
+/-- Maximality: a family is legal exactly when it guarantees every requirement. -/
 @[tmio T, powerlib_foundation] theorem realize_max (sat : X → Q → Prop) (Γ : Set Q) (P : Set X) :
     connection% (P ⊆ realize sat Γ ↔ Γ ⊆ satisfaction sat (toDual P)) := show P ⊆ realize sat Γ ↔ Γ ⊆ satisfaction sat (toDual P) from
   gc_generate (satisfaction sat) Γ (toDual P)
@@ -134,7 +106,7 @@ def preimage (f : D → Y) : sInfHom (Set Y) (Set D) := (CompleteLatticeHom.setP
 @[tmio T, simp, powerlib_foundation] theorem preimage_apply (f : D → Y) (B : Set Y) :
     connection% (preimage f B = f ⁻¹' B) := show preimage f B = f ⁻¹' B from rfl
 
-/-- The generated forward map of a deterministic map is its direct image (v0.3 §7). -/
+/-- The generated forward map of a deterministic map is its direct image. -/
 @[tmio T, powerlib_foundation] theorem generate_preimage (f : D → Y) :
     connection% (⇑(generate (preimage f)) = Set.image f) := show ⇑(generate (preimage f)) = Set.image f from
   (generate_unique _ Set.image_preimage).symm
@@ -147,7 +119,7 @@ def preimage (f : D → Y) : sInfHom (Set Y) (Set D) := (CompleteLatticeHom.setP
   funext s
   exact (Set.image_comp g f s).symm
 
-/-- The fibre-universal image `B ↦ {y | f⁻¹{y} ⊆ B}` (v0.3 §8). -/
+/-- The fibre-universal image `B ↦ {y | f⁻¹{y} ⊆ B}`. -/
 def kern (f : D → Y) : sInfHom (Set D) (Set Y) where
   toFun := Set.kernImage f
   map_sInf' s := by

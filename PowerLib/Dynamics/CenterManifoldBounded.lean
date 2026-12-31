@@ -27,16 +27,6 @@ Source: Carr, *Applications of Centre Manifold Theory* (1981), Ch. 2, §2.4 (the
 contains all solutions that stay near the equilibrium for all time); Vanderbauwhede, "Centre
 manifolds, normal forms and elementary bifurcations" (1989), §2, Theorem 2.1 (the Lyapunov–Perron
 characterization of the centre manifold by bounded solutions); Kelley (1967).
-
-Results.
-* `mem_graph_of_globalSolution`: for a `δ`-Lipschitz cutoff `g`, `Kδκ < 1`, and a graph map
-  carrying whole-line solutions of weighted growth through its points, every whole-line solution
-  of `ẋ = A x + g(x)` of growth `C e^{η|t|}` stays on the graph (both are fixed points of the
-  Lyapunov–Perron transform with the same centre datum: `LyapunovPerron.eq_lpMap_of_hasDerivAt`,
-  `LyapunovPerron.fixedPoint_unique`).
-* `exists_centerManifold_bounded` (`ℝⁿ`, `3ε < β`): a locally invariant Lipschitz centre manifold
-  `h` of class `C¹` with `Dh(0) = 0` and quadratic part `H₀`, such that every whole-line solution
-  of `ẋ = A x + f(x)` staying in the ball of radius `ρ` lies on its graph.
 -/
 
 noncomputable section

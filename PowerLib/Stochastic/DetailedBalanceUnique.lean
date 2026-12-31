@@ -25,13 +25,6 @@ Source: C. W. Gardiner, *Handbook of Stochastic Methods* (3rd ed., 2004), §5.3.
 condition determines the potential `−log ρ` of the irreversible drift); H. Risken, *The
 Fokker–Planck Equation* (2nd ed., 1989), §6.4 and §10.1 (Kramers equation, detailed balance with
 the Maxwell–Boltzmann density).
-
-Results.
-* `update_vec2_zero`, `update_vec2_one`, `pd_vec2_zero`, `pd_vec2_one`: coordinate lines of
-  `Fin 2 → ℝ`.
-* `eq_gibbs_of_kk_genDetailedBalance` (**uniqueness**): under generalized detailed balance with
-  the momentum flip, `s = 0 ∨ V' ≡ 0`, `a ≡ a(0) ≠ 0` and
-  `ρ(q, p) = ρ(0, 0) e^{V(0)/T} gibbs(q, p)`, `T = a(0)/(2D)`.
 -/
 
 noncomputable section

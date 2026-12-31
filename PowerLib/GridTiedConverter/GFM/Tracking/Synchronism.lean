@@ -32,33 +32,8 @@ Model boundary.
   lossy model `offsetLossy p c` (`P_ref − D c`) of `VSMLPFLossy.family`
   (`PowerLib/GridTiedConverter/GFM/VSMLPFLossy.lean`).
 
-Source: GFM counterpart study note t8 (tracking): derivation with the SymPy/SciPy check
-`s3_tracking.py` (outside the repository; particular solutions, 12 linear and 10 nonlinear
-simulations, the existence condition on both sides on 20 parameter sets) and, for the lossy
-line, the translation of note t3-bifurcation (a) (`VSMLPFLossy.lean`) with the SciPy check
-`s6_lossy_offset.py` (loss of synchronism and locking on 20 parameter sets each); Kundur, *Power
-System Stability and Control* (1994) §5.1, §11.1 (frequency response of synchronous machines,
-droop).
-
-Results.
-* Linear tracking (implementation evidence, private, as in the PLL module): a grid-angle step is
-  followed exactly (`phaseStep_tracking`); a grid-frequency step `c` is followed in frequency
-  (`Δω → c`) with the steady angle offset `Δδ → −D c/K` and, with the filter, `ΔP_f → −D c`
-  (`frequencyStep_tracking`, `filterFrequencyStep_tracking`); under a frequency ramp `ρ` the
-  converter frequency lags the grid by the constant `D ρ/K` and the power angle drifts without
-  bound, `|Δδ| → ∞` (`frequencyRamp_tracking`, `filterFrequencyRamp_tracking`): the droop-damped
-  loop is of type one in frequency, where the PI-PLL is of type two (`θ̃ → −ρ/(V K_i)`).
-  Public particular solutions: `stepParticular_isTrajectory`, `rampParticular_isTrajectory`,
-  `filterStepParticular_isTrajectory`, `filterRampParticular_isTrajectory`.
-* Nonlinear ramp (implementation evidence): for `M, D > 0` every solution of the two-state and of
-  the three-state loop keeps a bounded converter frequency, so under any ramp `ρ ≠ 0` the frequency
-  error is unbounded, `|Δω − (c + ρ t)| → ∞` (`ramp_frequencyError_unbounded`,
-  `filterRamp_frequencyError_unbounded`): the GFM loses synchronism under every frequency ramp
-  that lasts long enough, whereas the PI-PLL has locked phases under every ramp with
-  `ρ/K_i` in the range of its detector (`PIPLL.ramp_phaseLocked_iff`).
-* Frame change (static): `gridFrame_hasDerivAt_iff`, `filterGridFrame_hasDerivAt_iff`,
-  `lossyGridFrame_hasDerivAt_iff`, `gridFrame_vector`; the shifted equilibrium exists iff
-  `|P_ref − D c − c₀| ≤ A` (`gridFrame_exists_equilibrium_iff`).
+Source: Kundur, *Power System Stability and Control* (1994) §5.1, §11.1 (frequency response of
+synchronous machines, droop).
 
 Family and connection conclusions.
 No new family: the moving-frame models are members of `DroopVSM.vsmFamily` (two states),

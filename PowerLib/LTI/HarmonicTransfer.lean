@@ -27,26 +27,6 @@ Non-sinusoid": the steady-state waveform of a forced oscillation is shaped by th
 the intrinsic damping of natural oscillations), §3.4 (harmonics of a steady-state waveform as an
 indicator of forced oscillation) and §3.5, eq. (3-16)–(3-17) (Fourier-series input and the
 forced response `c_r (jmω₀I − A)⁻¹ b₁ A_m` of each harmonic).
-
-Results.
-* `coeff_add`, `coeff_sum`, `coeffVec_mulVec_add` — linearity of the coefficients of continuous
-  signals; for `y = P x + Q u`, `c_m(y) = P c_m(x) + Q c_m(u)`.
-* `fourierCoeffOn_deriv_eq`, `coeff_deriv` — integration by parts over a period
-  (`fourierCoeffOn_of_hasDerivAt`): if `g(T) = g(0)`, then `c_m(ġ) = j m ω₀ c_m(g)` (complex, and
-  real signals).
-* `characteristicMatrix_mulVec_coeffVec` — every solution with `x(T) = x(0)` satisfies
-  `(j m ω₀ I − A) c_m(x) = B c_m(u)` for every harmonic `m ∈ ℤ`.
-* `coeffVec_eq`, `coeffVec_output` — if `j m ω₀` is not an eigenvalue of `A`:
-  `c_m(x) = (j m ω₀ I − A)⁻¹ B c_m(u)` and `c_m(y) = G(j m ω₀) c_m(u)`,
-  `G = Linear.transferOf A B C D`.
-* `coeffVec_input_ne_zero` — a harmonic present in the output is present in the input.
-* `coeffVec_output_of_cosine`, `harmonicContent_output_of_cosine` — for Hurwitz `A`
-  (`Criteria.det_characteristicMatrix_ne_zero_of_isHurwitz`) and sinusoidal inputs at `ω₀`
-  (`SpecialFunctions.PeriodicWaves.cosineWave`, any amplitudes and phases), `c_m(y) = 0` for
-  `|m| ≠ 1` and every output channel has harmonic content index `h = 0`.
-* `periodic_free_eq_zero` — a Hurwitz matrix admits no nonzero periodic solution of `ẋ = A x`
-  (`LTI.linear_decay_of_isHurwitz`): a sustained natural oscillation of an LTI system requires a
-  non-Hurwitz `A`.
 -/
 
 noncomputable section

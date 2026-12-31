@@ -30,26 +30,11 @@ Model boundary.
 * Trajectory statements on an arbitrary interval `[t₀, t₁]`; a sustained oscillation is a window
   on which `θ`, `ω` and `E` return.
 
-Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.3 (the reading of
-`ΔP_e` against `Δω`, damping torque coefficient), §4 (source location); ENTSO-E/WindEurope
-Technical Group on Forced Oscillations Report (2026) (converter-driven oscillations); the
-dissipating energy flow method (Chen, Min, Hu, IEEE Trans. Power Syst. 28 (2013)); the not-done
-item of the wave-12 report D9 (`Network.Swing.ParametricSource`); `GFM.DroopVSM`
-(`vsmField_eq_transport`, `M = τ_p K_R`, `D = K_R`).
-
-Results.
-* `linkPower`, `emfReactive`, `linkEnergy` — `P`, `Q_E`, `U`; `linkPower_eq_lineP`,
-  `emfReactive_eq_lineQ` — `P` and `Q_E` are the line powers `Grid.lineP`, `Grid.lineQ` of the
-  lossless branch `X`.
-* `hasDerivAt_linkEnergy` — `d/dt U(θ, E) = P θ̇ + Q_E Ė/E`.
-* `droop_vsm` — the droop + LPF frequency obeys the VSM equation with `M = τ_p K_R`, `D = K_R`.
-* `energy_balance` — on every interval
-  `[U] + (τ_p K_R/2)[ω²] − P_ref [θ] = ∫ Q_E Ė/E − K_R ∫ ω²`.
-* `swing_channel_sink` — returning `ω`: `∫ (P − P_ref) ω = −K_R ∫ ω²`.
-* `voltage_control_source` — returning `θ`, `ω`, `E`: `∫ Q_E Ė/E = K_R ∫ ω²`, positive when
-  `K_R > 0` and `ω` is not identically zero on `[t₀, t₁]`.
-* `constant_emf_no_sustained` — with a constant EMF magnitude and `K_R > 0` a returning window
-  has `ω ≡ 0` on it: the oscillation needs the voltage control.
+Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.3 (the reading of `ΔP_e`
+against `Δω`, damping torque coefficient), §4 (source location); ENTSO-E/WindEurope Technical Group
+on Forced Oscillations Report (2026) (converter-driven oscillations); the dissipating energy flow
+method (Chen, Min, Hu, IEEE Trans. Power Syst. 28 (2013)); `GFM.DroopVSM` (`vsmField_eq_transport`,
+`M = τ_p K_R`, `D = K_R`).
 
 Corrections.
 * TR-110 §3.3 reads `K_d = ∫ ΔP_e Δω / ∫ Δω²` at the converter: here `K_d = −K_R` exactly

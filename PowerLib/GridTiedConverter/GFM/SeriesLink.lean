@@ -23,36 +23,6 @@ Model boundary.
   the cores: the EMF amplitude `(a_n φ, a_n φ̃)`, the grid angle `(−j a_n V, j a_n V)`, the grid
   voltage magnitude `(−a_n, −a_n)`.
 
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §3 (droop and matching cores with the link), §5 (network sidebands
-`X(1 ± μ)`), Appendix B; `verification/check_droop_vsg.py`, `verification/check_matching.py`.
-
-Results.
-* `Z`, `φ`, `φt` are the generic impedance and phasor pair `SpecialFunctions.imp`,
-  `SpecialFunctions.phasor`, `SpecialFunctions.phasorConj`
-  (`PowerLib/SpecialFunctions/PhasorPair.lean`, whose laws `conj_phasor`, `hasDerivAt_phasor`,
-  `hasDerivAt_phasorConj`, `phasor_mul_phasorConj` give `conj φ = φ̃`, `φ' = jφ`, `φ̃' = −jφ̃`,
-  `φ φ̃ = A²`).
-* `pw_real`; partial derivatives `hasDerivAt_pw_δ`, `hasDerivAt_pw_i`, `hasDerivAt_pw_m`
-  (`pwδ`, `pwi`, `pwm`, `pwδδ`); the modulation as the directional derivative of the Jacobian
-  entries, `line_pwδ`, `line_pwi`, `line_pwm` (the Park rotations `P_δi = −jP_i`,
-  `P_δī = jP_ī`).
-* The current equations: `nett_real`, `hasDerivAt_net_δ`, `hasDerivAt_net_v`, `hasDerivAt_net_i`,
-  `hasDerivAt_net_θg` (the grid angle enters additively), `line_netδ`, `line_netv` (the Park
-  rotation and the `E = A v` bilinearity of the network rows).
-* `pwδ_eq` — `P_δ = (j(A² − Vφ)/Z̄ − j(A² − Vφ̃)/Z)/2` for every link.
-* `tin_amp`, `tqu_amp` — the amplitude transfers of every link,
-  `a_n A²/2 (1/(s + a_n Z) ± 1/(s + a_n Z̄))` (times `j` for `tqu`); `angle_transfer` — the
-  grid-angle transfers are `V` times the voltage transfers, rotated by `j`.
-* Lossless link (`R = 0`): `anZ_lossless` (`a_n Z = jω_b`), `φ_expand`, `sideband_ne`
-  (`jx ± jω_b ≠ 0` for `x² ≠ ω_b²`), `pw_lossless` (`P_δδ = −AV sin δ₀/X`,
-  `P_δ = −(A² − AV cos δ₀)/X`), `amp_lossless` (`(A²/X) ω_b s/(s² + ω_b²)` and
-  `(A²/X) ω_b²/(s² + ω_b²)`, independent of the load), `amp_lossless_imag` (the same at `s = jx`),
-  `volt_lossless` — at `s = jω`,
-  `tin = (A/X) ω_b(ω_b sin δ₀ − jω cos δ₀)/(ω_b² − ω²)`,
-  `−tqu = (A/X) ω_b(ω_b cos δ₀ + jω sin δ₀)/(ω_b² − ω²)` for the voltage input: the two sidebands
-  see `X(1 ± μ)`, `μ = ω/ω_b`.
-
 Corrections.
 None: the shared network part of `DroopNetwork` and `MatchingNetwork`.
 

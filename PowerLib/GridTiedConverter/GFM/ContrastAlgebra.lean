@@ -1,38 +1,17 @@
 import PowerLib.Dynamics.Locality
 
-/-! # Algebra of the GFL/GFM tuning-knob comparison (§17)
+/-! # Algebra of the GFL/GFM tuning-knob comparison
 
-Polynomial and calculus identities used by the GFL/GFM internal notes
-note.  None of these is an engineering conclusion by itself.
+Polynomial and calculus identities for the comparison of GFL and GFM models. None of these is an
+engineering conclusion by itself.
 
 Model boundary.
-The three-state VSM + low-pass field `(δ, ω, P_f)` of the contrast note's `GFM` model
+The three-state VSM + low-pass field `(δ, ω, P_f)` of the `GFM` model
 (`gfmField`: `δ̇ = ω`, `M ω̇ = P_ref − P_f − D ω`, `Ṗ_f = ω_c (E(δ) V sin δ / X − P_f)`, emf
 law `E(δ)` with PCC or internal-emf Q-sensing), its characteristic polynomial
 `(s + ω_c)(M s² + D s) + ω_c K` and the transfer `T_exact`; polynomial identities over `ℂ`.
 
-Convention: active power export-positive (GFM family exception, the project conventions §D9).
-
-Source: internal notes §17; `.../gfl-gfm-contrast/archive/internal notes` 推论三 (`K_q = 0` 严格零), model `GFM` in
-`.../archive/simulation/src/gfl_gfm_contrast_sim/models.py`.
-
-Results.
-* `beta3_family`: for `α₀ > 0`, `ν > 0` and `β₃ > 2(α₀ + ν)` there are positive `D, K, ω_c`
-  (any `M > 0`) with `(s + ω_c)(M s² + D s) + ω_c K = M (s + β₃)(s² + 2α₀ s + ν²)` for every
-  complex `s`: the three-state VSM + low-pass characteristic polynomial (`/M`) has spectrum
-  exactly `{−β₃} ∪ {roots of s² + 2α₀ s + ν²}`; with `ν² = α₀² + ω_cr²` the latter are
-  `−α₀ ± jω_cr` (`roots_victim_quadratic`).  The construction takes `D/M` and `ω_c` as the two
-  positive roots of `t² − (β₃ + 2α₀)t + (ν² + 2α₀β₃)` and `K = M β₃ ν² / ω_c`.  Consequently
-  `T_exact = ω_c K / p(s) = β₃ ν² / ((s + β₃)(s² + 2α₀ s + ν²))` (`Texact_family`).
-* `hasDerivAt_log_norm_Texact`: `∂_{β₃} ln |T_exact(2jω)| = 4ω² / [β₃(β₃² + 4ω²)]` (victim pair
-  and `ω` held fixed).
-* `Modal.exists_root_branch`, `Modal.root_branch_deriv` (`PowerLib/Modal/Sensitivity.lean`): a
-  simple root `λ₀` of `P(s) + c K₀ = 0` (`P'(λ₀) ≠ 0`) continues to a differentiable root branch
-  `λ(K)` with `dλ/dK = −c / P'(λ)` (inverse function theorem); for the VSM cubic `c = ω_c`, and
-  on the `β₃` family `P'(−α₀ + jω_cr) = 2jMω_cr(β₃ − α₀ + jω_cr)` (`gfm_victim_derivative`).
-* `gfm_field_indep_Qref`: with zero reactive-power droop gain (`K_q = m_q = 0`) the internal
-  emf of the droop law is `E₀` for either Q-sensing convention, so the VSM + low-pass field does
-  not depend on `Q_ref` at all (its Jacobian and spectrum are exactly `Q_ref`-independent).
+Convention: active power export-positive (GFM family exception).
 -/
 
 noncomputable section

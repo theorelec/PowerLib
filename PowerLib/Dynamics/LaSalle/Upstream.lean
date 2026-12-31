@@ -33,19 +33,6 @@ Scope.
 Source: LeanForControl (Khalil, *Nonlinear Systems*, 3rd ed., Lemma 4.1, Theorem 4.4,
 Corollaries 4.1–4.2; Hahn, *Stability of Motion*, Chetaev's method).
 
-Results.
-* `LieDerivZeroSet` (`lieDerivZeroSet_def`): `_root_.LieDerivZeroSet` under the powerlib name.
-  The upstream results `_root_.mem_omegaLimitTraj_iff`,
-  `_root_.isPositivelyInvariant_omegaLimitTraj` (Khalil, Lemma 4.1),
-  `_root_.lieDeriv_eq_zero_on_omegaLimitTraj`, `_root_.lasalle_invariance_principle` (Theorem
-  4.4), `_root_.lasalle_local_asymptotic_stable` (Barbashin, Corollary 4.1) and
-  `_root_.lasalle_global_asymptotic_stable` (Krasovskii, Corollary 4.2) are used directly, as is
-  `_root_.omegaLimitTraj`.
-* `globallyAsymptoticallyStable_of_lasalle`: the upstream Krasovskii conclusion has no
-  solution-existence clause; this wrapper adds the equilibrium and forward completeness (from the
-  global Lipschitz bound, `Flow.forwardComplete_of_lipschitzWith`) to reach the Flow sentence
-  `Flow.GloballyAsymptoticallyStable`.
-
 LeanForControl's exponential Chetaev criterion
 (`NonlinearInstability.unstable_of_exponential_chetaev`) is likewise used directly; the other
 instability criteria are in `PowerLib/Dynamics/Instability.lean`.

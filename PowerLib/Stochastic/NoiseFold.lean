@@ -23,32 +23,6 @@ Model boundary.
   (there with the time origin moved to `t = μ₀/ε`), pointwise in time;
   `PowerLib/NormalForm/FoldSlowPassage.lean` treats the inner Riccati problem of the slow passage
   through a fold and its solvability condition. Here only the stochastic part.
-
-Source: internal notes §1.1 (`dx = (μ(t) − x²) dt + σ dW`,
-`μ(t) = μ₀ − εt`), §1.3 (`η = σ/√ε`, strong-noise advance), §1.5 (static Kramers law
-`τ ∼ (π/√μ) exp(4μ^{3/2}/(3σ²))`).
-
-Results.
-* `sweptFold_rescale_iff` — with `ε = c³` (`c > 0`), `x` solves the swept problem driven by `w`
-  iff `y(s) = x(s/c)/c` solves the parameter-free problem
-  `y(s) = y(0) + ∫₀ˢ (s₀ − r − y(r)²) dr + η w̃(s)` driven by `w̃(s) = √c · w(s/c)`, with
-  `s₀ = μ₀/c² = μ₀ ε^{−2/3}` and `η = σ/c^{3/2} = σ/√ε`.
-* `rescaled_noise_isBrownian` — if `B` is a Brownian motion then `w̃_s = √c B_{s/c}` is again a
-  Brownian motion (Mathlib `IsBrownianReal.smul`); `rescaled_path_eq` identifies its paths.
-  Consequently, for every sample path the original and rescaled problems correspond, and the
-  rescaled problem is driven by a Brownian motion: any crossing statistic of the swept problem
-  is `μ* = c² × (a functional of the rescaled problem)`, whose law depends only on
-  `(s₀, η, y(0))` — the precise form of "`μ* = ε^{2/3} F(η)` in distribution"
-  (`parameter_rescale`).
-
-Corrections.
-* §1.5: for `V(x) = x³/3 − μx` the barrier is `ΔV = (4/3)μ^{3/2}` (`NormalForm.Fold.barrier`,
-  `PowerLib/NormalForm/Fold.lean`) and the noise temperature of `σ dW` is `D = σ²/2`, so the
-  Arrhenius exponent is `ΔV/D = 8μ^{3/2}/(3σ²)` (`kramers_exponent`), twice the note's
-  `4μ^{3/2}/(3σ²)`.
-* §1.3, segment 3: balancing `ΔV/D` against an order-one constant `κ` gives
-  `μ = (3κ/8)^{2/3} σ^{4/3}` (`advance_scale`): the noise-induced advance scales as `σ^{4/3}`,
-  not `σ^{2/3}`.
 -/
 
 noncomputable section

@@ -5,7 +5,8 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 /-! # Structural index analysis: Pryce signature method, transversals, Hall's theorem
 
 Weak duality and tightness for signature offsets, structural nonsingularity via transversals and
-Hall's theorem, termination of Pryce's fixed-point iteration, and two corrections of the note.
+Hall's theorem, termination of Pryce's fixed-point iteration, and two corrections of an uncorrected
+index formula.
 
 Model boundary.
 * Structural (sparsity/order pattern) analysis and two concrete DAEs; no claim about numerical
@@ -18,51 +19,6 @@ Model boundary.
   order of `j` in `i`; meaningful where `occurs i j`). Offsets `c d : ι → ℕ` are *dual
   feasible* if `order i j + c i ≤ d j` wherever `occurs i j`, and *tight* on a transversal `σ`
   if `order i (σ i) + c i = d (σ i)`.
-
-Source: internal notes §1.3 (bipartite matching),
-§1.5 (signature matrix, offsets, fixed-point iteration, index formula, HVT-tight identity,
-pendulum example), §1.9 Case A.
-
-Results.
-* `value_add_le`, `value_add_eq`, `value_le_of_tight` — weak duality: for every transversal `σ`
-  and dual-feasible `(c, d)`, `value σ + Σ c ≤ Σ d` (`value σ = Σᵢ order i (σ i)`); tightness
-  gives equality `Σ d - Σ c = value σ` (the "HVT-tight" identity), and then `σ` is a
-  highest-value transversal.
-* `structurallyNonsingular_iff`, `exists_transversal_iff_hall` — structural nonsingularity: some
-  real matrix with the sparsity pattern of `occurs` is nonsingular iff a perfect matching
-  (transversal) exists; and (Hall, wrapper of
-  `Finset.all_card_le_biUnion_card_iff_exists_injective`) a transversal exists iff every set of
-  `k` equations involves at least `k` variables.
-* `highestOrder c j = max_{i ∋ j} (order i j + c_i)`, the least `d` dual feasible with `c`
-  (`order_add_le_highestOrder`, `highestOrder_le`, `highestOrder_mono`; Pantelides' initial
-  counts are `highestOrder 0`).
-* `pryce_iteration_terminates` — Pryce fixed-point iteration (`pryceStep`:
-  `d_j ← max_{i ∋ j} (c_i + order i j)`, `c_i ← d_{σ i} - order i (σ i)` truncated at `0`,
-  started at `0`): if some dual-feasible offsets tight on `σ` exist, the iteration reaches a
-  fixed point after at most `Σ c* + Σ d*` steps; the fixed point is dual feasible, tight on
-  `σ`, and componentwise below every such solution (the least offsets).
-* `example_noteIndex`, `example_pryceIndex`, `example_hidden_constraint`,
-  `example_inconsistent_initial`, `example_one_differentiation`, `pendulum_noteIndex`,
-  `pendulum_pryceIndex`, `synchronous_constraint_compatibility`,
-  `synchronous_constraint_no_solution` — the index formula and Case A corrections (see
-  Corrections). The offsets used there: `example_isTransversal`, `example_isDualFeasible`,
-  `example_isTight`, `example_offsets_least`; `pendulum_isTransversal`,
-  `pendulum_isDualFeasible`, `pendulum_isTight`.
-
-Corrections.
-* Index formula, T-pantelides-index-reduction §1.5: the note's rule
-  `ν_S = max c + 1{∃ i: max_j Σ_ij = 0}` is wrong; Pryce's indicator is "some variable
-  offset `d_j = 0`". Counterexample `ẋ₁ = y, ẋ₂ = x₁ - y, ẋ₁ + 2ẋ₂ = 0`: offsets
-  `c = 0, d = (1, 1, 0)`; the note's formula gives `0`, the corrected one gives `1`, and the
-  DAE indeed has differentiation index `1`: every solution satisfies the hidden constraint
-  `y = 2 x₁` (so an initial point is inconsistent — index ≠ 0) and one differentiation gives
-  the explicit ODE `ẏ = 2 y`. A solution of the example is a triple `x₁ x₂ y : ℝ → ℝ` with
-  `∀ t, HasDerivAt x₁ (y t) t ∧ HasDerivAt x₂ (x₁ t - y t) t ∧ deriv x₁ t + 2 * deriv x₂ t = 0`,
-  written out in each statement. For the pendulum both formulas give `3`.
-* §1.9 Case A: adding `ω₁ = ω₂` to two independent swing equations makes the system
-  overdetermined (three equations, two unknowns), not "index raised": solutions exist only under
-  a compatibility condition on the data, and e.g. distinct constant accelerations admit no
-  solution at all.
 -/
 
 noncomputable section
@@ -284,7 +240,7 @@ offsets that are tight on `σ`, provided some such offsets exist. -/
 
 /-! ## Index formulas -/
 
-/-- The note's formula: `max c + 1` if some equation has all its variables at order `0`. -/
+/-- The uncorrected formula: `max c + 1` if some equation has all its variables at order `0`. -/
 def noteIndex (c : ι → ℕ) [Nonempty ι] : ℕ :=
   univ.sup' univ_nonempty c +
     if ∃ i, ∀ j, S.occurs i j = true → S.order i j = 0 then 1 else 0
@@ -409,7 +365,7 @@ def pendulumσ : Equiv.Perm (Fin 5) :=
   simp only [Signature.IsTight]
   decide
 
-/-- The note's index formula gives `3` on the pendulum. -/
+/-- The uncorrected index formula gives `3` on the pendulum. -/
 @[tmio M, powerlib_foundation] theorem pendulum_noteIndex :
     pendulumSig.noteIndex pendulumC = 3 := by
   simp only [Signature.noteIndex]
@@ -421,7 +377,7 @@ def pendulumσ : Equiv.Perm (Fin 5) :=
   simp only [Signature.pryceIndex]
   decide
 
-/-! ## §1.9 Case A: synchronous constraint makes the system overdetermined -/
+/-! ## Case A: synchronous constraint makes the system overdetermined -/
 
 /-- Two swing equations `ω̇ₖ = Fₖ(t, ωₖ)` plus `ω₁ = ω₂` admit a solution only if the data
 satisfy the compatibility condition `F₁(t, ω) = F₂(t, ω)` along it. -/

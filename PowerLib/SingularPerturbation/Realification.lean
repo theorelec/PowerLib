@@ -22,30 +22,6 @@ Source: the real representation of a complex linear map (R. A. Horn and C. R. Jo
 Matrix Analysis*, §1.3 problem 7 / *Matrix Analysis*, §1.3.P20: the spectrum of
 `[[Re M, −Im M], [Im M, Re M]]` is `σ(M) ∪ σ(M̄)`); Kokotović–Khalil–O'Reilly, *Singular
 Perturbation Methods in Control* (1986), Ch. 2 (linear two-time-scale stability).
-
-Results.
-* `realify`, `realify_apply_zero_zero`, `realify_apply_zero_one`, `realify_apply_one_zero`,
-  `realify_apply_one_one`: the entries; `realify_mul`, `realify_add`, `realify_zero`,
-  `realify_one`, `realify_neg`: the real form is additive and multiplicative (rectangular
-  matrices).
-* `realify_conjTranspose`, `realify_lyapunov` (a complex Lyapunov equation `P M + Mᴴ P = −1` is a
-  real one for the real forms), `absSum_realify` (`Σ |entries|` of the real form);
-  `det_realify` (`det(realify N) = |det N|²`, Silvester's `Matrix.det_det`);
-  `realify_scalar_ofReal_sub` (`realify (r − M) = r − realify M` for real `r`).
-* `realify_mulVec_eigen`: an eigenvector `w` of `M` gives the eigenvector `(w, −j w)` of the
-  complexified real form with the same eigenvalue; `not_spectrallyStable_realify`: an eigenvalue of
-  `M` with nonnegative real part makes the real form not spectrally stable.
-* `spectrallyStable_realify_of_eigen`: if every eigenvalue of `M` has negative real part, the real
-  form is spectrally stable (an eigenvector `v = (v₀, v₁)` of the real form gives the eigenvector
-  `v₀ + j v₁` of `M` or `v₀ − j v₁` of `M̄`); `spectrallyStable_realify_iff`.
-* Two time scales: `realifySplit` (the real coordinates split along a fast/slow splitting of the
-  phasors), `toBlocks_reindex_realify` (the blocks of the real form are the real forms of the
-  blocks), `realify_diagonal_ofReal`, `phasorScale`, `realify_phasorScale` (the phasor scaling
-  `diag(ε⁻¹ fast, 1 slow)` reads as `splitScale`); `exists_epsStar_spectrallyStable_realify`: if
-  `A H + B = 0`, `C H + D = R` for the phasor blocks and the real forms of the fast block `A` and
-  of `R` are spectrally stable, the real form of `phasorScale σ ε * M` is spectrally stable for
-  every small `ε > 0`; `spectrallyStable_realify_of_lt_graphEpsStar`: the same for every
-  `ε ∈ (0, graphEpsStar …)`, given Lyapunov matrices of the two real forms.
 -/
 
 noncomputable section

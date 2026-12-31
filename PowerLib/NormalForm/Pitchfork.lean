@@ -21,44 +21,8 @@ Model boundary.
   asymptotic stability is `PowerLib.Flow.GloballyAsymptoticallyStable` (equilibrium, forward
   completeness and LeanForControl's `GlobalAsymptoticStable`).
 
-Source: internal notes §1.1–1.3, internal notes §1.4,
-internal notes (codes example (a): 1D pitchfork bistable, basin boundary 0),
-internal notes §2.3.
-
-Results.
-* Transcritical: equilibria `0, μ` (`transField_eq_zero_iff`); exchange of stability
-  (`f_x(0) = μ`, `f_x(μ) = −μ`; `trans_stability_neg`, `trans_stability_pos`).
-* Supercritical pitchfork: equilibria `0` and `±√μ` (`μ > 0`, `superField_eq_zero_iff`);
-  `f_x = μ − 3x²` (`deriv_superField`), so `f_x(0) = μ` and `f_x(±√μ) = −2μ`
-  (`super_slope_sqrt`, `super_slope_neg_sqrt`); `0` is locally exponentially stable for
-  `μ < 0` and unstable for `μ > 0` (`super_origin_stable`, `super_origin_unstable`), where `±√μ`
-  are locally exponentially stable (`super_branch_stable`).
-* At `μ = 0` the field is the critical cubic `ẋ = −x³` (`superSystem_zero_eq_cubicField`,
-  `Dynamics.cubicField (−1)` of `PowerLib/Dynamics/CriticalLinearization.lean`): the origin is
-  globally asymptotically stable (`super_zero_globallyAsymptoticallyStable`, strict Lyapunov
-  function `x²`) but **not** locally exponentially stable, its Jacobian being zero
-  (`super_zero_not_locallyExponentiallyStable`).
-* Subcritical pitchfork: equilibria `0` and `±√(−μ)` (`μ < 0`, `subField_eq_zero_iff`), the side
-  branches are unstable (`f_x = −2μ > 0`, `sub_branch_unstable`); the origin is locally
-  exponentially stable for `μ < 0` and unstable for `μ > 0` (`sub_origin_stable`,
-  `sub_origin_unstable`).
-* `ℤ₂` symmetry: an odd field `f(−x) = −f(x)` has `f(0) = 0` and all even-order derivatives
-  vanish at `0` (`odd_apply_zero`, `odd_iteratedDeriv_even_zero`); both pitchfork fields are odd
-  (`superField_odd`, `subField_odd`).
-* Basin of the supercritical branch: for `μ > 0` every forward-complete solution with
-  `x(t₀) > 0` converges to `√μ`: the square `x²` solves the logistic equation
-  (`super_sq_isIntegralCurveOn`), whose explicit solution and limit in
-  `PowerLib/NormalForm/Logistic.lean` give `super_bernoulli` (`w = 1/x²`) and `super_tendsto_sqrt`.
-* Potential of the supercritical pitchfork, `V(x) = −μx²/2 + x⁴/4` (`potential`): the double
-  well `Potential.doubleWell μ 1` of `PowerLib/Potential/DoubleWell.lean`, so
-  `V(0) − V(±√μ) = μ²/4` is `Potential.doubleWell_barrier` at `a = μ ≥ 0`, `b = 1`.
-
 Potential shapes: the fold potential `−μx + x³/3` and its barrier `(4/3) μ^{3/2}` are in
 `PowerLib/NormalForm/Fold.lean`.
-
-Corrections. (T-fold-critical-scaling §2.3 contrasts the fold barrier exponent `3/2` with
-"`1` (pitchfork)"): for the pitchfork normal form the barrier is `μ²/4`, so the exponent is `2`,
-not `1` (`Potential.doubleWell_barrier` with `b = 1`).
 -/
 
 noncomputable section

@@ -19,35 +19,6 @@ Scope.
   `PowerLib/SingularPerturbation/BoundaryLayer.lean` (`boundaryLayer_uniform_exponentialStability`,
   `boundaryLayer_uniform_exponentialStability_tx`), which builds on `dissipation_of_close`
   here.
-
-Source: internal notes §1.5 and internal notes §1.4
-(attractivity of the slow manifold: the frozen fast subsystem `dy/dτ = A_y(x) y`,
-`A_y(x) = ∂g/∂y (x, h(x))`, must be exponentially stable "uniformly in `x`").
-
-Results.
-* `nonempty_boundedCertificate_of_isHurwitz` — a Hurwitz matrix has a Lyapunov certificate
-  (`Linear.Certificate`, from LeanForControl's Lyapunov equation) together with explicit bounds
-  `lo|y|² ≤ yᵀPy ≤ hi|y|²` (`Linear.Certificate.exists_energy_bounds`).
-* `hasDerivWithinAt_quadratic_of_symm`, `hasDerivAt_quadratic_of_symm` — `(yᵀPy)' = 2 yᵀ P ẏ`
-  for symmetric `P` (also used by the finite-horizon and boundary-layer modules).
-* `dissipation_of_close` — the certificate of `A₀` is a dissipation certificate for every nearby
-  matrix `M` (`yᵀ P M y ≤ −|y|²/4`); reused for the nonlinear boundary layer in
-  `PowerLib/SingularPerturbation/BoundaryLayer.lean`.
-* `decay_of_dissipation` — a dissipation certificate `P` (`P = Pᵀ`, `lo|v|² ≤ vᵀPv ≤ hi|v|²`,
-  `vᵀ P M v ≤ −|v|²/4`) gives `|y(t)|² ≤ (hi/lo) e^{−t/(2 hi)} |y(0)|²` along `ẏ = M y`.
-* `decay_of_close` — if `c` is a Lyapunov certificate for `A₀` (`A₀ᵀP + PA₀ = −I`,
-  `lo|y|² ≤ yᵀPy ≤ hi|y|²`) and `Σᵢⱼ |Mᵢⱼ − A₀ᵢⱼ| ≤ 1/(4 Σᵢⱼ|Pᵢⱼ| + 4)`, every trajectory of
-  `ẏ = M y` satisfies `|y(t)|² ≤ (hi/lo) e^{−t/(2 hi)} |y(0)|²` — the same `P` works for all
-  nearby matrices.
-* `exists_uniform_dissipation` — on a compact parameter space one pair of energy bounds `lo, hi`
-  and one bound on `Σ|Pᵢⱼ|` serve all parameters (`UniformDissipation`: for every `p` a symmetric
-  `P` with `lo|v|² ≤ vᵀPv ≤ hi|v|²` and `vᵀ P A(p) v ≤ −|v|²/4`; finite subcover of the
-  certificates, via `dissipation_of_close`); reused by
-  `PowerLib/SingularPerturbation/BoundaryLayer.lean`.
-* `uniform_frozen_exponentialStability` — if `A` is continuous on the compact space `X` and every
-  `A(x)` is Hurwitz, there are `C > 0`, `α > 0` such that for **every** `x`, every trajectory of
-  `ẏ = A(x) y` satisfies `|y(t)|² ≤ C e^{−αt} |y(0)|²` (uniform rate `α`, i.e. the spectral
-  abscissa is uniformly negative in the sense of decay estimates).
 -/
 
 noncomputable section

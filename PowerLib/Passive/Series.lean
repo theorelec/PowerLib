@@ -25,25 +25,7 @@ Model boundary.
   networks are `PowerLib/Grid/`.
 
 Source: the element equation `L i' = v − R i − S q` of a series RLC circuit and its phasor
-impedance (internal notes §1.4,
-internal notes §1.2).
-
-Results.
-* `SeriesRLC` (`R`, `L`, `S = 1/C`), `impedance` (`R + L s + S/s`), `decay` (`R/L`),
-  `reactance` (`ωL − S/ω`), `absSq` (`R² + X²`), the energies `inductorEnergy` (`L i²/2`),
-  `capacitorEnergy` (`S q²/2`), `energy`, and the series connection `series`.
-* `decay_pos_iff`, `decay_neg_iff`: with `L > 0` the decay rate `R/L` has the sign of `R`;
-  `impedance_of_noCap`, `impedance_eq`: without a capacitor `Z = R + L s = L (s + R/L)`.
-* `impedance_jω`, `norm_sq_impedance_jω`: `Z(jω) = R + jX`, `‖Z(jω)‖² = R² + X²`
-  (`Complex.sq_norm` for `Complex.normSq`); `reactance_eq_zero_iff`: resonance at `ω ≠ 0`,
-  `X(ω) = 0`, is `S = ω² L`; `impedance_jω_eq_zero_iff`: resonance `Z(jω) = 0` iff
-  `R = 0` and `X(ω) = 0`; `mul_conj_impedance_jω_mul`: the complex power
-  `x · conj(Z(jω) x) = (R − jX)|x|²` of a phasor through the element; `series_impedance`,
-  `series_reactance`: impedances and reactances add in series; `parallel_inductors`: two inductors
-  in parallel are the inductor `L₁L₂/(L₁ + L₂)`.
-* `inductorEnergy_nonneg`, `inductorEnergy_pos`, `capacitorEnergy_nonneg`, `energy_nonneg`;
-  `power_balance`, `hasDerivAt_energy`: along the element equation the stored energy changes at
-  `v i − R i²`, the supplied power less the dissipated one.
+impedance.
 -/
 
 noncomputable section

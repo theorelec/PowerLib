@@ -19,20 +19,6 @@ Model boundary.
   `A₂₂ = ∂g/∂z`).
 * Equilibrium-level (local) statement; `ε` fixed in `(0, ε*)`; no claim about the size of the
   basin, its uniformity in `ε`, or finite-horizon `O(ε)` approximation.
-
-Source: internal notes §1.3–§1.4 (reduced slow system on the
-slow manifold, attractivity `Re λ(∂g/∂y) < 0`), internal notes §1.2 (linearized form of
-the stability conditions), internal notes §1.4 (Schur complement).
-
-Results.
-* `exists_epsStar_locallyExponentiallyStable` — if the boundary-layer Jacobian `A₂₂` is Hurwitz
-  and the reduced (Schur-complement) Jacobian `A₁₁ − A₁₂A₂₂⁻¹A₂₁` is Hurwitz, there is `ε* > 0`
-  such that for every `ε ∈ (0, ε*)` the full nonlinear system is locally exponentially stable at
-  `w₀`. Proof: the Jacobian of `F_ε` is `D_ε J = [[A₁₁, A₁₂], [A₂₁/ε, A₂₂/ε]]`
-  (`fderiv_scaledField`), which is Hurwitz for small `ε` by Kokotović's theorem
-  (`LinearSP.exists_epsStar_isHurwitz`), and the linearization theorem
-  (`hurwitz_linearization_locally_exponentially_stable`) applies. With explicit Lyapunov
-  solutions `P₀`, `P₂`, `ε*` is the explicit `LinearSP.epsStar P₀ P₂`.
 -/
 
 noncomputable section

@@ -25,30 +25,10 @@ Scope.
   derivative `b(φ) + Σⱼ uⱼ σⱼ(φ)` at every point of `[0, T)`, and `|u|²` integrable on `[0, T]`
   (piecewise paths are admissible, so pairs concatenate).
 
-Source: internal notes (the diffusion `dX = b dt + √ε σ dW` and the
-action with `a = σσᵀ` invertible; the controlled form for a degenerate `a` is not in the note),
-internal notes (`V_qp(x) = inf_{T, φ(0) = x_A, φ(T) = x} S`); M. I. Freidlin,
-A. D. Wentzell, *Random Perturbations of Dynamical Systems* (1984), Ch. 4–5 (skeleton with a
-control, quasi-potential, Hamilton–Jacobi characterization);
-W. H. Fleming, R. W. Rishel, *Deterministic and Stochastic Optimal Control* (1975), Ch. IV
-(verification theorem for the Hamilton–Jacobi inequality).
-
-Results.
-* `controlField`, `controlAction`, `controlQuasiPotential`, `hjHamiltonian`
-  (`H(x, L) = L(b(x)) + ½ Σⱼ L(σⱼ(x))²` for a linear form `L`, the Hamilton–Jacobi Hamiltonian
-  at the gradient `L = dW(x)`).
-* `apply_controlField` (completing the square):
-  `L(b + Σⱼ uⱼ σⱼ) = H(x, L) + ½ |u|² − ½ Σⱼ (uⱼ − L(σⱼ))²`.
-* `sub_le_controlAction` (verification inequality): along an admissible pair on which the
-  differentiable `W` satisfies `H(φ, dW(φ)) ≤ 0`, `W(φ(T)) − W(φ(0)) ≤ S_T(u)`;
-  `controlAction_eq_of_feedback`: equality when moreover `H = 0` along the path and the control
-  is the feedback `uⱼ = dW(φ)(σⱼ(φ))`.
-* `le_controlQuasiPotential` (lower bound): a Hamilton–Jacobi subsolution `W`
-  (`H(x, dW(x)) ≤ 0` everywhere) gives `V(x_A, x) ≥ W(x) − W(x_A)`;
-  `controlQuasiPotential_le` (upper bound): `V(x_A, x) ≤ S_T(u)` for every admissible pair;
-  `controlQuasiPotential_eq_of_feedback`: both together, `V(x_A, x) = W(x) − W(x_A)` when an
-  admissible pair follows the feedback of an exact solution.
-* `controlQuasiPotential_triangle`: `V(x, z) ≤ V(x, y) + V(y, z)` (concatenation).
+Source: M. I. Freidlin, A. D. Wentzell, *Random Perturbations of Dynamical Systems* (1984), Ch. 4–5
+(skeleton with a control, quasi-potential, Hamilton–Jacobi characterization); W. H. Fleming, R. W.
+Rishel, *Deterministic and Stochastic Optimal Control* (1975), Ch. IV (verification theorem for the
+Hamilton–Jacobi inequality).
 -/
 
 noncomputable section

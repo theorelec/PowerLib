@@ -23,27 +23,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 40 Hz minimum for 20 Hz, 50 Hz PMU rate), §5.7 (20 Hz data, "4–5 Hz (half of the Nyquist
 frequency)").
 
-Results.
-* Aliasing: `sampledCos`, `sampledCos_add_mul_fs` (`f` and `f + k f_s` give the same samples),
-  `sampledCos_fs_sub` (`f_s − f` gives the phase-conjugate samples), `exists_alias` (every
-  frequency has an alias in `[0, f_s/2]`).
-* Identifiability: `sampledCos_recurrence` (`x[n+2] + x[n] = 2 cos(2πf/f_s) x[n+1]`),
-  `eq_of_sampledCos_eq` (frequencies in `[0, f_s/2]` are identified by nonzero samples),
-  `sampledCos_ne_zero`, `sampledCos_eq_iff` (below `f_s/2`: same samples iff same frequency and
-  quadrature components), `sampledCos_nyquist` (at `f_s/2` the samples are `A cos φ (−1)ⁿ`),
-  `sampledCos_nyquist_eq` (amplitude and phase not separately identifiable there).
-* Sampling-rate requirement: `identifiable_iff` (every sinusoid of frequency in
-  `(0, f_max]` is identified iff `f_s > 2 f_max`), `identifiable_twenty_hertz` (`20 Hz` needs
-  `f_s > 40 Hz`; `50 Hz` suffices), `identifiable_ten_twenty_hertz` (`10 Hz` covers `0.1–2 Hz`;
-  `20 Hz` covers exactly the frequencies below `10 Hz`).
-* Sampled peaks: `exists_sample_near_crest`, `exists_abs_sampledCos_ge` (for `0 < f ≤ f_s/2`
-  some sample near every crest has `|x[n]| ≥ |A| cos(π f/f_s)`), `abs_sampledCos_le_of_midway`
-  (the bound is attained when the crest lies midway between two samples), `abs_sampledCos_le`
-  (`|x[n]| ≤ |A|`), `sampledCos_fifth_other_crest` (the attainment is per crest: at
-  `f = f_s/5` another crest of the same record is sampled exactly),
-  `peak_factor_instances` (`cos(π/5) = (1 + √5)/4 ≈ 0.81` for `2 Hz` at `10 Hz`,
-  `cos(π/4) = √2/2` for `5 Hz` at `20 Hz`).
-
 Correction (§4.1). "The Shannon/Nyquist theorem leads to a minimum sampling rate of 40 Hz" for a
 requirement up to 20 Hz: at exactly `f_s = 40 Hz` the 20 Hz frequency is still identified
 (`eq_of_sampledCos_eq` allows `f = f_s/2`), but its amplitude and phase are not

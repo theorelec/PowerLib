@@ -20,35 +20,11 @@ Scope.
   is `x̄̇ = ε f̄(x̄)`. Solutions are global solutions (they exist under the global Lipschitz
   bound); only the window `[0, L/ε]` is used.
 
-Source: internal notes §1.1–1.3 (standard form, averaged field, KBM
-first-order theorem `‖x(t) − x̄(t)‖ ≤ Cε` on `[0, L/ε]`), §1.8.
-
-Results.
-* `periodIntegral_eq` — `∫ₐ^{a+T} f(y, s) ds = T f̄(y)` for every `a` (periodicity);
-  `norm_fieldAverage_le`, `fieldAverage_lipschitz`: `‖f̄‖ ≤ M`, `f̄` is `ℓ`-Lipschitz.
-* `fieldAverage_comp_add_right`, `PeriodicField.comp_add_right` — a time shift
-  `f(x, t) ↦ f(x, t + s₁)` keeps the period average and the hypotheses on the field (averaging
-  from an arbitrary initial time).
-* `norm_integral_osc_le` — the oscillating part `g(s) = f(x̄(s), s) − f̄(x̄(s))` has
-  `‖∫₀ᵗ g‖ ≤ 2ℓMLT + 2MT` whenever `0 ≤ t` and `εt ≤ L` (period-by-period cancellation plus the
-  slow drift `‖x̄(s) − x̄(r)‖ ≤ εM|s − r|`).
-* `kbm_first_order` — if `x(0) = x̄(0)`, then for every `t ∈ [0, L/ε]`
-  `‖x(t) − x̄(t)‖ ≤ (2ℓMLT + 2MT) e^{ℓL} ε` — the `O(ε)` error on the `O(1/ε)` time window
-  (Grönwall applied to `x − x̄ − ε∫₀ᵗ g`).
-* `kbm_tendsto` — the averaging error at `t = L/ε` tends to `0` with `ε` (`kbm_first_order`
-  read as an explicit error bound, `Asymptotics.ErrorConvergence.errorBound_tendsto`).
-
-Corrections.
-* T-averaging-method.md §1.9 / §1.7 (recorded only): in the almost-periodic case the error is in
-  general only `O(δ(ε))` with `δ(ε) → 0` (not `O(ε)`); the second-order averaged field of §1.7
-  omits the `∂_ε f` contribution.
-
 Not formalized.
 * The almost-periodic case and general higher-order averaging; here the bounds are global. The
   domain-restricted version (local Lipschitz, `x̄` staying in a set with margin) with an additive
   perturbation is `PowerLib/Averaging/KBMPerturbed.lean` (`kbm_perturbed_local`,
-  `kbm_perturbed_sq`); a second-order averaging with quadratic stiffness is
-  non-public work. Periodic orbits near hyperbolic
+  `kbm_perturbed_sq`). Periodic orbits near hyperbolic
   equilibria of the averaged field (Bogoliubov's second theorem), their stability and validity on
   `[0, ∞)` in the attraction case are `PowerLib/Averaging/PeriodicOrbits.lean` and
   `PowerLib/Averaging/PeriodicOrbitStability.lean` (fractional perturbations, explicit constants and

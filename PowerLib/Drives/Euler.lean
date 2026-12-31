@@ -24,13 +24,8 @@ Model boundary.
 * Level: local exponential stability of the flux equilibrium.
 
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
-`not_eulerStep_realizationSoundUnder`),
-`PowerLib/Drives/InductionMachine.lean` (`family_isAutonomous`, `field_contDiff`,
-`mem_den_attractive_iff`); internal
-internal notes §1.2, §2.7.
-
-Results.
-* No static result beyond the family definitions.
+`not_eulerStep_realizationSoundUnder`), `PowerLib/Drives/InductionMachine.lean`
+(`family_isAutonomous`, `field_contDiff`, `mem_den_attractive_iff`).
 
 Family and connection conclusions.
 * `InductionMachine.eulerFamily : Family InductionMachine.Euler InductionMachine.Requirement 2 0`:

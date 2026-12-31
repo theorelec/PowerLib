@@ -35,44 +35,8 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFM/Noise/NoiseLyapunov.lean`), PLL, delay, PWM, current limiting;
   continuous time.
 
-Source: GFM counterpart study, note t2-noise items 1–4 (SPHS embedding, Itô correction, Stratonovich
-correction, fluctuation–dissipation per channel; derived and checked symbolically, scratch notes
-outside the repository); internal notes §1.2–§1.5 (generator, Itô/Stratonovich);
-Kundur, *Power System Stability and Control* (1994), Ch. 6 (power through a series impedance);
-the GFL counterpart `PowerLib/GridTiedConverter/GFL/Noise/Embedding.lean`.
-
-Results.
-* Phasor power: `sourcePower_eq` (rectangular form), `sourcePower_noise`:
-  `P(δ, V + ξ_d + j ξ_q) = c₀ + A sin(δ − α) + k (sin(δ − α) ξ_d − cos(δ − α) ξ_q)` exactly, with
-  `c₀ = E²R/|Z|²`, `A = E V/|Z|`, `k = E/|Z|`, `α = arg(X + jR)` (`sin_alpha`, `cos_alpha`); the
-  line quantities `absSq`, `α`, `c0`, `A` are those of the line read as a `Line.Network`
-  (`Params.toNetwork`, `toNetwork_X`, `absSq_eq`; `sin_alpha`, `cos_alpha` from
-  `Line.Network.sin_α`, `Line.Network.cos_α`):
-  the power is affine in the complex grid voltage, so the voltage noise rows are exact.
-* `noisyField_eq`: the disturbed field is the classical machine `Synchronous.classicalSM` with
-  `b = A`, `P_m = P_ref − c₀` (`Params.toSM`), evaluated at the shifted state `(δ − α, p)`
-  (`Params.shift`), plus `B(δ) w` with the noise matrix
-  `B(δ) = !![0, −1, 0, 0; 1, κ D, −k sin(δ − α), k cos(δ − α)]`. Its pH data are the machine's:
-  `J = !![0, 1; −1, 0]`, `R = diag(0, D)` (`GFL.Noise.swingPH_R`), energy balance
-  `Synchronous.classicalSM_dampingPower`.
-* `hasFDerivAt_dH_shift`: the Hessian of `H` at `x` is `diag(A cos(δ − α), 1/M)`
-  (`Synchronous.classicalSM_hasFDerivAt_dH` through the shift).
-* `diffusion_mul_transpose`, `ito_eq`: `Δ_Itô = σ_P²/(2M) + (ε²/2)(A cos(δ − α) + κ² D²/M) +
-  (k²/(2M))(σ_d² sin²(δ − α) + σ_q² cos²(δ − α))`.
-* Sign: `ito_nonneg_of_freq_zero` (without the frequency channel `Δ_Itô ≥ 0` at every state:
-  no damping-ratio threshold, unlike `PLL.StochasticPH.pllIto_saddle_neg_iff`); `ito_neg_iff`
-  (nominal damping: `Δ_Itô < 0 ⇔ σ_P² + k²(σ_d² sin² + σ_q² cos²) < ε² M A (−cos(δ − α))`, the
-  threshold on `ε²` at the saddle `cos(δ − α) < 0`); grid-referenced damping, frequency channel:
-  `ito_gridRef_saddle` (`Δ_Itô = (ε² κ_b/2)(4ζ_b² − 1)`, `κ_b = −A cos(δ − α)`,
-  `ζ_b = GFL.Noise.zetaA M D κ_b`), `ito_gridRef_neg_iff` (`Δ_Itô < 0 ⇔ ζ_b < ½`, the GFL law
-  `ζ > ½` reversed), `ito_gridRef_pos_of_cos_pos` (positive on the node side).
-* `strat_eq_zero`: the Stratonovich drift correction of the merged noise (all channels, both
-  damping references, state-dependent voltage rows) vanishes: the Itô and Stratonovich drifts
-  coincide (`Stochastic.SPH.stratCorrection_comp_coord`).
-* `fdt_iff`: `h hᵀ = 2 T R` at every state iff `ε = 0`, `σ_d² = σ_q²` and
-  `σ_P² + k² σ_q² = 2 D T`: the set-point channel (`GFL.Noise.classA_torque_fdt`) and the
-  isotropic voltage channel (`T = k² σ_v²/(2D)`) are exactly fluctuation–dissipation, the
-  frequency channel never (`GFL.Noise.classA_frequency_not_fdt`), anisotropic voltage noise never.
+Source: Kundur, *Power System Stability and Control* (1994), Ch. 6 (power through a series
+impedance); the GFL counterpart `PowerLib/GridTiedConverter/GFL/Noise/Embedding.lean`.
 -/
 
 noncomputable section

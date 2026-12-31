@@ -23,22 +23,6 @@ Scope.
 
 Source: the flow notions of `PowerLib/Flow/Defs.lean`, of which these are the discrete
 counterparts; Mathlib's iterates `F^[k]`.
-
-Results.
-* The notions are the discrete counterparts of the flow notions: Lyapunov stability, local
-  asymptotic and local exponential (geometric) stability, their global versions (global
-  exponential stability is decay at some positive rate), instability, decay at a rate per step,
-  contraction over some number of steps, and conservation of an energy with a strict minimum
-  (`Map.LyapunovStable`, `Map.LocalAsymptoticStable`,
-  `Map.LocallyExponentiallyStable`, `Map.GloballyAsymptoticallyStable`,
-  `Map.GloballyExponentiallyStable`, `Map.Unstable`, `Map.Decay`, `Map.SampledContraction`,
-  `Map.Conservative`).
-* Systems with ports: `Map.System` (step, conjugate output, step length `period`),
-  `System.supply`, `System.zeroInput`, `System.autonomous`. Passivity is the one-step dissipation
-  inequality, the discrete counterpart of the integral dissipation inequality
-  (`System.PassiveWith`, `System.Passive`).
-* `Flow.Property.HoldsMap`: the interpretation of every sentence on a map with step length `T`,
-  fixed once; `decay a` asks for the factor `e^{-a T}` per step.
 -/
 
 noncomputable section

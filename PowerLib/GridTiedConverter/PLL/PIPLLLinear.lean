@@ -11,28 +11,10 @@ Model boundary.
 The one of `PowerLib/GridTiedConverter/PLL/PIPLL.lean` (state `(θ, η)`, general phase detector `h`,
 PI gains, constant `δω`, continuous time; no current loop, filter, line, delay or PWM dynamics).
 
-Source: internal notes §1.10 (node/focus table), §1.12 (`Σ_DOC`), §1.13
-("no Hopf in form B"); internal notes §1.5–§1.6;
-internal notes §3.
-
-Results.
-* Node / focus: for `g < 0`, `K_p ≠ 0`, all eigenvalues are real iff `|g| ≥ 4 K_i / K_p²`
-  (discriminant `tr² − 4 det = K_p² g² + 4 K_i g`); otherwise there is a non-real eigenvalue.
-* No nonzero purely imaginary eigenvalue (`K_p ≠ 0`), at every equilibrium and in fact at every
-  point of the state space. With `K_p = 0` this fails: `K_i g < 0` gives `± j √(−K_i g)`.
-* `tr J = 0 ∧ det J > 0` has no solution (`K_p ≠ 0`): the parameter image of the linearization
-  never meets the Hopf curve, because `tr J = K_p g` and `det J = −K_i g` are both proportional
-  to `g`.
-
 Family and connection conclusions.
 The module states no behaviour: the family and its connection conclusions are in
 `PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean`. Every result here is static evidence on the
 model, not a connection conclusion.
-
-Correction (precondition): the "no Hopf / no purely imaginary eigenvalue" claim needs
-`K_p ≠ 0`; the notes leave it implicit (`K_p > 0` throughout). The absence of Hopf is shown here
-only at the level of the linearization (no eigenvalue crossing at `± jω`, `ω ≠ 0`); nothing is
-claimed about limit cycles of the nonlinear field.
 -/
 
 noncomputable section

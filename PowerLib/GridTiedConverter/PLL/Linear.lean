@@ -24,37 +24,17 @@ Model boundary.
   `srf_fderiv_inPhase`).
 * `phaseModel`: input grid angle deviation `Δθ_g`, output `Δθ̂`
   (`θ̂̇ = K_p V (θ_g − θ̂) + K_i η`, `η̇ = V (θ_g − θ̂)`); transfer
-  `H_pll(s) = V (K_p s + K_i) / (s² + V K_p s + V K_i)` (T-pll-dynamics §1.3).
+  `H_pll(s) = V (K_p s + K_i) / (s² + V K_p s + V K_i)`.
 * `frequencyModel`: input grid frequency deviation `Δω_g`, output estimated frequency
-  deviation `Δω̂ = −V K_p θ̃ + K_i η`; same transfer `H_pll` (T-pll-dynamics §1.4,
-  T-frequency-measurement §1.1 with `V = 1`).
+  deviation `Δω̂ = −V K_p θ̃ + K_i η`; same transfer `H_pll`.
 * `portModel`: input external q-axis voltage perturbation `ΔV_q^sys`, output `Δθ̂`, with the
   PLL-frame voltage `V_q^pll = ΔV_q^sys − V Δθ̂` (self-rotation feedback); transfer
-  `G_pll(s) = (K_p s + K_i) / (s² + V K_p s + V K_i) = H_pll / V` (T-pll-dynamics §1.11).
+  `G_pll(s) = (K_p s + K_i) / (s² + V K_p s + V K_i) = H_pll / V`.
 * `admittanceModel I_d0`: same input, output `ΔI_q^sys = I_d0 Δθ̂`: the PLL contribution
   to the q-axis port admittance of a current-controlled converter whose current is held at
-  its PLL-frame reference `(I_d0, I_q0)` (IN-positive current, the project conventions
-  §D1; only the PLL term, ideal current loop, no outer loops). `rot_linearization` derives the
+  its PLL-frame reference `(I_d0, I_q0)` (IN-positive current, only the PLL term, ideal current
+  loop, no outer loops). `rot_linearization` derives the
   output gain `I_d0` from the frame rotation `I^sys = rot(Δθ̂) I^pll`.
-
-Source: internal notes §1.3, §1.4, §1.5, §1.11;
-internal notes §1.2 (ζ algebra, raw-voltage tuning);
-internal notes §1.3 (`G_i^pll`), §1.6; internal notes §1.1.
-
-Results.
-* `det(sI − linA) = s² + V K_p s + V K_i`; `linA` Hurwitz iff `V K_p > 0 ∧ V K_i > 0`; the
-  same condition is necessary and sufficient for global exponential stability of the linear PLL
-  (`LinearPLL.mem_den_globallyExponentiallyStable_iff`).
-* Transfer functions above; `H_pll(0) = 1`; `G_pll = H_pll / V`; on the imaginary axis the loop
-  polynomial is `(V K_i − ω²) + j V K_p ω` (`loopPoly_mul_I`).
-* `ω_n = √(V K_i)`, `ζ = V K_p / (2 ω_n)`; standard form `s² + 2ζω_n s + ω_n²`;
-  `ζ = (K_p/2)√(V/K_i)`, `4ζ² = V K_p²/K_i`; raw-voltage tuning `K_p = 2ζ₀ω_b/V`,
-  `K_i = ω_b²/V` gives `ω_n = ω_b`, `ζ = ζ₀` (`ζ₀ = 1/√2`: `K_p = √2 ω_b / V`);
-  `ω_n(V) = ω_n(V₀)√(V/V₀)`; normalized-input gains applied to raw `V_q` give
-  `ζ_eff = ζ √V`.
-* `Re G_pll(jω) = (V K_i² + ω²(V K_p² − K_i)) / |den|²`; for `V, K_p, K_i > 0`,
-  `Re G_pll(jω) > 0 ∀ω ⇔ K_i ≤ V K_p² ⇔ ζ ≥ 1/2`; with `I_d0 < 0` (exporting active power)
-  this gives `Re Y_qq^pll(jω) < 0 ∀ω` (negative conductance).
 
 Family and connection conclusions.
 `LinearPLL.family` reads a complete system `LinearPLL.Model` — amplitude `V`, PI gains `K_p`,
@@ -73,11 +53,6 @@ contraction (`exact_hurwitz`), the global exponential stability equivalence
 Jordan-block witnesses). Conservation and passivity have no available translation (the
 inconsistent whole language). The frequency-domain results (transfer functions, `Re G_pll`,
 `admittanceModel_re_neg`) are static evidence on the plants, not connection conclusions.
-
-Correction (T-pll-dynamics §1.11 / T-gfl-impedance §1.3, "phase near 0° ⇒ real part > 0"):
-`Re G_pll(jω) > 0` at **every** frequency holds exactly when `K_i ≤ V K_p²` (`ζ ≥ 1/2`); for
-`ζ < 1/2` it becomes negative at high frequency (`re_transfer_portModel_pos_iff`), so the
-sign of `Re Y_qq^pll` is guaranteed only under that tuning condition.
 -/
 
 noncomputable section
@@ -243,7 +218,7 @@ def zeta (V Kp Ki : ℝ) : ℝ := V * Kp / (2 * omegaN V Ki)
   exact Criteria.det_characteristicMatrix_standard _
     (by rwa [det_proportionalMatrix, mul_neg, neg_neg, mul_comm Ki]) s
 
-/-- `ζ = (K_p/2) √(V/K_i)` for `V, K_i > 0` (T-pll-dynamics §1.3 boxed). -/
+/-- `ζ = (K_p/2) √(V/K_i)` for `V, K_i > 0`. -/
 @[tmio M, powerlib_domain] theorem zeta_eq {V Kp Ki : ℝ} (hV : 0 < V) (hKi : 0 < Ki) :
     zeta V Kp Ki = Kp / 2 * Real.sqrt (V / Ki) := by
   rw [zeta, omegaN, Real.sqrt_mul hV.le, Real.sqrt_div hV.le]
@@ -254,7 +229,7 @@ def zeta (V Kp Ki : ℝ) : ℝ := V * Kp / (2 * omegaN V Ki)
   nth_rewrite 1 [hV']
   ring
 
-/-- `4ζ² = V K_p² / K_i` (T-invariant-coordinates §1.2). -/
+/-- `4ζ² = V K_p² / K_i`. -/
 @[tmio M, powerlib_domain] theorem four_mul_zeta_sq {V Kp Ki : ℝ} (hV : V ≠ 0) (h : 0 < V * Ki) :
     4 * zeta V Kp Ki ^ 2 = V * Kp ^ 2 / Ki := by
   have hsq : omegaN V Ki ^ 2 = V * Ki := Real.sq_sqrt h.le
@@ -265,8 +240,8 @@ def zeta (V Kp Ki : ℝ) : ℝ := V * Kp / (2 * omegaN V Ki)
   ring
 
 /-- Raw-voltage PI tuning `K_p = 2ζ₀ω_b/V`, `K_i = ω_b²/V` gives `ω_n = ω_b` and `ζ = ζ₀`
-independently of `V` (T-invariant-coordinates §1.2); the typical tuning `K_p = √2 ω_b/V` of
-T-pll-dynamics §1.3 is `ζ₀ = 1/√2`. -/
+independently of `V`; the typical tuning `K_p = √2 ω_b/V` of
+Is `ζ₀ = 1/√2`. -/
 @[tmio M, powerlib_domain] theorem rawVoltageTuning {V ωb : ℝ} (hV : V ≠ 0) (hω : 0 < ωb)
     (ζ₀ : ℝ) :
     omegaN V (ωb ^ 2 / V) = ωb ∧ zeta V (2 * ζ₀ * ωb / V) (ωb ^ 2 / V) = ζ₀ := by
@@ -276,7 +251,7 @@ T-pll-dynamics §1.3 is `ζ₀ = 1/√2`. -/
   rw [zeta, hn]
   field_simp
 
-/-- Operating-point dependence (T-pll-dynamics §1.5): `ω_n(V) = ω_n(V₀) √(V/V₀)`. -/
+/-- Operating-point dependence: `ω_n(V) = ω_n(V₀) √(V/V₀)`. -/
 @[tmio M, powerlib_domain] theorem omegaN_scale {V V₀ Ki : ℝ} (hV₀ : 0 < V₀) (hKi : 0 ≤ Ki) :
     omegaN V Ki = omegaN V₀ Ki * Real.sqrt (V / V₀) := by
   rw [omegaN, omegaN, ← Real.sqrt_mul (mul_nonneg hV₀.le hKi)]
@@ -284,7 +259,7 @@ T-pll-dynamics §1.3 is `ζ₀ = 1/√2`. -/
   field_simp
 
 /-- Applying gains designed for the normalized input `V_q/V` (design `ζ = zeta 1 K_p K_i`) to
-the raw signal `V_q` gives `ζ_eff = ζ √V` (T-invariant-coordinates §1.2). -/
+the raw signal `V_q` gives `ζ_eff = ζ √V`. -/
 @[tmio M, powerlib_domain] theorem zeta_raw_eq {V Kp Ki : ℝ} (hV : 0 < V) (hKi : 0 < Ki) :
     zeta V Kp Ki = zeta 1 Kp Ki * Real.sqrt V := by
   rw [zeta_eq hV hKi, zeta_eq one_pos hKi, Real.sqrt_div hV.le, Real.sqrt_div zero_le_one,
@@ -361,7 +336,7 @@ the raw signal `V_q` gives `ζ_eff = ζ √V` (T-invariant-coordinates §1.2). -
   rw [half_le_zeta_iff hV hKp.le hKi, ← re_portTF_pos_iff hV hKp hKi]
   simp [transfer_portModel]
 
-/-- Frame-rotation linearization of a constant PLL-frame current (`T-gfl-impedance` §1.3):
+/-- Frame-rotation linearization of a constant PLL-frame current:
 `d/dθ̂ (rot θ̂ · I₀)|₀ = J I₀ = (−I_q0, I_d0)`; its q component is the output gain `I_d0` of
 `admittanceModel`. -/
 @[tmio M, powerlib_domain] theorem rot_linearization (I0 : Fin 2 → ℝ) :
@@ -371,7 +346,7 @@ the raw signal `V_q` gives `ζ_eff = ζ √V` (T-invariant-coordinates §1.2). -
   convert h using 1
   simp
 
-/-- PLL negative conductance (T-pll-dynamics §1.11, T-gfl-impedance §1.6): for
+/-- PLL negative conductance: for
 `V, K_p, K_i > 0` with `ζ ≥ 1/2` (`K_i ≤ V K_p²`) and an exporting converter
 (`I_d0 < 0`, IN-positive), the PLL contribution to the q-axis admittance has negative real
 part at every frequency. Static evidence on the model (a transfer-function inequality), not a

@@ -42,27 +42,6 @@ Source: the coil pair of `PowerLib/Passive/Coupled.lean`, the two-port equations
 (`Gyrator.voltages_eq`, `Gyrator.power₁_eq`) and the complex form of `reactiveMax`,
 `PowerLib/SpecialFunctions/ComplexProduct.lean`; elementary linear algebra of the inductance
 matrix, whose determinant is `D = L₁L₂ − M²`.
-
-Results.
-* Flux coordinates: `im_flux_mul_conj` (`Im(ψ₁ψ̄₂) = (L₁L₂ − M²) Im(i₁ī₂)`, any currents),
-  `exists_currents_of_fluxes` (for `D ≠ 0` every pair of fluxes has the currents
-  `i₁ = (L₂ψ₁ − Mψ₂)/D`, `i₂ = (L₁ψ₂ − Mψ₁)/D`; the currents in terms of the fluxes are
-  `Passive.Coupled.current₁_eq`, `Passive.Coupled.current₂_eq`), `exists_driven_of_fluxes`
-  (lossless resonant link, `D ≠ 0`: every pair of fluxes is an operating point),
-  `power_eq_im_flux` (`Re(V₁Ī₁) = (ωM/D) Im(ψ₁ψ̄₂)`).
-* Bridges: `norm_voltage₁_le_iff` (`‖V₁‖ ≤ ρ₁ ↔ ‖I₂‖ ≤ ρ₁/|ωM|`), `norm_voltage₂_le_iff`
-  (`‖V₂‖ ≤ ρ₂ ↔ ‖I₁‖ ≤ ρ₂/|ωM|`), for one operating point of the lossless resonant link.
-* Flux limits alone: `power_le_flux` (`normSq ψ_k ≤ Ψ_k²`, `Ψ_k ≥ 0`, `D > 0`:
-  `Re(V₁Ī₁) ≤ |ωM| Ψ₁Ψ₂/D`), `isGreatest_power_flux` (that value is the largest power).
-* Both flux limits and the primary bridge: `bridgeLimit₁` (definition), `power_sq_le_bridgeLimit₁`
-  (`P² ≤ bridgeLimit₁`), `isGreatest_power_bridge₁` (the largest power is `√bridgeLimit₁`),
-  `bridgeLimit₁_of_slack` (for `L₁ ≠ 0`, if `M²Ψ₁² + L₁²Ψ₂² ≤ D²(ρ₁/|ωM|)²`, then
-  `bridgeLimit₁ = (ωMΨ₁Ψ₂/D)²`).
-* Both flux limits and the secondary bridge: `bridgeLimit₂` (definition), `bridgeLimit₂_eq_swap`
-  (`bridgeLimit₂` is `bridgeLimit₁` of the exchanged windings `Passive.Coupled.swap` with the flux
-  bounds exchanged), `power_sq_le_bridgeLimit₂`, `isGreatest_power_bridge₂` (the primary-bridge
-  laws at the mirror operating point `Gyrator.driven_mirror`), `bridgeLimit₂_of_slack` (for
-  `L₂ ≠ 0`, if `L₂²Ψ₁² + M²Ψ₂² ≤ D²(ρ₂/|ωM|)²`, then `bridgeLimit₂ = (ωMΨ₁Ψ₂/D)²`).
 -/
 
 noncomputable section

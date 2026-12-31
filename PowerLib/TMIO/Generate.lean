@@ -1,7 +1,7 @@
 import PowerLib.TMIO.ClaimSyntax
 import PowerLib.Attributes
 
-/-! # TMIO generation theorem (v0.3 §3)
+/-! # TMIO generation theorem
 
 Each TMIO edge stores exactly one semantic map `u : sInfHom B A`, an arbitrary-infimum preserving
 map between complete lattices. Its lower adjoint is not supplied independently: `generate u`
@@ -15,17 +15,8 @@ Scope.
 * Generic order theory: arbitrary complete lattices `A`, `B`, `C` and arbitrary-infimum
   preserving maps between them; no model and no semantics.
 
-Source: TMIO v0.3 §3 (the generation theorem); Mathlib's `LowerAdjoint`, `GaloisConnection` and
-`ClosureOperator` (`Mathlib.Order.Closure`, `Mathlib.Order.Hom.CompleteLattice`).
-
-Results.
-* `generate` (with `generate_apply`) and the generation theorem `gc_generate`: `generate u ⊣ u`.
-* Uniqueness and optimality: `generate_unique`, `lowerAdjoint_eq_generate`, `generate_isLeast`.
-* Preservation: `generate_sSup`, `generate_sup`, `generate_monotone`; whole equals parts,
-  `generate_comp` (the generated adjoint of a composite is the composite of the generated
-  adjoints, in reverse order).
-* Closure and interior: `closure` (`closure_apply`), `generate_u_le`, `generate_u_idempotent`, and
-  the fixed-point correspondence `fixedPointsIso`.
+Source: Mathlib's `LowerAdjoint`, `GaloisConnection` and `ClosureOperator` (`Mathlib.Order.Closure`,
+`Mathlib.Order.Hom.CompleteLattice`).
 -/
 
 namespace PowerLib.TMIO

@@ -14,16 +14,12 @@ an implicit recursion: the exact trapezoidal comparison explicitly requires well
 Hurwitz designs make both schemes well posed and stable for every positive step. Backward
 Euler is asserted sound only; unlike the trapezoidal rule, it can stabilize an unstable design.
 
-
 Scope. Arbitrary continuous linear families, arbitrary implementation carriers with a design
 map and a real step length. Zero-input dynamics, exact arithmetic, fixed step, no solver error.
 Constant inputs about an equilibrium are the same linear schemes in deviation coordinates
 (`trajectory_sub_const_iff`, `affineField_shift_eq_linearField` of `Numerics/LinearSchemes`).
 
 Source: `Numerics/LinearSchemes`, `Map/LinearReading`, `Linear/Family`, `Stack/Implementation`.
-Results: generated denotation criteria, pointwise realization soundness, trapezoidal realization
-exactness within positive/well-posed steps and backward-Euler realization soundness.
-
 Family and connection conclusions.
 * `implicitFamily` reads the numerical step through the existing discrete semantics; its Schur
   criterion is a T–M interpretation of that implementation's mathematical model.

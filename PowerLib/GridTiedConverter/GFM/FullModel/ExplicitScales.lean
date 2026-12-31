@@ -21,31 +21,6 @@ explicit `ε* = 1/(2c + 1)` of Kokotović–Khalil–O'Reilly, *Singular Perturb
 Control* (1986), Ch. 2 (`SingularPerturbation.LinearSP.epsStar`); the closed forms were solved
 symbolically (sympy) and are verified here by the kernel.
 
-Results.
-* The voltage level, `VoltageLevel.shape A B c g r w = [[−(A + jB), 0, c], [g, −(r + jw), 0],
-  [−1, 0, 0]]`: `VoltageLevel.lyap` (entries `VoltageLevel.x0 … x8`, with
-  `VoltageLevel.den = |z² + (A − jB) z + c|²`, `z = r + jw`) and `VoltageLevel.lyap_lyapunov`;
-  `VoltageLevel.den_ne_zero` for `A, c, r > 0`. `Params.voltageMatrix_eq_shape`,
-  `Params.voltageLyap`, `Params.voltageLyap_lyapunov`, `Params.posDef_realify_voltageLyap`.
-* The current loop: `Params.currentLyap` (`[[(k+1)/(2ak), −1/(2k)], [−1/(2k), (a²+k²+k)/(2ak)]]`,
-  `a = (K_pc + R_f)/L_f`, `k = K_ic/L_f`), `Params.currentLyap_lyapunov`,
-  `Params.posDef_realify_currentLyap`.
-* `Params.voltageFromCurrent`, `Params.fastMatrix_toBlocks₂₁`: the voltage rows against the
-  current loop. **`Params.muStarClosed`**, a closed formula of the parameters:
-  `1/(2c + 1)`, `c = S(2S + 1)/2 + |P₂ H C|₁`, `S = |P₀ C|₁ + |P₂ H R|₁` with the real forms of
-  `P₀ = voltageLyap`, `P₂ = currentLyap`, `H = currentGain`, `R = voltageMatrix`,
-  `C = voltageFromCurrent` (`|realify N|₁ = Σ 2(|Re Nᵢⱼ| + |Im Nᵢⱼ|)`,
-  `SingularPerturbation.absSum_realify`); `Params.muStar_eq_closed`: it is `Params.muStar` at the
-  closed-form Lyapunov matrices.
-  **`Params.spectrallyStable_fastBlock_currentScaled_of_lt_muStarClosed`**: the boundary layer
-  of `currentScaled μ` is spectrally stable at every angle for every `μ ∈ (0, muStarClosed)` —
-  the time-scale sufficient condition with `μ*` an explicit formula.
-* The reduced Jacobian without droop: `SwingLevel.shape K D M ω_q q`, `SwingLevel.lyap`
-  (back substitution, `SwingLevel.y0 … y5`), `SwingLevel.lyap_lyapunov`;
-  `Params.reducedJacobian_eq_shape`, `Params.swingLyap`, `Params.swingLyap_lyapunov` (the
-  Hurwitz property it is paired with, `Params.isHurwitz_reducedJacobian_of_noDroop`, is proved in
-  `PowerLib/GridTiedConverter/GFM/FullModel/TimeScale.lean`).
-
 Family and connection conclusions.
 * `mem_den_LES_of_lt_epsStar_of_noDroop` (connection, `FullModel.family`): without droop, with
   positive `M, D, ω_q` and slope `K` at a balanced quasi-steady point, and a positive definite

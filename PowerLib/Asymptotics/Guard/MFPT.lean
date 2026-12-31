@@ -19,7 +19,7 @@ Model boundary.
 * Potential: the truncated subcritical-Hopf potential `U(r) = α r²/2 − l₁ r⁴/4` of
   `Asymptotics/Guard/Potential.lean` (`guardPotential`), `α, l₁ > 0`, well at `r = 0`, barrier
   top at `r_c = √(α/l₁)` (`guardRadius`), barrier height `ΔU = α²/(4 l₁)`.
-* MFPT (source §1.2, two-dimensional amplitude measure, natural reflection at `r = 0`):
+* MFPT (two-dimensional amplitude measure, natural reflection at `r = 0`):
   `T(r_b) = D̃⁻¹ ∫₀^{r_b} (dy/y) e^{U(y)/D̃} ∫₀^y z e^{−U(z)/D̃} dz` (`guardMFPT α l₁ D̃ r_b`),
   the Kramers MFPT (`γ = 1`, reflecting point `0`, absorbing point `r_b`) of
   `V(r) = U(r) − D̃ log r` (`guardEffPotential`).
@@ -27,39 +27,6 @@ Model boundary.
   downstream boundary `r_b > r_c` is committed escape.
 * Asymptotic regime (of the consumers in `MFPTExpansion`): noise intensity `D̃ → 0⁺` at fixed
   `α, l₁, r_b`, equivalently `X = ΔU/D̃ → ∞`.
-
-Source: internal notes §1.2 ("逃逸时间的两种边界，比值恰为 2",
-`T_committed / T_guard → 2` and "趋近 2 的方式本身是 `1 + O(X^{−1/2})`"), §1.3 (the potential
-`U = αr²/2 − l₁r⁴/4` and `T_guard ∼ (√π/2) √(D̃ l₁)/α² e^X (1 + O(X^{−1/2}))`), §1.5 (`× 2` for
-committed escape).
-
-Results.
-* `guardMFPT` — the MFPT `T(r_b)`, defined as `Stochastic.MFPT.kramersT` of the effective
-  potential; `guardMFPT_eq` writes it with inner integral `K = guardInner` and outer integrand
-  `guardIntegrand`, the Kramers outer integrand of `V` (`outerG_guardEffPotential`, with
-  `e^{−V/D̃} = |r| e^{−U/D̃}`, `gibbs_guardEffPotential`). The generic Kramers laws apply with
-  `θ_r = 0` (`locallyIntegrable_gibbs_guardEffPotential`; `V` is smooth at `r ≠ 0`);
-  `guardMFPT_pos` (`T(r_b) > 0`) is `kramersT_pos` at the divergent point `θ = 0`. The asymptotic
-  statements are corollaries of the two-term expansions in
-  `Asymptotics/Guard/MFPTExpansion.lean`: `tendsto_guardMFPT_ratio` (`T(r_b)/T(r_c) → 2`),
-  `tendsto_guardMFPT_ratio_inv`, `guardMFPT_ratio_sub_two_isBigO`, `guardMFPT_guard_isBigO`,
-  `tendsto_guardMFPT_guard`, `guardMFPT_committed_isBigO`.
-* Bounds at a cut `0 < a < r_c` with reflected cut `ψ(a) = √(2r_c² − a²) ≤ r_b`
-  (`guard_exists_cut`), `I = ∫_a^{r_c} y⁻¹ e^{U/D̃}` the barrier weight:
-  `K(a) I ≤ ∫_a^{r_c} h ≤ K(r_c) I` (`guard_inside_bounds`);
-  `K(ψ(a)) ≤ (1 + κ) K(a)` (`guardInner_reflect_le`); the tails satisfy
-  `∫₀^a h + ∫_{ψ(a)}^{r_b} h ≤ ε K(a) I` (`guard_tails_le`), with explicit `κ = guardKappa`,
-  `ε = guardEps`, `κ, ε ≥ 0` (`guardKappa_nonneg`, `guardEps_nonneg`) and `κ, ε = o(D̃)`
-  (`tendsto_guardKappa_div`, `tendsto_guardEps_div`, from `tendsto_exp_neg_div_div` and
-  `tendsto_exp_neg_div_div_div`).
-* Gaussian bounds for the inner integral (relative error `O(1/X)`):
-  `(D̃/α)(1 − e^{−αa²/(2D̃)}) ≤ K(a)` and `K(r_c) ≤ (D̃/α)(1 + 16 l₁D̃/α²)`
-  (`guardInner_ge_gauss`, `guardInner_le_gauss`); `mul_guardPrefactor_eq`:
-  `D̃ P = (D̃/α) · r_c⁻¹ · √(π/(α/D̃))/2` with `P = guardPrefactor α l₁ D̃ = (√π/2) √(D̃ l₁)/α²`.
-* Supporting facts: `U(z) = ΔU − (l₁/4)(z² − r_c²)²` (`guardPotential_eq_barrier_sub`),
-  monotonicity / integrability / two-sided bounds of the inner integral `K` (`guardInner_*`), of
-  the outer integrand (`guardIntegrand_*`) and integrability of the weight
-  (`intervalIntegrable_guardWeight`).
 -/
 
 noncomputable section
@@ -146,7 +113,7 @@ every `r ≠ 0`). -/
       by rw [eq_div_iff hy, mul_comm, hI]]
   field_simp
 
-/-- The guard MFPT as the explicit double integral of the source note. -/
+/-- The guard MFPT as the explicit Kramers double integral. -/
 @[tmio M, powerlib_foundation] theorem guardMFPT_eq (α l₁ D rb : ℝ) :
     guardMFPT α l₁ D rb = D⁻¹ * ∫ y in (0 : ℝ)..rb, guardIntegrand α l₁ D y := by
   rcases eq_or_ne D 0 with rfl | hD

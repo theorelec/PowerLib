@@ -11,7 +11,4 @@ Scope.
 * Re-export of generic syntax and semantic constructors; no additional declarations or model.
 
 Source: `PowerLib/TMIO/ClaimSyntax.lean` and `PowerLib/TMIO/Relation.lean`.
-
-Results.
-* The public import for `connection%`, `connection_proof%` and the standard connection maps.
 -/

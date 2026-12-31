@@ -22,28 +22,7 @@ Model boundary.
   linear system, not about any particular converter; every statement is about arbitrary
   matrices. Nonlinear and finite-horizon approximation statements are in other modules.
 
-Source: internal notes §1.1–§1.4, internal notes §1.1–§1.2
-(the stability hypotheses `Re λ(A_y) < 0` and the reduced slow system); the linear
-two-time-scale theorem is Kokotović–Khalil–O'Reilly (1986) Ch. 2, cited in both notes.
-
-Results.
-* `exists_epsStar_isHurwitz`, `exists_epsStar_exponentiallyStable` — if the boundary-layer matrix
-  `A₂₂` is Hurwitz and the reduced (Schur-complement) matrix `A₀ = A₁₁ - A₁₂ A₂₂⁻¹ A₂₁` is
-  Hurwitz, there is `ε* > 0` such that for every `ε ∈ (0, ε*)` the full matrix is Hurwitz and
-  the zero-input system is globally exponentially stable (`Flow.GloballyExponentiallyStable` of
-  the affine linear field, through `Linear.globallyExponentiallyStable_of_isHurwitz`).
-* `isHurwitz_of_lt_epsStar` — the proof is Kokotović's composite Lyapunov argument, not spectral
-  continuity: in the coordinates `η = z + A₂₂⁻¹ A₂₁ x` (slow and fast equations `slowField_eq`,
-  `A22_mulVec_gain`, `coordChange_blockMatrix`), `V = xᵀ P₀ x + ηᵀ P₂ η` with
-  `P₀ A₀ + A₀ᵀ P₀ = -I`, `P₂ A₂₂ + A₂₂ᵀ P₂ = -I` (LeanForControl's Lyapunov solutions). Given
-  these, `ε*` is explicit: `epsStar P₀ P₂ = 1 / (2 c + 1)` with
-  `c = S (2S + 1)/2 + S₃`, `S = |P₀ A₁₂|₁ + |P₂ L A₀|₁`, `S₃ = |P₂ L A₁₂|₁`, `L = A₂₂⁻¹ A₂₁`,
-  and `|N|₁ = Σᵢⱼ |Nᵢⱼ|`. Along the way: `V̇ ≤ -|x|²/4 - |η|²/2`.
-* A Hurwitz matrix is invertible: `Criteria.isUnit_det_of_isHurwitz`
-  (`PowerLib/Criteria/Hurwitz.lean`). The general Lyapunov-inequality
-  criterion (`Criteria.re_neg_of_lyapunov`: symmetric positive definite `P` with `wᵀ P M w < 0`
-  for `w ≠ 0` forces every complex eigenvalue of `M` into the open left half-plane) is in
-  `PowerLib/Criteria/Lyapunov.lean`.
+Source: the linear two-time-scale theorem is Kokotović–Khalil–O'Reilly (1986) Ch.
 -/
 
 noncomputable section

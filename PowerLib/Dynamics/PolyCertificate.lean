@@ -23,17 +23,6 @@ Scope.
 Source: exact rational-function arithmetic (clearing denominators by a common power product of
 the bases); the reflection pattern of `PowerLib/Linear/VerifiedSynthesis.lean` (an executable
 check whose soundness is proved once).
-
-Results.
-* Integer polynomials: `zeval`, `zadd`, `zscale`, `zmul`, `zpow`, `zIsZero` and their soundness
-  `zeval_zadd`, `zeval_zscale`, `zeval_zmul`, `zeval_zpow`, `zeval_of_zIsZero`.
-* Denominators: `eadd`, `emax`, `esub`, `escale`, `bden`, `bval`; `bval_nil_right`, `zeval_bden`,
-  `bval_eadd`, `bval_escale`, `bval_esub_self`, `bval_emax_left`, `emax_comm`, `bval_ne_zero`,
-  `bval_pos`.
-* Expressions: `PExpr` (the variable, integers, atoms `n/∏ Bʲ^{eⱼ}`, sums, products, negation,
-  powers), its value `PExpr.val`, its common-denominator form `PExpr.clear`; `PExpr.val_eq`
-  (the value is the cleared numerator over the cleared denominator) and **`PExpr.val_eq_zero`**
-  (a zero cleared numerator gives a vanishing value).
 -/
 
 namespace PowerLib.Dynamics.PolyCertificate

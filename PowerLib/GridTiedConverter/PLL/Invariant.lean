@@ -13,28 +13,8 @@ Model boundary.
   continuous time.
 * The amplitude–phase and normal-mode items are pointers to the modules that hold them.
 
-Source: internal notes §1.2, §1.3, §1.4;
-internal notes §1.8; the Liénard (velocity) coordinates of the PI-PLL
+Source: the Liénard (velocity) coordinates of the PI-PLL
 (`PowerLib/GridTiedConverter/PLL/PIPLLLienard.lean`).
-
-Results.
-* Pendulum form (T-invariant-coordinates §1.2, T-gfl-multiscale §1.8). For the `(θ, ξ)` field
-  `xiField a b Δω` (`θ̇ = Δω − a sin θ + b ξ`, `ξ̇ = −sin θ`, constant `Δω`, `a = V K_p`,
-  `b = V K_i`): every solution has `θ ∈ C²` with
-  `θ̈ + a cos θ · θ̇ + b sin θ = 0`; conversely (`b ≠ 0`) every `C²` solution of the pendulum
-  equation gives a solution of the first-order system with `ξ = (θ̇ − Δω + a sin θ)/b`
-  (`xiField_pendulum`, `pendulum_xiField`: the Liénard form `θ̇ = w`, `ẇ = K_i h + K_p h' w` of the
-  unit-amplitude SRF member, `h = srfPD 1`, read through its velocity coordinates `w = θ̇`).
-  (The note's right-hand side `dΔω/dt` vanishes for the constant offset modelled here.)
-* Amplitude–phase coordinates of a dq current (T-invariant-coordinates §1.3): the identities
-  for the dq R–L filter (`Passive.SeriesRLC.dq_power_balance` for the amplitude,
-  `hasDerivAt_arg_current`, `hasDerivAt_phase`) are in `PowerLib/Passive/Dq.lean` and
-  `PowerLib/Passive/DqRL.lean`; the complex power
-  `S̄ = V̄ Ī*` in dq components is `Transform.complexPower_expand`
-  (`PowerLib/Transform/ComplexPower.lean`).
-* Complex normal modes of an LC pair (T-invariant-coordinates §1.4), with the correction of
-  the note's scale factor: `Passive.normalMode_sum`, `Passive.normalMode_diff`,
-  `Passive.normalMode_diff_ne_note` in `PowerLib/Passive/PH/RLC.lean`.
 
 Family and connection conclusions.
 No new family: the `(θ_err, ξ)` model with gains `(a, b)`

@@ -14,33 +14,6 @@ first-order eigenvalue sensitivity by the spectral condition number.
 Scope.
 * Complex square matrices, spectral (`ℓ²` operator) norms (`Matrix.Norms.L2Operator`), vectors in
   `EuclideanSpace ℂ n` acted on by `LinearAlgebra.act A = Matrix.toEuclideanCLM A`.
-
-Source: internal notes §1.4 (Bauer–Fike, normal matrices),
-§1.8 (first-order perturbation `λ̃ = λ + ψᵀEv/(ψᵀv)`, spectral condition number),
-§1.9 (sensitivity `dλ/dα = ψᵀ (∂A/∂α) v`); internal notes §1.8;
-internal notes (left/right eigenvectors).
-
-Results.
-* `bauerFike` — if `A = V Λ V⁻¹` (`Λ = diag λ`), every eigenvalue `μ` of `A + E` satisfies
-  `minᵢ |μ − λᵢ| ≤ ‖V‖ ‖V⁻¹‖ ‖E‖` (for a `ModalBasis`: `bauerFike mb.V_mul_Wt mb.decomp`,
-  `V⁻¹ = Wᵀ`).
-* `bauerFike_hermitian` — Hermitian case of `bauerFike_normal` (the spectrum is the range of the
-  real eigenvalues, Mathlib `Matrix.IsHermitian.spectrum_eq_image_range`):
-  `minᵢ |μ − λᵢ| ≤ ‖E‖`.
-* `bauerFike_normal` — **Bauer–Fike for a general normal matrix** (`Aᴴ A = A Aᴴ`): every
-  eigenvalue `μ` of `A + E` has some `ν ∈ σ(A)` with `|μ − ν| ≤ ‖E‖`. No diagonalisation is
-  assumed: for `μ ∉ σ(A)` the resolvent `R = (μI − A)⁻¹` is normal, so its spectral norm equals
-  its spectral radius (Mathlib `IsStarNormal.spectralRadius_eq_nnnorm`; complex matrices with
-  the `ℓ²` operator norm form a C⋆-algebra), which is attained at some `1/(μ − ν)`, `ν ∈ σ(A)`
-  (`spectrum.exists_nnnorm_eq_spectralRadius`); `x = R E x` gives `1 ≤ ‖R‖ ‖E‖`.
-  `LTI.mem_spectrum_iff_exists_eigvec` (`PowerLib/LTI/Discrete.lean`): `σ(M)` is the set of
-  eigenvalues of a complex matrix, which turns the hypothesis into `μ ∈ σ(A + E)`.
-* The first-order sensitivity along a differentiable eigen-branch,
-  `λ'(α₀) (ψᵀ v(α₀)) = ψᵀ A'(α₀) v(α₀)` for a left eigenvector `ψ` of `A(α₀)`, is
-  `Modal.eigenvalue_deriv_left_of_eventually` (`PowerLib/Modal/Sensitivity.lean`, with the
-  existence of the branch at a simple eigenvalue, `exists_eigenvector_branch`).
-* `abs_sensitivity_le` — `|λ'(α₀)| ≤ κ(λ) ‖A'(α₀)‖` with the spectral condition number
-  `κ(λ) = ‖ψ‖ ‖v‖ / |ψᵀ v|` (first-order form of `|λ̃ − λ| ≤ κ(λ)‖E‖ + O(‖E‖²)`).
 -/
 
 noncomputable section

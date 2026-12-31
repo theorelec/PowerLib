@@ -27,45 +27,18 @@ Scope.
   lower bound, with the storage shifted by that constant so that it is nonnegative, as the Port
   semantics requires (`Port.System.PassiveWith`).
 * Power sign: the supply rate `uᵀ y` is the power delivered *into* the system through the
-  port (incoming-positive, matching the project conventions §D). `∇Hᵀ R ∇H ≥ 0` is
+  port (incoming-positive). `∇Hᵀ R ∇H ≥ 0` is
   the internally dissipated power.
 * Excluded: implicit / Dirac-structure pH, pH-DAE algebraic constraints, interconnection
   theorems, PBC / IDA-PBC, shifted passivity about a forced equilibrium, LaSalle invariance,
   delay, PWM, PLL, saturation, and any discretization. Stability results are equilibrium-level
   (Lyapunov stability of a strict local minimum of `H` under zero input).
 
-Source: internal notes §1.1 (form (1.1), structure assumptions 1–2, 4),
-§1.2 (power balance (1.2), integral balance (1.3), passivity (1.4), zero-input corollary);
-internal notes (1.1), §1.5 (1.2) (disturbance channels).
-
-Results (generic foundation for every nonlinear pH system).
-* The power balance of the pH form as a matrix identity, `vᵀ ((J − R) v + g u) = uᵀ gᵀ v − vᵀ R v`
-  for skew `J` (`dotProduct_phField`), read by every pH power balance of the library.
-* Power balance (1.2) and its integral (1.3) (`power_balance`, `integral_power_balance`,
-  `trajectory_energy_derivative`), the dissipation inequality (`dissipation_inequality`,
-  `integral_dissipation`) and the zero-input corollary (`zeroInput_power_balance`,
-  `energy_antitoneOn_of_isIntegralCurveOn`), along the finite solution segments of the Port
-  semantics (`Port.System.IsTrajectoryOn`).
-* Passivity with storage `H − c` under a lower bound `c ≤ H` (`passiveWith_sub`,
-  `passive_of_bddBelow`); Lyapunov stability of a strict local minimum of `H` under zero input
-  (`IsStrictLocalMin.lyapunovStable`).
-* Shift to an operating point (`shift`, `shift_field`, `shift_H`, `holds_flow_shift_iff`,
-  `holds_passive_shift`, `isStrictLocalMin_shift_iff`).
-* Deterministic disturbance channels (`gridDisturbance_field`, `gridDisturbance_power_balance`):
-  a nonlinear pH model driven by its own control port `u_S` and three further deterministic
-  input channels, a constant frequency channel `B_ω u_ω`, a state-dependent voltage channel
-  `B_v(x) u_v` and a constant channel `B_T u_T` (T-grid-disturbance (1.1)). Result: the
-  pointwise energy balance (T-grid-disturbance §1.5 (1.2)) split by channel,
-  `Ḣ = −∇Hᵀ R ∇H + y_Sᵀ u_S + y_ωᵀ u_ω + y_vᵀ u_v + y_Tᵀ u_T`, `y_k = B_kᵀ ∇H`; no noise (the
-  σ → 0 limit of the note), no Itô correction. A static identity for every nonlinear pH model;
-  the linear diagonal special case of (1.2) is `PowerLib.PH.DiagonalPH.power_balance`.
-
 Family and connection conclusions.
 * `NonlinearModel` is a generic framework — the class of all nonlinear pH systems — not a model
   family. Its system map `NonlinearModel.system : Port.System n m` (state dynamics `field`,
   output `y = g(x)ᵀ ∇H(x)`, supply `uᵀ y`) reads it in the Port semantics, and the theorems here
-  are generic implications for every pH system, hence foundation results (Rules §3, port
-  policy §4).
+  are generic implications for every pH system, hence foundation results (Rules §3).
 * Downstream concrete models (GFL, PLL, VSC, synchronous machines, …) build their own `Family`
   on this framework and publish connection statements; **no `Family` may take
   `NonlinearModel n m` itself as its model type**, since admission would then treat every
@@ -90,12 +63,6 @@ Family and connection conclusions.
      * refutation of passivity — `Port.System.not_passive_of_equilibrium` /
        `Port.System.not_passive_of_cycle` on `(toPH m).system`, published as
        `connection% (m ∉ family.den .passive)`.
-
-Correction.
-* §1.0/§1.1 list `H ≥ H_min > −∞` as a structural assumption. It is not needed for (1.2), (1.3),
-  the dissipation inequality, or Lyapunov stability; it is used here only for the passivity
-  statement (1.4), where the storage is `H − H_min`. The §1.2 corollary claim "global asymptotic
-  stability by LaSalle" is not formalized here (LaSalle is out of scope).
 -/
 
 noncomputable section
@@ -120,7 +87,7 @@ variable {n m : ℕ}
       _ = -(v ⬝ᵥ (J *ᵥ v)) := by rw [hJ, neg_mulVec, neg_dotProduct, dotProduct_comm]
   linarith
 
-/-- Power balance of the port-Hamiltonian form (T-ph (1.2)) as a matrix identity: for a skew `J`,
+/-- Power balance of the port-Hamiltonian form as a matrix identity: for a skew `J`,
 `vᵀ ((J − R) v + g u) = uᵀ (gᵀ v) − vᵀ R v`. -/
 @[tmio T, powerlib_foundation] theorem dotProduct_phField {ι κ : Type*} [Fintype ι] [Fintype κ]
     {J : Matrix ι ι ℝ} (hJ : Jᵀ = -J) (R : Matrix ι ι ℝ) (g : Matrix ι κ ℝ) (v : ι → ℝ)
@@ -213,7 +180,7 @@ def zeroInputField (x : State n) : State n :=
   simpa [dampingPower, star_trivial] using
     (M.dissipation_posSemidef x).dotProduct_mulVec_nonneg (WithLp.ofLp (M.dH x))
 
-/-- Power balance (T-ph (1.2)): `Ḣ = uᵀ y − ∇Hᵀ R ∇H` at every state and input. -/
+/-- Power balance: `Ḣ = uᵀ y − ∇Hᵀ R ∇H` at every state and input. -/
 @[tmio T, powerlib_foundation] theorem power_balance (x : State n) (u : Fin m → ℝ) :
     fderiv ℝ M.H x (M.field x u) = M.supply x u - M.dampingPower x := by
   rw [M.fderiv_H_apply, ofLp_field, dotProduct_phField (M.skew x)]
@@ -268,7 +235,7 @@ def system : Port.System n m :=
   rw [← M.power_balance]
   exact (M.differentiable_H (x t)).hasFDerivAt.comp_hasDerivWithinAt t (hx t ht)
 
-/-- Integral energy balance (T-ph (1.3)) on every solution segment:
+/-- Integral energy balance on every solution segment:
 `H(x(t₁)) − H(x(t₀)) = ∫_{t₀}^{t₁} (uᵀ y − ∇Hᵀ R ∇H)`. -/
 @[tmio T, powerlib_foundation] theorem integral_power_balance
     {u : ℝ → (Fin m → ℝ)} {x : ℝ → State n} {t₀ t₁ : ℝ}
@@ -312,8 +279,7 @@ finite solution segment `IsTrajectoryOn φ M.zeroInputField a b` on `s = Icc a b
 
 /-! ### Passivity -/
 
-/-- Passivity with the nonnegative storage `H − c` when `H` is bounded below by `c`
-(T-ph (1.4)). -/
+/-- Passivity with the nonnegative storage `H − c` when `H` is bounded below by `c`. -/
 @[tmio T, powerlib_foundation] theorem passiveWith_sub {c : ℝ} (hH : ∀ x, c ≤ M.H x) :
     M.system.PassiveWith (fun x => M.H x - c) :=
   M.system.passiveWith_of_rate _ (fun x => sub_nonneg.mpr (hH x))
@@ -383,7 +349,7 @@ minimum `x*` of `H`. -/
         exact M.zeroInput_lie_nonpos x }⟩
 
 /-- Lyapunov stability of a strict local minimum of the Hamiltonian under zero input
-(T-ph §1.2 corollary, stability part). No lower bound on `H`, no strict damping,
+(stability part). No lower bound on `H`, no strict damping,
 and no hypothesis on `∇H(x*)` is needed; `∇H(x*) = 0` is derived. -/
 @[tmio T, powerlib_foundation] theorem IsStrictLocalMin.lyapunovStable {xs : State n}
     (h : M.IsStrictLocalMin xs) : LyapunovStable M.zeroInputField xs := by
@@ -472,7 +438,7 @@ section GridDisturbance
 
 variable {n m a b c : ℕ}
 
-/-- Field (1.1) of T-grid-disturbance: the pH drift and control port of `M`, plus a constant
+/-- Grid-disturbance field: the pH drift and control port of `M`, plus a constant
 frequency channel `Bω uω`, a state-dependent voltage channel `Bv(x) uv`, and a constant
 channel `BT uT`. -/
 def gridDisturbance_field (M : NonlinearModel n m) (Bω : Matrix (Fin n) (Fin a) ℝ)

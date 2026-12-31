@@ -29,16 +29,6 @@ Scope.
 Source: Lagrangian duality of convex programs under Slater's condition (M. Slater, 1950; e.g.
 S. Boyd and L. Vandenberghe, *Convex Optimization*, 2004, §5.3.2), proved with the separation
 theorem `geometric_hahn_banach_open` of Mathlib (`Mathlib/Analysis/LocallyConvex/Separation.lean`).
-
-Results.
-* `le_of_forall_lagrangian_le` (weak duality: for `μ ≥ 0`, if `f x − ∑ j μ j g j x ≤ d` on `K`,
-  every feasible `x ∈ K` has `f x ≤ d`).
-* `exists_lagrangian_le` (strong duality, certificate form: with a Slater point, every upper
-  bound `p` of `f` on the feasible points of `K` is a bound `f x − ∑ j μ j g j x ≤ p` on all of
-  `K` for some `μ ≥ 0`).
-* `isLeast_dual` (strong duality, value form: if `p` is the greatest value of `f` on the feasible
-  points and `D μ` the greatest value of the Lagrangian on `K` for each `μ ≥ 0`, then `p` is the
-  least value of `D` over `μ ≥ 0`).
 -/
 
 namespace PowerLib.SpecialFunctions

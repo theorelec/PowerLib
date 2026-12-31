@@ -19,21 +19,6 @@ determinants, by Gauss elimination of the Hurwitz matrix); the Routh step
 `PowerLib/Criteria/RouthHurwitz.lean` (shared criteria interface for the internal
 formalization).
 
-Results.
-* `hurwitzCoeff p m` (`a_m` at an integer index, `0` for `m < 0`), `hurwitzMinor p k` (the
-  leading `k × k` block of the Hurwitz matrix, entry `(i, j) = a_{n + i − 2j − 1}`, rows
-  `a_{n−1}, a_{n−3}, …` / `a_n, a_{n−2}, …` / `0, a_{n−1}, …`) and `hurwitzDet p k = Δ_k`;
-  `hurwitzDet_zero` (`Δ₀ = 1`), `hurwitzDet_one` (`Δ₁ = a_{n−1}`).
-* `hurwitzCoeff_routhStep`: the coefficients of the Routh step at integer indices.
-* **The elimination** (`hurwitzDet_succ_routhStep`): for `deg p = n + 1` and `a_n ≠ 0`,
-  `Δ_{k+1}(p) = a_n Δ_k(routhStep p)` for every `k`.
-* `hurwitzDet_eq_prod`: `Δ_k = c_1 c_2 ⋯ c_k` with `c_{j+1}` the next coefficient of the `j`-th
-  Routh iterate (when the earlier ones do not vanish); `nextCoeff_iterate_routhStep_eq_div`:
-  `c_{k+1} = Δ_{k+1}/Δ_k`.
-* **Criterion** (`hurwitz_iff_hurwitzDet`): for `a_n > 0`, every complex root has negative real
-  part iff `Δ_k > 0` for `1 ≤ k ≤ n`. Matrices: `spectrallyStable_iff_hurwitzDet` (any finite
-  index; for `Fin n` read `IsHurwitz` through `Linear.spectrallyStable_iff_isHurwitz`).
-
 Family and connection conclusions.
 * None: static algebra.
 -/

@@ -26,21 +26,6 @@ Source: the power method for a dominant eigenvalue (R. von Mises, H. Pollaczek-G
 "Praktische Verfahren der Gleichungsauflösung", ZAMM 9 (1929)); IEEE PES TR-110 "Forced
 Oscillations in Power Systems" (2023) §3.2–§3.3 (growth of a start-up from successive periods,
 mode estimation from ringdowns).
-
-Results.
-* `expSum_sub_dominant` — `|Σ_i a_i μ_iᵏ − a_{i₀} μ_{i₀}ᵏ| ≤ (Σ_{i≠i₀} |a_i|) ρᵏ` when every
-  other mode has `|μ_i| ≤ ρ`.
-* `ratio_error_noisy` — with errors `|e_k| ≤ η` and `2(Bρᵏ + η) ≤ |a||μ|ᵏ`: the measured sample is
-  nonzero and `|ỹ_{k+1}/ỹ_k − μ| ≤ 2(B(ρ + |μ|)ρᵏ + (1 + |μ|)η)/(|a||μ|ᵏ)`.
-* `ratio_error`, `tendsto_ratio` — noiseless: `|y_{k+1}/y_k − μ| ≤ (2B(ρ + |μ|)/|a|)(ρ/|μ|)ᵏ` once
-  `2B(ρ/|μ|)ᵏ ≤ |a|`; `y_{k+1}/y_k → μ` for `ρ < |μ|`.
-* `real_dominant` — a real record dominated by a real mode has a real amplitude.
-* `sign_ratio`, `sign_noisy`, `eventually_alternating_iff` — real record: if two successive samples
-  lie within the dominant term's modulus of it, `y_{k+1} y_k < 0 ↔ μ < 0` and `> 0 ↔ μ > 0`; with
-  errors, under `Bρʲ + η < |a||μ|ʲ` for `j = k, k + 1`; noiseless, the record is eventually
-  alternating exactly when `μ < 0`.
-* `geomDefect_le` — `|y_{k+1}² − y_k y_{k+2}| ≤ 20x y_{k+1}²` when `|y_j − aμʲ| ≤ x|a||μ|ʲ`,
-  `j = k, k + 1, k + 2`, `x ≤ ½`.
 -/
 
 noncomputable section

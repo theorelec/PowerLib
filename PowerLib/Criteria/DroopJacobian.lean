@@ -13,28 +13,6 @@ Scope.
 Source: the cubic Routh–Hurwitz criterion of `PowerLib/Criteria/Routh3.lean`
 (`Criteria.isHurwitz_iff_of_coeffs_cubic`, `Criteria.exists_cubic_root_re_pos_of_violation`)
 applied to the invariants of the pattern.
-
-Results.
-* Invariants (`M ≠ 0`): `tr = −(D + M ω k)/M`, `m₂ = (a + D ω k)/M`,
-  `det = −ω (k a − b c)/M` (private), so
-  `det(sI − J) = s³ + ((D + Mωk)/M) s² + ((a + Dωk)/M) s + ω (k a − b c)/M`
-  (`det_characteristicMatrix_droopJacobian`).
-* `isHurwitz_droopJacobian_iff`: for `M, ω > 0` the pattern is Hurwitz iff `D + M ω k > 0`,
-  `k a − b c > 0` and `D (a + D ω k + M ω² k²) + M ω b c > 0` (the cubic criterion on
-  `M² s³ + M (D + Mωk) s² + M (a + Dωk) s + M ω (k a − b c)`).
-* `exists_root_re_pos_droopJacobian`: a strict violation of one of the three gives a
-  characteristic root with positive real part.
-* `droopJacobian_null`: at `k a = b c` (the fold), `(k, 0, c)` is a right and
-  `(D ω k/M, ω k, b/M)` a left null vector; `droopJacobian_eq_smul_of_mulVec_eq_zero`: for
-  `ω, k ≠ 0` every null vector is a multiple of `(k, 0, c)`.
-* `droopJacobian_bt`: at a double zero (`k a = b c`, `a + D ω k = 0`, `M, ω, k ≠ 0`,
-  `D + M ω k ≠ 0`) the Jordan vector `(0, k, −c/(ω k))` over `(k, 0, c)` and the normalised left
-  null vector `(D ω k, M ω k, b)/(k (D + M ω k))` (the Bogdanov–Takens chains of
-  `PowerLib/GridTiedConverter/GFM/QVDroopBT.lean` and
-  `PowerLib/GridTiedConverter/GFM/QVDroopVirtualBT.lean`).
-* `droopJacobian_routh_or_violation`: away from `k a = b c` and the third quantity `0`, either all
-  three hold or one is strictly violated (the identity
-  `G = (D + Mωk)(a + Dωk) − Mω (k a − b c)` excludes `D + M ω k = 0`).
 -/
 
 noncomputable section

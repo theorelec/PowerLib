@@ -19,53 +19,6 @@ Scope.
 
 Source: standard Routh–Hurwitz criterion for degree two (shared criteria interface for the
 internal formalization).
-
-Results.
-* Any dimension: characteristic roots ↔ eigenpairs
-  (`Linear.det_characteristicMatrix_eq_zero_iff_exists_eigenpair`, any index; the root form of
-  `IsHurwitz` is `Linear.spectrallyStable_iff_isHurwitz`, the polynomial form
-  `Criteria.isHurwitz_iff_of_charpoly`).
-* Monic real quadratic `s ^ 2 + a1 * s + a0`: all complex roots in the open left half-plane
-  iff `0 < a1 ∧ 0 < a0` (both directions, `quadratic_roots_re_neg_iff`; the necessary direction
-  is Stodola's condition `Criteria.coeff_pos_of_roots_re_neg`); explicit root witnesses
-  with `0 < re` (`exists_quadratic_root_pos_of_const_neg`,
-  `exists_quadratic_root_re_pos_of_linear_neg`, instances of the generic witnesses of
-  `PowerLib/Criteria/Hurwitz.lean`);
-  all roots real iff `0 ≤ a1 ^ 2 - 4 * a0` (`quadratic_roots_real_iff`). For a real quadratic
-  `a x² + b x + c` with `a > 0`: negative exactly strictly between the two roots (`quad_neg_iff`),
-  and `(−b ± √D)/(2a)` are its roots when `D ≥ 0` (`quad_root`). For `λ² + aλ + b` with `a > 0`,
-  `0 ≤ b`, `4b ≤ a²` (`ε = b/a²`): real roots iff `ε ≤ 1/4` (`eigen_real_iff`),
-  `λ± = −(a/2)(1 ∓ √(1 − 4ε))` (`eigen_roots`), `λ₊/λ₋ = 4ε/(1 + √(1 − 4ε))² ∈ [ε, 4ε]`
-  (`eigen_ratio`, `eigen_ratio_ge`, `eigen_ratio_le`), `λ₋ ∈ [−a, −a/2]` (`eigen_fast_bounds`),
-  `λ₊ ∈ [−2b/a, −b/a]` (`eigen_slow_bounds`).
-* `A : Matrix (Fin 2) (Fin 2) ℝ`: `det (s • 1 - A) = s ^ 2 - tr A * s + det A`
-  (`det_characteristicMatrix_fin_two`); `IsHurwitz A ↔ A.trace < 0 ∧ 0 < A.det`
-  (`isHurwitz_fin_two_iff`; for `SpectrallyStable` through `Linear.spectrallyStable_iff_isHurwitz`;
-  for the literal `!![a, b; c, d]`, `isHurwitz_fin_two_of_iff`; in coefficients
-  `a₂ s² + a₁ s + a₀`, `a₂ > 0`, `tr = −a₁/a₂`, `det = a₀/a₂`:
-  `isHurwitz_iff_of_coeffs_quadratic`). The damping ratio
-  `dampingRatio A = −tr A / (2 √det A)` and natural frequency `naturalFrequency A = √det A`
-  (definitions): `ω_n² = det A` (`naturalFrequency_sq`), `2 ζ ω_n = −tr A`
-  (`two_mul_dampingRatio_mul_naturalFrequency`), hence for `det A > 0`,
-  `det (s • 1 − A) = s² + 2ζω_n s + ω_n²` (`det_characteristicMatrix_standard`); `ζ` is
-  invariant under similarity (`dampingRatio_conj`).
-* Instability witnesses: `A.det < 0` and `0 < A.trace` are the cases `n = 2` of the generic
-  witnesses `Criteria.exists_pos_real_eigenvalue_of_det`, `Criteria.exists_root_re_pos_of_det`
-  (`(-1) ^ 2 * A.det = A.det`), `Criteria.exists_eigenpair_re_pos_of_trace_pos` and
-  `Criteria.exists_root_re_pos_of_trace_pos`; their disjunction, a strict violation of
-  `isHurwitz_fin_two_iff`, is `exists_root_re_pos_of_violation_fin_two`.
-* Discriminant: all eigenvalues real iff `0 ≤ tr² − 4 det`
-  (`eigenvalues_real_iff_discriminant_nonneg`); nilpotency: `A ^ 2 = 0 ↔ tr A = 0 ∧ det A = 0`
-  (`sq_eq_zero_iff_trace_det_eq_zero_fin_two`) and `IsNilpotent A ↔ tr A = 0 ∧ det A = 0`
-  (`isNilpotent_iff_trace_det_eq_zero_fin_two`).
-* Semantic corollaries: linearization at an equilibrium of a `ContDiff ℝ 1` vector field on
-  `EuclideanSpace ℝ (Fin 2)` (local exponential stability,
-  `locallyExponentiallyStable_of_jacobian_fin_two`; instability from `det < 0` or `0 < tr` is the
-  any-dimension `Criteria.unstable_of_jacobian_det`, `Criteria.unstable_of_jacobian_trace_pos`)
-  and the attractive sentences of a two-state linear field (`holds_affine_fin_two_iff`). These
-  only repackage LeanForControl's `hurwitz_linearization_locally_exponentially_stable` and the
-  linear hub `Linear.holds_iff_isHurwitz`; the model boundary is whatever vector field the caller
-  supplies.
 -/
 
 noncomputable section

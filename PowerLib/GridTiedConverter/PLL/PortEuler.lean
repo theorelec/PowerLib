@@ -26,17 +26,12 @@ Model boundary.
   system.
 
 Source: `PowerLib/Numerics/EulerPorts.lean` (`eulerPorts_sound_small_step_local`,
-`not_eulerStepPorts_realizationSoundUnder_local`,
-`eulerPortFamily_not_mem_den_passive`, `not_eulerPorts_realizationSoundUnder_passive`,
-`Family.IsPort`), `PowerLib/Numerics/EulerRealization.lean` (`contDiffAt_shift`),
+`not_eulerStepPorts_realizationSoundUnder_local`, `eulerPortFamily_not_mem_den_passive`,
+`not_eulerPorts_realizationSoundUnder_passive`, `Family.IsPort`),
+`PowerLib/Numerics/EulerRealization.lean` (`contDiffAt_shift`),
 `PowerLib/GridTiedConverter/PLL/Model.lean` (`contDiff_srfField`),
 `PowerLib/GridTiedConverter/PLL/PIPLLPH.lean` (`gflPH_zeroInputField`, `gflPH_output`),
-`PowerLib/GridTiedConverter/PLL/PH.lean` (members); internal
-internal notes §1.2, §2.7, internal notes §1.2.
-
-Results.
-* `PLLPH.contDiffAt_zeroInput`: the centred zero-input field is `C¹` near the origin, the
-  smoothness hypothesis of the generic laws.
+`PowerLib/GridTiedConverter/PLL/PH.lean` (members).
 
 Family and connection conclusions.
 * `PLLPH.eulerFamily` (every discretization read as the Euler discretization of its model's

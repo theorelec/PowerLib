@@ -42,43 +42,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 §4.2 (Table 2), §5.1 (Fig. 11), §5.4–§5.6 (Tables 3–9), §5.8, Appendix A (Table 11) and
 Appendix B (Fig. 21); draft NC RfG 2.0 Art. 21(3), 26(2) as quoted there.
 
-Results.
-* Continuous limit: `ContinuousLimit`, `value`, `offshore`, `onshore`, `offshore_value`,
-  `onshore_value`, `value_mono`, `value_add_le` (the limit of an aggregate is at most the sum of
-  the site limits).
-* Clauses and records: `Clauses`, `Clauses.Relaxes`, `Record`, `AExceeds`, `BExceeds`, `InWindow`,
-  `ClauseA`, `ClauseB1`, `ClauseB2`, `ClauseB3`, `dayTime`, `ClauseC1`, `hourCount`, `ClauseC2`,
-  `Compliant`; `offshoreDefault`, `offshoreLeastStrict`, `onshoreDefault` (Appendix A columns).
-* §3.5: `compliant_of_clauseA` (clause a implies all the other clauses), `clauseA_ofSamples` (a
-  sampled record within its limit at every assessed sample respects clause a).
-* Per unit (§3.1, §5.2): `Record.perUnit`, `Clauses.perUnit`, `ContinuousLimit.value_perUnit`,
-  `compliant_perUnit` (the verdict does not depend on the base when the absolute floor is
-  expressed in it).
-* Monotonicity (Tables 3–9, §4.2): `aExceeds_relax`, `bExceeds_relax`, `clauseB1_relax`,
-  `clauseB2_relax`, `clauseB3_relax`, `clauseC1_relax` (relaxing any limit or excluding further
-  periods never fails a passing record), `clauseC2_relax`, `compliant_relax` (all limits but the
-  continuous one); `splitRecord`, `clauseC2_not_monotone`, `clauseC2_not_monotone_exclude`
-  (c(ii) can fail when the continuous limit is relaxed or when a period is excluded).
-* Clause c: `clauseC2_iff` (at most `⌊(1 − q) 24 days⌋` hours above `c₂`), `clauseC2_week_iff`
-  (one week at 95 %: at most `8` hours), `offshoreDefault_c1` (`1 %` of a day is
-  `864 s = 00:14:24`).
-* Decay rates: `clauseB2_of_decay`, `clauseB3_of_decay` (b(ii), b(iii) on a record whose peaks
-  decay like `A₀ e^{−σ (t − t₀)}`). The thresholds on the rate are the envelope laws
-  `Signal.forall_exceed_le_iff` (b(ii): `σ ≥ log (A₀/a)/b₂`; `σ = ζ ω_n` gives the minimum
-  damping ratio), `Signal.mul_exp_le_iff` (b(iii): `σ ≥ log (A₀/(b₃ P_max))/t₃`) and
-  `Signal.mul_exp_le_of_rate` (with `b₂ = 2 t₃` and `A₀ a ≤ (b₃ P_max)²` the b(ii) rate implies
-  the b(iii) bound); `offshore_b_product` (default offshore column: `b₂ = 2 t₃` and
-  `b₁ · a(i) = b₃²`, so that bound holds for every oscillation within b(i) at a production
-  `≤ P_max`; least strict column: `b₁ · a(i) > b₃²`).
-* Set-point steps (§5.1, §5.6): `clauseB1_of_step` (a step through a stable band-pass filter gives
-  b(i) exceedances shorter than `log (M/(b₁ P_max))/r`; a minimum duration of that length removes
-  them).
-* Small onshore modules: `bExceeds_iff_aExceeds`, `clauseB1_iff_clauseA`, `onshore_floor_iff`,
-  `onshoreDefault_floor_iff` (`P_max ≤ 40 A`, `20 MW` for `A = 500 kW`).
-* Aggregation (§4.1): `aggregate_capacity` (no violation of a capacity-relative limit is created),
-  `aggregate_offshore_violation`, `aggregate_onshore_violation` (it can be created for the
-  max-form limits), `aggregate_cancel` (sites in violation, compliant aggregate).
-
 Correction (§3.5). The claim "if these clauses [a] are respected, the wind farms are also
 compliant with the other clauses" holds exactly (`compliant_of_clauseA`, for `c₁ ≥ 0`) when b(i)
 is assessed during exceedances of the continuous limit. Under that reading, for an onshore module

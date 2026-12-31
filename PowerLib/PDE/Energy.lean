@@ -14,19 +14,6 @@ Model boundary.
   derivatives `dx`, `dt` from `PowerLib/PDE/Partial.lean`; the PDE is required on the closed
   strip `[0, ℓ] × [0, ∞)` (heat) or `[0, ℓ] × ℝ` (wave).
 * Canonical PDEs, not an engineering model: no model family; foundation results.
-
-Source: internal notes §1.8.2 (heat equation: `E(t) = ½∫u²`,
-`Ė = −ν∫u_x² ≤ 0` ⇒ uniqueness), §1.8.3 (lossless wave equation: `E(t) = ½∫(u_t² + c²u_x²)`
-is conserved).
-
-Results.
-* `hasDerivAt_integral_param`: differentiation under `∫₀^ℓ` for jointly continuous integrands
-  with a jointly continuous `t`-derivative (Mathlib's dominated version, bound by compactness).
-* `hasDerivAt_energy`, `heat_energy_identity`: `d/dt ∫₀^ℓ u² = 2∫₀^ℓ u u_t = −2ν ∫₀^ℓ u_x² ≤ 0`
-  (integration by parts, boundary terms vanish); `heat_zero_of_zero_data` / `heat_unique`: the
-  solution with zero initial data is identically zero on `[0, ℓ] × [0, ∞)`, so two classical
-  solutions with the same initial and boundary data coincide.
-* `wave_energy_conserved`: `E(t) = ½∫₀^ℓ (u_t² + c² u_x²)` is constant in `t`.
 -/
 
 noncomputable section

@@ -15,18 +15,6 @@ Scope.
   `FloquetUnstable A T` names the opposite situation (some Floquet multiplier strictly outside
   the unit circle), which excludes a Schur-stable monodromy.
 
-Source: internal notes §1.6 (`|ρ_i| < 1` stability criterion);
-internal notes §3 (`max |μ_i| = 1` as the threshold).
-
-Results.
-* `uniformlyExponentiallyStable_of_spectralRadius_lt_one` — if the spectral radius of the
-  complexified monodromy matrix is `< 1`, then there are `K` and `β > 0` with
-  `‖Φ(t, s)‖ ≤ K e^{-β (t - s)}` for **all** `s ≤ t` (uniform in the initial time).
-* `trajectory_decay_of_spectralRadius_lt_one` — the same bound for every forward solution,
-  `‖x(t)‖ ≤ K e^{-β (t - s)} ‖x(s)‖`.
-* `FloquetUnstable`, `not_schurStable_of_floquetUnstable` — a Floquet multiplier outside the unit
-  circle excludes a Schur-stable monodromy.
-
 The contractive power `‖M^m‖ < 1` is LeanForControl's
 `exists_pow_norm_lt_one_of_spectralRadius_lt_one` (Gelfand's formula), applied to the
 complexified monodromy matrix with the `L∞` operator norm; the matrix-power lemmas

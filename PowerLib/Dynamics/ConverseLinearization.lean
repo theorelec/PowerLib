@@ -22,32 +22,6 @@ Source: Khalil, *Nonlinear Systems* (3rd ed.), Theorem 4.15 (the converse part: 
 stability of `x*` implies that the linearization is Hurwitz); the proof here replaces the converse
 Lyapunov function of Khalil by a direct Grönwall comparison.
 
-Results.
-* `isEquilibrium_of_lyapunovStable`, `isEquilibrium_of_locallyExponentiallyStable`: a Lyapunov
-  stable (in particular a locally exponentially stable) point of a `C¹` field is an equilibrium;
-  `unstable_of_ne_zero`: every other point is unstable (instability is the failure of Lyapunov
-  stability).
-* `norm_exp_le_of_locallyExponentiallyStable`: the exponential estimate
-  `‖φ(t) − x*‖ ≤ C e^{−a (t − t₀)} ‖φ(t₀) − x*‖` passes, with the same `C` and `a`, to every
-  solution of the linearization: `‖e^{T A} w‖ ≤ C e^{−a T} ‖w‖` for all `w` and `T ≥ 0`.
-* `isHurwitz_of_locallyExponentiallyStable` (**converse linearization**): local exponential
-  stability gives a Hurwitz Jacobian.
-* `locallyExponentiallyStable_iff_isHurwitz_jacobian`: with the direct theorem
-  (`hurwitz_linearization_locally_exponentially_stable`, LeanForControl), local exponential
-  stability holds exactly when `x*` is an equilibrium with a Hurwitz Jacobian;
-  `locallyExponentiallyStable_iff_isHurwitz_of_eq` at a known equilibrium.
-* `not_locallyExponentiallyStable_of_firstIntegral`: a `C¹` field with a nonzero linear first
-  integral (`ℓ ∘ f = 0`) has no locally exponentially stable point (its Jacobian is singular,
-  `mulVec_ne_zero_of_isHurwitz`, `toEuclideanCLM_injective_of_isHurwitz`).
-* `fderiv_injective_of_locallyExponentiallyStable`: the Jacobian at a locally exponentially
-  stable point is injective.
-* Fields that are `C¹` only on an open neighbourhood `U` of the point (e.g. power-balance fields
-  with a `1/V_dc` factor): `isHurwitz_of_locallyExponentiallyStable_local`,
-  `locallyExponentiallyStable_iff_isHurwitz_jacobian_local`, and
-  `not_locallyExponentiallyStable_of_fderiv_apply_eq_zero_local` (a direction killed by the
-  Jacobian), through the locality lemmas `locallyExponentiallyStable_congr_nhds` and
-  `exists_contDiff_eventuallyEq` of `PowerLib/Dynamics/Locality.lean`.
-
 Proof (no converse Lyapunov theorem). A smooth cutoff makes `f` globally Lipschitz without changing
 it within distance one of `x*` (`Flow.exists_lipschitz_cutoff`), so the solution `ψ_ε` through
 `x* + ε w` exists for all forward time (`Flow.forwardComplete_of_lipschitzWith`, LeanForControl's

@@ -16,31 +16,6 @@ Model boundary.
   (`Stochastic.SPH.itoCorrection`); nothing about SDE solutions or expectations is claimed.
 * For the magnetic block we use the axis-separated (block-diagonal) inductance
   `L = diag(L_d-block (d, f, kd), L_q-block (q, kq))`, written with Mathlib's `fromBlocks`.
-
-Source: internal notes §1.1 (sparse diffusion `Σ_v`, `Σ_T`,
-eq. (1.2)), §1.3 (eqs. (1.4)–(1.6): `Δ_Itô^SM = ½[σ_{v,d}² (∇²H)_{Ψd Ψd} + σ_{v,q}² (∇²H)_{Ψq Ψq}
-+ σ_T² (∇²H)_{pp}]`, `(L⁻¹)_{qq} = 1/L_q^eff`, `L_q^eff = L_q − L_aq²/L_kqkq`), and
-internal notes §1.2.b (SM terminal noise is state-independent).
-
-Results.
-* `itoCorrection_sparseNoise` — for a sparse diffusion with distinct target coordinates the Itô
-  correction only sees the diagonal Hessian entries, `½ Σ_j σ_j² K_{c_j c_j}`; `smIto` — the SM
-  correction (1.5) involves only the three entries at `Ψ_d`, `Ψ_q`, `p` (independent of `V_el`).
-* `smIto_nonneg_of_diag` — `Δ_Itô^SM ≥ 0` from nonnegative diagonal entries at `Ψ_d`, `Ψ_q`,
-  `p`: in particular for a positive semidefinite Hessian (`itoCorrection_nonneg`), or for
-  `(L⁻¹)_{dd}, (L⁻¹)_{qq} > 0` with `L ≻ 0` (Mathlib `Matrix.PosDef.inv`, `PosDef.diag_pos`) and
-  `1/M > 0`.
-* `qBlock_inv_00` — Schur complement `(L_qblock⁻¹)_{qq} = 1/(L_q − L_aq²/L_kqkq)`;
-  `qBlock_effective_lt` — with a coupled damper `L_q^eff < L_q`; `fromBlocks_inv_q` — the
-  `(Ψ_q, Ψ_q)` entry of `L⁻¹` is the `(0,0)` entry of the q-block inverse;
-  `syncMachine7_inductance_inv_qq` — the structured inductance `syncMachine7_inductance` of the
-  seven-state machine (`PowerLib/PowerSystem/Synchronous/PH.lean`) is of this axis-separated form.
-
-Correction (T-sync-machine-stochastic §1.3).
-* The note first writes "`(∇²H)_{Ψq Ψq} = (L⁻¹)_{qq} = 1/L_q` because `Ψ_q` is decoupled", and
-  later uses `L_q^eff = L_q − L_aq²/L_kqkq`.  The first statement is wrong whenever the q damper
-  is coupled: `(L⁻¹)_{qq} = 1/(L_q − L_aq²/L_kqkq)` (`qBlock_inv_00`), and it equals `1/L_q` iff
-  `L_aq = 0` (`qBlock_inv_00_eq_inv_Lq_iff`).
 -/
 
 noncomputable section
@@ -56,7 +31,7 @@ def sparseNoise (c : Fin k → Fin n) (σ : Fin k → ℝ) : Matrix (Fin n) (Fin
   fun i j => if i = c j then σ j else 0
 
 /-- For a sparse diffusion with distinct target coordinates, the Itô correction only sees the
-diagonal entries of the Hessian: `½ tr(Σ Σᵀ K) = ½ Σ_j σ_j² K_{c_j c_j}` (T-sync-machine (1.5)). -/
+diagonal entries of the Hessian: `½ tr(Σ Σᵀ K) = ½ Σ_j σ_j² K_{c_j c_j}`. -/
 @[tmio T, powerlib_foundation] theorem itoCorrection_sparseNoise {c : Fin k → Fin n}
     (σ : Fin k → ℝ) (K : Matrix (Fin n) (Fin n) ℝ) :
     itoCorrection (sparseNoise c σ) K = (1 / 2 : ℝ) * ∑ j, σ j ^ 2 * K (c j) (c j) := by

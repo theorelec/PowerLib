@@ -10,38 +10,12 @@ Model boundary.
 * Induction machine in sinusoidal steady state, Steinmetz single-phase equivalent circuit with
   stator resistance `r_s ≥ 0`, rotor resistance referred to the stator `r_r > 0`, total leakage
   reactance `X = X_ls + X_lr'` at the supply frequency, magnetising branch neglected for the
-  torque expression (as in the note's §1.6 formula), three phases, phase voltage `V`,
+  torque expression, three phases, phase voltage `V`,
   synchronous electrical speed `ω_s = 2πf`, slip `s > 0`:
   `T_e(s) = (3V²/ω_s) (r_r/s) / ((r_s + r_r/s)² + X²)`.
-* `np` pole pairs (`P/2` in the note), rigid shaft with inertia `J`.
+* `np` pole pairs, rigid shaft with inertia `J`.
 * These are algebraic steady-state statements; the open-loop V/f drive dynamics (e.g.
   sub-harmonic oscillation) are not modelled.
-
-Source: internal notes §1.5–§1.7.
-
-Results.
-* `rampRate_eq`, `rampRate_le`: if the rotor follows the synchronous speed,
-  `Ω = 2πf/np` and `J Ω̇ = T`, then `ḟ = np T /(2πJ)`; the admissible ramp is
-  `ḟ ≤ np T_avail/(2πJ)`.
-* `torque_le_max`, `torque_at_pullout`: `T_e(s) ≤ T_max = 3V²/(2ω_s (r_s + √(r_s² + X²)))` for
-  every `s > 0`, with equality at the pull-out slip `s_p = r_r/√(r_s² + X²)`.
-* `maxTorque_rs_zero`: without stator resistance `T_max = 3V²/(2ω_s X)`.
-* Constant-V/f region (`V = k f`, `X = x f`): `T_max` is independent of `f` when `r_s = 0`
-  (`maxTorque_vf_rs_zero`) and strictly increasing in `f` when `r_s > 0`
-  (`maxTorque_vf_strictMono`) — the low-frequency loss of pull-out torque that boost
-  compensates.
-* Field weakening (`V = V_n`, `r_s = 0`): `T_max(f) = T_max(f_n)(f_n/f)²`
-  (`maxTorque_fieldWeakening`) and `T_max(f)·Ω(f)` is strictly decreasing
-  (`fieldWeakening_power_strictAnti`).
-
-Corrections.
-* §1.5: the ramp limit `ḟ_max = T_avail/(2πJ_eq) · (P/2)/f_n` has an extra `1/f_n`; the
-  dimensionally consistent limit is `ḟ ≤ (P/2) T_avail/(2πJ_eq)` (`rampRate_le`,
-  `noteRamp_ne`).
-* §1.7: "constant-power region `T_max·Ω_r ≈ const`" contradicts the stated `T_max ∝ 1/f²`;
-  under the note's own model `T_max·Ω ∝ 1/f` strictly decreases
-  (`fieldWeakening_power_strictAnti`). Constant power is only reachable below `T_max`
-  (operating torque `∝ 1/f`), not along the pull-out curve.
 -/
 
 noncomputable section
@@ -64,7 +38,7 @@ namespace PowerLib.Drives.ScalarVF
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact mul_le_mul_of_nonneg_left hT hnp.le
 
-/-- The note's formula differs from the correct one by the factor `1/f_n`. -/
+/-- The uncorrected formula differs from the correct one by the factor `1/f_n`. -/
 @[tmio T, powerlib_foundation] theorem noteRamp_ne (np J Tavail fn : ℝ) (hnp : np ≠ 0) (hJ : J ≠ 0)
     (hT : Tavail ≠ 0) (hfn : fn ≠ 1) (hfn0 : fn ≠ 0) :
     Tavail / (2 * Real.pi * J) * (np / fn) ≠ np * Tavail / (2 * Real.pi * J) := by

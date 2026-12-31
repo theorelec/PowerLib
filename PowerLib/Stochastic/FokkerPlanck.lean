@@ -16,31 +16,6 @@ Scope.
   generator side is: Itô's and Dynkin's formulas for additive noise with the generator `Ito.gen`
   (`PowerLib/Stochastic/ItoFormula.lean`), which in one dimension is `gen1 b n²`
   (`Ito.gen_eq_gen1`, `PowerLib/Stochastic/ExitTimeDynkin.lean`).
-
-Source: internal notes §1.1 (`L* p = −∇·(μ p) + ½ ∂ᵢ∂ⱼ[(ΣΣᵀ)ᵢⱼ p]`
-obtained by integrating by parts against test functions), §1.3 (probability flux
-`J = μ p − ½ ∇·(ΣΣᵀ p)`), §1.4 (one-dimensional zero-flux stationary density
-`p∞ = (C/D) exp(∫ μ/D)` and the Gibbs form `p∞ ∝ exp(−V/D)` for `μ = −V'`, `D` constant).
-
-Results.
-* `integral_gen1_eq_integral_fp1` — `L*` is the formal adjoint of `L`: for compactly supported
-  `C²` test functions `φ`, `∫ p (L φ) = ∫ (L* p) φ`, provided `μ p ∈ C¹` and `a p ∈ C²`.
-* `fp1_eq_neg_deriv_flux` — `L* p = −J'`.
-* `zeroFlux_hasDerivAt`, `zeroFlux_flux`, `zeroFlux_stationary` — for `dX = μ dt + √(2D) dW`,
-  `p = (C/D) e^{Φ}` with `Φ' = μ/D` has zero flux and solves `L* p = 0`.
-* `gibbs` — the Gibbs (Boltzmann) weight `e^{−V/D}`; `gibbs_pos`, `continuous_gibbs`,
-  `hasDerivAt_gibbs` (`(e^{−V/D})' = −(V'/D) e^{−V/D}`).
-* `gibbs_stationary`, `gibbs_flux` — the Gibbs form: for `μ = −V'`, constant `D > 0`,
-  `p = e^{−V/D}` solves `L* p = 0`; with mobility `1/γ` (`μ = −V'/γ`, `a = 2D/γ`, the
-  Smoluchowski flux) every multiple `e^{−V/D}/Z` has zero flux, pointwise.
-* `gibbs_normalized`, `gibbs_not_integrable` — normalization (see Corrections).
-
-Corrections.
-* Missing hypothesis (§1.4): `exp(−V/D)` solves `L* p = 0` pointwise for every `V`, but it is a
-  stationary **probability density** only after normalization, which needs
-  `Z = ∫ exp(−V/D) < ∞` (`gibbs_normalized`); for a periodic or tilted-washboard potential on
-  `ℝ` `Z = ∞` and there is no normalizable stationary density on the line
-  (`gibbs_not_integrable`).
 -/
 
 noncomputable section
@@ -83,7 +58,7 @@ def flux1 (μ a p : ℝ → ℝ) (x : ℝ) : ℝ := μ x * p x - 1 / 2 * deriv (
   · exact (hdu.mul hv.continuous).integrable_of_hasCompactSupport hvc.mul_left
   · exact (hu.continuous.mul hv.continuous).integrable_of_hasCompactSupport hvc.mul_left
 
-/-- **`L*` is the formal adjoint of `L` (§1.1)**: for compactly supported `C²` test functions `φ`,
+/-- **`L*` is the formal adjoint of `L`**: for compactly supported `C²` test functions `φ`,
 `∫ p (L φ) = ∫ (L* p) φ`, provided `μ p ∈ C¹` and `a p ∈ C²`. -/
 @[tmio T, powerlib_foundation] theorem integral_gen1_eq_integral_fp1 {μ a p φ : ℝ → ℝ}
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
@@ -129,7 +104,7 @@ def flux1 (μ a p : ℝ → ℝ) (x : ℝ) : ℝ := μ x * p x - 1 / 2 * deriv (
 
 /-! ## Stationary solutions -/
 
-/-- **One-dimensional zero-flux density (§1.4)**: for `dX = μ dt + √(2D) dW` (`a = 2D`), if
+/-- **One-dimensional zero-flux density**: for `dX = μ dt + √(2D) dW` (`a = 2D`), if
 `Φ' = μ/D` and `p = (C/D) e^{Φ}` with `D ≠ 0` everywhere, then `(D p)' = μ p`, the flux
 `J = μ p − (D p)'` vanishes identically and `L* p = 0`. -/
 @[tmio T, powerlib_foundation] theorem zeroFlux_hasDerivAt {μ D Φ : ℝ → ℝ} (C : ℝ)
@@ -192,7 +167,7 @@ def gibbs (V : ℝ → ℝ) (D x : ℝ) : ℝ := exp (-V x / D)
   rw [mul_comm, ← neg_div]
   exact h
 
-/-- **Gibbs form (§1.4)**: gradient drift `μ = −V'`, constant `D > 0`: `p = e^{−V/D}` solves
+/-- **Gibbs form**: gradient drift `μ = −V'`, constant `D > 0`: `p = e^{−V/D}` solves
 `L* p = 0` (special case `Φ = −V/D`, `C = D` of `zeroFlux_stationary`). -/
 @[tmio T, powerlib_foundation] theorem gibbs_stationary {V V' : ℝ → ℝ} {D : ℝ} (hD : D ≠ 0)
     (hV : ∀ x, HasDerivAt V (V' x) x) (x : ℝ) :
@@ -204,7 +179,7 @@ def gibbs (V : ℝ → ℝ) (D x : ℝ) : ℝ := exp (-V x / D)
   convert! this using 3
   rw [div_self hD, one_mul, gibbs]
 
-/-- **Gibbs form (§1.4), zero flux**: drift `μ = −V'/γ` and diffusion `a = 2D/γ` (mobility
+/-- **Gibbs form, zero flux**: drift `μ = −V'/γ` and diffusion `a = 2D/γ` (mobility
 `1/γ`; `γ = 1` is the gradient drift `−V'` with `a = 2D`; `γ` the friction of the Smoluchowski
 equation), `D ≠ 0`: the Gibbs density `e^{−V/D}/Z` (any normalization `Z`) has zero flux at every
 point where `V'` is the derivative of `V`. -/

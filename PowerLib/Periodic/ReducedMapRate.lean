@@ -52,16 +52,6 @@ every orbit near the fixed point approaches an orbit on the centre manifold expo
 Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §5.4; the open item of
 `PowerLib/Periodic/StrongResonanceReduction.lean` (only the verdicts are transferred).
 
-Results.
-* **`rate_of_reduced`** — the upper rate for every orbit near `p`, the lower rate on the
-  invariant surface, and the upper rate on it for the orbits that keep a condition.
-* **`dichotomy_of_reduced`** — every orbit near `p` converges geometrically or keeps the lower
-  rate (through the asymptotic phase).
-* **`surface_orbit_of_reduced`** — the orbits on the surface read by `W` as `r`-orbits, with
-  comparable norms.
-* `iterate_surface` — an orbit of `P` that stays in the ball of the conjugacy is the image of the
-  `r`-orbit on the surface.
-
 Corrections.
 None: an extension (rates through the centre-manifold reduction).
 

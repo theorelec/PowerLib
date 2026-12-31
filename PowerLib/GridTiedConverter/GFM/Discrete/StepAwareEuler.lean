@@ -38,7 +38,6 @@ Exactly (Jury, `FilterPort.eulerStep_schurStable_iff`): `I + h A` is Schur stabl
 `E = D (D + M ω_c) − K M − h (D² ω_c + K D + K M ω_c) + 2 D K ω_c h² − K² ω_c h³ > 0`, the discrete
 fast-filter margin (`E = D (D + M ω_c) − K M` at `h = 0`).
 
-
 Model boundary.
 * The plants of `PowerLib/GridTiedConverter/GFM/Discrete/LinearPort.lean`: the two-state swing
   `SwingPort.Model.plant` (state `(Δδ, Δω)`, `M > 0`, `D ≥ 0`, synchronizing coefficient
@@ -55,34 +54,16 @@ Model boundary.
   Excluded: other output fractions, step-size control, delays, PWM, inner loops, PLL, line
   dynamics.
 
-Source: an internal GFM study note t9 (internal notes, (b): step-aware
-outputs; script `s3_step_aware_output.py`, closed forms of `Re G_d` on the unit circle: averaged
-two-state `4 h² v² (D − K h)`, end two-state `2 h v² ((4 M − 2 D h + K h²) v² + h (2 D − 3 K h))`,
-averaged three-state with the low-frequency coefficient `h² ω_c (D ω_c − K (1 + h ω_c))`; the
-three-state storages, the end-of-step three-state condition and the exact regions were derived
-for this module, SymPy discovery evidence only);
-`PowerLib/Numerics/SchurStable.lean` (`LTI.schurStable_iff_det_characteristicMatrix`,
+Source: `PowerLib/Numerics/SchurStable.lean` (`LTI.schurStable_iff_det_characteristicMatrix`,
 `LTI.SchurStable.cubic_pos`, `LTI.SchurStable.cubic_neg`, `LTI.not_schurStable_of_det_eq_zero`);
 `PowerLib/Criteria/Jury.lean` (`Criteria.schurStable_fin_two_iff`,
 `Criteria.cubic_roots_norm_lt_one_iff_cayley`: the Jury criterion);
 `PowerLib/Numerics/EulerOutputs.lean` (`Numerics.eulerOutputSystem_passiveWith_of`,
 `Numerics.eulerOutputSystem_not_passive_of_phasor`,
 `Numerics.eulerOutputSystem_not_passive_of_geometric`), `PowerLib/Numerics/PeriodicInput.lean`
-(`Numerics.exists_periodic_frequency`); Brogliato, Lozano, Maschke and Egeland, *Dissipative
-Systems Analysis and Control* (2007), §3 (positive real discrete-time transfer functions); Jury,
-*Theory and Application of the z-Transform Method* (1964) (the stability test).
-
-Results.
-* `SwingPort.plant_phasor` (the swing plant's phasor at a complex frequency, output phasor
-  `Δω = 1`).
-* `SwingPort.eulerStep_schurStable_iff` (Jury: with `h > 0`, `I + h A` is Schur stable iff
-  `K > 0`, `K h < D` and `4 M − 2 D h + K h² > 0`).
-* `FilterPort.eulerStep_charDet_complex`, `FilterPort.eulerStep_charDet` (the characteristic
-  polynomial of the filter's Euler step matrix `I + h A`, computed from the plant, at every complex
-  point and as a real cubic on the real axis), `FilterPort.eulerStep_schurStable_iff` (Jury: with
-  `M, ω_c, h > 0`, Schur stable iff `K > 0`, `Δ > 0`, `4 (D + M ω_c − D h ω_c) + 3 K h² ω_c > 0`
-  and `E > 0`), `FilterPort.not_schurStable_of_boundary` (`Δ = 0`: `z = −1` is a characteristic
-  root, `I + h A` is not Schur stable).
+(`Numerics.exists_periodic_frequency`); Brogliato, Lozano, Maschke and Egeland, *Dissipative Systems
+Analysis and Control* (2007), §3 (positive real discrete-time transfer functions); Jury, *Theory and
+Application of the z-Transform Method* (1964) (the stability test).
 
 Family and connection conclusions.
 * Two-state swing, averaged output: `SwingPort.linearAverageFamily`,

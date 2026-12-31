@@ -15,41 +15,9 @@ Model boundary.
   energy `E = y²/2 + V(x)`.
 * A canonical textbook system, not a power-system model: no model family; foundation results.
 
-Source: internal notes §1.4, §1.6–1.7;
-internal notes (codes example (b): bistable Duffing, saddle eigenvalues
-`(−δ ± √(δ² + 4))/2`); internal notes
-
-Results.
-* Equilibria: exactly `(0, 0)` and `(±1, 0)` (`field_eq_zero_iff`).
-* Linearization through `Conservative.jacobian 1 δ (3x² − 1)` (`V'' = 3x² − 1`,
-  `hasDerivAt_force`).
-* Saddle at the origin: characteristic roots `(−δ ± √(δ² + 4))/2` (`saddle_eigenvalues`), and
-  the origin is unstable for every `δ` (`origin_unstable`, `V''(0) = −1 < 0`,
-  `Conservative.unstable_of_slope_neg`).
-* Wells `(±1, 0)`: locally exponentially stable for `δ > 0` (`V''(±1) = 2 > 0`;
-  `well_locallyExponentiallyStable` from `Conservative.locallyExponentiallyStable_of_slope_pos`);
-  Lyapunov stable for every `δ ≥ 0` (strict minima of `V`, `Potential.doubleWell_eq_min_iff`;
-  energy as Lyapunov function; `well_lyapunovStable`).
-* Forward completeness for `δ ≥ 0` (`forwardComplete`): the energy has compact sublevel sets and
-  is nonincreasing (`Conservative.energy_lie_nonpos`; powerlib
-  `forwardComplete_of_compact_sublevel`). The field is smooth by `Conservative.field_contDiff`
-  (`force_contDiff`).
-* Conservative case `δ = 0`: energy is conserved (`Conservative.energy_conserved` with `m = 1`,
-  `V = x⁴/4 − x²/2`, `hasDerivAt_potential`), and a forward solution
-  whose energy differs from `E(±1, 0) = −1/4` can never converge to `(±1, 0)`
-  (`not_tendsto_of_energy_ne`); points with this property exist arbitrarily close to the wells
-  (`energy_off_well`, at distance `|s|` by `norm_mk_sub_mk_zero`). Hence the wells are not
-  locally asymptotically stable (`not_localAsymptoticStable_conservative`): there is no
-  attractor.
-
 Potential shapes: `V(x) = x⁴/4 − x²/2` is the double well `Potential.doubleWell 1 1` of
 `PowerLib/Potential/DoubleWell.lean` (wells `±1`, minimum `−1/4`, barrier `a²/4b = 1/4`); the same
 quartic is the supercritical pitchfork potential of `PowerLib/NormalForm/Pitchfork.lean` at `μ = 1`.
-
-Corrections. (T-nonlinear-phase-plane.md §1.4): the note says the figure-eight separatrix of the
-(undamped) double well "划分吸引域" (separates basins of attraction). For the conservative system
-there are no attractors at all (`not_tendsto_of_energy_ne`); basins only appear with damping
-`δ > 0`, where the wells become locally exponentially stable (`well_locallyExponentiallyStable`).
 -/
 
 noncomputable section

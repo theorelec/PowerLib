@@ -8,7 +8,7 @@ import PowerLib.PH.Nonlinear
 /-! # The series and parallel RLC elements in a rotating dq frame
 
 Read in a dq frame rotating counter-clockwise at the constant speed `ω` (generator
-`J = [[0, −1], [1, 0]]`, the project conventions §D4), the inductor `L (s I + ω J)` and the
+`J = [[0, −1], [1, 0]]`), the inductor `L (s I + ω J)` and the
 capacitor `S (s I + ω J)⁻¹` of a series RLC element give the impedance matrix
 `Z_dq = R I + L (s I + ω J) + S (s I + ω J)⁻¹`, and dually the parallel element the admittance
 matrix `Y_dq = G I + C (s I + ω J) + Γ (s I + ω J)⁻¹`. Since
@@ -26,32 +26,7 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFL/Impedance/`).
 
 Source: the dq forms `L i' = v − R i − ω L J i`, `C v' = i − G v − ω C J v` of the inductor and
-capacitor equations (internal notes §1.4,
-internal notes §1.7).
-
-Results.
-* `SeriesRLC.dqImpedance`, `ParallelRLC.dqAdmittance`: the two matrices;
-  `ParallelRLC.dqAdmittance_eq_dqImpedance`: the admittance is the impedance of the dual series
-  element `ParallelRLC.toSeries`, so every law below is stated once, for the series element;
-  `SeriesRLC.dqImpedance_of_noCap`: the entries without a series capacitor.
-* Both are `Transform.complexSymm a b = [[a, −b], [b, a]]`
-  (`PowerLib/Transform/Planar.lean`, with its determinant `Transform.det_complexSymm` and
-  inverse `Transform.complexSymm_inv`).
-* `SeriesRLC.toSeq_dqImpedance`, `SeriesRLC.det_dqImpedance`: the dq element is the stationary
-  element at `s ± jω` — in the complex-vector form `Transform.toSeq` the dq impedance is
-  `diag(Z(s + jω), Z(s − jω))`, and its determinant is `Z(s + jω) Z(s − jω)` (off `s² + ω² = 0`,
-  or without a series capacitor).
-* `SeriesRLC.det_dqImpedance_of_noCap`, `SeriesRLC.dqImpedance_inv_of_noCap`:
-  `det = (R + L s)² + (ω L)²` and the closed-form inverse (for the dual, `(G + C s)² + (ω C)²`).
-* `SeriesRLC.dq_power_identity`: at one instant of the dq KVL of the R–L part the terminal power
-  is the far-end power, the loss `R |i|²` and `L i·i'`; the rotation term does no work (`J` is
-  skew). `SeriesRLC.dq_power_balance`: along a trajectory the stored energy `L |i|²/2` changes at
-  `v·i − v^c·i − R |i|²`, for any frame speed `ω(t)` (the dq counterpart of
-  `SeriesRLC.hasDerivAt_energy`).
-* `ParallelRLC.capacitor_dq`: Park turns the αβ node equation `C v̇ = i − G v` into the dq one
-  `C v̇ = i − G v − ω C J v`, for any differentiable frame angle
-  (`Transform.hasDerivAt_rot_mulVec_firstOrder_iff`).
-  The series counterpart is `Passive.DqRL.alphaBetaRL_iff_dqRL` (`PowerLib/Passive/DqRL.lean`).
+capacitor equations.
 -/
 
 noncomputable section

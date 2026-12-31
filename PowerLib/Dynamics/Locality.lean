@@ -14,36 +14,7 @@ Scope.
 * Generic facts about autonomous ODEs `ẋ = f x` on `Dynamics.State n = EuclideanSpace ℝ (Fin n)`
   (continuous time, no input; the library's segment semantics), not engineering conclusions.
 
-Source: standard (Khalil, *Nonlinear Systems*, Thm 4.7 is stated for `C¹` on a domain);
-needed by internal notes §1.1, §1.4, and as infrastructure for
-internal notes (ball form,
-`regDen`).
-
-Results.
-* Curve transfer: `isIntegralCurveOn_of_eq_on_curve` (an integral curve of `g` along which
-  `g = f` is one of `f`; solution segments `IsTrajectoryOn` are the case `s = Icc a b`), and
-  `eventuallyEq_of_eqOn_ball` (agreement on a ball is agreement near its centre).
-* Neighbourhood (filter) form: `locallyExponentiallyStable_congr_nhds`, `lyapunovStable_congr_nhds`,
-  `unstable_congr_nhds`, `localAsymptoticStable_congr_nhds`: if `f = g` on a neighbourhood of
-  `x_eq` the properties transfer (first-exit argument with `exists_first_sphere_hit`).
-* Ball form: for `f = g` on `‖y − x‖ < ρ` compose the filter form with
-  `eventuallyEq_of_eqOn_ball`.
-* First-exit and bootstrap arguments on finite solution segments: `forall_lt_of_first_exit`,
-  `forall_norm_sub_lt_of_bootstrap`, `exp_bound_of_local` (an exponential estimate transfers to a
-  curve that solves `ẋ = G x` while it stays in a ball).
-* Extensions: `exists_contDiff_eventuallyEq`, `exists_contDiff_ball` (a field that is `C¹` on an
-  open set `U ∋ x` agrees near `x` with a globally `C¹` field: multiply by a smooth bump supported
-  in `U`), `exists_contDiff_lipschitz_extension` (a `C¹` field agrees on a ball with a `C¹`,
-  globally Lipschitz field).
-* Lyapunov's indirect method for fields that are `C¹` only on an open neighbourhood of the
-  equilibrium (`locallyExponentiallyStable_of_isHurwitz_jacobian_local`,
-  `unstable_of_jacobian_eigenvalue_re_pos_local`), which the global-`ContDiff` wrappers of
-  `PowerLib/Dynamics/Linearization.lean` do not cover; a field that agrees on a ball with a
-  globally `C¹` field is handled by the ball form above composed with those wrappers. Typical
-  use: power-balance fields with a `1/V_dc` factor, which are smooth only on `V_dc > 0`.
-* A smooth regularization of a denominator away from zero: `regDen V` (equal to `v` for
-  `v ≥ 3V/4`, at least `V/2` everywhere), for `C¹` fields that agree with a `1/V_dc` field on a
-  half space (the obligations of `PowerLib/Dynamics/Degenerate/PlaneCollapse.lean`).
+Source: standard (Khalil, *Nonlinear Systems*, Thm 4.7 is stated for `C¹` on a domain).
 -/
 
 noncomputable section

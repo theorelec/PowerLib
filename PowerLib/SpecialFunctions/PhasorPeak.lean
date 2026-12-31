@@ -16,17 +16,6 @@ Scope.
 
 Source: the polar form `z = ‖z‖ e^{j arg z}` (Mathlib `Complex.norm_mul_exp_arg_mul_I`) and
 `|Re w| ≤ ‖w‖`, `‖e^{jθ}‖ = 1`.
-
-Results.
-* `phasorWave z ω t = √2 · Re(z e^{jωt})`: the waveform of the RMS phasor `z`.
-* `phasorWave_div`: `phasorWave (z / c) = phasorWave z / c` for real `c`.
-* `abs_phasorWave_le`: `|phasorWave z ω t| ≤ √2 ‖z‖` for every `t`.
-* `phasorWave_peak`: for `ω ≠ 0`, `phasorWave z ω (−arg z/ω) = √2 ‖z‖`.
-* `forall_abs_phasorWave_le_iff`: for `ω ≠ 0`, `(∀ t, |phasorWave z ω t| ≤ X) ↔ √2 ‖z‖ ≤ X`.
-* `map_phasorWave_of_le`: if `f x = c x` on `[−X, X]` and `√2 ‖z‖ ≤ X`, then
-  `f (phasorWave z ω t) = c · phasorWave z ω t` at every instant.
-* `exists_abs_phasorWave_gt`: for `ω ≠ 0` and `X < √2 ‖z‖`, some instant has
-  `X < |phasorWave z ω t|`.
 -/
 
 noncomputable section

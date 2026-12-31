@@ -15,32 +15,6 @@ Model boundary.
   vector is the amplitude-invariant Clarke vector of the three leg voltages
   (`Transform.SpaceVector.clarke`).
 * Excluded: dead time, device drops, ripple and DC-link variation.
-
-Source: internal notes §1.8 (modulation utilisation),
-internal notes §1.7 (`V_max = V_dc/√3`),
-internal notes §1.5 (`|u| ≤ V_dc/√3`).
-
-Results.
-* `linearRange_projection_le`: for **any** leg voltages in `[0, V_dc]` (any PWM pattern, any
-  zero-sequence injection) the projection of the output vector on the hexagon apothem
-  direction `e^{jπ/6}` (`apothemProjection`) is at most `V_dc/√3`.
-* `svpwm_linearRange`: conversely every vector with `|u| ≤ V_dc/√3` is produced by some leg
-  voltages in `[0, V_dc]` (min–max zero-sequence injection). Together:
-  `V_max = V_dc/√3` is the largest circle (`maxCircle_radius_le`; both directions
-  `circle_synthesizable_iff`), the bound used for `|u| ≤ V_dc/√3` in the FOC voltage ellipse and
-  CCS-MPC; a single-axis command clamped to `V_dc/√3` (`SpecialFunctions.clampSym`) is
-  synthesizable at every frame angle (`clampSym_synthesizable`, the modulation limit of the
-  current-loop and inner-cascade platforms
-  `PowerLib/GridTiedConverter/CurrentControl/VoltageLimit.lean`,
-  `PowerLib/GridTiedConverter/GFM/LimitedCascade.lean`).
-* SPWM (sinusoidal legs without zero-sequence injection): the legs stay in `[0, V_dc]` iff the
-  phase peak is `≤ V_dc/2` (`spwm_legs_mem_iff`).
-* Six-step: the fundamental Fourier coefficient of a leg switching between `0` and `V_dc` with
-  50 % duty is `2V_dc/π` (`sixStep_fundamental`), and the line-to-line fundamental is `√3`
-  times a leg fundamental (`sin_sub_sin_two_pi_div_three`).
-* Utilisation (line-to-line rms / `V_dc`): SPWM `√6/4 ≈ 0.612`, SVPWM `1/√2 ≈ 0.707`, six-step
-  `√6/π ≈ 0.780` (`spwm_utilisation_eq`, `svpwm_utilisation_eq`, `sixStep_utilisation_eq`;
-  `spwm_utilisation_bounds`, `svpwm_utilisation_bounds`, `sixStep_utilisation_bounds`).
 -/
 
 noncomputable section

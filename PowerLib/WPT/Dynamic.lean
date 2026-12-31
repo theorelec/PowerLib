@@ -44,16 +44,4 @@ Source: roadway-powered and in-motion inductive power transfer for transportatio
 *IEEE J. Emerg. Sel. Topics Power Electron.* 1 (2013) 28–41; Choi, Gu, Jeong and Rim, *IEEE J.
 Emerg. Sel. Topics Power Electron.* 3 (2015) 18–36); the stationary SS and double-sided LCC links
 of `PowerLib/WPT/Link.lean` and `PowerLib/WPT/Compensation.lean`.
-
-Results.
-* The track: `trackCoils` (the coil pair with mutual inductance `M x`), `trackLCC` (the LCC
-  network whose coil pair has mutual inductance `M x`).
-* SS track: `ssTrack_efficiency_le` (with `|M x| ≤ M̄` for every `x`, every operating point with
-  nonzero primary current at every position has efficiency at most `η_max` at `(ωM̄)²`, from
-  `ssLink_efficiency_le` and `Link.maxEfficiency_strictMono`).
-* LCC track: `lccTrack_outputPower` (the output power at position `x` is
-  `R_L (ωM(x))² |V|²/(X₁X₂)²`, from `LCC.outputCurrent_eq`), `lccPower` (this power profile),
-  `lccPower_eq` (`lccPower = R_L (ω|V|/(X₁X₂))² M(x)²`: proportional to `M(x)²` with a factor
-  independent of the position), `lccPower_passEnergy` (the time integral of `lccPower` over a pass
-  along `[a, b]` at speed `v > 0` is `R_L (ω|V|/(X₁X₂))² (1/v) ∫_a^b M(x)² dx`).
 -/

@@ -18,27 +18,8 @@ Scope.
 * Fields on `ℝⁿ = State n`; the rotated fields take any real `n × n` matrix `S` (skew-symmetric
   `Sᵀ = −S` for the stability statements).
 
-Source: internal notes §1.6: "`σ_i = 0` 是临界情形——线性分析
-不结论"; the rotated pairs are the flow examples of `PowerLib/Periodic/CriticalMultiplier.lean`
+Source: the rotated pairs are the flow examples of `PowerLib/Periodic/CriticalMultiplier.lean`
 (critical Floquet multipliers: an equilibrium with linearization `S` read as a periodic solution).
-
-Results.
-* `cubicField c x = (c ‖x‖²) x` on `ℝⁿ` (`n ≥ 1`); for `n = 1` this is `ẋ = c x³`. Both fields
-  are `C¹`, vanish at `0`, and have Jacobian `0` at `0` (every eigenvalue has real part `0`):
-  `cubicField_zero`, `cubicField_contDiff`, `cubicField_jacobian`; `cubic_neg_strictLyapunov`
-  (`‖x‖²` is a strict global Lyapunov function for `c = −1`).
-* Rotated cubic fields: `rotCubicField S κ x = S x + κ ‖x‖² x`, `contDiff_rotCubicField` (`C^k`
-  for every `k`), `hasFDerivAt_rotCubicField` (the linearization at `0` is `S` whatever `κ`),
-  `rotCubicField_zero` (`S = 0` is `cubicField κ`), `inner_op_self_of_skew`,
-  `lie_norm_sq_rotCubicField` (`d‖x‖²/dt = 2κ‖x‖⁴` for skew `S`),
-  `rotCubic_globallyAsymptoticallyStable` (`Sᵀ = −S`, `κ < 0`; strict Lyapunov function `‖x‖²`),
-  `rotCubic_unstable` (`κ > 0`; Chetaev function `‖x‖²`),
-  `rotCubic_not_locallyExponentiallyStable` (`S` not Hurwitz).
-* `c = −1`: the origin is globally asymptotically stable (`cubic_neg_globallyAsymptoticallyStable`);
-  `c = +1`: the origin is unstable (`cubic_pos_unstable`); both are the case `S = 0` of the
-  rotated laws.
-* `linearization_inconclusive` packages both: no criterion that depends only on the Jacobian
-  at the equilibrium can decide stability when the spectrum lies on the imaginary axis.
 -/
 
 noncomputable section

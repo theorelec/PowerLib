@@ -14,16 +14,6 @@ Source: the port semantics (`PowerLib/Port/Defs.lean`); coordinate changes and s
 plants (`PowerLib/Linear/Transfer.lean`; their flow sentences, `Similar.holds_iff`, by the transport
 law of `PowerLib/Dynamics/Transport.lean`); the port systems of plants
 (`PowerLib/Port/Linear.lean`); linear families (`PowerLib/Linear/Family.lean`).
-
-Results.
-* `Port.System.conjugate` (state dynamics and port output transported through a coordinate
-  change), `Port.System.passiveWith_conjugate` (the storage pulls back along the inverse
-  coordinates; input and supplied power are preserved), `Port.System.passive_conjugate`.
-* Plants: `Plant.system_changeCoordinates`, `Plant.passive_changeCoordinates`,
-  `Similar.passive_iff` (with no minimality assumption), `Similar.sentence_iff` (similar plants
-  agree on the complete sentence language).
-* `Family.IsLinear.den_similar`: all denotations are invariant when system maps are read in
-  similar state coordinates.
 -/
 
 noncomputable section

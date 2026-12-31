@@ -15,22 +15,13 @@ Model boundary.
   `inr k` is the capacitor charge `q_k = C'Δx · v_k`.
 * Ports `Fin 2`: port `0` is an ideal voltage source `v₁` at the sending end
   (driving inductor `0`); port `1` is an ideal current sink `i₂` drawn out of node
-  `N-1` at the receiving end. Through-convention (the project conventions §D10):
+  `N-1` at the receiving end. Through-convention:
   `i_0` flows into the line at end 1, `i₂` flows out of it at end 2; the port
   supply is `v₁ i_0 - v_{N-1} i₂`.
 * Constant parameters `L', C' > 0`, `R', G' ≥ 0` (`LadderParams`: a unit length of line,
   `UnitLength` of `PowerLib/Passive/Line/Bergeron.lean`, and `Δx`); no frequency dependence, no PWM,
   no delay, no controller, continuous time. The theorems concern this finite
   lumped ladder only: nothing here claims convergence to the telegrapher PDE.
-
-Source: internal notes §1.3 (staggered grid,
-`L' i̇_{j+1/2} = -(v_{j+1}-v_j)/Δx - R' i_{j+1/2}`,
-`C' v̇_j = -(i_{j+1/2}-i_{j-1/2})/Δx - G' v_j`), and the passivity remark of
-internal notes §2.7.
-
-Results (static evidence on the model).
-* `field_flux`, `field_charge` — the KVL/KCL rows of the ladder; `supply_eq` — the port supply
-  `v₁ i_0 - v_{N-1} i₂`; `ladderPH_dissipation_pos` — the lossy ladder is strictly damped.
 
 Family and connection conclusions.
 * The ladder is diagonal port-Hamiltonian data
@@ -55,7 +46,7 @@ Family and connection conclusions.
   (`lossyLadder_energy_strictly_decreases`, from the generic energy certificate
   `PH.exists_quadraticDecay`, and `losslessLadder_energy_conserved`).
 
-Correction (T-pde-systems §2.7 "电报方程满足能量守恒").
+Correction.
 * The lossy ladder does not conserve energy. Energy is conserved only in the lossless case
   `R' = G' = 0`.
 -/

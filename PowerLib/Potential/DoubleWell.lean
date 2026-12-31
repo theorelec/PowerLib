@@ -14,23 +14,6 @@ Scope.
 * Generic real algebra and one-variable calculus of `V` for real parameters `a, b` (signs as
   stated per result); no dynamics, noise model or engineering system (no model family).
 
-Source: internal notes §1.2–1.3; internal notes §1.4;
-internal notes §1.2.
-
-Results.
-* `doubleWell a b θ = −aθ²/2 + bθ⁴/4`; `hasDerivAt_doubleWell`: `V' = −aθ + bθ³`;
-  `hasDerivAt_doubleWell_deriv`: `V'' = −a + 3bθ²`.
-* `doubleWellGrad a b θ = −aθ + bθ³` (the gradient `V'`, the cubic radial field of the Hopf and
-  guard normal forms); `doubleWellGrad_of_sq`, `hasDerivAt_doubleWellGrad_of_sq` (`b ≠ 0`,
-  `θ² = a/b`): `θ` is a zero of the field and its linearization rate there is `2a`, whatever `b`.
-* `doubleWell_critical_iff` (`0 ≤ a`, `0 < b`): critical points `0, ±√(a/b)`.
-* `doubleWell_identity` (`a, b ≠ 0`): `V = (a²/4b)[1 − bθ²/a]² − a²/4b` (positive sign in front
-  of the square; correction to T-potential-wells §1.2).
-* `doubleWell_min` (`b > 0`, any `a`): `−a²/4b ≤ V`; `doubleWell_eq_min_iff` (`a, b > 0`): the
-  global minimum value `−a²/4b` is attained exactly at `±√(a/b)`.
-* `doubleWell_barrier` (`0 ≤ a`, `0 < b`): `V(0) − V(±√(a/b)) = a²/4b`.
-* `doubleWell_sub`: `V(x) − V(y) = (x² − y²)(−a/2 + b(x² + y²)/4)`.
-
 Instances: the single-well regime `a < 0 ≤ b` (harmonic and anharmonic wells), the Boltzmann
 weights, curvatures and monotonicity of `V` are in `PowerLib/Potential/Wells.lean`; the
 supercritical pitchfork potential is `doubleWell μ 1` (`NormalForm.Pitchfork.potential`), the

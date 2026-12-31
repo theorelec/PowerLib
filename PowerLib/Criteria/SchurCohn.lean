@@ -11,23 +11,7 @@ Scope.
 * Static algebra of an arbitrary complex polynomial `p : ℂ[X]` and its roots; nothing here
   describes a physical system or a numerical method.
 
-Source: standard Schur–Cohn / Vieta root bounds; used for internal
-internal notes §1.5–§1.6.
-
-Results.
-* `norm_sub_le_norm_one_sub_conj_mul`: Blaschke-factor bound `‖w - ζ‖ ≤ ‖1 - w̄ ζ‖` in the
-  closed unit disk, from `‖1 - w̄ ζ‖² - ‖w - ζ‖² = (1 - ‖w‖²)(1 - ‖ζ‖²)`;
-  `norm_prod_sub_le` is its multiset product form.
-* `norm_eval_le_of_roots_norm_le_one` (Schur–Cohn necessary condition): if all roots of
-  `p : ℂ[X]` lie in the closed unit disk, then `‖p(w)‖ ≤ ‖w‖ⁿ ‖p(1/w̄)‖` for `0 < ‖w‖ ≤ 1`.
-  For real coefficients, root form: `norm_eval_le_norm_reverse_of_isRoot` (`‖p(w)‖ ≤ ‖wⁿ p(1/w)‖`
-  when every `ζ` with `p(ζ) = 0` has `‖ζ‖ ≤ 1`), read by the LMM and BDF root conditions.
-* `norm_coeff_sq_sub_le_of_roots_norm_le_one` (second power-sum bound): if all roots of
-  `p = Σ cᵢ Xⁱ : ℂ[X]` of degree `n ≥ 2` lie in the closed unit disk, then
-  `‖c_{n-1}² - 2 c_{n-2} c_n‖ ≤ n ‖c_n‖²` (the left side is `‖c_n‖² ‖Σ ζᵢ²‖` by Vieta);
-  contrapositive `exists_root_norm_gt_one_of_coeff`. Multiset helpers
-  `multiset_esymm_cons_succ`, `multiset_esymm_one`, `multiset_sum_sq`
-  (`(Σ x)² = Σ x² + 2 e₂`).
+Source: standard Schur–Cohn / Vieta root bounds.
 
 Used by the zero-instability proof of BDF`k`, `k ≥ 7` (`PowerLib/Numerics/BDFInstability.lean`).
 -/

@@ -23,48 +23,6 @@ Scope.
 * `gaussHalf z = ∫₀^∞ e^{−z u²/2} du` (`= √(π/(2z))`, principal branch; defined in `BesselI`):
   the common large-argument scale, `I_ν(z) ≈ e^z G(z)/π`, `K_ν(z) ≈ e^{−z} G(z)`.
 * Static special-function analysis; no model family (foundation).
-
-Source: internal notes §1.2.2 (tubular conductors; Schelkunoff 1934, ref. 1 of the
-note).
-
-Results.
-* Integrability: `integrableOn_besselK0`, `integrableOn_besselK1` (`Re z > 0`).
-* Small argument: `integral_cexp_neg_mul_cosh_mul_sinh` (`∫₀^∞ e^{−z cosh t} sinh t = e^{−z}/z`),
-  `besselK1_sub_exp_div` (`K₁(z) − e^{−z}/z = ∫₀^∞ e^{−z cosh t − t} dt`),
-  `norm_mul_besselK1_sub_exp_le` (`‖z K₁(z) − e^{−z}‖ ≤ ‖z‖`), `tendsto_mul_besselK1_zero`
-  (`z K₁(z) → 1`); `norm_mul_besselK0_le` (`‖z K₀(z)‖ ≤ √(Kπ‖z‖/2)` in the sector
-  `‖z‖ ≤ K Re z`), `tendsto_mul_besselK0_zero` (`z K₀(z) → 0` in a sector: the logarithmic
-  singularity is integrable); `tendsto_besselI0_zero`, `tendsto_besselSeries1_sq_zero`
-  (`I₀ → 1`, `I₁(z)/(z/2) → 1`); together
-  `tendsto_mul_besselI0_mul_besselK1_add_besselK0_mul_besselI1`
-  (`m (I₀(ma) K₁(mb) + K₀(ma) I₁(mb)) → 1/b`, the low-frequency tube numerator and, at
-  `a = b = 1`, the limit of the Wronskian).
-* Gaussian form (substitution `u = 2 sinh(t/2)`, `integral_Ioi_comp_two_sinh_half`):
-  `exp_mul_besselK0_eq` (`e^z K₀(z) = ∫₀^∞ e^{−zu²/2}(1 + u²/4)^{−1/2} du`),
-  `exp_mul_besselK1_eq` (`e^z K₁(z) = ∫₀^∞ e^{−zu²/2}(1 + u²/2)(1 + u²/4)^{−1/2} du`).
-* Large argument: `norm_exp_mul_besselK0_sub_le`, `norm_exp_mul_besselK1_sub_le`
-  (`‖e^z K_ν(z) − G(z)‖ = O(x^{−3/2})`, `x = Re z`, explicit constants, every `x > 0`),
-  `besselK0_laplace_le`, `besselK1_laplace_le` (relative form `≤ (2√(2K)/x)‖G(z)‖` in the sector
-  `‖z‖ ≤ K x`), `besselI_laplace_le'` (the same for `π e^{−z} I_ν(z)`, from
-  `besselI_laplace_le`); a relative bound gives the rate `X/G − 1 = O(1/Re z)`
-  (`div_sub_one_isBigO_of_rel_bound`) and the limit (`tendsto_div_of_rel_bound`);
-  `tendsto_besselI0_div_gaussHalf`, `tendsto_besselI1_div_gaussHalf`,
-  `tendsto_besselK0_div_gaussHalf`, `tendsto_besselK1_div_gaussHalf` (each normalized function
-  `→ 1` as `Re z → ∞` in a sector, the quotients `besselI0Norm`, … below), i.e.
-  `K_ν(z) ∼ √(π/(2z)) e^{−z}` and `I_ν(z) ∼ e^z/√(2πz)`.
-* The scale: `gaussHalf`, `norm_gaussHalf` (`BesselI`: `‖G(z)‖ = √(π/(‖z‖/2))/2`),
-  `gaussHalf_ne_zero`, `gaussHalf_sq` (`G(z)² = π/(2z)`), `gaussHalf_ofReal_mul`
-  (`G(rz) = G(z)/√r`, `r > 0`); normalized functions
-  `besselI0Norm`, `besselI1Norm`, `besselK0Norm`, `besselK1Norm` with `besselI0_eq_norm` …
-  (`I_ν(z) = e^z G(z) Î_ν(z)/π`, `K_ν(z) = e^{−z} G(z) K̂_ν(z)`).
-* Derivatives: `hasDerivAt_besselI0` (`I₀' = I₁`), `hasDerivAt_besselI1` (`I₁' = I₀ − I₁/z`,
-  via `mul_integral_cexp_cos_mul_sin_sq`), `hasDerivAt_besselK0` (**`K₀' = −K₁`**),
-  `hasDerivAt_besselK1` (`K₁' = −K₀ − K₁/z`, via `mul_integral_cexp_neg_mul_cosh_mul_sinh_sq`:
-  `z ∫₀^∞ e^{−z cosh t} sinh²t = K₁(z)`), all by differentiation under the integral sign
-  (Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`).
-* **Wronskian**: `besselI0_mul_besselK1_add_besselI1_mul_besselK0`
-  (`I₀(z)K₁(z) + I₁(z)K₀(z) = 1/z`, `Re z > 0`): `z(I₀K₁ + I₁K₀)` has zero derivative
-  (`hasDerivAt_wronskian`) on the convex half-plane and tends to `1` as `z → 0⁺`.
 -/
 
 noncomputable section

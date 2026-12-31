@@ -58,36 +58,6 @@ currents `CurrentLimits.currents_eq` and `CurrentLimits.driven_currents` and the
 `CurrentLimits.Driven` of `PowerLib/WPT/CurrentLimits.lean`, the impedance matrix of
 `PowerLib/Passive/Coupled.lean` and the two-port equations of `PowerLib/Grid/TwoPort.lean`.
 
-Results.
-* `optimalVoltage` (`v⋆ = min(ρ₂, |ωM|ρ₁/(2R₁))`), `quadraturePhasor` (the secondary bridge
-  phasor `j v sgn(ωM)` in quadrature with a real primary phasor), `optimalPhasor` (the
-  quadrature phasor `V₂ = j v⋆ sgn(ωM)`), `norm_quadraturePhasor` (`‖j v sgn(ωM)‖ = |v|`),
-  `outputLimit` (`(|ωM|ρ₁ρ₂ − R₁ρ₂²)/Δ` if `2R₁ρ₂ ≤ |ωM|ρ₁`, else `(ωM)²ρ₁²/(4R₁Δ)`).
-* `outputPower_eq` (`−Re(V₂ Ī₂) = (ωM Im(V₂ V̄₁) − R₁‖V₂‖²)/Δ` on the resonant link),
-  `outputLimit_eq` (`outputLimit = (|ωM|ρ₁v⋆ − R₁v⋆²)/Δ`).
-* Any tuning: `complexDeterminant` (`Δc = Z₁Z₂ + (ωM)²`), `secondaryConductance`
-  (`κ = Re(Z₁/Δc)`), `detunedVoltage` (`v⋆`), `detunedPhasor`
-  (`V₂ = j v⋆ sgn(ωM) conj(Δc)/‖Δc‖`), `detunedLimit` (`|ωM|ρ₁v⋆/‖Δc‖ − κv⋆²`);
-  `complexDeterminant_of_tuned` (`Δc = Δ` at resonance), `detunedCurrents_eq`
-  (`I₁ = (Z₂V₁ − jωM V₂)/Δc`, `I₂ = (Z₁V₂ − jωM V₁)/Δc`), `driven_detunedCurrents` (these solve
-  the equations), `secondaryConductance_eq` (`κ = ((R₁² + X₁²)R₂ + (ωM)²R₁)/‖Δc‖²`),
-  `complexDeterminant_ne_zero`, `secondaryConductance_pos` (`Δc ≠ 0` and `κ > 0` for `R₁ > 0`,
-  `R₂ ≥ 0`, `ωM ≠ 0`), `detunedOutputPower_eq` (`−Re(V₂ Ī₂) = −κ‖V₂‖² −
-  ωM Re(j V₂ V̄₁/conj Δc)`), `detunedOutputPower_le_quadratic` (`−Re(V₂ Ī₂) ≤
-  |ωM|‖V₁‖‖V₂‖/‖Δc‖ − κ‖V₂‖²`), `detunedOutputPower_le` (every admissible operating point
-  delivers at most `detunedLimit`), `detunedOutputPower_optimum` (`V₁ = ρ₁`, `V₂ = detunedPhasor`
-  deliver `detunedLimit`), `isGreatest_detunedOutputPower` (`detunedLimit` is the greatest output
-  power), `secondaryConductance_of_tuned` (`κ = R₁/Δ` at resonance), `detunedLimit_of_tuned` (at
-  resonance `detunedLimit = outputLimit`).
-* Resonant link, as the tuned instance: `outputPower_le` (every admissible operating point has
-  `−Re(V₂ Ī₂) ≤ outputLimit`), `isGreatest_outputPower` (`outputLimit` is the greatest output
-  power of the admissible operating points), `outputPower_optimum` (the bridge phasors `V₁ = ρ₁`,
-  `V₂ = j v⋆ sgn(ωM)` deliver `(|ωM|ρ₁v⋆ − R₁v⋆²)/Δ`).
-* `inputPower_at_optimum` (at the optimum `Re(V₁ Ī₁) = ρ₁(R₂ρ₁ + |ωM|v⋆)/Δ`),
-  `efficiency_at_optimum` (`−Re(V₂ Ī₂)/Re(V₁ Ī₁) = (|ωM|ρ₁v⋆ − R₁v⋆²)/(ρ₁(R₂ρ₁ + |ωM|v⋆))`),
-  `efficiency_at_vertex` (when `|ωM|ρ₁ < 2R₁ρ₂` the efficiency at the optimum is
-  `(ωM)²/(2(2R₁R₂ + (ωM)²))`, at most `1/2`).
-
 Corrections.
 * The resonant limit (`outputPower_le`, `isGreatest_outputPower`) was proved separately from the
   limit at any tuning of `PowerLib/WPT/LossyDesign.lean`; the detuned section moved here

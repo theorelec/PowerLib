@@ -16,40 +16,6 @@ Scope.
   martingales), `MartingaleNotMarkov.lean` (a martingale that is not Markov),
   `ProcessFoundations.lean` (the Mathlib results on adapted / progressive / predictable
   processes and finite-dimensional laws).
-
-Source: internal notes §1.1 (filtered space, usual
-conditions), §1.2 (adapted processes); internal notes §1.1
-(martingales, discrete increment form), §1.3 (stopping times, hitting times
-`τ_a = inf{t ≥ 0 : X_t ≥ a}` are stopping times), §1.4 (stopped processes), §1.5 (optional
-stopping), §1.6.1 (Brownian hitting time); internal notes
-(`τ_exit = inf{t ≥ 0 : X_t ∉ 𝒟}`); internal notes §1.4
-("Markov need not be a martingale").
-
-Results.
-* Discrete time, from Mathlib (namespace `MeasureTheory`), used directly:
-  `Adapted.isStoppingTime_hittingAfter` (hitting times are stopping times),
-  `Submartingale.expected_stoppedValue_mono` and `submartingale_iff_expected_stoppedValue_mono`
-  (optional stopping for bounded stopping times),
-  `Martingale.stoppedValue_ae_eq_condExp_of_le_const` (optional sampling),
-  `Submartingale.stoppedProcess` (stopped submartingales).
-* `martingale_stoppedProcess` — a stopped (discrete-time, real) martingale is a martingale
-  (from the sub/supermartingale cases).
-* `hittingAfter_le_iff_of_continuous`, `continuous_hitting_isStoppingTime` — in **continuous
-  time** `ℝ≥0`, the hitting time of a **closed** set by an adapted process with continuous paths
-  is a stopping time (no usual conditions needed); so is the exit time of an **open** domain
-  `𝒟`, the hitting time of the closed set `𝒟ᶜ`.
-* `UsualConditions`, `UsualConditions.null_mem` — usual conditions (complete + right-continuous
-  filtration); every null set is measurable at every time.
-* `deterministic_markov_not_martingale` — the deterministic process `X_n = n` is Markov (in the
-  conditional-expectation sense, written out in the statement: for bounded measurable `g`,
-  `E[g(X_{n+1}) | 𝓕_n] = E[g(X_{n+1}) | σ(X_n)]` a.s.) but is not a martingale.
-
-Corrections.
-* T-martingales §1.6.1: "`W_{t∧τ_a}` is bounded" is false for a one-sided level: a stopped path
-  is only bounded on the side of the level (`oneSided_stopped_unbounded`: the path `w(t) = −t`
-  never reaches `a > 0`, so `w(t ∧ τ_a) = −t` is unbounded). The bounded-stopping argument needs
-  the **two-sided** exit time from `(a, b)`: then `w(t ∧ τ) ∈ [a, b]` for every continuous path
-  started in `[a, b]` (`twoSided_stopped_mem`).
 -/
 
 noncomputable section
@@ -66,7 +32,7 @@ section Discrete
 
 variable {μ : Measure Ω} {𝒢 : Filtration ℕ m} {f : ℕ → Ω → ℝ} {τ : Ω → WithTop ℕ}
 
-/-- **Stopped martingales are martingales** (T-martingales §1.4). -/
+/-- **Stopped martingales are martingales**. -/
 @[tmio T, powerlib_foundation] theorem martingale_stoppedProcess [SigmaFiniteFiltration μ 𝒢]
     (h : Martingale f 𝒢 μ) (hτ : IsStoppingTime 𝒢 τ) :
     Martingale (stoppedProcess f τ) 𝒢 μ := by
@@ -156,10 +122,10 @@ omit [MeasurableSpace E] [OpensMeasurableSpace E] in
     rw [← hF.closure_eq, mem_closure_iff_infDist_zero hFne]
     exact hg0
 
-/-- **Continuous-time hitting times of closed sets are stopping times** (T-martingales §1.3):
+/-- **Continuous-time hitting times of closed sets are stopping times**:
 for an adapted process with continuous paths and a closed set `F`, `τ_F = inf{t ≥ 0 : X_t ∈ F}`
 is a stopping time of the (raw) filtration. In particular the exit time
-`τ_exit = inf{t ≥ 0 : X_t ∉ 𝒟}` of an open domain `𝒟` (T-first-passage-time) is one, at
+`τ_exit = inf{t ≥ 0 : X_t ∉ 𝒟}` of an open domain `𝒟` is one, at
 `F = 𝒟ᶜ` (`hD.isClosed_compl`). -/
 @[tmio T, powerlib_foundation] theorem continuous_hitting_isStoppingTime (hX : Adapted 𝓕 X)
     (hc : ∀ ω, Continuous fun t => X t ω) {F : Set E} (hF : IsClosed F) :
@@ -198,7 +164,7 @@ end Continuous
 
 /-! ## Usual conditions -/
 
-/-- **Usual conditions** (T-process-foundations §1.1): `𝓕₀` contains all `P`-null sets and the
+/-- **Usual conditions**: `𝓕₀` contains all `P`-null sets and the
 filtration is right continuous. -/
 def UsualConditions (P : Measure Ω) (𝓕 : Filtration ℝ≥0 m) : Prop :=
   (∀ s, P s = 0 → MeasurableSet[𝓕 0] s) ∧ 𝓕.IsRightContinuous
@@ -210,7 +176,7 @@ def UsualConditions (P : Measure Ω) (𝓕 : Filtration ℝ≥0 m) : Prop :=
 
 /-! ## Markov does not imply martingale -/
 
-/-- **Markov but not a martingale** (T-process-foundations §1.4): on any probability space the
+/-- **Markov but not a martingale**: on any probability space the
 deterministic process `X_n = n` is Markov (for any filtration) and is not a martingale.
 
 The first conjunct is the Markov property of a real discrete-time process `X` w.r.t. a filtration
@@ -236,7 +202,7 @@ functions `g`, `E[g(X_{n+1}) | 𝓕_n] = E[g(X_{n+1}) | σ(X_n)]` a.s. -/
     obtain ⟨_, hω⟩ := this.exists
     norm_num at hω
 
-/-! ## Correction: one-sided vs two-sided stopping (T-martingales §1.6.1) -/
+/-! ## Correction: one-sided vs two-sided stopping -/
 
 /-- First time a path leaves `(a, b)` (or `⊤`-like large value never attained: we use `sInf`). -/
 def exitTime (w : ℝ → ℝ) (a b : ℝ) : ℝ := sInf {t : ℝ | 0 ≤ t ∧ w t ∉ Ioo a b}

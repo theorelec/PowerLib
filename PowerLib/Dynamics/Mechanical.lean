@@ -28,26 +28,7 @@ Scope.
   inside its connection proofs.
 
 Source: energy methods for dissipative mechanical systems (Lagrange–Dirichlet; LaSalle's invariance
-principle, Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.4 and Corollary 4.1); needed by
-internal notes §2.2 (energy function of the swing network).
-
-Results.
-* Static: `pos`, `vel`, `point`, `field`, `energy`; `apply_eq_sum` and `comp_eq_zero_iff` (the
-  generalized force determines `dU(q) ∘ G`), `field_contDiff` (a `C²` potential gives a `C¹`
-  field), `hasFDerivAt_energy`, `lie_energy` (`Ė = −∑ⱼ Dⱼ wⱼ²`), `field_point_eq_zero_iff`,
-  `energy_point`, `energy_sub_point`.
-* `not_localAsymptoticStable_of_potential_lt`: positions arbitrarily close to `q` with a lower
-  potential rule out local asymptotic stability of `point q` (masses `Mⱼ ≠ 0`, dampings `Dⱼ ≥ 0`,
-  `U` of class `C²`; `Dynamics.not_localAsymptoticStable_of_lie_nonpos` with the energy).
-* `not_localAsymptoticStable_of_critical` (critical points accumulating at `q`) and
-  `not_localAsymptoticStable_of_critical_line` (a line of critical points through `q`): a
-  continuum of equilibria rules it out (`Dynamics.not_localAsymptoticStable_of_equilibria`).
-* `localAsymptoticStable_of_strictMin`: a strict local minimum `q` of `U` (hence a critical point)
-  that is an isolated critical point is locally asymptotically stable (`Mⱼ > 0`, `Dⱼ > 0`; LaSalle
-  on a ball, `LaSalle.localAsymptoticStable_of_lasalle_ball`, with the energy relative to `q`).
-* `strictMin_of_localAsymptoticStable`: conversely (`Mⱼ ≠ 0`, `Dⱼ ≥ 0`, `U` of class `C²`), a
-  locally asymptotically stable rest point is a strict local minimum of `U` and an isolated
-  critical point.
+principle, Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.4 and Corollary 4.1).
 -/
 
 noncomputable section

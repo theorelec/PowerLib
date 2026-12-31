@@ -26,41 +26,7 @@ Scope.
 Source: Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods in Control* (1986), Ch. 2
 (two-time-scale stability with Hurwitz boundary-layer and reduced matrices) and §2.1 (the reduced
 Jacobian is the Schur complement `A₀ = A₁₁ − A₁₂ A₂₂⁻¹ A₂₁`); Horn–Johnson, *Matrix Analysis*,
-§0.8.5 (Schur complement); internal notes §1.3–§1.4,
-internal notes §1.2; GFM counterpart study, full-order model note (t5: "reduced Jacobian
-= Schur complement") and equilibria note (t6 §c: "δs stability does NOT carry over").
-
-Results.
-* The Jacobian on a quasi-steady graph in block form, `[[A, B], [C, D]]` with `A H + B = 0`,
-  `C H + D = R` and `R = D − C A⁻¹ B` (`LinearAlgebra.exists_blocks_of_graph`,
-  `LinearAlgebra.reducedJacobian_eq_schur` of `PowerLib/LinearAlgebra/SchurDeterminant.lean`), is
-  the input of the laws below; `isUnit_det_of_spectrallyStable`: a spectrally stable matrix on any
-  finite index is invertible.
-* `locallyExponentiallyStable_of_lt_graphEpsStar`: with positive definite Lyapunov matrices
-  `P₀ R + Rᵀ P₀ = −1` of the reduced Jacobian and `P₂ A + Aᵀ P₂ = −1` of the fast block, the
-  field with its fast rows multiplied by `ε⁻¹` is locally exponentially stable at the point for
-  every `ε ∈ (0, graphEpsStar e J P₀ P₂)`, an explicit bound computed from the blocks of the
-  Jacobian `J` (Kokotović's composite Lyapunov bound `LinearSP.isHurwitz_of_lt_epsStar` and the
-  local indirect method `Dynamics.locallyExponentiallyStable_of_isHurwitz_jacobian_local`);
-  `graphEpsStar_pos`. Its matrix core, on any finite index:
-  `spectrallyStable_splitScale_mul_of_lt_graphEpsStar` (a matrix whose blocks admit `H` with
-  `A H + B = 0`, `C H + D = R` is spectrally stable with its fast rows times `ε⁻¹` for every
-  `ε ∈ (0, graphEpsStar …)`) and `exists_epsStar_spectrallyStable_splitScale_mul`.
-  `graphEpsStar_eq_of_blocks`: the bound in the original index types,
-  `1/(2c + 1)`, `c = S (2S + 1)/2 + |P₂ H C|₁`, `S = |P₀ C|₁ + |P₂ H R|₁` (`absSum_reindex`,
-  `absSum_neg`). `exists_posDef_lyapunov_of_spectrallyStable`: such `P` exist for spectrally
-  stable matrices on any finite index, and `posDef_of_lyapunov_of_spectrallyStable`: every
-  solution of `P A + Aᵀ P = −1` is then positive definite (uniqueness); hence
-  `exists_epsStar_locallyExponentiallyStable_of_graph`: if the fast block and the reduced
-  Jacobian are spectrally stable, there is `ε* > 0` with the same conclusion.
-* `unstable_of_det_fast_mul_det_reduced`: `(−1)^N det A · det R < 0` gives instability (a
-  positive real eigenvalue, `Criteria.exists_pos_real_eigenvalue_of_det`), for a field `C¹` near
-  the point only.
-* `exists_real_eigenvalue_ge_of_det_sub_nonpos`: a real matrix with `det (r • 1 − A) ≤ 0` at
-  some real `r` has a real eigenvalue `μ ≥ r` (the characteristic polynomial is monic);
-  `unstable_of_det_sub_nonpos`: the semantic corollary for a `C¹` field. Unlike the determinant
-  sign, this frequency test detects the instabilities of odd-dimensional fields whose fast block
-  and reduced Jacobian are both stable.
+§0.8.5 (Schur complement).
 -/
 
 noncomputable section

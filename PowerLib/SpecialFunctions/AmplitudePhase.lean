@@ -22,12 +22,6 @@ and the representatives in `(−π/2, π/2)` of angles with positive cosine
 (`PowerLib/PowerSystem/Network/Swing/Four.lean`, `exists_rep_of_cos_pos`); the polar form
 `|A| e^{j arg A} = A` (Mathlib `Complex.norm_mul_exp_arg_mul_I`).
 
-Results.
-* `sqrt_mul_cos_arcsin`: `√(W² + f²) cos (arcsin (f / √(W² + f²))) = |W|`.
-* `cos_arcsin_sin`: `cos (arcsin (sin x)) = |cos x|` (the case `(W, f) = (cos x, sin x)`, `B = 1`).
-* `re_mul_exp_mul_I`, `im_mul_exp_mul_I`: `Re(A e^{jθ}) = |A| cos(θ + arg A)`,
-  `Im(A e^{jθ}) = |A| sin(θ + arg A)`.
-
 Family and connection conclusions.
 * None: foundation only.
 -/

@@ -25,51 +25,17 @@ Model boundary.
   so the bifurcating cycles exist at every point with `ℓ₁ ≠ 0`, for small `μ` with `μ ℓ₁ > 0`
   (private evidence `Line.VSM.Model.exists_hopfCycle_damping`). Not stated: uniqueness and
   orbital stability of the cycles, and the cycles at the degenerate point itself (the library has
-  no Bautin (second-coefficient) cycle theorem). The `ε = 1/ω_b` law of the source note is
+  no Bautin (second-coefficient) cycle theorem). The `ε = 1/ω_b` law is
   `PowerLib/GridTiedConverter/GFM/HopfLineScale.lean`: for every parameter set with
   `(X² − R²)(5K² − P''²) ≠ 0` no boundary point of a line of time scale `ε < ε₀` has `ℓ₁ = 0`
   (the path here has `ω₀ = 1`, not a fast line).
 
-Source: study note internal notes (c, the VSM without filter on a dynamic
-R–L line; both signs of `ℓ₁` on the boundary,
-`PowerLib/GridTiedConverter/GFM/HopfCoefficientLine.lean`);
-the path and its closed forms were found with SymPy (untrusted, discovery evidence only);
+Source: the path and its closed forms were found with SymPy (untrusted, discovery evidence only);
 Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5, §5.4 (the projection formula)
 and §8.3 (Bautin points, `ℓ₁ = 0`). The generic laws are
 `PowerLib/GridTiedConverter/GFM/HopfLineInstability.lean` (the family laws for `ℓ₁ ≠ 0`); the
 second-coefficient laws are `PowerLib/Dynamics/Degenerate/PlanarFocus2.lean` and
 `PowerLib/Dynamics/CenterReductionBautin.lean`.
-
-Results.
-* The path and its data: `Line.VSM.bautinPath`, `bautinPath_point` (zero current),
-  `bautinPath_eq_bautinSurf` (the path is the line `w = 1` of the family `bautinSurf` of
-  `PowerLib/GridTiedConverter/GFM/HopfBautinSurface.lean`), `bautinPath_meets` (balanced and
-  physical) and `bautinPath_boundary` (on the Hopf boundary), both read from the family at
-  `w = 1`, `bautinPath_jac`, `bautinPath_coeffs`
-  (`a₃ = a₁ = 2s + 2/s`, `a₂ = s² + 5`, `a₀ = 4 + s²`: on the boundary),
-  `bautinPath_charpoly`, `bautinPath_isCriticalPair` (`q = (s(4 + s²), i s(4 + s²), s − 2i,
-  s² + 2 − is)` and the explicit `p`).
-* `bautinPath_firstLyapunov`: `ℓ₁ = s³(s² + 4)² N(s)/(D₁(s) D₂(s))` with
-  `N(s) = s¹⁰ + 12s⁸ − 22s⁶ − 132s⁴ − 160s² − 64` (`bautinNum`),
-  `D₁ = s⁶ + 10s⁴ + 17s² + 4`, `D₂ = s⁶ + 16s⁴ + 32s² + 16`; `bautinPath_sign_firstLyapunov`
-  (`sign ℓ₁ = sign N(s)`); `bautinSurfNum_one` (on the line `w = 1` the Bautin polynomial of
-  the family is `s⁴ N(s)`).
-* **Degenerate points exist**: `exists_bautinPath_firstLyapunov_eq_zero` (a zero
-  `s* ∈ (2, 21/10)` of `N`, `ℓ₁ = 0` there) and `exists_boundary_firstLyapunov_eq_zero` (a
-  balanced physical model on the Hopf boundary with a critical pair and `ℓ₁ = 0`); the zero is
-  unique (`bautinNum_strictMonoOn`, `existsUnique_bautinNum_eq_zero`). **The Bautin point**
-  `sStar` (`s*`, the unique positive zero of `N`; `sStar_spec`, `eq_sStar_of_bautinNum_eq_zero`,
-  bracket `sStar_mem : 2 < s* < 21/10`): `N(s) > 0 ↔ s* < s` and `N(s) < 0 ↔ s < s*` for `s > 0`
-  (`bautinNum_pos_iff`, `bautinNum_neg_iff`), so the path has exactly one transition,
-  `sign ℓ₁(s) = sign(s − s*)` (`sign_firstLyapunov_eq_sign_sub`). The zero is
-  algebraic (`t = s*²` is the positive root of `t⁵ + 12t⁴ − 22t³ − 132t² − 160t − 64`); a
-  search found no rational zero-current point with `ℓ₁ = 0` (SymPy, small heights).
-* The stability of the degenerate point is decided in
-  `PowerLib/GridTiedConverter/GFM/HopfBautinPoint.lean`
-  (`Line.VSM.bautinPath_mem_den_unstable_of_bautinNum_eq_zero`: unstable, `l₂ > 0`), from the
-  exact order-four approximate centre manifold and the quintic jet of its chart field
-  (`PowerLib/GridTiedConverter/GFM/HopfBautinData.lean`), through
-  `Line.VSM.mem_den_unstable_of_secondLyapunov_pos` below.
 
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSM.family`.

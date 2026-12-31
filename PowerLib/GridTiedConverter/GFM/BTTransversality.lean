@@ -34,44 +34,13 @@ Model boundary.
   and the bifurcation diagram are not formalized here.
 * Static statements only: the map, its derivative and determinant; no flow.
 
-Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed., Springer, 2004), §8.4
-(Theorem 8.4, the nondegeneracy conditions (BT.0)–(BT.3)) and §8.7 (Bogdanov–Takens in `n`
-dimensions, reduction to the centre manifold); the Bogdanov–Takens points of
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed., Springer, 2004), §8.4 (Theorem
+8.4, the nondegeneracy conditions (BT.0)–(BT.3)) and §8.7 (Bogdanov–Takens in `n` dimensions,
+reduction to the centre manifold); the Bogdanov–Takens points of
 `PowerLib/GridTiedConverter/GFM/BifurcationLine.lean` (`K = 0`, `D = D_line`),
 `PowerLib/GridTiedConverter/GFM/BifurcationLineLPF.lean` (same), `HopfLinePSC.lean` (`K = 0`,
 `K_p D_line = 1`) and `PowerLib/GridTiedConverter/GFM/Bifurcation.lean` (`K = 0`, `D = 0`). The
-determinants were derived with SymPy (exact; scratch scripts outside the repository, untrusted)
-and are proved here by Laplace expansion.
-
-Results.
-* Characteristic polynomials at every state: `Line.VSMLPF.charpoly_jacobian`,
-  `Line.PSC.charpoly_jacobian` (from the `det_characteristicMatrix` laws of the model modules;
-  `Line.VSM.charpoly_jacobian` is in `PowerLib/GridTiedConverter/GFM/BifurcationLine.lean`);
-  `Line.Network.hasFDerivAt_reactive` (`∂Q_e/∂δ = P_e`).
-* The maps in closed form (`btMap_apply`), their derivatives (`hasFDerivAt_btMap`, matrix
-  `btJacobian`) and the determinants at every point (`det_btJacobian`, `det_fderiv_btMap`):
-  `Line.VSM`: `ρ² (R E² − |Z|² P_e)/(L² M³)`; `Line.VSMLPF`: `ω_c³ ρ² (|Z|² P_e − R E²)/(L² M³)`;
-  `Line.PSC`: `2 E² K_p² R X (R E² − |Z|² P_e)/L⁵`; `VSMLPFLossy`: `ω_c³ (P(δ) − c₀)/M³`. Each
-  vanishes exactly where the power equals the centre `c₀ = E² R/|Z|²` of the power-angle curve
-  (and, for `Line.PSC`, on a lossless line, which has no Bogdanov–Takens point).
-* At the operating point (`Model.btPoint`, the point and the model's parameters;
-  `Model.det_fderiv_btMap_btPoint`): `−ρ³(P(δ*) − c₀)/M³`, `ω_c³ρ³(P(δ*) − c₀)/M³`,
-  `−2E²K_p²RX|Z|²(P(δ*) − c₀)/L⁵`, `ω_c³(P(δ*) − c₀)/M³`. At a fold `K = 0`,
-  `(P(δ*) − c₀)² = A²` (`Line.Network.sq_qssPower_sub_c0_of_syncCoeff_eq_zero`), so the
-  determinant is `± (positive factor) · A` (`Model.det_fderiv_btMap_ne_zero_iff`: nonzero iff
-  `A ≠ 0`), with its sign fixed by the side of the fold (`Model.det_fderiv_btMap_neg_iff`,
-  `Model.det_fderiv_btMap_pos_iff`: the upper fold `P(δ*) = c₀ + A` against the lower).
-* The Bogdanov–Takens points are zeros of the maps (`Model.btMap_btPoint_eq_zero`: balanced,
-  `K = 0` and `D = D_line`, resp. `K_p D_line = 1`, resp. `D = 0`), and **(BT.3) holds there**
-  (`Line.VSM.Model.bijective_fderiv_btMap`, `Line.VSMLPF.Model.bijective_fderiv_btMap` for a
-  physical network; `Line.PSC.Model.bijective_fderiv_btMap` for `A ≠ 0`, the gain condition
-  forcing a lossy reactive line; `VSMLPFLossy.Model.bijective_fderiv_btMap` for `M, ω_c, A ≠ 0`),
-  through `Dynamics.bijective_of_det_ne_zero` (`PowerLib/Dynamics/BTUnfolding.lean`). The other
-  conditions of Theorem 8.4 concern the Jordan block (BT.0) and the quadratic normal-form
-  coefficients `a`, `b` (BT.1), (BT.2); they are computed in `BTCoefficient.lean`,
-  `BTCoefficientLine.lean`, `BTCoefficientLineLPF.lean` and `HopfLinePSC.lean`. The homoclinic
-  curve to leading order is the generic `NormalForm.BogdanovTakens.homoclinicCurve` of
-  `PowerLib/Dynamics/BTUnfolding.lean`; its persistence for these models is not proved.
+determinants were derived with SymPy (exact; untrusted) and are proved here by Laplace expansion.
 
 Family and connection conclusions.
 The module defines no family and states no behaviour: every result is static evidence on the

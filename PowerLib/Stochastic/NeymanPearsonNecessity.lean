@@ -36,15 +36,6 @@ Source: J. Neyman, E. S. Pearson, Phil. Trans. R. Soc. A 231 (1933); E. L. Lehma
 Oscillations in Power Systems" (2023) §3 and ENTSO-E/WindEurope Technical Group on Forced
 Oscillations, Report (2026) (false-alarm controlled detection of oscillations).
 
-Results.
-* `npTest` — the randomized likelihood-ratio test.
-* `integral_mul_le_npTest` — most powerful at its size (sufficiency, randomized boundary).
-* `integral_npTest_const` (size linear in `γ`), `exists_npTest_size_eq` — exact size.
-* `ae_eq_npTest_of_most_powerful` — necessity.
-* `integral_lrTest_mul`, `exists_lr_threshold` (**the threshold for a prescribed level**),
-  `exists_npTest_size_eq_level`, `exists_most_powerful_level` — existence of the most powerful
-  test of exact size for every level.
-
 Corrections.
 * `NeymanPearson`, `LineDetectionOptimality` (sufficiency only): the necessity half holds — every
   most powerful test of the bin observation agrees almost everywhere with the likelihood-ratio

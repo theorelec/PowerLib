@@ -46,19 +46,6 @@ eigenvalues); the Bauer–Fike bound for the resolvent of a diagonalizable matri
 `intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'`,
 `Matrix.charpoly.univ_coeff_eval₂Hom`, `Units.oneSub`.
 
-Results.
-* Counting function: `rootsIn`, `rootsIn_mul`, `rootsIn_eq_zero`, `rootsIn_eq_natDegree`,
-  `mem_of_rootsIn_eq_natDegree`, `rootsIn_pos`, `rootsIn_congr`, `rootsIn_mono`,
-  `rootsIn_singleton`, `rootsIn_biUnion`.
-* Argument principle: `circleIntegral_sub_inv_of_not_mem_closedBall`, `circleIntegral_sum_inv`,
-  `circleIntegral_logDeriv`.
-* Homotopy invariance: `rootsIn_ball_eq_of_homotopy`, `continuous_charpoly_coeff`.
-* Matrices: `isUnit_sub_of_resolvent`, `rootsIn_charpoly_ball_eq`, `spectral_groups_count`,
-  `exists_resolvent_bound`, `spectral_groups_count_eventually`, `norm_sub_le_of_isRoot_charpoly`,
-  `roots_charpoly_smul_add`, `rootsIn_charpoly_smul_add`, `eventually_spectrum_near`.
-* Diagonalizable matrices: `resolvent_le_diagonalizable`, `rootsIn_charpoly_diagonalizable`,
-  `spectral_groups_count_diagonalizable`.
-
 Corrections.
 None: new generic infrastructure (the library had no count of eigenvalues under perturbation).
 

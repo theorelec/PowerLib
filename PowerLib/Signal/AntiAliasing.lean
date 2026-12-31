@@ -26,21 +26,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 ("The PMU would preferably be an M-class … to avoid aliasing"; sample rate, "several filtering
 stages inside the PMU algorithm"); the aliasing identities of `PowerLib/Signal/Sampling.lean`.
 
-Results.
-* `filteredSample`, `filteredSample_eq` — the sample `Re(H X e^{j2πfn/f_s})` of the pre-filtered
-  component is `sampledCos |HX| f (arg(HX)) f_s n` (`Modal.re_mul_exp`).
-* `norm_mul_le_of_stopband` — above `f_s/2` the output phasor has `|H(f) X| ≤ η |X|`.
-* `aliased_component` — every component above `f_s/2` appears in the samples as an alias at
-  some `f₀ ∈ [0, f_s/2]` with the same or conjugate phase and amplitude `|H(f)X| ≤ η |X|`
-  (`Signal.exists_alias`).
-* `abs_filteredSample_le` — each of its samples is at most `η |X|` (`Signal.abs_sampledCos_le`).
-* `abs_sum_filteredSample_le` — a finite sum of input components above `f_s/2` contributes at
-  most `η Σ_i |X_i|` to every sample, whatever the in-band content.
-* `false_inband_oscillation` — the component at `f_s − f₀` gives exactly the samples of the
-  in-band sinusoid at `f₀` of amplitude `|H(f_s − f₀)X|` (`Signal.sampledCos_fs_sub`), so for
-  `0 < f₀ < f_s/2` it cannot be told apart from a genuine oscillation at `f₀`
-  (`Signal.sampledCos_eq_iff`), and its amplitude is at most `η|X|`.
-
 Family and connection conclusions.
 * None: this module defines no family; every result is an identity or inequality of sampled
   sinusoids and complex phasors.

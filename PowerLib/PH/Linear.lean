@@ -15,37 +15,11 @@ Model boundary.
   gradient `Q x`. The constructor `quadratic` keeps the constant `Q` and lets `J(x)`, `R(x)`,
   `g(x)` depend on the state (same pointwise conditions).
 * Field `ẋ = (J − R) Q x + g u`, output `y = gᵀ Q x`; state matrix `A = (J − R) Q`
-  (`linearStateMatrix`, defined for any finite index type, e.g. the block index `n ⊕ n` of the
-  network-oscillator embedding non-public work).
+  (`linearStateMatrix`, defined for any finite index type).
   Lyapunov identity `Aᵀ Q + Q A = −2 Q R Q ⪯ 0`.
 * Excluded: non-quadratic Hamiltonians (see `NonlinearModel`), linearization of a nonlinear
-  pH system (the Hessian bridge of T-ph §1.10), transfer functions and positive realness,
+  pH system, transfer functions and positive realness,
   delay, PWM, PLL, saturation.
-
-Source: internal notes §1.10 (linear pH form (1.15), `A_ph = (J − R) Q` and its
-Lyapunov inequality), §1.6 (RLC instance of constant-coefficient pH).
-
-Results.
-* `linearStateMatrix_lyapunov` (the Lyapunov identity above, `Port.PortHamiltonian.lyapunov`),
-  `linearStateMatrix_lyapunov_negSemidef`; `linear_lyapunovStable` — every constant-coefficient
-  pH system with `Q ≻ 0` is Lyapunov stable (generic, public foundation).
-* The linear plant of the system is `linearLTIModel J R g Q : Linear.Plant n m`
-  (`A = (J − R) Q`, `B = g`, `C = gᵀ Q`, `D = 0`), and the port system of the pH model **is**
-  the port system of that plant (`linear_system_eq`).
-* The Hamiltonian is the quadratic energy `Linear.quadraticEnergy Q`
-  (`PowerLib/Linear/Certificate.lean`), with gradient `Q x` (`hasGradientAt_quadraticEnergy`).
-  `quadratic J R g Q` is the pH model with that Hamiltonian and state-dependent `J(x)`, `R(x)`,
-  `g(x)`; its gradient field is the linear map `Q` (`quadratic_dH`). The constant-coefficient
-  system `linear J R g Q` and the synchronous-machine models `Synchronous.syncMachine7`,
-  `Synchronous.smib11` are instances.
-* With `Q ≻ 0` the model is the linear port-Hamiltonian plant `toPortHamiltonian J R g Q`
-  (`PowerLib/Port/PortHamiltonian.lean`; its passivity certificate is the plant's KYP
-  certificate `Q`, whose storage is the same quadratic energy by definition).
-* Diagonal data (`DiagonalPH (Fin n) (Fin m)`, `PowerLib/PH/Composition.lean`: constant `J`,
-  diagonal damping `d ≥ 0`, diagonal weights `w > 0`, `H = Σ wᵢ xᵢ²/2`) are the special case
-  `R = diag d`, `Q = diag w` (`ofDiagonal`); the two vector fields, outputs, energies, damping
-  powers and port systems coincide under the coordinate identification
-  `WithLp.ofLp : State n → (Fin n → ℝ)` (`ofDiagonal_field`, `ofDiagonal_system`).
 
 Family and connection conclusions.
 * No new family. `NonlinearModel` is the generic framework (no family takes it as model type),
@@ -185,7 +159,7 @@ include hJ hR hQ in
 
 include hJ hR hQ in
 /-- Lyapunov stability of the origin for the zero-input constant-coefficient pH system with
-`Q ≻ 0`, `R ⪰ 0` (the semantic form of T-ph §1.10 "`Re λ(A_ph) ≤ 0`"). Generic: for every
+`Q ≻ 0`, `R ⪰ 0`. Generic: for every
 constant-coefficient pH system. -/
 @[tmio T, powerlib_foundation] theorem linear_lyapunovStable (hQd : Q.PosDef) :
     LyapunovStable (linear J R g Q hJ hR hQ).zeroInputField 0 :=

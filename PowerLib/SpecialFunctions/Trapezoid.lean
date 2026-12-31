@@ -45,28 +45,6 @@ capacitive zero-voltage transition of the bridge leg (Mohan, Undeland, Robbins, 
 Electronics*, Wiley 2003, ch. 9). The coefficients are computed by reduction to the half period
 `[0, π]`, where the clamped ramp is integrated piece by piece; `arcsin(cos θ) = π/2 − |θ|` is
 `Real.arccos_cos` with `Real.arcsin_eq_pi_div_two_sub_arccos`.
-
-Results.
-* `trapezoidWave V T τ t`: the trapezoidal wave defined above.
-* `arcsin_cos_of_abs_le`: `arcsin(cos x) = π/2 − |x|` for `|x| ≤ π`.
-* The waveform, for `|ωt| ≤ π`: `trapezoidWave_eq` (the clamped ramp
-  `V · clampSym 1 ((2/τ)(π/2 − |ωt|))`), `trapezoidWave_of_abs_le` (`= V` for
-  `|ωt| ≤ π/2 − τ/2`, `τ > 0`), `trapezoidWave_of_le_abs` (`= −V` for
-  `π/2 + τ/2 ≤ |ωt| ≤ π`), `trapezoidWave_of_mem_slew` (`= V (2/τ)(π/2 − |ωt|)` on the slew);
-  `abs_trapezoidWave_le` (`|trapezoidWave| ≤ |V|`), `continuous_trapezoidWave`;
-  `eventually_trapezoidWave_eq_squareWave` (for `cos(ωt) ≠ 0`, `trapezoidWave V T τ t =
-  squareWave V T t` for all small enough `τ > 0`).
-* Harmonics, for `T > 0` and `0 < τ ≤ π`: `trapezoidWave_harmonicCos_odd`
-  (`aₙ = 4V/(nπ) · (−1)^((n−1)/2) · sin(nτ/2)/(nτ/2)` for odd `n`),
-  `trapezoidWave_harmonicCos_even` (`aₙ = 0` for even `n`, including `n = 0`),
-  `trapezoidWave_harmonicSin` (`bₙ = 0`, every `T`, `τ`), `trapezoidWave_harmonic` (amplitude
-  `4|V|/(nπ) · |sin(nτ/2)|/(nτ/2)` for odd `n`), `trapezoidWave_harmonic_le` (amplitude at most
-  `4|V|/(nπ)` for `n ≠ 0`), `trapezoidWave_harmonic_le_sq` (amplitude at most `8|V|/(πτn²)` for
-  `n ≠ 0`).
-* Fundamental, for `T > 0` and `0 < τ ≤ π` (the case `n = 1` with `harmonicCos_one`,
-  `harmonicSin_one`): `trapezoidWave_fundamental` (amplitude
-  `(4|V|/π) · sin(τ/2)/(τ/2)`), `trapezoidWave_fundamental_lt` (amplitude `< 4|V|/π` for
-  `V ≠ 0`).
 -/
 
 noncomputable section

@@ -55,30 +55,6 @@ driven two-port `CurrentLimits.Driven` of `PowerLib/WPT/CurrentLimits.lean`, the
 `LossyLimits.outputLimit` with `LossyLimits.outputPower_eq`, `LossyLimits.outputPower_le` and
 `LossyLimits.outputLimit_eq` of `PowerLib/WPT/LossyLimits.lean`, the impedance matrix of
 `PowerLib/Passive/Coupled.lean`.
-
-Results.
-* Resonant link (with the secondary bridge phasor `LossyLimits.quadraturePhasor`, `j v sgn(ωM)`,
-  of `PowerLib/WPT/LossyLimits.lean`): `inputPower_eq`
-  (`Re(V₁ Ī₁) = (R₂‖V₁‖² + ωM Im(V₂ V̄₁))/Δ`), `efficiency_eq` (`−Re(V₂ Ī₂)/Re(V₁ Ī₁) =
-  (ωM Im(V₂ V̄₁) − R₁‖V₂‖²)/(R₂‖V₁‖² + ωM Im(V₂ V̄₁))`), `mul_im_quadraturePhasor`
-  (`ωM Im(j v sgn(ωM) ū) = |ωM| u v`; the norm is `LossyLimits.norm_quadraturePhasor`).
-* The limit at any tuning (`LossyLimits.isGreatest_detunedOutputPower`) is in
-  `PowerLib/WPT/LossyLimits.lean`, where the resonant limit is its instance.
-* Lossless primary (the primary bridge alone sets `I₂ = −j V₁/(ωM)`, the law
-  `Link.secondaryCurrent_of_lossless_primary` of `PowerLib/WPT/Link.lean`):
-  `outputPower_of_losslessPrimary` (`−Re(V₂ Ī₂) = Im(V₂ V̄₁)/(ωM)`),
-  `outputPower_le_of_losslessPrimary` (`−Re(V₂ Ī₂) ≤ ρ₁ρ₂/|ωM|`),
-  `outputPower_losslessPrimary_optimum` (`V₁ = ρ₁`, `V₂ = j ρ₂ sgn(ωM)` deliver `ρ₁ρ₂/|ωM|`),
-  `isGreatest_outputPower_losslessPrimary` (`ρ₁ρ₂/|ωM|` is the greatest output power),
-  `efficiency_losslessPrimary_optimum` (the efficiency there is `|ωM|ρ₂/(R₂ρ₁ + |ωM|ρ₂)`).
-* Required efficiency: `ratioLow`, `ratioHigh` (`r₋`, `r₊`), `ratioPeak` (`r_p = v⋆/ρ₁`),
-  `optimalRatio` (`r⋆`), `efficientVoltage` (`u⋆`), `efficiencyLimit` (`u⋆²(|ωM|r⋆ −
-  R₁r⋆²)/Δ`); `efficiencyLimit_eq_outputLimit` (if `r₋ ≤ r_p ≤ r₊` then
-  `efficiencyLimit = outputLimit`), `efficiencyLimit_zero` (at `η₀ = 0`,
-  `efficiencyLimit = outputLimit`), `outputPower_le_efficiencyLimit` (every admissible operating
-  point with efficiency at least `η₀` delivers at most `efficiencyLimit`),
-  `isGreatest_efficientOutputPower` (`efficiencyLimit` is the greatest output power of those
-  operating points).
 -/
 
 noncomputable section

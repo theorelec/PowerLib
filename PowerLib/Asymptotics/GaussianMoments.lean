@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import PowerLib.Attributes
 
-/-! # Gaussian moments used by the Laplace and slow-passage notes
+/-! # Gaussian moments for Laplace-method and slow-passage estimates
 
 Thin wrappers specializing Mathlib's Gaussian and Gamma integrals to the moments used by the
 endpoint Laplace table, the fold slow-passage solvability condition and the guard first-passage
@@ -16,27 +16,6 @@ Scope.
   `integral_rpow_mul_exp_neg_mul_rpow`
   (`∫_{x>0} x^q exp (-b x^p) = b^{-(q+1)/p} (1/p) Γ((q+1)/p)`), `integral_neg_eq_self` /
   `integral_comp_abs` (reflection and evenness on `ℝ`).
-
-Source: internal notes §1.1 (moment table);
-internal notes §1.2–§1.3 (`∫ e^{-τ²} = √π`, odd weights vanish);
-internal notes §2.
-
-Results.
-* `halfMoment0` — the half-line Gaussian mass `∫_0^∞ e^{-b ξ²/2} dξ` of the endpoint Laplace
-  table.
-* `integral_exp_neg_sq`, `integral_sq_mul_exp_neg_sq`, `integral_exp_neg_sq_mul_odd`,
-  `integral_odd_moments_vanish` — the full-line weight `e^{-τ²}` of the fold slow-passage
-  solvability condition: `∫ e^{-τ²} = √π`, `∫ τ² e^{-τ²} = √π/2`, odd integrands vanish
-  (instances of `integral_eq_zero_of_odd`: the integral of an odd function is `0`).
-* `gaussMoment1`, `gaussMoment3`, `gaussMoment5` — the half-line moments `∫_0^∞ ξⁿ e^{−cξ²}`
-  (`n = 1, 3, 5`) used by the endpoint Laplace table (`c = b/2`) and the guard first-passage
-  asymptotics.
-* `gaussMoment2_Ioi` — `∫_0^∞ u² e^{−βu²} du = √(π/β)/(4β)` (endpoint Laplace two-term
-  expansion).
-* `intervalIntegral_le_integral_Ioi`, `integral_exp_neg_mul_sq_interval_bounds` — finite-interval
-  bounds, `√(π/β)/2 − e^{−βL²}/(2βL) ≤ ∫_0^L e^{−βu²} du ≤ √(π/β)/2`.
-* `integral_mul_exp_neg_mul_sq_interval` — the closed form
-  `∫_0^L u e^{−βu²} du = (1 − e^{−βL²})/(2β)`.
 -/
 
 noncomputable section

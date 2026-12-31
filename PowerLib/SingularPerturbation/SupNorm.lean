@@ -18,24 +18,9 @@ Scope.
 * No definitions, models or dynamics: an inequality between two norms on `ℝᵐ`, kept in a module
   with no library imports so that low modules can use it.
 
-Source: comparison of the Euclidean and sup norms on `ℝᵐ` (`|v|₂² ≤ m ‖v‖∞²`), needed by the
-uniform linearization of the boundary layer (`PowerLib/SingularPerturbation/BoundaryLayer.lean`,
-internal notes §1.2) and by the action bound of the gradient-path construction
-of `PowerLib/Stochastic/LargeDeviations.lean` (internal notes).
-
-Results.
-* `sq_norm_le_sum` — `‖w‖² ≤ Σᵢ ‖wᵢ‖²` for vectors in any normed group (moved here from
-  non-public work, generalized from `ℂ`).
-* `norm_sq_le_dotProduct_self` — `‖v‖² ≤ v ⬝ᵥ v` on any finite index type (moved here from
-  `PowerLib/SingularPerturbation/BoundaryLayer.lean` under its name and generalized from `Fin m`,
-  so that the Floquet instability modules use it too).
-* `norm_dotProduct_le_sum` — `‖u ⬝ᵥ y‖ ≤ (Σᵢ ‖uᵢ‖) ‖y‖` over any normed ring (its instance
-  `Periodic.AndronovWittQuantitative.abs_dotProduct_le_sum_abs_mul_norm` over `ℝ`).
-* `norm_dotProduct_le` — `‖v ⬝ᵥ w‖ ≤ |X| ‖v‖ ‖w‖` over any normed ring (its instances
-  `KreinStrongStability.norm_star_dotProduct_le` over `ℂ` and `Periodic.abs_dotProduct_le_card`
-  over `ℝ`).
-* `dotProduct_self_le_card_mul_norm_sq` — `v ⬝ᵥ v ≤ m ‖v‖²` (moved here from
-  `PowerLib/SingularPerturbation/BoundaryLayer.lean`, which imports this module, under its name).
+Source: comparison of the Euclidean and sup norms on `ℝᵐ` (`|v|₂² ≤ m ‖v‖∞²`), needed by the uniform
+linearization of the boundary layer (`PowerLib/SingularPerturbation/BoundaryLayer.lean`) and by the
+action bound of the gradient-path construction of `PowerLib/Stochastic/LargeDeviations.lean`.
 
 Family and connection conclusions.
 * None: a generic inequality, used inside the proofs of other modules.

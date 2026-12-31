@@ -15,32 +15,12 @@ Scope.
   leading coefficient.
 
 Source: E. J. Routh, *A Treatise on the Stability of a Given State of Motion* (1877); A. Hurwitz,
-*Math. Ann.* 46 (1895); H. Bilharz, *Z. Angew. Math. Mech.* 24 (1944) (complex coefficients);
-F. R. Gantmacher, *The Theory of Matrices*, vol. 2, Ch. XV; the reduction step in the form
-`p = q + μ s G` of G. Meinsma, *Syst. Control Lett.* 25 (1995) 237–242. The two inequalities
-below replace Meinsma's continuity argument; the second is the Julia–Carathéodory inequality
-(angular derivative at infinity) for the finite Blaschke product `f^♯/f`, proved by induction
-over the roots with one Cauchy–Schwarz step (shared criteria interface for the internal
-formalization, internal notes §1.6).
-
-Results.
-* Two inequalities for `f(s) = c ∏ (s − zᵢ)` with `Re zᵢ ≤ 0`, at `Re s ≥ 0`, with the
-  para-conjugate value `f^♯(s) = (−1)ⁿ conj f(−s̄) = c̄ ∏ (s + z̄ᵢ)`
-  (`neg_one_pow_mul_conj_eval`):
-  `‖f(−s̄)‖ ≤ ‖f(s)‖` (`norm_eval_neg_conj_le`, any leading coefficient), and for real `c ≥ 0`
-  the **Julia inequality** `c Re s ‖f − f^♯‖² ≤ Re(a_{n−1}) (‖f‖² − ‖f^♯‖²)` (`julia_eval`),
-  from its root form `Re s ‖∏(s − zᵢ) − ∏(s + z̄ᵢ)‖² ≤ (∑ −Re zᵢ)(‖∏(s − zᵢ)‖² − ‖∏(s + z̄ᵢ)‖²)`
-  (`julia_multiset`).
-* Complex Routh step (Bilharz): `paraConj f` (`eval_paraConj`), `skewPart f = (f − f^♯)/2`,
-  `routhStepC f = f − (a/b) X skewPart f` (`a` the real leading coefficient, `b = Re a_{n−1}`;
-  `eval_routhStepC`). **`hurwitz_iff_routhStepC`**: for `deg f ≥ 1` and real positive leading
-  coefficient, `f` is Hurwitz iff `Re a_{n−1} > 0` and `routhStepC f` is Hurwitz. The positivity
-  of `Re a_{n−1}` for Hurwitz `f`: `re_nextCoeff_pos` (Stodola, complex form).
-* Real Routh step: `altPart p` (the part of parity `n − 1`, `p = L + altPart p`),
-  `routhStep p = p − (a_n/a_{n−1}) X altPart p` (Routh's rows `r₁, r₂`; `aeval_routhStep_eq`, its
-  evaluation; `aeval_routhStep`, the evaluation of `routhStepC` of the complexified polynomial).
-  **`hurwitz_iff_routhStep`**: for `deg p ≥ 1`, `a_n > 0`: `p` is Hurwitz iff `a_{n−1} > 0` and
-  `routhStep p` is Hurwitz.
+*Math. Ann.* 46 (1895); H. Bilharz, *Z. Angew. Math. Mech.* 24 (1944) (complex coefficients); F. R.
+Gantmacher, *The Theory of Matrices*, vol. 2, Ch. XV; the reduction step in the form `p = q + μ s G`
+of G. Meinsma, *Syst. Control Lett.* 25 (1995) 237–242. The two inequalities below replace Meinsma's
+continuity argument; the second is the Julia–Carathéodory inequality (angular derivative at
+infinity) for the finite Blaschke product `f^♯/f`, proved by induction over the roots with one
+Cauchy–Schwarz step (shared criteria interface for the internal formalization).
 
 Proof of the step. Write `F = (f + f^♯)/2`, `G = (f − f^♯)/2` (values at `s`), `μ = a/b`,
 `q = f − μ s G`. Necessity: at a root `s` of `q` with `Re s ≥ 0`, `f(s) = μ s G` and

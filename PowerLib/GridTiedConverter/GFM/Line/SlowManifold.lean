@@ -16,28 +16,6 @@ Scope.
   the correction `h₁` is the `O(ε)` term of the slow manifold. No statement here bounds the
   `O(ε²)` remainder or the distance of trajectories (no Tikhonov theorem is asserted); the
   generic singular-perturbation laws are `PowerLib/Dynamics/SingularPerturbation/`.
-
-Source: study note internal notes (a) and its script `t4_01_slow_manifold.py`
-(discovery evidence only).
-
-Results.
-* `Network.isHurwitz_lineJacobian_iff`: the line block is Hurwitz iff `R > 0` (normal
-  hyperbolicity of the slow manifold, uniformly in `ω₀`).
-* The slope `i_s'(δ) = j E e^{jδ}/Z` of the quasi-steady current, in components
-  `Network.isRateD`, `Network.isRateQ` (`Network.hasDerivAt_is_re`, `Network.hasDerivAt_is_im` of
-  `PowerLib/GridTiedConverter/GFM/Line/Model.lean`); `Network.line_residual_h1`: on
-  `i = i_s(δ) + h₁(δ, ω)` the line equation `L i̇ = E e^{jδ} − V − Z i` along `δ̇ = ω` leaves the
-  residual `L ω i_s'(δ)`, i.e. `Z h₁ = −L ω i_s'(δ)`: `h₁` solves the first-order invariance
-  equation.
-* `Network.hasDerivAt_ownPhasor`: `h₁(δ, ω) / ω` is the derivative at `ω = 0` of the phasor
-  current `E e^{jδ}/(R + j(ω₀ + ω)L)` at the converter's own frequency, so `i_s + h₁` is the
-  first-order Taylor polynomial of the phasor current with the source at `ω₀ + ω` (`V/Z` fixed).
-* `Network.h1_re`, `Network.h1_im` (closed forms) and `Network.power_slowManifold`: the exported
-  power on the corrected manifold is `P(δ) − D_line ω` exactly.
-* First-order slow models: `VSM.firstOrderField_eq_swing` (the slow rows on the corrected
-  manifold are the swing equation with damping `D − D_line`), `VSMLPF.field_qss1_two` (the
-  filter row `ω_c (P(δ) − D_line ω − P_f)`), `PSC.field_qss1_zero` (the angle row
-  `K_p (P_ref − P(δ) + D_line ω)`, i.e. droop `D = 1/K_p` reduced to `D − D_line`).
 -/
 
 noncomputable section

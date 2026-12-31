@@ -12,9 +12,6 @@ Scope.
 * Generic probability: Mathlib's real Gaussian law `gaussianReal μ v`; no model.
 
 Source: Mathlib's `variance_fun_id_gaussianReal` and `integral_id_gaussianReal`.
-
-Results.
-* `integral_sub_sq_gaussianReal` — `∫ (x − μ)² dN(μ, v) = v`.
 -/
 
 namespace PowerLib.Stochastic

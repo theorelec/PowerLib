@@ -14,59 +14,24 @@ model.
 
 Model boundary.
 Common to both models:
-* Continuous-time, linear, small-signal single-area model (the note's "one equivalent machine"
-  premise), Kundur per-unit: `Δω` per-unit, `M = M_eff = 2 H_eq` [s], powers in system-base
+* Continuous-time, linear, small-signal single-area model, Kundur per-unit: `Δω` per-unit,
+  `M = M_eff = 2 H_eq` [s], powers in system-base
   per-unit, generation-side balance `M Δω̇ = ΔP_m − ΔP_L − D Δω` (load increase positive).
 * Input (one port): load step `ΔP_L` (`Frequency.load`); output `Δω`. No AGC
   (`ΔP_C = 0`), dead-band, rate limit, valve saturation, PLL, delay, PWM, voltage dynamics.
 * Reheat steam turbine with `T_CH` neglected: `G_turb(s) = (1 + s F T_R)/(1 + s T_R)`
   (`F = F_HP`, `T_R = T_RH`); governor `T_g ΔṖ_v = −ΔP_v − K_R Δω`.
 * Third-order model (`plant`, state `x = (Δω, ΔP_m, ΔP_v)` in `EuclideanSpace ℝ (Fin 3)`),
-  state matrix (corrected §1.8)
+  state matrix
   `A = [[−D/M, 1/M, 0], [−F K_R/T_g, −1/T_R, 1/T_R − F/T_g], [−K_R/T_g, 0, −1/T_g]]`.
 * Second-order reduction (`reducedPlant`, `T_g → 0`, state `x = (Δω, ΔP_RH)`): the governor is
   static (`ΔP_v = −K_R Δω`) and `G_turb` is realised with the reheat (low pressure) state
   `ΔP_RH = ΔP_m + F K_R Δω`, `T_R ΔṖ_RH = −ΔP_RH − (1 − F) K_R Δω`. The reduction `T_g → 0`
   itself (a singular-perturbation limit) is not formalized: the reduced model is a separate
-  model, checked against the note's §1.5 equations and transfer function. It is
+  model, checked against the full equations and transfer function. It is
   `SwingGovernor.plant M (D + F K_R) ((1 − F) K_R) T_R`, so the exact nadir closed form of
   `Frequency.SwingNadir` applies, and with `0 < M`, `0 < T_R` it is a member of
   `SwingGovernor.family` (`reducedModel`).
-
-Source: internal notes §1.2–§1.8 (turbine `G_turb`, governor, third-order
-SFR transfer function §1.4, second-order reduction §1.5, nadir §1.6, RoCoF / steady state §1.7,
-state-space form §1.8).
-
-Results.
-Third-order model:
-* `field_swing`, `field_governor`, `field_turbine`: the three rows are the swing equation, the
-  governor, and the time-domain form `T_R ΔṖ_m + ΔP_m = ΔP_v + F T_R ΔṖ_v` of `G_turb`.
-* `transfer_apply` (domain, M): `Linear.transfer` equals the §1.4 third-order transfer
-  function.
-* `isHurwitz_plant_iff` (Routh–Hurwitz in the coefficients,
-  `Criteria.isHurwitz_iff_of_coeffs_cubic`), `routhQuantity_eq`, `mem_den_attractive_iff`,
-  `mem_den_globallyExponentiallyStable`: with
-  `a₃ = M T_g T_R`, `a₂ = M (T_g + T_R) + D T_g T_R`, `a₁ = M + D (T_g + T_R) + K_R F T_R`,
-  `a₀ = D + K_R`, the Routh quantity is
-  `a₂ a₁ − a₃ a₀ = M²(T_g+T_R) + M D (T_g+T_R)² + M K_R T_R [F (T_g+T_R) − T_g]
-     + D² T_g T_R (T_g+T_R) + D K_R F T_g T_R²`,
-  so `F ≥ T_g/(T_g + T_R)` (with `D, K_R ≥ 0`, `K_R + D > 0`) makes the model Hurwitz. The
-  note states no stability condition; this one is added.
-* `isEquilibrium_iff` (domain, M): unique equilibrium
-  `(−ΔP_L/(K_R+D), K_R ΔP_L/(K_R+D), K_R ΔP_L/(K_R+D))` for the load step.
-* `rocof`, `tendsto_freq` (private implementation evidence): initial RoCoF `−ΔP_L/M`;
-  `Δω → −ΔP_L/(K_R + D)` along every forward solution (§1.7).
-Second-order reduction:
-* `reduced_field_swing`, `reduced_field_turbine`, `reduced_transfer_apply`,
-  `reduced_natFreq_sq`, `reduced_two_mul_dampingRatio_mul_natFreq`: the §1.5 equations,
-  transfer function, `ω_n² = (K_R + D)/(M T_R)` and `2 ζ ω_n = (M + (D + K_R F) T_R)/(M T_R)`.
-* `reducedModel_plant`: the reduced model is the swing + governor model `reducedModel`
-  (`D + F K_R`, `(1 − F) K_R`, `T_R`), so its trajectory-level evidence is that of
-  `SwingGovernor` / `SwingNadir` there (RoCoF `−ΔP_L/M`, `Δω → −ΔP_L/(K_R + D)`, and for `ζ < 1`
-  and a load increase the exact first minimum of `Δω` over `t ≥ 0`). In the §1.6 form:
-  `reduced_nadirTime_eq` (`t_n = atan2(ω_d T_R, ζ ω_n T_R − 1)/ω_d`,
-  `atan2(y, x) = arg (x + j y)`) and `reduced_nadirValue_eq`
-  (`−ΔP_L/(K_R + D) · [1 + √(1 − 2 ζ ω_n T_R + ω_n² T_R²) e^{−ζ ω_n t_n}]`).
 
 Family and connection conclusions.
 * Constant-input families (`loadStepFamily`: the generic `Family.constantInput` at the
@@ -93,23 +58,6 @@ Family and connection conclusions.
 * Static evidence: `isEquilibrium_iff`. Private implementation evidence (trajectory level,
   Rules §3a): `rocof`, `tendsto_freq`; for the reduced
   model those of `SwingGovernor` and `SwingNadir` at `reducedModel` (`reducedModel_plant`).
-
-Corrections.
-* §1.8 state matrix: the note's second row `[−F K_R/(T_R T_g), −1/T_R, (1 − F)/T_R]` does not
-  realise `G_turb`: its static gain is `−1/(D + K_R (1 − F + F/T_g))`
-  (`notePlant_transfer_zero`) instead of the §1.4/§1.7 value `−1/(K_R + D)` (`transfer_zero`),
-  so its transfer function differs from §1.4 whenever `K_R F (1 − T_g) ≠ 0`
-  (`notePlant_transfer_ne`; `F/T_g` is also dimensionally inconsistent). The corrected second
-  row is `[−F K_R/T_g, −1/T_R, 1/T_R − F/T_g]` (`field_turbine`, `transfer_apply`).
-* §1.6 nadir time: the note's `t_n = arctan(ω_d T_R/(1 − ζ ω_n T_R))/ω_d` has the wrong sign
-  in the denominator; whenever `ζ ω_n T_R > 1` it equals `−t_n < 0`
-  (`noteNadirTime_eq_neg`). (Typical parameters `2H = 8 s`, `T_R = 7 s`, `F = 0.3`,
-  `K_R = 20`, `D = 1` give `ζ ω_n T_R ≈ 3.6`; RK4 gives `t_n ≈ +2.20 s`, the note `−2.20 s`.)
-* §1.6 states that the closed form needs the approximation `ζ ω_n ≪ 1/T_RH`; it does not:
-  the nadir of the reduced model (`reducedModel_plant`, `reduced_nadirValue_eq`) is exact.
-  The note's amplitude
-  `α e^{−ζω_n t_n} sin(ω_d t_n + φ)` with `φ = ω_d t_n` is replaced by the exact
-  `√(1 − 2 ζ ω_n T_R + ω_n² T_R²) e^{−ζ ω_n t_n}`.
 -/
 
 noncomputable section
@@ -126,7 +74,7 @@ def plant (M D K F Tg TR : ℝ) : Linear.Plant 3 1 where
   C := !![1, 0, 0]
   D := 0
 
-/-- The state matrix printed in the note's §1.8 (second row as in the note). -/
+/-- The uncorrected state matrix. -/
 def notePlant (M D K F Tg TR : ℝ) : Linear.Plant 3 1 where
   A := !![-D / M, 1 / M, 0; F / TR * (1 / Tg) * (-K), -1 / TR, (1 - F) / TR; -K / Tg, 0, -1 / Tg]
   B := !![-1 / M; 0; 0]
@@ -190,7 +138,7 @@ variable {M D K F Tg TR ΔPL : ℝ}
   field_simp
   ring
 
-/-! ## Transfer function (§1.4) -/
+/-! ## Transfer function -/
 
 @[tmio M, powerlib_domain] theorem det_characteristicMatrix (hM : M ≠ 0) (hTg : Tg ≠ 0)
     (hTR : TR ≠ 0) (s : ℂ) :
@@ -204,7 +152,7 @@ variable {M D K F Tg TR ΔPL : ℝ}
   field_simp
   ring
 
-/-- §1.4: `Δω(s)/ΔP_L(s) = −(1 + s T_g)(1 + s T_R) /
+/-- `Δω(s)/ΔP_L(s) = −(1 + s T_g)(1 + s T_R) /
 (M s (1 + s T_g)(1 + s T_R) + D (1 + s T_g)(1 + s T_R) + K_R (1 + s F T_R))`
 (both sides are `0` at the poles). -/
 @[tmio M, powerlib_domain] theorem transfer_apply (hM : M ≠ 0) (hTg : Tg ≠ 0) (hTR : TR ≠ 0)
@@ -339,7 +287,7 @@ right half plane. -/
   · rw [det_A hM.ne' hTg.ne' hTR.ne', neg_div]
     exact neg_pos.2 (div_neg_of_neg_of_pos h h3)
 
-/-! ## Steady state (§1.7) -/
+/-! ## Steady state -/
 
 /-- The equilibria for the load step are exactly the steady state. Static evidence on the
 model, not a connection conclusion. -/
@@ -409,7 +357,7 @@ Routh–Hurwitz conditions hold. -/
   rw [family_isLinear.den_hurwitz (Or.inl hP)]
   exact isHurwitz_plant_iff m.M_pos m.Tg_pos m.TR_pos
 
-/-- §1.7 with the added sufficient condition `F ≥ T_g/(T_g + T_R)` (and `D, K_R ≥ 0`,
+/-- With the added sufficient condition `F ≥ T_g/(T_g + T_R)` (and `D, K_R ≥ 0`,
 `K_R + D > 0`): the operating point is globally exponentially stable; by linearity so is the
 steady state of every constant load step. -/
 @[tmio TM, powerlib_domain] theorem mem_den_globallyExponentiallyStable (m : Model) (hD : 0 ≤ m.D)
@@ -445,7 +393,7 @@ load `ΔP_L = 1` the steady state is an equilibrium at which the port supplies
   rw [hsupply]
   exact div_neg_of_neg_of_pos (by norm_num) hKD
 
-/-! ## Correction: the note's §1.8 state matrix -/
+/-! ## Correction: the uncorrected state matrix -/
 
 /-- Transfer function of the corrected plant at `s = 0` (static gain `−1/(K_R + D)`). -/
 @[tmio M, powerlib_domain] theorem transfer_zero (hM : M ≠ 0) (hTg : Tg ≠ 0) (hTR : TR ≠ 0) :
@@ -454,7 +402,7 @@ load `ΔP_L = 1` the steady state is an equilibrium at which the port supplies
   push_cast
   ring_nf
 
-/-- The note's §1.8 matrix has static gain `−1/(D + K_R (1 − F + F/T_g))`. -/
+/-- The uncorrected matrix has static gain `−1/(D + K_R (1 − F + F/T_g))`. -/
 @[tmio M, powerlib_domain] theorem notePlant_transfer_zero (hM : M ≠ 0) (hTg : Tg ≠ 0)
     (hTR : TR ≠ 0) :
     Linear.transfer (notePlant M D K F Tg TR) 0 0 0 =
@@ -480,9 +428,9 @@ load `ΔP_L = 1` the steady state is an equilibrium at which the port supplies
   · rw [h]; simp
   · field_simp
 
-/-- Correction (§1.8): whenever `K_R F (1 − T_g) ≠ 0` the note's state matrix and the corrected
-one have different transfer functions (already at `s = 0`), so the note's matrix does not
-realise the §1.4 transfer function. -/
+/-- Correction: whenever `K_R F (1 − T_g) ≠ 0` the uncorrected state matrix and the corrected
+one have different transfer functions (already at `s = 0`), so the uncorrected matrix does not
+realise the model's transfer function. -/
 @[tmio M, powerlib_domain] theorem notePlant_transfer_ne (hM : M ≠ 0) (hTg : Tg ≠ 0) (hTR : TR ≠ 0)
     (hK : K ≠ 0) (hF : F ≠ 0) (hT1 : Tg ≠ 1) :
     Linear.transfer (notePlant M D K F Tg TR) 0 0 0 ≠
@@ -501,7 +449,7 @@ realise the §1.4 transfer function. -/
     · exact hF h
   · exact hT1 (by linarith)
 
-/-! ## Second-order reduction (§1.5) and exact nadir (§1.6) -/
+/-! ## Second-order reduction and exact nadir -/
 
 /-- Reduced SFR (`T_g → 0`), state `(Δω, ΔP_RH)` with `ΔP_RH = ΔP_m + F K_R Δω`. -/
 def reducedPlant (M D K F TR : ℝ) : Linear.Plant 2 1 :=
@@ -529,7 +477,7 @@ the field satisfies `T_R ΔṖ_m + ΔP_m = ΔP_v + F T_R ΔṖ_v`, i.e. `G_turb`
         (SwingGovernor.plant M (D + F * K) ((1 - F) * K) TR).inputField (load ΔPL) x 0)
   linear_combination h
 
-/-- §1.5 transfer function `−(1 + T_R s)/(M T_R s² + (M + (D + K_R F) T_R) s + (K_R + D))`. -/
+/-- Transfer function `−(1 + T_R s)/(M T_R s² + (M + (D + K_R F) T_R) s + (K_R + D))`. -/
 @[tmio M, powerlib_domain] theorem reduced_transfer_apply (hM : M ≠ 0) (hTR : TR ≠ 0) (s : ℂ) :
     Linear.transfer (reducedPlant M D K F TR) s 0 0 =
       -(1 + (TR : ℂ) * s) / ((M : ℂ) * TR * s ^ 2 + (M + (D + K * F) * TR) * s + (K + D)) := by
@@ -537,14 +485,14 @@ the field satisfies `T_R ΔṖ_m + ΔP_m = ΔP_v + F T_R ΔṖ_v`, i.e. `G_turb`
   push_cast
   ring_nf
 
-/-- §1.5 boxed: `ω_n² = (K_R + D)/(M T_R)`. -/
+/-- Boxed: `ω_n² = (K_R + D)/(M T_R)`. -/
 @[tmio M, powerlib_domain] theorem reduced_natFreq_sq (hM : 0 < M) (hTR : 0 < TR)
     (hKD : 0 ≤ K + D) :
     SwingGovernor.natFreq M (D + F * K) ((1 - F) * K) TR ^ 2 = (K + D) / (M * TR) := by
   rw [SwingGovernor.natFreq_sq hM hTR (by linarith)]
   ring_nf
 
-/-- §1.5 boxed: `2 ζ ω_n = (M + (D + K_R F) T_R)/(M T_R)`. -/
+/-- Boxed: `2 ζ ω_n = (M + (D + K_R F) T_R)/(M T_R)`. -/
 @[tmio M, powerlib_domain] theorem reduced_two_mul_dampingRatio_mul_natFreq (hM : 0 < M)
     (hTR : 0 < TR) (hKD : 0 < K + D) :
     2 * SwingGovernor.dampingRatio M (D + F * K) ((1 - F) * K) TR *
@@ -575,10 +523,10 @@ member of the swing + governor family. -/
     apply Complex.ext <;> simp <;> field_simp
   rw [h, Complex.arg_real_mul _ (by positivity)]
 
-/-- The note's §1.6 nadir time `arctan(ω_d T_R/(1 − σ T_R))/ω_d`. -/
+/-- The uncorrected nadir time `arctan(ω_d T_R/(1 − σ T_R))/ω_d`. -/
 def noteNadirTime (σ ωd TR : ℝ) : ℝ := Real.arctan (ωd * TR / (1 - σ * TR)) / ωd
 
-/-- Correction (§1.6): for `σ T_R > 1` (`σ = ζ ω_n`) the note's formula is the negative of the
+/-- Correction: for `σ T_R > 1` (`σ = ζ ω_n`) the uncorrected formula is the negative of the
 true first-minimum time `arg (σ − 1/T_R + j ω_d)/ω_d`. -/
 @[tmio M, powerlib_domain] theorem noteNadirTime_eq_neg {σ ωd : ℝ} (hTR : 0 < TR) (hωd : 0 < ωd)
     (h : 1 < σ * TR) :
@@ -595,7 +543,7 @@ true first-minimum time `arg (σ − 1/T_R + j ω_d)/ω_d`. -/
   rw [heq, harg, neg_neg_iff_pos]
   exact div_pos (Real.arctan_pos.2 (div_pos (mul_pos hωd hTR) (by linarith))) hωd
 
-/-- Exact nadir value of the reduced model with the §1.5 parameters substituted. -/
+/-- Exact nadir value of the reduced model with the parameters substituted. -/
 @[tmio M, powerlib_domain] theorem reduced_nadirValue_eq :
     SwingGovernor.nadirValue M (D + F * K) ((1 - F) * K) TR ΔPL =
       -ΔPL / (K + D) * (1 + Real.sqrt (1 -
@@ -606,7 +554,7 @@ true first-minimum time `arg (σ − 1/T_R + j ω_d)/ω_d`. -/
   unfold SwingGovernor.nadirValue
   rw [show (1 - F) * K + (D + F * K) = K + D by ring]
 
-/-- The reduced model's nadir time in the corrected §1.6 form
+/-- The reduced model's nadir time in the corrected form
 `t_n = atan2(ω_d T_R, ζ ω_n T_R − 1)/ω_d`. -/
 @[tmio M, powerlib_domain] theorem reduced_nadirTime_eq (hTR : 0 < TR) :
     SwingGovernor.nadirTime M (D + F * K) ((1 - F) * K) TR =
@@ -619,7 +567,7 @@ true first-minimum time `arg (σ − 1/T_R + j ω_d)/ω_d`. -/
 /-! ## Implementation evidence (private, trajectory level) -/
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.7: from rest, `Δω̇(0⁺) = −ΔP_L/M` (the turbine zero does not change the initial slope). -/
+From rest, `Δω̇(0⁺) = −ΔP_L/M` (the turbine zero does not change the initial slope). -/
 @[tmio TM, powerlib_domain] private theorem rocof {x : ℝ → ℝ³}
     (hx : IsIntegralCurveOn x (fun _ y => (plant M D K F Tg TR).inputField (load ΔPL) y)
       (Ici 0)) (h0 : x 0 = 0) :
@@ -631,7 +579,7 @@ true first-minimum time `arg (σ − 1/T_R + j ω_d)/ω_d`. -/
   ring
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.7 with the added sufficient condition `F ≥ T_g/(T_g + T_R)`: `Δω(t) → −ΔP_L/(K_R + D)` along
+With the added sufficient condition `F ≥ T_g/(T_g + T_R)`: `Δω(t) → −ΔP_L/(K_R + D)` along
 every forward solution under the load step. -/
 @[tmio TM, powerlib_domain] private theorem tendsto_freq (hM : 0 < M) (hTg : 0 < Tg) (hTR : 0 < TR)
     (hD : 0 ≤ D) (hK : 0 ≤ K) (hKD : 0 < K + D) (hF : Tg / (Tg + TR) ≤ F) {x : ℝ → ℝ³}

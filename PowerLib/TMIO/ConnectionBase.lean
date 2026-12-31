@@ -14,11 +14,6 @@ Scope.
 * Generic complete lattices and powerset relations; no engineering model or semantic predicate.
 
 Source: Mathlib's `LowerAdjoint`, arbitrary-infimum homomorphisms and relational Galois connection.
-
-Results.
-* `generate`, `closure` and `cover`: primitive maps used by the connection certificate grammar.
-* `Seed`: the four carrier lattices and their three supplied upper maps; derived laws live in
-  `Derived`.
 -/
 
 namespace PowerLib.TMIO
@@ -44,7 +39,7 @@ def cover {S Q : Type*} (R : SetRel S Q) : sInfHom (Set Q) (Set S) where
     rw [sInf_image]
     exact (show GaloisConnection R.image R.core from fun _ _ => SetRel.image_subset_iff).u_sInf
 
-/-- Generation data (v0.3 §2): four complete lattices and one arbitrary-infimum preserving
+/-- Generation data: four complete lattices and one arbitrary-infimum preserving
 semantic map per adjacent edge, from the later layer back to the earlier one. The order of each
 lattice is part of its type. -/
 structure Seed (T M I O : Type*) [CompleteLattice T] [CompleteLattice M] [CompleteLattice I]

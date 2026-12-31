@@ -37,24 +37,6 @@ Source: the duality between inductive and capacitive power transfer (F. Lu, H. Z
 "A review on the recent development of capacitive wireless power transfer technology",
 *Energies* 10 (2017) 1752); the efficiency, its maximum and the optimal load of the inductive link
 in `PowerLib/WPT/Link.lean`, read through that duality.
-
-Results.
-* The model: `Link` (`coupler`, `load`, `freq`), `Solves`, `inputPower` (`Re(J V̄₁)`),
-  `outputPower` (`G_L |V₂|²`), `efficiency`, `quality` (`Q = ωC/G`): the input power, output
-  power, efficiency and quality factor of `WPT.Link` read on the dual inductive link (`toLink`,
-  `Passive.ParallelRLC.toSeries`).
-* Duality: `toLink` (the dual inductive link), `solves_iff_toLink` (the phasor equations of the
-  link are those of `toLink`), `toLink_mutualReactance` (the mutual reactance of `toLink` is
-  `−ωCm`), `solves_iff` (the phasor equations written out).
-* Power and efficiency: `inputPower_eq` (power balance:
-  `Re(J V̄₁) = G₁|V₁|² + (G₂ + G_L)|V₂|²`), `efficiency_eq` (the efficiency of every solution with
-  `V₁ ≠ 0` is `WPT.Link.eta G₁ G₂ B₂ (ωCm)² G_L`).
-* The optimum at parallel resonance of the secondary (`B₂ = 0`): `efficiency_le_maxEfficiency`
-  (the efficiency never exceeds `WPT.Link.maxEfficiency G₁ G₂ (ωCm)²`),
-  `efficiency_eq_maxEfficiency_iff` (it reaches it exactly at
-  `G_L = WPT.Link.optimalLoad G₁ G₂ (ωCm)²`), `fomSq_eq` (the figure of merit
-  `U² = WPT.Link.fomSq G₁ G₂ (ωCm)² = (ωCm)²/(G₁G₂)` is `k² Q₁ Q₂` with the coupling coefficient
-  `k = Cm/√(C₁C₂)` and the port quality factors `Q_k = ωC_k/G_k`).
 -/
 
 noncomputable section

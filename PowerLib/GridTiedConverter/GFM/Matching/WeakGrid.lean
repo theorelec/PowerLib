@@ -38,37 +38,14 @@ Model boundary.
   experiment of §V, and global results (the source proves none for the weak grid, and `W` is
   tilted, unbounded below in general).
 
-Source: C. Arghir, F. Dörfler, "The electronic realization of synchronous machines: model
-matching, angle tracking, and energy shaping techniques", IEEE Trans. Power Electron. 35(4)
-(2020) 4398–4410, author version (ETH Research Collection, `bare_jrnl.pdf`, text layer read):
-§IV, the model (30a)–(30d) with Fig. 8 (`θ_g' = ω₀`, `i_g` of constant magnitude `i₀`), the
-internal models (31a) `î_s = −(Y_f⁻¹ + Z_s)⁻¹ (μ u* (−sin θ, cos θ) + Y_f⁻¹ i_g)`, (31b)
-`v̂_f = (Z_s Y_f + I)⁻¹ (μ u* (−sin θ, cos θ) − Z_s i_g)`, the powers (32)
-`P̂_f = i_gᵀ v̂_f`, `Q̂_f = i_gᵀ [0 1; −1 0] v̂_f`, (33)–(36), (37)
-`P̂_loss = ½ î_sᵀ R_s î_s + ½ v̂_fᵀ G_f v̂_f`, (38) `î_x = (P̂_loss + P̂_f)/u*`, (39); internal
-internal notes ("weak grid 用基于 Q̂_f 的 Bregman 散度").
-
-Results.
-* Static (source identities): `steady_d`, `steady_q` (the internal models are the steady state at
-  `u_dc = u*`), `Phat_sub_dQhat` (**(33) is exact**: `P̂_f − ∇Q̂_f` is the constant
-  `−i₀²(R_s + G_f N)/|1 + Z_sY_f|²`), `eta_mul_gradW` (**(35)**: `η ∇W = (P̂_f − P*_f)/u*`, the
-  synchronizing torque is the active-power droop), `ustar_mul_ixHat` (**correction of (37)**: the
-  power balance is `u* î_x = R_s‖î‖² + G_f‖v̂‖² + P̂_f`, so (38) holds with twice the loss (37) as
-  printed), `idc_eq_injection` (with that loss, (36) is (39)).
-* Static (internal-model calculus): `D_pos`, `hasDerivAt_vHatD`, `hasDerivAt_vHatQ`,
-  `hasDerivAt_iHatD`, `hasDerivAt_iHatQ`, `hasDerivAt_W` (`W' = ∇W`), `hasDerivAt_gradW`,
-  `dv_sq`, `dj_sq` (`|v̂'|² = μ²u*²/|1+Z_sY_f|²`, `|î'|² = |Y_f|² |v̂'|²`), `steady_d'`,
-  `steady_q'`.
-* Static (equilibria and energy): `field_eq_zero_of_gradW_eq_zero` (every angle with
-  `P̂_f(θ_dq) = P*_f` gives an equilibrium `(θ_dq, u*, î(θ_dq), v̂(θ_dq))`), `field_point`,
-  `field_add_two_pi`, `energy_differentiable`, `fderiv_energy`, `energy_lie` (**the energy
-  balance**: with `H = C_dc ũ²/2 + W(θ) + L_s‖ĩ‖²/2 + C_f‖ṽ‖²/2`,
-  `dH/dt = −(G_dc+K_p) ũ² − R_s‖ĩ‖² − G_f‖ṽ‖² − η ũ (L_s ĩᵀ î' + C_f ṽᵀ v̂')`), `energy_lie_le`
-  (`dH/dt ≤ −margin ũ²`, `margin = G_dc + K_p − η²μ²u*² (L_s²|Y_f|²/(4R_s) + C_f²/(4G_f))/
-  |1 + Z_sY_f|²`).
-* Linearization: `jac`, `hasFDerivAt_field_point`, `field_contDiff`, `jac_apply`, the quadratic
-  energy `lyap` (`lyap_form`) and its dissipation (`lyap_jac`, `lyap_jac_le`), `jac_isHurwitz`
-  (`margin > 0`, `W''(θ*_dq) = kW > 0`, `η ≠ 0`).
+Source: C. Arghir, F. Dörfler, "The electronic realization of synchronous machines: model matching,
+angle tracking, and energy shaping techniques", IEEE Trans. Power Electron. 35(4) (2020) 4398–4410,
+author version (ETH Research Collection, `bare_jrnl.pdf`, text layer read): §IV, the model
+(30a)–(30d) with Fig. 8 (`θ_g' = ω₀`, `i_g` of constant magnitude `i₀`), the internal models (31a)
+`î_s = −(Y_f⁻¹ + Z_s)⁻¹ (μ u* (−sin θ, cos θ) + Y_f⁻¹ i_g)`, (31b)
+`v̂_f = (Z_s Y_f + I)⁻¹ (μ u* (−sin θ, cos θ) − Z_s i_g)`, the powers (32) `P̂_f = i_gᵀ v̂_f`,
+`Q̂_f = i_gᵀ [0 1; −1 0] v̂_f`, (33)–(36), (37) `P̂_loss = ½ î_sᵀ R_s î_s + ½ v̂_fᵀ G_f v̂_f`, (38)
+`î_x = (P̂_loss + P̂_f)/u*`, (39).
 
 Family and connection conclusions.
 * `family : Family Model Requirement 6 0`: the translated loops (`family_isAutonomous`).

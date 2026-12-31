@@ -17,11 +17,6 @@ Source: Mathlib's `Complex.ofRealCLM` and `ContinuousLinearMap.contDiff`; used b
 of the 13-state grid-forming field (`PowerLib/GridTiedConverter/GFM/FullModel/Saddle.lean`,
 `DCSaddle.lean`).
 
-Results.
-* `contDiff_ofReal` (`fun_prop`) — `x ↦ (x : ℂ)` is `C^k` over `ℝ` for every `k`.
-* `contDiff_re`, `contDiff_im`, `contDiff_conj`, `contDiff_cexp` (`fun_prop`) — `Re`, `Im`,
-  conjugation and `exp` are `C^k` over `ℝ` (real-linear maps, resp. `Complex.contDiff_exp`).
-
 Corrections.
 None.
 

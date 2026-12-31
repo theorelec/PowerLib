@@ -27,34 +27,6 @@ Scope.
   (`LinearSystems.stateTransitionMatrix_self`), `Φ(t, s) Φ(s, τ) = Φ(t, τ)` for `s` between `τ`
   and `t` (`LinearSystems.stateTransitionMatrix_comp`), and `∂_t Φ(t, s) = A(t) Φ(t, s)` on all
   of `ℝ` (`Dynamics.stm_hasDerivAt`). The statements below use forward times `t ≥ s`.
-
-Source: internal notes §1.6 (monodromy `Φ(T, 0)`, multipliers);
-internal notes §1, §5; internal notes §2
-(`Φ' = J Φ`, `Φ(0) = I`).
-
-Results.
-* `transition_unique`, `trajectory_eq` — every forward matrix or vector solution is
-  `Φ(t, s) C`, resp. `Φ(t, s) x(s)` (upstream uniqueness `stateTransitionMatrix_mul_unique`,
-  `stateTransitionMatrix_mulVec_unique` on `[s, t]`).
-* `transition_frame` — change of frame: `Ψ' + Ψ F = A Ψ` on `[0, T]` and `Ψ(0) = I` give
-  `Φ_A(T, 0) = Ψ(T) Φ_F(T, 0)`.
-* `norm_transition_le` — `‖Φ(t, s)‖ ≤ ‖I‖ e^{M (t - s)}` (Peano–Baker term bounds).
-* `transition_add_period` — `Φ(t + T, s + T) = Φ(t, s)` for a `T`-periodic `A` (any real
-  period); `transition_add_period_of_periodic` — the same for continuous `A`, `T > 0`, with the
-  bound discharged by periodicity.
-* `monodromy`, `transition_add_nat_mul_period`, `monodromy_add_int_mul` —
-  `monodromy A T s = Φ(s + T, s)`; `Φ(s + nT, s) = M_s^n`; `M_{s + kT} = M_s`.
-* `charpoly_monodromy`, `spectrum_monodromy` — the characteristic polynomial and the complex
-  spectrum (Floquet multipliers) of `M_s` do not depend on the initial time `s`
-  (`M_0 = Q P`, `M_s = P Q` with `P = Φ(s, 0)`, `Q = Φ(T, s)`).
-* `hasDerivAt_transition_right` — the adjoint equation `∂_s Φ(t, s) = −Φ(t, s) A(s)`;
-  `continuous_transition_right`, `hasDerivAt_transition_right_mulVec`,
-  `contDiff_transition_right_mulVec`, `contDiff_transition_right_mul_apply` (the noise kernel
-  `s ↦ Φ(t, s) B` is `C¹`); from the fundamental-matrix laws of
-  `PowerLib/LinearAlgebra/LyapunovODE.lean`.
-* `transition_preserves`, `map_preserves`, `monodromy_preserves` — a Hamiltonian `A(t)`
-  (`A(t)ᵀ J + J A(t) = 0`) gives `Φ(t, s)ᵀ J Φ(t, s) = J`; complexified, `Φᴴ (κJ) Φ = κJ` for
-  every `κ ∈ ℂ`, in particular the Krein form `−jJ` for the monodromy.
 -/
 
 noncomputable section

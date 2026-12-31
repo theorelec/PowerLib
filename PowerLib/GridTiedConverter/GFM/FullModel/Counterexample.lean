@@ -13,38 +13,8 @@ feed-forward), at its quasi-steady equilibrium `δ* = 0`, `Q* = 2`. Continuous t
 no input; fixed parameters (no time-scale separation). Level: the Jacobian of the field at the
 equilibrium and local (in)stability.
 
-
-
-Source: GFM counterpart study, equilibria note (t6 §c: "δs stability does NOT carry over: 14/20
-full unstable where reduced stable", numerical), full-order model note (t5: "UNPROVED: stability of
-δ+ in full model"); the witness was found by a parameter scan and is certified here exactly
-(rational arithmetic in the kernel); Schur determinant identity (Horn–Johnson, *Matrix Analysis*,
-§0.8.5).
-
-Results.
-* `witness`: `L_f = C_f = 1/10`, `L_g = 1`, `R_f = R_g = 0`, `V = 1`, `E₀ = 2`, `K_pv = K_pc = 2`,
-  `K_iv = K_ic = 1`, `k_ff = 0`, `k_dv = 1`, `M = D = 1/10`, `P_ref = 0`, `ω_q = 1`, `n_q = 0`,
-  `Z_v = 0`; `witness_balance`: `P(0, E₀) = P_ref`, `Q(0, E₀) = 2`.
-* `witness_isHurwitz_reducedJacobian`: the reduced Jacobian at the equilibrium is Hurwitz
-  (synchronizing coefficient `2 > 0`, `M, D, ω_q > 0`).
-* `witness_jacobian_blocks`: the Jacobian `J` of the 13-state field at the equilibrium in block
-  form, `[[fastBlock 0, witnessBblock], [witnessC, witnessD]]` (angle column `witnessB`): the
-  closed-form Jacobian `Params.jacobianClosed` of
-  `PowerLib/GridTiedConverter/GFM/FullModel/Jacobian.lean` at the witness point
-  (`Params.jacobian_eq_jacobianClosed`).
-* `witness_det_sub_jacobian_nonpos`: `det (2 • 1 − J) ≤ 0`: the Schur factorization with the
-  explicit solution `witnessH` (`witnessHblock`) of `(2 − A) H = B` gives
-  `det (2 − A) · 3 (6 + 10 κ)`, `det (2 − A) = |det_ℂ (2 − fastMatrix)|² ≥ 0`,
-  `κ = −492650/622073` (the dynamic synchronizing coefficient at `s = 2`, negative while the
-  static one is `2`). Hence `witness_exists_real_eigenvalue`
-  (`SingularPerturbation.exists_real_eigenvalue_ge_of_det_sub_nonpos`): `J` has a real eigenvalue
-  `μ ≥ 2`.
-* `witness_fastBlock_spectrallyStable`: the boundary layer of the witness is stable. Its fast
-  block, relabelled by `finProdFinEquiv`, is the real image of the rational matrix `witnessA10`
-  (`witness_fastBlock_reindex`, from `witnessRe`, `witnessIm`), and `witnessFastCertificate` is a
-  rational Lyapunov certificate of it produced by the verified synthesizer
-  `lyapunov_certificate%` of `PowerLib/Linear/Synthesis.lean` and checked by the kernel
-  (`Linear.Certificate.isHurwitz`).
+Source: the witness was found by a parameter scan and is certified here exactly (rational arithmetic
+in the kernel); Schur determinant identity (Horn–Johnson, *Matrix Analysis*, §0.8.5).
 
 Family and connection conclusions.
 * `witness_reduced_mem_den_LES` (connection, `QVDroop.family`): the reduced Q–V droop model of the

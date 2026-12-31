@@ -1,6 +1,6 @@
 import PowerLib.TMIO.Generate
 
-/-! # The TMIO chain generated from its seed (v0.3 §2, §5)
+/-! # The TMIO chain generated from its seed
 
 A `Seed` holds four complete lattices `T, M, I, O` (theories, models, implementations,
 observations) and, per adjacent edge, one arbitrary-infimum preserving semantic map pointing back
@@ -14,17 +14,7 @@ Scope.
 * Generic order theory: four arbitrary complete lattices and three semantic maps
   (`PowerLib/TMIO/Generate.lean`); no model and no semantics.
 
-Source: TMIO v0.3 §2 (generation data) and §5 (whole equals parts); the generation theorem of
-`PowerLib/TMIO/Generate.lean`.
-
-Results.
-* `Seed` (`u₁`, `u₂`, `u₃`) and the generated forward maps `Seed.l₁`, `Seed.l₂`, `Seed.l₃`
-  (`l = generate u`, Galois connections `gc_generate`).
-* Composite semantic maps `Seed.uTI`, `Seed.uMO`, `Seed.uTO`; the generated forward map of a
-  composite is the composite of the generated maps (`generate_comp`; for the full chain
-  `Seed.generate_uTO`).
-* The whole chain: `Seed.gc_whole`, `Seed.whole_monotone` (stronger theory data never yields
-  weaker observation data), `Seed.whole_sSup`.
+Source: the generation theorem of `PowerLib/TMIO/Generate.lean`.
 -/
 
 namespace PowerLib.TMIO
@@ -52,7 +42,7 @@ def uMO : sInfHom O M := S.u₂.comp S.u₃
 /-- Whole-chain semantic map from observations back to theories. -/
 def uTO : sInfHom O T := S.u₁.comp (S.u₂.comp S.u₃)
 
-/-- Whole equals parts for the full chain (v0.3 §5). -/
+/-- Whole equals parts for the full chain. -/
 @[tmio T, powerlib_foundation] theorem generate_uTO :
     connection% (⇑(generate S.uTO) = S.l₃ ∘ S.l₂ ∘ S.l₁) := by
   change ⇑(generate S.uTO) = S.l₃ ∘ S.l₂ ∘ S.l₁

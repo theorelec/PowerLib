@@ -14,37 +14,14 @@ stochastic process (no stochastic model is formalized).
 
 Model boundary.
 The reduced PLL field above and its linearization at a stable point. Conventions: the
-linearization is written in the project-code convention of
-`sn-critical-scaling.md` §2: `A = [[−K_p g, −K_i], [g, 0]]` with `g > 0` at a stable point.
+linearization is written in the code convention
+`A = [[−K_p g, −K_i], [g, 0]]` with `g > 0` at a stable point.
 It is the text-convention Jacobian `piPLLJacobian K_p K_i h′` with `h′ = −g`, conjugated by
 `diag(1, −1)` (`linA`, by definition; so it is Hurwitz iff `0 < K_p g ∧ 0 < K_i g`,
 `PLL.piPLLJacobian_isHurwitz_iff` through `Linear.isHurwitz_conj`). Voltage-channel input
 `B_v = (−K_p σ, σ)ᵀ` (unit intensity, sensitivity `σ`), frequency-channel input
 `B_ω = (−1, 0)ᵀ`, the PLL input port `PLL.pllB` (`PowerLib/GridTiedConverter/PLL/PIPLLPH.lean`;
 its `θ` row is unchanged by the sign of `η`).
-
-Source: internal notes
-§1–§3.
-
-Results.
-* `oscillator_form` (`sn-critical-scaling.md` §1): along any solution,
-  `θ̈ − K_p h′(θ) θ̇ − K_i h(θ) = 0`.
-* `covV_lyapunov`, `covW_lyapunov`: the closed forms
-  `Var(θ)^(v) = σ²(K_i + K_p² g)/(2 K_p g²)`, `Var(η)^(v) = σ²/(2 K_p g)`,
-  `Cov^(v) = −σ²/(2g)`, `Var(θ)^(ω) = 1/(2 K_p g)`, `Var(η)^(ω) = 1/(2 K_p K_i)` solve the
-  Lyapunov equation (`covW` is the Gibbs covariance `T Q⁻¹`, `T = 1/(2K_p)`,
-  `Q = StochasticPH.pllHess g K_i`, of the PLL pH model: `covW_lyapunov` is the
-  fluctuation–dissipation identity `Stochastic.SPH.rlc_fdt`); `covV_unique`, `covW_unique` : the
-  solution is unique whenever `K_p ≠ 0`, `g ≠ 0`, `K_i ≠ 0` (in particular when `A` is
-  Hurwitz): then `tr A ≠ 0`, `det A ≠ 0` and the generic
-  `Stochastic.Lyapunov.solvesCovLyapunov_unique_fin_two` applies
-  (`PowerLib/Stochastic/LyapunovCovariance.lean`).
-* `varThetaQ_eq`, `varThetaQ_tendsto` : with the gauge identity `σ_q = g/V_g`
-  (`Network.sigma_q_eq`), the q-channel value is `(K_i + K_p² g)/(2 K_p V_g²)`, which has the finite
-  limit `K_i/(2 K_p V_g²)` as `g → 0` (saddle-node).
-
-Correction: the note checks the closed forms against a numerical Lyapunov solver and the
-gauge identity to `1e−5`; here both are exact.
 -/
 
 noncomputable section

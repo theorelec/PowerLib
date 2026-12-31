@@ -29,14 +29,6 @@ Source: Hassard–Kazarinoff–Wan, *Theory and Applications of Hopf Bifurcation
 Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.4 (Theorem 3.3) and §2.1
 (orbital equivalence: multiplying a field by a positive function only changes the clock);
 Hartman, *Ordinary Differential Equations* (2nd ed.), Ch. II (uniqueness for Lipschitz fields).
-
-Results.
-* `ne_zero_of_periodic`: a nonconstant periodic solution of a `C¹` field never passes through an
-  equilibrium.
-* `exists_periodic_of_smul`: a periodic solution of `ẋ = β(x) F(x)` with `β > 0` along it is, with
-  the clock `s(t) = ∫₀ᵗ β(x)`, a periodic solution of `ẏ = F(y)` with the same points.
-* `HopfCycle.exists_hopfCycle_local`: the Hopf cycles of `HopfCycle.exists_hopfCycle` for a family
-  whose augmented field is `C¹` only on `U`; the cycles stay in `U`.
 -/
 
 noncomputable section

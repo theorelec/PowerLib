@@ -37,54 +37,6 @@ principle; its instability half) and §2.5 (Theorem 3 and the computation of the
 Kelley (1967); Vanderbauwhede, "Centre manifolds, normal forms and elementary bifurcations"
 (1989), §2; Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §5.1 (Theorem 5.2),
 §5.4 (the homological equation of the quadratic part and the projection formula).
-
-Results.
-* Tools: `eqOn_of_lipschitzOnWith` (uniqueness of solution segments in a set where the field is
-  Lipschitz), `exists_lipschitzOnWith_closedBall`, `exists_lipschitzOnWith_chartField` (the chart
-  field of a `C¹` nonlinearity and a Lipschitz graph is Lipschitz on a ball; the nearby solutions
-  of a Lyapunov stable field are `Dynamics.exists_forward_of_lyapunovStable`,
-  `PowerLib/Dynamics/Lyapunov.lean`), `reducedField_eq_chartField`,
-  `proj_fullField_of_mem_graph`, `IsChart.isTrajectoryOn_ι`.
-* (1) Lifting: `lift_isTrajectoryOn` — there is `r > 0` such that every solution segment of the
-  reduced field in `range P` that stays in the ball of radius `r` lifts to the solution segment
-  `u + h(u)` of the full field; `chart_lift_isTrajectoryOn`, the same in coordinates.
-* (2) Instability transfer: `unstable_of_unstable_chartField` — if `0` is unstable for the
-  reduced field in coordinates, it is unstable for the full field.
-* (3) The homological equation (`IsHomological`:
-  `H₀(u, PAu) + H₀(PAu, u) = (1 − P)A H₀(u, u) + (1 − P)Q(u, u)` on `range P`, i.e.
-  `((1 − P)A ∘ H₀ − H₀ ∘ (PA ⊗ 1 + 1 ⊗ PA))(u, u) = −(1 − P)Q(u, u)`):
-  `isOrder_invarianceDefect_quadGraph` (a solution makes the quadratic graph `quadGraph P H₀`
-  an approximate centre manifold: invariance defect `O(‖u‖³)` when `f = Q + O(‖x‖³)`, Carr's
-  hypothesis with `q = 3`); `HasQuadraticPart.apply_eq` (the quadratic part of a graph is unique
-  on `range P`; with `hasQuadraticPart_of_invariantGraph`,
-  `PowerLib/Dynamics/CenterManifoldApproxAny.lean`, the quadratic part of every tangent centre
-  manifold is the solution of the homological equation, determined by `A`, `P` and
-  `Q = D²f(0)/2`). Solvability under the dichotomy:
-  `homological_eq_zero` (the homological operator is injective on bilinear maps
-  `range P × range P → range (1 − P)`), `IsHomological.apply_eq` (uniqueness of the quadratic
-  form), `homologicalOp`, `rangeProj`, `bilinOnRange`, `existsUnique_homological` (finite
-  dimension: unique solvability for every right-hand side), `exists_isHomological`.
-* (4) Expansion of the reduced field: `reducedField_expansion`
-  (`g(u) = PAu + P[Q(u, u) + Q(u, H(u, u)) + Q(H(u, u), u) + C(u, u, u)] + o(‖u‖³)`, i.e.
-  `2Q(u, H(u, u))` for symmetric `Q`), `chartField_expansion` (the same in coordinates, the
-  hypothesis form of the planar laws); helpers `norm_pow_isLittleO`, `isBigO_bilin` (the
-  generic `Dynamics.isBigO_bilin` at the bounds `‖a‖`, `‖b‖`), `isBigO_trilin`,
-  `trilin_add_zero`, `trilin_add_one`, `trilin_add_two`.
-  `unstable_of_reduced_l1_pos`: with a planar `range P`, `l₁ > 0` of the reduced linear,
-  quadratic and cubic parts (`Dynamics.Degenerate.PlanarFocus.l1`) gives instability of the full
-  field. The identity of this reduced `l₁` with Kuznetsov's projection formula
-  `NormalForm.LyapunovCoefficient.firstLyapunov` of the full field is
-  `IsCritical.l1_reduced_eq_firstLyapunov` (`PowerLib/Dynamics/CenterReductionHopf.lean`).
-* (5) End to end, with `PowerLib/Dynamics/CenterManifoldApprox.lean`:
-  `exists_centerManifold_hasQuadraticPart` (under the dichotomy with `3ε < β` there is a
-  locally invariant Lipschitz centre manifold whose quadratic part is the solution of the
-  homological equation), `exists_isHomological_of_dichotomy` (that solution exists),
-  `unstable_of_dichotomy_reduced_l1_pos` (the planar `l₁` of the reduced linear, quadratic and
-  cubic parts, positive, gives instability of the full field in any dimension).
-* (6) `unstable_of_firstLyapunov_pos`: for a critical pair `(q, p)`, the spectral projection of
-  the critical chart with the centre–stable dichotomy and `A`, `2iω − A` invertible,
-  `firstLyapunov (fullField A f) 0 ω q p > 0` gives instability: the projection formula decides
-  instability in any dimension.
 -/
 
 noncomputable section

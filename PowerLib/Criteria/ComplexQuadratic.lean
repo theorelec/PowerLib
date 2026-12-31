@@ -10,24 +10,8 @@ Scope.
 * Static algebra of complex quadratic polynomials; nothing here describes a physical system and
   no model family is defined.
 
-Source: needed by internal notes §1.4 / §2.2 (characteristic
-polynomial `L s² + (R + Kp + jωΔL) s + Ki` of the mismatched decoupled PI loop); the criterion
-is the degree-two case of the Hermite–Biehler / Bilharz test for complex polynomials.
-
-Results.
-* `complexQuadratic_roots_re_neg_iff`: the criterion above, both directions; existence of a root
-  comes from the algebraic closedness of `ℂ`. The proof uses Vieta's relations for a root pair
-  `s₁, s₂ = −α − s₁` (`quadratic_partner` is the root fact, `quadratic_partner_sum` and
-  `quadratic_partner_prod` the sum and product):
-  `(Re α)² Re β + Re α Im α Im β − (Im β)² = Re s₁ · Re s₂ · ((Re s₁ + Re s₂)² + (Im s₁ − Im s₂)²)`
-  (`vieta_discriminant`).
-* `complexQuadratic_realConst_roots_re_neg_iff`: special case used for the decoupled current loop
-  with inductance mismatch (`PowerLib/GridTiedConverter/CurrentControl/Mismatch.lean`): if `β = c`
-  is real then the condition is `Re α > 0 ∧ c > 0`, independently of `Im α`.
-* `quadratic_root_damping`: a root `−σ + jΩ` (`Ω ≠ 0`) of `s² + a s + c` with real `a` and
-  complex `c` has `σ = a/2 + Im c/(2Ω)` and `Ω² = Re c + σ(σ − a)` (the damping budget of a
-  second-order loop with a frequency-dependent coefficient `c = c(λ)`, e.g.
-  `PowerLib/GridTiedConverter/GFM/PSCFull.lean`).
+Source: the criterion is the degree-two case of the Hermite–Biehler / Bilharz test for complex
+polynomials.
 -/
 
 noncomputable section

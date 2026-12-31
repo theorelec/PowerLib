@@ -20,43 +20,6 @@ Model boundary.
 * Notation: `c = guardHalfOrder α l₁ = 2√l₁/(√π α)`, so that `c √D̃ = 1/√(πX)`; the leading
   weight `W(D̃) = guardLead α l₁ D̃ = r_c⁻¹ e^{ΔU/D̃} √(π/(α/D̃))/2`.
 
-Source: internal notes §1.2 ("趋近 2 的方式本身是
-`1 + O(X^{−1/2})`"), §1.3 (`T_guard ∼ (√π/2)√(D̃l₁)/α² e^X (1 + O(X^{−1/2}))`, "修正确为半阶"),
-§1.5 (`× 2` for committed escape).
-
-Results.
-* Single-term asymptotics (source §1.2, §1.3, §1.5), each a corollary of the two-term expansion
-  below (dropping the half-order term, `isBigO_sqrt_of_isBigO`):
-  `tendsto_guardMFPT_ratio` — `T(r_b)/T(r_c) → 2` as `D̃ → 0⁺` for every `r_b > r_c` (the source's
-  placement `U(r_b) ≪ U(r_c)` is not needed); `tendsto_guardMFPT_ratio_inv` — `T_guard/T_committed
-  → 1/2`; `guardMFPT_ratio_sub_two_isBigO` — `T(r_b)/T(r_c) − 2 = O(√D̃)`, i.e.
-  `T_committed/T_guard = 2(1 + O(X^{−1/2}))`; `guardMFPT_guard_isBigO` —
-  `T_guard/(P e^X) − 1 = O(√D̃)`, i.e. `T_guard = P e^X (1 + O(X^{−1/2}))`;
-  `tendsto_guardMFPT_guard` — `T_guard/(P e^X) → 1`; `guardMFPT_committed_isBigO` —
-  `T_committed = 2 P e^X (1 + O(√D̃))`.
-* `guardMFPT_guard_two_term` — `T_guard/(P e^X) = 1 + c√D̃ + O(D̃)`;
-  `tendsto_guardMFPT_guard_sub_one_div_sqrt`: `(T_guard/(P e^X) − 1)/√D̃ → c`;
-  with `tendsto_sqrt_mul_comp_div_atTop` and `sqrt_barrierHeight_mul_halfOrder` this is
-  `√X (T_guard/(P e^X) − 1) → 1/√π` along `X = ΔU/D̃ → ∞`, i.e.
-  `T_guard = P e^X (1 + 1/√(πX) + o(X^{−1/2}))`.
-* `guardMFPT_beyond_two_term` — `(T(r_b) − T_guard)/(P e^X) = 1 − c√D̃ + O(D̃)`.
-* `guardMFPT_ratio_two_term` — `T(r_b)/T(r_c) = 2 − 2c√D̃ + O(D̃)`;
-  `tendsto_guardMFPT_ratio_sub_two_div_sqrt`: `(T(r_b)/T(r_c) − 2)/√D̃ → −2c = −4√l₁/(√π α)`;
-  in `X = ΔU/D̃` (`tendsto_sqrt_mul_comp_div_atTop`): `√X (T_committed/T_guard − 2) → −2/√π`,
-  i.e. `T_committed/T_guard = 2 (1 − 1/√(πX) + o(X^{−1/2}))`.
-* `guardHalfOrder_pos` — the coefficient is nonzero, so the rates `O(√D̃)` of
-  `guardMFPT_guard_isBigO` and `guardMFPT_ratio_sub_two_isBigO` are sharp:
-  `guardMFPT_guard_sub_one_isTheta`, `guardMFPT_ratio_sub_two_isTheta` (`=Θ(√D̃)`, hence
-  `≠ o(√D̃)`).
-  This settles for the integral itself what the truncated table only gave
-  (`endpointCorrection_ne_zero_iff`).
-* `guardMFPT_committed_two_term` — `T_committed = 2 P e^X (1 + O(D̃))`, i.e. `1 + O(1/X)` in
-  `X = ΔU/D̃` (`isBigO_comp_div_atTop_inv`): the half-order terms of the two halves of the barrier
-  peak cancel (committed escape integrates the full Gaussian, an interior Laplace integral), so
-  the whole half-order term of the ratio comes from `T_guard`. Its weakening is
-  `guardMFPT_committed_isBigO` (`O(X^{−1/2})`); it is consistent with the source (§1.2:
-  "极值成为内点 ⇒ 完整高斯").
-
 Route. Morse substitution `u = y² − r_c²` makes the barrier phase exactly Gaussian, because
 `U(y) = ΔU − (l₁/4)(y² − r_c²)²`:
 `∫_a^b y⁻¹ e^{U/D̃} dy = (e^X/2) ∫ (r_c² + u)⁻¹ e^{−l₁u²/(4D̃)} du`
@@ -580,7 +543,7 @@ cross term `X = ε (1 + c₂ D) w`. -/
     (by rwa [mul_neg, sub_neg_eq_add]) (by positivity) hX hlo hhi
   rwa [mul_neg, sub_neg_eq_add] at h
 
-/-- **Two-term expansion of `T_guard`** (source §1.3): as `D̃ → 0⁺`,
+/-- **Two-term expansion of `T_guard`**: as `D̃ → 0⁺`,
 `T_guard/(P e^X) = 1 + c √D̃ + O(D̃)` with `c = 2√l₁/(√π α)`, `P = guardPrefactor`, `X = ΔU/D̃`;
 equivalently `T_guard = P e^X (1 + 1/√(πX) + O(1/X))`
 (`tendsto_guardMFPT_guard_sub_one_div_sqrt`).
@@ -647,8 +610,8 @@ tails contribute only `O(D̃)` (`guardMFPT_guard_weight_bounds`). -/
   exact ((h.trans hD).add ((Asymptotics.isBigO_refl (fun D : ℝ => √D) (𝓝[>] 0)).const_mul_left
     c)).congr_left fun D => by ring
 
-/-- **`T_guard = P e^X (1 + O(√D̃))`** as `D̃ → 0⁺` (source §1.3,
-`T_guard ∼ (√π/2) √(D̃ l₁)/α² e^X (1 + O(X^{−1/2}))`), `P = guardPrefactor`, `X = ΔU/D̃`: the
+/-- **`T_guard = P e^X (1 + O(√D̃))`** as `D̃ → 0⁺`
+(`T_guard ∼ (√π/2) √(D̃ l₁)/α² e^X (1 + O(X^{−1/2}))`), `P = guardPrefactor`, `X = ΔU/D̃`: the
 two-term expansion `guardMFPT_guard_two_term` without its half-order term. -/
 @[tmio M, powerlib_foundation] theorem guardMFPT_guard_isBigO (hα : 0 < α) (hl : 0 < l₁) :
     (fun D => guardMFPT α l₁ D (guardRadius α l₁) /
@@ -751,7 +714,7 @@ the full Gaussian, an interior Laplace integral. This sharpens `guardMFPT_commit
   ring
 
 /-- **`T_committed = 2 P e^X (1 + O(√D̃))`** as `D̃ → 0⁺`, for every committed-escape boundary
-`r_b > r_c` (source §1.5, "`× 2` 承诺逃逸"): a weakening of `guardMFPT_committed_two_term`, whose
+`r_b > r_c`: a weakening of `guardMFPT_committed_two_term`, whose
 relative error is `O(D̃)`. -/
 @[tmio M, powerlib_foundation] theorem guardMFPT_committed_isBigO (hα : 0 < α) (hl : 0 < l₁)
     {rb : ℝ} (hrb : guardRadius α l₁ < rb) :
@@ -761,7 +724,7 @@ relative error is `O(D̃)`. -/
   isBigO_sqrt_of_isBigO (c := 0)
     ((guardMFPT_committed_two_term hα hl hrb).congr_left fun D => by ring)
 
-/-- **Two-term expansion of the ratio** (source §1.2): for every `r_b > r_c`,
+/-- **Two-term expansion of the ratio**: for every `r_b > r_c`,
 `T(r_b)/T(r_c) = 2 − 2c √D̃ + O(D̃)` as `D̃ → 0⁺`, `c = 2√l₁/(√π α)`; equivalently
 `T_committed/T_guard = 2 (1 − 1/√(πX) + O(1/X))`. -/
 @[tmio M, powerlib_foundation] theorem guardMFPT_ratio_two_term (hα : 0 < α) (hl : 0 < l₁) {rb : ℝ}
@@ -797,8 +760,7 @@ relative error is `O(D̃)`. -/
     ring
   · exact Filter.Eventually.of_forall fun D => mul_one D
 
-/-- **`T_committed / T_guard = 2 + O(√D̃)`** as `D̃ → 0⁺` (source §1.2: the approach to `2` is
-itself an endpoint effect of relative order `X^{−1/2}`, `X = ΔU/D̃`), for every committed-escape
+/-- **`T_committed / T_guard = 2 + O(√D̃)`** as `D̃ → 0⁺` (`X = ΔU/D̃`), for every committed-escape
 boundary `r_b > r_c`: the two-term expansion `guardMFPT_ratio_two_term` without its half-order
 term. -/
 @[tmio M, powerlib_foundation] theorem guardMFPT_ratio_sub_two_isBigO (hα : 0 < α) (hl : 0 < l₁)
@@ -808,7 +770,7 @@ term. -/
   isBigO_sqrt_of_isBigO (c := -(2 * (guardHalfOrder α l₁)))
     ((guardMFPT_ratio_two_term hα hl hrb).congr_left fun D => by ring)
 
-/-- **`T_committed / T_guard → 2`** (source §1.2): for the truncated subcritical-Hopf potential
+/-- **`T_committed / T_guard → 2`**: for the truncated subcritical-Hopf potential
 `U(r) = αr²/2 − l₁r⁴/4` (`α, l₁ > 0`) and any committed-escape boundary `r_b > r_c = √(α/l₁)`,
 the ratio of the mean first-passage times `T(r_b)/T(r_c)` (`guardMFPT`) tends to `2` as the noise
 intensity `D̃ → 0⁺` (equivalently `X = ΔU/D̃ → ∞`): stopping at the barrier top integrates only

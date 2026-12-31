@@ -57,25 +57,8 @@ backward traversal are conclusions about the realized models; they become conclu
 producing implementation through realization soundness (`infer_true`), and refutation runs the
 same edge backwards (`refutes_realized`).
 
-Source: TMIO v0.3 (`PowerLib/TMIO/Derived.lean`, `PowerLib/TMIO/Relation.lean`); the model family
-interface (`PowerLib/Family/Basic.lean`).
-
-Results.
-* The stack seed and its organized variant (`seed`, `organized`), data-driven inference
-  (`infer`, `mem_infer`) and theory-driven certification (`certified`, `certified_eq`,
-  `mem_certified`), the whole-chain Galois connection (`Seed.gc_whole` of `seed`, read as
-  `D ⊆ certified Φ ↔ Φ ⊆ infer D`), its monotonicity in both directions (`infer_antitone`,
-  `certified_antitone`).
-* Truth at the implementation layer (`truth`, `mem_truth`); the seed's composite through the
-  realized models is the implementation layer's (`seed_uTI`); transfer of data-driven conclusions
-  to the producing implementations under realization soundness (`infer_true`,
-  `infer_subset_truth`), and back under realization completeness (`mem_infer_of_truth`).
-* Prediction at the implementation layer (`predicted`, `mem_predicted`); refutation of the
-  implementation by a record outside the predicted records (`refutes`) and of its realized models
-  (`refutes_realized`).
-* The organized seed below the semantic seed when translations are sound
-  (`mem_infer_of_organized`, `certifiedOrganized_subset`), equal when they are exact
-  (`organized_eq_seed_of_exact`). -/
+Source: the model family interface (`PowerLib/Family/Basic.lean`).
+-/
 
 noncomputable section
 

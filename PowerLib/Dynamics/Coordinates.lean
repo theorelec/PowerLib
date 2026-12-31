@@ -15,43 +15,7 @@ Scope.
   fields; no model is fixed, no model family is involved and no behavioural sentence is stated
   (foundation results, Rules §3).
 
-Source: library infrastructure (no internal note): the shared criteria interface of the
-internal formalization.
-
-Results.
-* `hasFDerivAt_toEuclideanCLM_of_components` (with `.fderiv` for the Jacobian identity):
-  if each component has derivative `L i` with `L i v = ∑ j, A i j * v j`, the Jacobian is `A`
-  (any dimension); `toEuclideanCLM_apply`: a matrix acts on a state coordinatewise,
-  `(A v) i = ∑ j, A i j * v j` (any dimension); a Jacobian determines its matrix by Mathlib's
-  `Matrix.toEuclideanCLM.injective`.
-* `coord`, `hasFDerivAt_coord`, `contDiff_coord` (`fun_prop`): coordinates are smooth linear maps.
-* Smoothness of `f` from smoothness of its components is Mathlib's `contDiff_euclidean`.
-* `contDiff_field_mk_two_example`: a `fun_prop` demonstration for a planar field built from
-  `Real.sin` / `Real.cos` (pendulum / swing / PLL shape); `fderiv_field_mk_two_example_zero`
-  computes the Jacobian of such a field with the component helper.
-* Three states: `mk3` (the state `(a, b, c)`, with `mk3_zero`, `mk3_one`, `mk3_two`),
-  `state3_ext` (extensionality by coordinates), `toEuclideanCLM_apply3` (the instance of
-  `toEuclideanCLM_apply` for a `3 × 3` matrix).
-* `lift F`: a field on plain coordinates `Fin n → ℝ` transported to `Dynamics.State n`; its
-  Fréchet derivative is `toEuclideanCLM A` whenever the coordinate field has derivative
-  `toLin' A` (`hasFDerivAt_lift`, `contDiff_lift`); `hasFDerivAt_of_eq` replaces a
-  function and its derivative by provably equal ones.
-* Norms and coordinates: `abs_apply_le_norm`, `abs_coord_sub_le`, `norm_le_sum_abs` (unrolled
-  with `Fin.sum_univ_two`, `Fin.sum_univ_three`), `sqrt_sq_add_sq_le`, and the projection
-  removing one coordinate (`norm_sub_smul_single_le`, `norm_le_norm_sub_smul_single_add`).
-* The augmented state `z = (x, μ) ∈ ℝⁿ⁺¹` (the first `n` coordinates and the last one): `xpart`,
-  `mpart`, `xin` (`x ↦ (x, 0)`), `emu` (`(0, 1)`), with `xpart_apply`, `mpart_apply`,
-  `xin_apply_castSucc`, `xin_apply_last`, `xin_apply`, `emu_apply_castSucc`, `emu_apply_last`,
-  `xpart_xin`, `mpart_xin`, `xpart_emu`, `mpart_emu`, `xin_add_smul` (`z = (x, 0) + μ (0, 1)`),
-  `ext_iff_parts`; `norm_xin` (`xin` is an isometry), `norm_xpart_le`, `norm_emu`; the
-  complement of the first `n` coordinates, `sub_xin_xpart` (`z − (x, 0) = μ (0, 1)`),
-  `norm_sub_xin_xpart` (`= |μ|`), `inner_sub_xin_xpart`, `norm_sub_xin_xpart_le`. The
-  parameter-augmented state of `PowerLib/Dynamics/HopfCycle.lean` and the coordinate splittings
-  `incl23`/`proj32`, `incl34`, `incl45`/`proj54` are these maps.
-* Curves in `State n`: `fderiv_apply_eq_of_hasDerivAt_line` (a directional derivative is the
-  derivative along the line), `hasDerivWithinAt_euclidean_of_coord`,
-  `HasDerivWithinAt.euclidean_coord`, `tendsto_euclidean_of_coord` (curves are differentiated,
-  and converge, coordinatewise); `hasDerivAt_iff_coords` (the same for `HasDerivAt`).
+Source: library infrastructure: the shared criteria interface of the internal formalization.
 -/
 
 noncomputable section

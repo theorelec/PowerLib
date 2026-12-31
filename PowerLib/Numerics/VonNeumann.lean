@@ -15,14 +15,6 @@ Model boundary.
 * Fourier modes `e^{ijθ}` are eigenfunctions; the growth factors are derived from the stencils
   (`ftcs_mode`, `upwind_mode`), not assumed. The von Neumann conditions characterize when no
   mode is amplified; the `ℓ²`-norm stability of the full scheme (Parseval) is not formalized.
-
-Source: internal notes §1.5.4 (examples 1 and 2).
-
-Results.
-* `ftcs_growthFactor_bound_iff` — `(∀ θ, |ξ(θ)| ≤ 1) ↔ 0 ≤ λ ≤ 1/2`, `ξ = 1 - 4λ sin²(θ/2)`.
-* `upwind_growthFactor_bound_iff` — `(∀ θ, ‖ξ(θ)‖ ≤ 1) ↔ 0 ≤ σ ≤ 1`, with
-  `‖ξ‖² = 1 - 2σ(1-σ)(1 - cos θ)`.
-* `ftcs_iterate_mode`, `upwind_iterate_mode` — `n` steps multiply a mode by `ξⁿ`.
 -/
 
 noncomputable section

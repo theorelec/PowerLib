@@ -25,29 +25,7 @@ Model boundary.
   statements are unique solutions of the Lyapunov equation `A P + P Aᵀ + B Bᵀ = 0`, not stationary
   covariances of a process. Continuous time; no voltage loop, inner loops, PLL, delay, PWM.
 
-Source: GFM counterpart study, note t2-noise item 8 and script s3 (droop + LPF set-point noise
-through the droop ≡ VSM transport, its covariance; derived and checked symbolically and by
-Euler–Maruyama, scratch notes outside the repository); internal notes §1.9,
-internal notes §1.4 (droop + LPF ≡ VSM); internal notes
-§1.3 (Lyapunov equation); the deterministic reading `PowerLib/GridTiedConverter/GFM/DroopVSM.lean`.
-
-Results.
-* Noise rows: `Droop.droopField_setpoint` (in the droop coordinates the set-point disturbance is
-  the angle-row column `(ξ/K_R, 0)`), `Droop.vsmField_setpoint` (the VSM's own set-point
-  disturbance is the momentum-row column `(0, ξ/M)`), `Droop.vsmGridField_eq` (grid-frequency
-  disturbance of the VSM: the column `(−ω_g, 0)`, `Droop.gridColumn`).
-* `Droop.setpoint_transport`: in the VSM coordinates of the nominal set-point, the droop loop
-  with set-point `P_ref + ξ` is exactly the VSM `⟨τ_p K_R, K_R⟩` with the grid-frequency deviation
-  `ω_g = −ξ/K_R = −ξ/D`: droop set-point noise of intensity `σ` is the VSM angle-row noise
-  `(σ/D, 0)`, of frequency type (never fluctuation–dissipation,
-  `GFL.Noise.classA_frequency_not_fdt`), not the VSM set-point column `(0, σ/M)` (the
-  fluctuation–dissipation channel, `GFL.Noise.classA_torque_fdt`).
-* Covariance: `Droop.hasFDerivAt_vsmField`; `Droop.setpoint_cov_solves`,
-  `Droop.setpoint_cov_unique`: the unique solution for the column `(σ/K_R, 0)` is the
-  nominal-damping frequency-channel solution `GFM.Noise.covFreq M D k 0 (σ/D)`
-  (`GFM.Noise.covFreq_solves_swingA`), so `Var ω = k σ²/(2 D³)` (`Droop.setpoint_var_omega`);
-  `Droop.setpoint_var_omega_eq_iff`: it equals the VSM set-point value `σ²/(2 M D)`
-  (`Frequency.FreqCov.swingCov`) iff `k M = D²`, i.e. iff the damping ratio `D/(2√(M k))` is `½`.
+Source: the deterministic reading `PowerLib/GridTiedConverter/GFM/DroopVSM.lean`.
 -/
 
 noncomputable section

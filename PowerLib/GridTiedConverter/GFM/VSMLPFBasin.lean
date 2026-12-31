@@ -17,38 +17,11 @@ Model boundary.
   `K = K₀ cos δ* > 0`; every filter rate above the explicit threshold `Model.basinFilterRate`.
   Excluded as in `VSMLPF.lean`.
 
-Source: Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods in Control* (1986), Ch. 7;
-Khalil, *Nonlinear Systems* (3rd ed.), Thm. 11.4; internal notes §1.2,
-§1.4 (VSM swing law, power filter), internal notes §1.3–§1.5; the generic
-law `SingularPerturbation.uniform_basin_of_lipschitz`
+Source: Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods in Control* (1986), Ch. 7; Khalil,
+*Nonlinear Systems* (3rd ed.), Thm. 11.4; the generic law
+`SingularPerturbation.uniform_basin_of_lipschitz`
 (`PowerLib/SingularPerturbation/UniformBasin.lean`). The Lyapunov matrix of the reduced swing is
 solved in closed form (`P R + Rᵀ P = −1`, checked by `ring`).
-
-Results.
-* Static support: `split` (fast `P_f`, slow `(δ, ω)`) with `split_symm_inl`,
-  `split_symm_inr_zero`, `split_symm_inr_one`; `unitFilter`; `field_eq_splitScaledField`; the
-  graph `graph` with its derivative `graphDeriv` (`hasFDerivAt_graph`, `contDiff_graph`), the
-  bounds `norm_graphDeriv_le` (`‖Φ'‖ ≤ 1 + |K₀|`), `norm_graphDeriv_sub_le`
-  (`‖Φ'(s) − Φ'(s')‖ ≤ |K₀| |s − s'|`) and `norm_fderiv_unitFilter_sub_le`
-  (`‖f'(u) − f'(w)‖ ≤ |K₀| |u − w|` for the unit-rate field): the second derivatives are bounded
-  by `|K₀|` everywhere.
-* `Model.reducedJ`, `Model.lyapP`, `Model.lyapLower`: the reduced Jacobian
-  `R = [[0, 1], [−a, −d]]` (`a = K/M`, `d = D/M`) is the mechanical Jacobian
-  `PhasePlane.Conservative.jacobian M D K`, and its closed-form Lyapunov matrix
-  `P₀ = [[d/(2a) + (1 + a)/(2d), 1/(2a)], [1/(2a), (1 + a)/(2ad)]]` (`P₀ R + Rᵀ P₀ = −1`) with the
-  lower bound determinant over trace are the generic `PhasePlane.Conservative.lyapP`,
-  `PhasePlane.Conservative.lyapP_lyapunov`, `PhasePlane.Conservative.lyapLower`,
-  `PhasePlane.Conservative.lyapLower_pos` at `(M, D, K)`.
-* The explicit constants: `Model.basinFilterRate` (the threshold `1/ε*` of
-  `SingularPerturbation.basinEpsStarOf` at explicit norm bounds), `Model.basinRadius` (the radius
-  `SingularPerturbation.basinRadius` at the Lipschitz constants `|K₀|`), `Model.basinOvershoot`,
-  `Model.basinRate`; `Model.basinFilterRate_pos`, `Model.basinRadius_pos`.
-* Implementation evidence (private, trajectory level): `Model.uniform_basin` — for `M, D > 0`,
-  balance and `K > 0`, for every `ω_c > Model.basinFilterRate` the ball of radius
-  `Model.basinRadius` about `(δ*, 0, P₀)` lies in the region of attraction of the VSM + power
-  filter with rate `ω_c`, and every solution segment from it decays as `C e^{−a(t − t₀)}` with the
-  explicit `C = Model.basinOvershoot`, `a = Model.basinRate`; radius, overshoot and rate do not
-  depend on `ω_c`.
 
 Family and connection conclusions.
 No family and no connection conclusion: a region of attraction and decay constants uniform over a

@@ -17,17 +17,6 @@ Scope.
   the same notion as LeanForControl's `IsTrajectoryOn`, here on a general normed space `E`.
 * Deterministic, autonomous, global Lipschitz bound on `F 0`; the singular case `ε ẏ = g` is
   *not* covered (see `PowerLib/SingularPerturbation/Tikhonov.lean`).
-
-Source: internal notes §1.6 (regular perturbation
-`ż = F(z, ε)`, solution continuous in `ε`, expansion `z₀ + ε z₁ + …`).
-
-Results.
-* `norm_sub_le_gronwallBound` — two solution segments on `[a, b]` with the same initial value
-  satisfy (Grönwall, Mathlib `dist_le_of_approx_trajectories_ODE`)
-  `‖z_ε(t) - z₀(t)‖ ≤ gronwallBound 0 K (C ε) (t - a)`, which is `C ε (t - a)` when `K = 0`.
-* `norm_sub_le_exp` — for `K ≠ 0`: `‖z_ε(t) - z₀(t)‖ ≤ (C ε / K)(e^{K (t - a)} - 1)`.
-* `norm_sub_le_const_mul` — on a fixed horizon `[a, a + T]` this is `O(ε)` with the explicit
-  constant `(C/K)(e^{KT} - 1)`.
 -/
 
 noncomputable section

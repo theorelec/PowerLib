@@ -31,47 +31,8 @@ Model boundary.
   bifurcation diagram or criticality is asserted and no family is defined; the corner is also
   decided (Lyapunov instability, LeanForControl's `Unstable`, through `VSMLPFLossy.family`).
 
-Source: GFM counterpart study, note t3-bifurcation (b) `B3` (the coefficients of the corners
-`D = K = 0`: three states `a b < 0`, two states `b = 0`) and (d) `F1`, `F2` (the fold coefficient
-`(P_ref − c₀)/(2D)` and the transversality `1/D`), derived symbolically and checked there
-(scratch notes outside the repository); Kuznetsov, *Elements of Applied Bifurcation Theory*
-(3rd ed., 2004), §5.4 (fold), §8.4 (Lemma 8.7, the normal form at second order) and §8.7
-(Bogdanov–Takens).
-
-Results.
-* `VSMLPFLossy.fderiv_fderiv_field`: the second derivative `B(u, v) = (0, 0, −ω_c A sin(δ − α)
-  u₀ v₀)`, the curvature `P''` of the power characteristic seen by the filter row.
-* The corner `D = 0`, `K = 0`, where the zero eigenvalue is double
-  (`VSMLPF.two_le_rootMultiplicity_zero_iff`, `PowerLib/GridTiedConverter/GFM/Bifurcation.lean`):
-  the normalised chain `q₀ = (1, 0, 0)`, `q₁ = (0, 1, 0)`, `p₀ = (1, 0, 1/(M ω_c²))`,
-  `p₁ = (0, 1, −1/(M ω_c))` (`VSMLPFLossy.Model.isBTChain_of_corner`); for every adjoint chain of
-  `(q₀, q₁)`, `a = (P(δ*) − c₀)/(2M) = −P''/(2M)` and `b = −(P(δ*) − c₀)/(M ω_c) = P''/(M ω_c)`
-  (`VSMLPFLossy.Model.coeff_of_corner`), i.e. `(P_ref − c₀)/(2M)` and `−(P_ref − c₀)/(M ω_c)` at
-  power balance; `a b = −A²/(2 M² ω_c) < 0` for `ω_c > 0`, `A ≠ 0`
-  (`VSMLPFLossy.Model.coeffA_mul_coeffB_of_corner`); compare the PI-PLL Liénard form, whose
-  quadratic coefficients are `b₂₀ = K_i h''`, `b₁₁ = K_p h''` (`PLL.bt_b20`, `PLL.bt_b11`).
-* **The centre-manifold reduction at the corner**
-  (`VSMLPFLossy.Model.exists_centerManifold_btNormalForm_of_corner`): at `D = 0`, `K = 0` with
-  power balance (`M, ω_c > 0`) there is a Lipschitz, `C¹`, tangent centre manifold satisfying the
-  invariance equation, over the plane of the chain above, and on it the field, in the coordinates
-  `w = (⟨p₀, x⟩, ⟨p₁, x⟩)` and after Kuznetsov's quadratic change of coordinates
-  (`NormalForm.BogdanovTakens.btCoordChange`), is `ẏ₀ = y₁`,
-  `ẏ₁ = ((P(δ*) − c₀)/(2M)) y₀² − ((P(δ*) − c₀)/(M ω_c)) y₀y₁ + o(‖y‖²)`: the instance of
-  `NormalForm.BogdanovTakens.IsBTChain.exists_centerManifold_btNormalForm` (characteristic
-  polynomial `s²(s + ω_c)`, `VSMLPF.charpoly_jacobian`; one-dimensional kernel).
-* `VSMLPFLossy.Model.coeffA_of_corner_eq_zero_iff`: at the corner `a = 0` exactly when `A = 0`
-  (no synchronizing power): the codimension-three degeneracy is located.
-* The damped fold `K = 0`, `D ≠ 0`, where the zero eigenvalue is simple
-  (`VSMLPF.rootMultiplicity_zero_le_one`): the normalised null pair `q = (1, 0, 0)`,
-  `p = (1, M/D, −1/(D ω_c))` (`VSMLPFLossy.Model.isNullPair_of_fold`); for every normalised
-  left null vector, the fold coefficient `a_SN = (P(δ*) − c₀)/(2D)` (`(P_ref − c₀)/(2D)` at
-  balance) and the transversality with respect to the set-point `⟨p, ∂f/∂P_ref⟩ = 1/D`
-  (`VSMLPFLossy.Model.foldCoeff_of_fold`).
-* Two states: `swing_fderiv_fderiv_field` (`B(u, v) = (0, k₂ sin(δ − k₃) u₀ v₀/M)`); the corner
-  `D = 0`, `K = 0` is degenerate, `a = (P_e(δ*) − k₁)/(2M)` and `b = 0` for every chain extending
-  `(e₁, e₂)`, which is itself a chain (`swing_coeff_of_corner`): the swing friction does not
-  depend on the angle; the damped fold has the null pair `(1, 0)`, `(1, M/D)` and
-  `a_SN = (P_e(δ*) − k₁)/(2D)`, `⟨p, ∂f/∂P_m⟩ = 1/D` (`swing_foldCoeff_of_fold`).
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed., 2004), §5.4 (fold), §8.4
+(Lemma 8.7, the normal form at second order) and §8.7 (Bogdanov–Takens).
 
 Family and connection conclusions.
 No new family: connection conclusions on `VSMLPFLossy.family`.

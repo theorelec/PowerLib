@@ -3,7 +3,7 @@ import PowerLib.Dynamics.Calculus
 
 /-! # Fold slow passage: the inner Riccati problem and its solvability condition
 
-The rescaled scalar inner problems of the fold slow-passage note, written as explicit real ODEs
+The rescaled scalar inner problems of the fold slow passage, written as explicit real ODEs
 in the inner time `τ`, their exact linearization along the separatrix, the solvability functional
 and the escape threshold.
 
@@ -15,8 +15,8 @@ Scope.
   These are formal scalar ODEs; their derivation from a particular converter fold, the
   `ν`-expansion `ε_c/ε_qs = 1 + ν + C₂ ν² + O(ν³)` and the value `C₂ = 3/8` are **not**
   formalized here. The escape threshold `λ^{(0)} = 1` of the unperturbed grazing problem is
-  (last item of the results below).
-* Two different `λ*` values appear in the note and must not be confused. `λ* = 1` is the escape
+  formalized (`riccatiGraze_above`, `riccatiGraze_escape`, `riccatiGraze_below`).
+* Two different `λ*` values must not be confused. `λ* = 1` is the escape
   threshold of the **unperturbed** inner problem `X' = λ − τ² + X²` (the first-order term `1` of
   the expansion); the solvability functional also returns `1` for every odd perturbation
   (`solvabilityShift_odd`). `λ* = 1/2` is the value of the solvability functional for the **even
@@ -24,34 +24,7 @@ Scope.
   inner problem; it is not a threshold of the unperturbed problem.
 * Foundation results; no model family.
 
-Source: internal notes §1.1–§1.3, §2.3;
-internal notes §2 and "作用域 (a)".
-The note's error-propagation remark (§1.5: a 0.2 % error on `F ≈ 1.1` at `ν = 0.1`) is
-arithmetic, not a theorem; it is not stated here.
-
-Results.
-* `X = τ` solves the grazing problem iff `λ = 1` (`id_solves_riccatiGraze_iff`).
-* Exact linearization along the separatrix: `X = τ + η` solves it iff
-  `η' = 2τη + (λ - 1) + η²` (`riccatiGraze_shift_iff`; so in the pure inner problem `φ = η²`).
-* The adjoint weight `ζ = e^{-τ²}` solves `ζ' = -2τζ` (`hasDerivAt_adjointWeight`),
-  `∫ e^{-τ²} = √π`.
-* The solvability functional `λ* = 1 - π^{-1/2} ∫ e^{-τ²} φ(τ) dτ` (`solvabilityShift`): equals
-  `1` for every odd `φ`, equals `1/2` for `φ = τ²`.
-* Constant-rate ramp: time translation `τ ↦ τ + λ` maps solutions of `X' = τ + X²` onto
-  solutions of `X' = λ + τ + X²` and back (`riccatiRamp_translate`), so `λ`
-  cannot act as a threshold parameter.
-* Riccati–Schrödinger link: if `u ≠ 0` solves `-u'' + τ² u = λ u`, then `X = -u'/u` solves the
-  grazing problem (`riccatiGraze_of_schrodinger`); the ground state `u = e^{-τ²/2}` has `λ = 1`
-  and gives `X = τ` (`groundState_schrodinger`, `groundState_logDeriv`).
-* Escape threshold `λ* = 1` (trajectory level). Along every solution the adjoint-weighted
-  deviation obeys `(e^{−τ²}(X − τ))' = e^{−τ²}(λ − 1 + (X − τ)²)` (`hasDerivAt_weighted_deviation`).
-  For a solution leaving the attracting branch (`X(τ) − τ → 0` as `τ → −∞`):
-  `λ > 1` ⇒ `X > τ` (`riccatiGraze_above`) and escape before `τ = π/(2√(λ − 1))`
-  (`riccatiGraze_escape`);
-  `λ < 1` ⇒ `X < τ` for as long as it exists (`riccatiGraze_below`, no crossing of the
-  separatrix); `λ = 1` ⇒ a global such solution is exactly the separatrix `X = τ`
-  (`riccatiGraze_critical_eq`); a global such solution forces `λ ≤ 1`
-  (`le_one_of_global_branch`). Existence of the branch solution for `λ < 1` is not formalized.
+Source: it is not stated here.
 
 Related fold modules: `PowerLib/NormalForm/DynamicFold.lean` rescales the linearly swept fold
 `ẋ = μ₀ − εt − x²` to `y' = −s − y²`, which is the ramp problem `X' = τ + X²` (`λ = 0`) for

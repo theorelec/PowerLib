@@ -22,11 +22,6 @@ Scope.
 Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and §5.4; the
 locality of Lyapunov stability, instability and local asymptotic stability
 (`PowerLib/Dynamics/Locality.lean`).
-
-Results.
-* `CenterManifold.unstable_of_firstLyapunov_pos_of_charpoly_local`: `ℓ₁ > 0` ⇒ unstable.
-* `CenterManifold.localAsymptoticStable_of_firstLyapunov_neg_of_charpoly_local`: `ℓ₁ < 0` ⇒
-  locally asymptotically stable.
 -/
 
 noncomputable section

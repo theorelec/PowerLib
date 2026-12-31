@@ -36,10 +36,6 @@ Source: T. Ważewski, *Sur un principe topologique de l'examen de l'allure asymp
 intégrales des équations différentielles ordinaires*, Ann. Soc. Polon. Math. 20 (1947); C. Conley,
 *Isolated Invariant Sets and the Morse Index* (1978), §II.
 
-Results.
-* **`exists_stay_of_exits`** — a connected family of starts meeting two disjoint exit sets has a
-  start whose orbit never leaves `S`.
-
 Corrections.
 None.
 

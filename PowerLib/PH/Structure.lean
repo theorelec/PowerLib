@@ -8,14 +8,14 @@ import PowerLib.PhasePlane.Conservative
 
 Generic structural results for port-Hamiltonian systems — Dirac structures, pH-DAE, strict output
 passivity, IDA-PBC and zero-input global stability — and the tilted double-well counterexample
-to the LaSalle corollary of T-ph §1.2, with its family `LaSalle.family`.
+to an uncorrected LaSalle corollary, with its family `LaSalle.family`.
 
 Scope.
 * All generic statements are about the abstract objects below (Dirac structures, and
   implications for every `NonlinearModel`, the generic framework of
   `PowerLib/PH/Nonlinear.lean`); none of them is an engineering claim about a specific power
   system.
-* Dirac structures (T-ph §1.3): flow and effort spaces are both `ι → ℝ` (`ι` finite), pairing
+* Dirac structures: flow and effort spaces are both `ι → ℝ` (`ι` finite), pairing
   `⟪(f₁,e₁),(f₂,e₂)⟫ = f₁·e₂ + f₂·e₁`; a Dirac structure is a set `D` with `D^⊥ = D`.
 
 Model boundary (the counterexample family `LaSalle.family`).
@@ -25,37 +25,10 @@ Model boundary (the counterexample family `LaSalle.family`).
 * A complete system is the counterexample read about a selected point (`LaSalle.Model`; system
   map: the pH system centred there, `NonlinearModel.shift`).
 
-Source: internal notes §1.2, §1.3 (1.5)–(1.7), §1.4 (1.8), §1.9 (1.13)–(1.14),
-§2.5.
-
-Results.
-* Dirac structures: power conservation `eᵀ f = 0` on `D` (1.6, `dirac_power_conserving`); the
-  graph of a skew `J` is a Dirac structure (`dirac_graph_skew`; the explicit form (1.1) is a
-  special case); with storage, resistive and control ports, `D` plus the constitutive relations
-  (1.7) gives the energy balance (1.2) (`dirac_energy_balance`, `dirac_dissipation_inequality`).
-* pH-DAE (§1.4): a Lagrange-multiplier term `G(x) λ` with `G(x)ᵀ ∇H(x) = 0` does no work
-  (`phDAE_field`, `phDAE_power_balance`).
-* Strict output passivity (§1.2): uniformly positive definite `R(x)` plus a uniformly bounded
-  `g(x)` give `Ḣ ≤ uᵀ y − ε |y|²` (`strictOutputPassive_of_uniform`).
-* IDA-PBC (§1.9): the matching equation (1.13) makes the closed loop the target pH system
-  (`idaPbc_closedLoop`), whose Hamiltonian `H_d` is nonincreasing (`idaPbc_lie_nonpos`); a
-  strict local minimum of `H_d` is Lyapunov stable (`idaPbc_lyapunovStable`,
-  `idaPbc_law_lyapunovStable`). The control law (1.14) solves (1.13) exactly when the bracket
-  lies in `range g(x)` and `g(x)ᵀ g(x)` is invertible (`idaPbc_law_matches`); outside
-  `range g(x)` no input solves (1.13) (`idaPbc_no_matching`).
-* Zero-input stability (§1.2 corollary): the counterexample (`phLaSalle_counterexample_*`) and
-  the corrected criterion `phGAS_of_unique_critical`: add "∇H = 0 only at x*" and "H radially
-  unbounded" (plus `C¹` regularity); then `H − H(x*)` is a strict radially unbounded Lyapunov
-  function and global asymptotic stability (`Flow.GloballyAsymptoticallyStable`, which includes
-  forward completeness) follows without LaSalle, through LeanForControl's
-  `asymptotic_implies_strict` and `Flow.globallyAsymptoticallyStable_of_strictLyapunov`.
-* Discrete gradient method (§2.5): `PowerLib/Numerics/DiscreteGradient.lean`
-  (`Numerics.DiscreteGradient`, `Numerics.discreteGradient_energy_step`).
-
 Family and connection conclusions.
 * The structural results are generic and remain public foundation, including the generic
   IDA-PBC stability theorems and the corrected GAS criterion `phGAS_of_unique_critical`.
-* `LaSalle.family`: its requirement language has the note's hypothesis "the point is the unique
+* `LaSalle.family`: its requirement language has the hypothesis "the point is the unique
   global minimizer of `H`" (static); Lyapunov stability translates into it, passivity into
   nothing (exact: `H` is bounded below), all other sentences into the whole inconsistent
   language.
@@ -65,13 +38,6 @@ Family and connection conclusions.
   (`LaSalle.not_mem_den_globallyAsymptoticallyStable`), so the unique-minimizer requirement does
   not translate global asymptotic stability soundly
   (`LaSalle.uniqueMin_not_sound_globallyAsymptoticallyStable`).
-
-Corrections.
-* §1.2: the note states "R ≻ 0 ⇒ strictly output passive". A uniform lower bound
-  `R(x) ⪰ ρ I` (ρ > 0) and a uniform bound `|g(x)ᵀ w|² ≤ γ |w|²` are needed for a uniform `ε`.
-* §1.2 corollary: "argmin H = {x*} and R ≻ 0 on {∇H ≠ 0} ⇒ (LaSalle) GAS" is false. In the
-  counterexample above `(−2, 0)` is the unique global minimizer and `R ≻ 0` everywhere, but the
-  second critical point `(1, 0)` is an equilibrium, so `(−2, 0)` is not globally attractive.
 -/
 
 noncomputable section
@@ -93,10 +59,10 @@ def diracPairing (a b : (ι → ℝ) × (ι → ℝ)) : ℝ := a.1 ⬝ᵥ b.2 + 
 def diracOrth (D : Set ((ι → ℝ) × (ι → ℝ))) : Set ((ι → ℝ) × (ι → ℝ)) :=
   {a | ∀ b ∈ D, diracPairing a b = 0}
 
-/-- A Dirac structure: `D^⊥ = D` (T-ph (1.5)). -/
+/-- A Dirac structure: `D^⊥ = D`. -/
 def IsDiracStructure (D : Set ((ι → ℝ) × (ι → ℝ))) : Prop := diracOrth D = D
 
-/-- Power conservation (T-ph (1.6)): `eᵀ f = 0` for every `(f, e)` in a Dirac structure. -/
+/-- Power conservation: `eᵀ f = 0` for every `(f, e)` in a Dirac structure. -/
 @[tmio T, powerlib_foundation] theorem dirac_power_conserving {D : Set ((ι → ℝ) × (ι → ℝ))}
     (hD : IsDiracStructure D) {a : (ι → ℝ) × (ι → ℝ)} (ha : a ∈ D) : a.2 ⬝ᵥ a.1 = 0 := by
   have h : a ∈ diracOrth D := by rw [hD]; exact ha
@@ -129,7 +95,7 @@ def IsDiracStructure (D : Set ((ι → ℝ) × (ι → ℝ))) : Prop := diracOrt
 
 variable {σ ρ κ : Type*} [Fintype σ] [Fintype ρ] [Fintype κ]
 
-/-- Energy balance from a Dirac structure (T-ph (1.6)–(1.7)): the port set is split into
+/-- Energy balance from a Dirac structure: the port set is split into
 storage `σ`, resistive `ρ` and control `κ` ports. If `(f, e) ∈ D` with `f_S = −ẋ`,
 `e_S = ∇H`, `f_R = −Φ(e_R)` and `(u, y) = (e_C, f_C)`, then `∇H · ẋ = uᵀ y − e_Rᵀ Φ(e_R)`. -/
 @[tmio T, powerlib_foundation] theorem dirac_energy_balance
@@ -179,7 +145,7 @@ def phDAE_field (M : NonlinearModel n m) (G : State n → Matrix (Fin n) (Fin k)
     (x : State n) (u : Fin m → ℝ) (lam : Fin k → ℝ) : State n :=
   M.field x u + WithLp.toLp 2 (G x *ᵥ lam)
 
-/-- T-ph §1.4: on the constraint manifold `G(x)ᵀ ∇H(x) = 0` the multiplier term does no work,
+/-- On the constraint manifold `G(x)ᵀ ∇H(x) = 0` the multiplier term does no work,
 so the energy balance (1.2) is unchanged. -/
 @[tmio T, powerlib_foundation] theorem phDAE_power_balance (M : NonlinearModel n m)
     (G : State n → Matrix (Fin n) (Fin k) ℝ) (x : State n) (u : Fin m → ℝ) (lam : Fin k → ℝ)
@@ -238,7 +204,7 @@ output passivity: `Ḣ ≤ uᵀ y − ε |y|²` with `ε = ρ / (γ + 1)`. -/
   rw [show M.field x (β x) = Md.zeroInputField x from congrFun (idaPbc_closedLoop M Md β hmatch) x]
   exact Md.zeroInput_lie_nonpos x
 
-/-- IDA-PBC (T-ph §1.9): matching plus a strict local minimum of `H_d` at `x*` gives Lyapunov
+/-- IDA-PBC: matching plus a strict local minimum of `H_d` at `x*` gives Lyapunov
 stability of `x*` for the closed loop; `H_d − H_d(x*)` is the Lyapunov function. -/
 @[tmio T, powerlib_foundation] theorem idaPbc_lyapunovStable (M Md : NonlinearModel n m)
     (β : State n → Fin m → ℝ)
@@ -330,7 +296,7 @@ def phLaSalle_xs : State 2 := WithLp.toLp 2 ![-2, 0]
 /-- The second critical point `(1, 0)`. -/
 def phLaSalle_xo : State 2 := WithLp.toLp 2 ![1, 0]
 
-/-- Hypothesis "argmin H = {x*}" of the note holds: `H(x) > H(x*)` for `x ≠ x*`. -/
+/-- Hypothesis "argmin H = {x*}" holds: `H(x) > H(x*)` for `x ≠ x*`. -/
 @[tmio M, powerlib_foundation] theorem phLaSalle_counterexample_unique_min (x : State 2)
     (hx : x ≠ phLaSalle_xs) :
     phLaSalle_counterexample.H phLaSalle_xs < phLaSalle_counterexample.H x := by
@@ -353,7 +319,7 @@ def phLaSalle_xo : State 2 := WithLp.toLp 2 ![1, 0]
     have : 0 < (x 0 + 2) ^ 2 * (3 * x 0 ^ 2 - 8 * x 0 + 8) := mul_pos this hq
     nlinarith [sq_nonneg (x 1)]
 
-/-- Hypothesis "R ≻ 0" of the note holds everywhere: the damping power is `|∇H|²`. -/
+/-- Hypothesis "R ≻ 0" holds everywhere: the damping power is `|∇H|²`. -/
 @[tmio M, powerlib_foundation] theorem phLaSalle_counterexample_damping_pos (x : State 2)
     (hx : phLaSalle_counterexample.dH x ≠ 0) : 0 < phLaSalle_counterexample.dampingPower x := by
   have hne : WithLp.ofLp (phLaSalle_counterexample.dH x) ≠ 0 := fun h =>
@@ -398,7 +364,7 @@ structure Model where
 
 /-- Requirements on a selected point, all static. -/
 inductive Requirement
-  /-- The note's hypothesis: the point is the unique global minimizer of `H`. -/
+  /-- Hypothesis: the point is the unique global minimizer of `H`. -/
   | uniqueMin
   /-- Unavailable translation. -/
   | impossible
@@ -463,7 +429,8 @@ def family : Family Model Requirement 2 0 :=
     (hu _) (hu _) (fun _ => hu _) (hu _) (hu _) (fun m _ => mem_den_passive m)
     (fun _ m _ => (Family.mem_den _).mpr trivial)
 
-/-- Refutation of the T-ph §1.2 corollary: the counterexample satisfies "argmin H = {x*}" and
+/-- Refutation of the uncorrected LaSalle corollary: the counterexample satisfies "argmin H = {x*}"
+and
 "R ≻ 0 on ∇H ≠ 0" (`meets_uniqueMin`, `phLaSalle_counterexample_damping_pos`), yet `x*` is not
 globally asymptotically stable: the second critical point `(1, 0)` is an equilibrium. -/
 @[tmio TM, powerlib_foundation] theorem not_mem_den_globallyAsymptoticallyStable :
@@ -486,7 +453,7 @@ globally asymptotically stable: the second critical point `(1, 0)` is an equilib
   have := congrArg (fun z : State 2 => z 0) heq
   norm_num [phLaSalle_xo, phLaSalle_xs] at this
 
-/-- The note's hypothesis does not translate global asymptotic stability soundly. -/
+/-- This hypothesis does not translate global asymptotic stability soundly. -/
 @[tmio TM, powerlib_foundation] theorem uniqueMin_not_sound_globallyAsymptoticallyStable :
     connection% (¬ ∀ m : Model, m ∈ TMIO.realize Meets {.uniqueMin} →
       m ∈ family.den (.flow .globallyAsymptoticallyStable)) := by
@@ -497,7 +464,7 @@ globally asymptotically stable: the second critical point `(1, 0)` is an equilib
 
 end LaSalle
 
-/-- Corrected §1.2 corollary: if `x*` is the unique global minimizer of `H`, `∇H` vanishes
+/-- Corrected corollary: if `x*` is the unique global minimizer of `H`, `∇H` vanishes
 only at `x*`, the damping power is positive wherever `∇H ≠ 0`, `H` is radially unbounded,
 and `H` and the zero-input field are `C¹`, then `x*` is a globally asymptotically stable
 equilibrium of the unforced pH system (forward completeness included). -/

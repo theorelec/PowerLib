@@ -19,43 +19,6 @@ model identities (Rules §3):
   pointwise (a PDE identity); that it is the law of the SDE solution is not claimed;
 * the Langer statement is an eigenvalue computation of the saddle Jacobian;
 * the truncated-mean statement is a calculus identity for the exponential density.
-
-Source: internal notes
-§0 (Lyapunov erratum: `𝓗 = ½ K_i η² + 𝒱`, `𝒱 = −∫h`, `𝓗̇ = −K_p h²`; the old pairing
-`𝒱 = −K_i ∫h` fails), §2 (frequency channel: `B Bᵀ = 2 T_eff R`, `ρ∞ = e^{−𝓗/T_eff}`),
-§5b–§5c (Langer factor `λ_b/ω_b = √(1 + ζ_b²) + ζ_b`, saddle Jacobian), §5b (right-truncated
-exponential mean `E[X | X < T] = μ − T e^{−T/μ}/(1 − e^{−T/μ})`).
-
-Results.
-* The corrected pairing `𝓗 = ½ K_i η² + 𝒱(θ)` decreases at rate `K_p h²` (§0): the energy rate
-  of the PI-PLL, `PLL.piPLL_energy_rate` (`PowerLib/GridTiedConverter/PLL/PIPLL.lean`);
-  `Hold_hasDerivAt_along`, `Hold_deriv_pos_somewhere`: the old pairing (Corrections).
-* `fpFreq_gibbs` (with `gibbs2_hasDerivAt_θ`, `gibbs2_hasDerivAt_η`): if `ε² = 2 K_p T`
-  (`B Bᵀ = 2 T R`, `T = T_eff`), then `e^{−𝓗/T}` solves the stationary Fokker–Planck equation
-  pointwise; `gibbs2_not_integrable`: it is not normalizable in general (Corrections).
-* The saddle Jacobian is the PI-PLL Jacobian `PLL.piPLLJacobian K_p K_i c` at the slope
-  `c = h'(θ_s)` (the derivative of the drift, `PLL.hasFDerivAt_piPLLField`; characteristic
-  polynomial `λ² − K_p c λ − K_i c` by `Criteria.det_characteristicMatrix_fin_two` with
-  `NormalForm.BogdanovTakens.trace_proportionalMatrix`, `det_proportionalMatrix`); its barrier
-  frequency and damping ratio are the PI-PLL's `ω_b = PLL.omegaN c K_i = √(c K_i)` and
-  `ζ_b = PLL.zeta c K_p K_i` (`= (K_p/2)√(c/K_i)`, `PLL.zeta_eq`). `lambdaB_eigen`,
-  `saddle_stable_eigen_neg`, `langer_factor`, `langer_factor_gt_one`, `langer_factor_mul_textbook`:
-  its eigenvalues and the Langer factor `λ_b/ω_b = √(1 + ζ_b²) + ζ_b`.
-* `truncExp_mean`, `truncExp_mean_lt`: `E[X | X < T] = μ − T e^{−T/μ}/(1 − e^{−T/μ}) < μ` for
-  the exponential density with mean `μ`.
-
-Corrections.
-* (§0, recorded in the note) The old pairing `𝓗_old = ½ K_i η² − K_i ∫h` does **not** satisfy
-  `𝓗̇_old = −K_p K_i h²`: along trajectories `𝓗̇_old = −K_p K_i h² + K_i (1 − K_i) η h`
-  (`Hold_hasDerivAt_along`), which is positive at some states whenever `K_i ∉ {0, 1}`
-  (`Hold_deriv_pos_somewhere`).
-* (§2) `e^{−𝓗/T}` is a pointwise stationary solution, but it is **not normalizable** on the
-  whole plane as soon as `𝒱` stays bounded above on a set of infinite length (periodic or tilted
-  washboard potentials) (`gibbs2_not_integrable`); a probability density needs a bounded domain
-  or a confining potential.
-* (§5b–§5c) In this pH structure the dissipation sits on the position-like coordinate, so the
-  Langer factor is `√(1 + ζ_b²) + ζ_b > 1`, the reciprocal of the textbook (momentum-damping)
-  value `√(1 + ζ_b²) − ζ_b < 1` (`langer_factor_mul_textbook`).
 -/
 
 noncomputable section
@@ -66,7 +29,7 @@ open scoped ENNReal
 open PowerLib.NormalForm.BogdanovTakens (proportionalMatrix)
 open PowerLib.Stochastic.KleinKramers (dq dp)
 
-/-! ## Lyapunov pairing along trajectories (§0) -/
+/-! ## Lyapunov pairing along trajectories -/
 
 /-- The old pairing `𝓗_old = ½ K_i η² + K_i 𝒱(θ)`: along trajectories
 `𝓗̇_old = −K_p K_i h² + K_i (1 − K_i) η h`. -/
@@ -91,7 +54,7 @@ open PowerLib.Stochastic.KleinKramers (dq dp)
     field_simp; ring
   rw [this]; exact hKi
 
-/-! ## Stationary Fokker–Planck equation, frequency channel (§2) -/
+/-! ## Stationary Fokker–Planck equation, frequency channel -/
 
 /-- Stationary Fokker–Planck operator `L*ρ = −∂_θ(f₁ρ) − ∂_η(f₂ρ) + ½ ε² ∂²_θ ρ` of the 2D slow
 model with the frequency channel `(−ε, 0)ᵀ` (diffusion matrix `diag(ε², 0)`); `∂_θ`, `∂_η` are the
@@ -119,7 +82,7 @@ def gibbs2 (V : ℝ → ℝ) (Ki T θ η : ℝ) : ℝ :=
   have := Stochastic.FP.hasDerivAt_gibbs (D := T) hq
   rwa [← neg_div] at this
 
-/-- **Frequency-channel Gibbs law (§2)**: if `ε² = 2 K_p T` (i.e. `B Bᵀ = 2 T R`,
+/-- **Frequency-channel Gibbs law**: if `ε² = 2 K_p T` (i.e. `B Bᵀ = 2 T R`,
 `T = T_eff`), then `e^{−𝓗/T}` solves the stationary Fokker–Planck equation pointwise, for any
 damping and any `C¹` characteristic `h`. -/
 @[tmio M, powerlib_domain] theorem fpFreq_gibbs {Kp Ki ε T : ℝ} {h h' V : ℝ → ℝ}
@@ -156,7 +119,7 @@ integrable on the plane: for a fixed `η` it is the one-dimensional Gibbs densit
   exact Stochastic.FP.gibbs_not_integrable (V := fun x => V x + Ki / 2 * y ^ 2)
     (C := C + Ki / 2 * y ^ 2) hT hSm hS (fun x hx => by linarith [hVS x hx]) hy
 
-/-! ## Langer factor at the saddle (§5b–§5c) -/
+/-! ## Langer factor at the saddle -/
 
 /-- Unstable eigenvalue `λ_b = K_p c/2 + √(K_p² c²/4 + K_i c)` of the saddle Jacobian
 `PLL.piPLLJacobian K_p K_i c` of the drift `(K_p h + K_i η, h)` at `(θ_s, 0)` with `h(θ_s) = 0`,
@@ -184,7 +147,7 @@ equilibrium is a saddle. -/
   rw [h2] at h1
   linarith [le_abs_self (Kp * c / 2)]
 
-/-- **Langer factor (§5b boxed)**: `λ_b / ω_b = √(1 + ζ_b²) + ζ_b`, with the barrier frequency
+/-- **Langer factor**: `λ_b / ω_b = √(1 + ζ_b²) + ζ_b`, with the barrier frequency
 `ω_b = PLL.omegaN c K_i` and damping ratio `ζ_b = PLL.zeta c K_p K_i` of the saddle Jacobian. -/
 @[tmio M, powerlib_domain] theorem langer_factor {Kp Ki c : ℝ} (hKi : 0 < Ki) (hc : 0 < c) :
     lambdaB Kp Ki c / PLL.omegaN c Ki =
@@ -223,7 +186,7 @@ momentum-damping value `√(1 + ζ²) − ζ`. -/
   have := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + ζ ^ 2 by positivity)
   nlinarith
 
-/-! ## Right-truncated exponential mean (§5b) -/
+/-! ## Right-truncated exponential mean -/
 
 /-- **Truncated exponential mean**: for the exponential density with mean `μ`,
 `E[X | X < T] = (∫₀ᵀ x e^{−x/μ} dx)/(∫₀ᵀ e^{−x/μ} dx) = μ − T e^{−T/μ}/(1 − e^{−T/μ})`

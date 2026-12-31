@@ -12,34 +12,18 @@ import PowerLib.Passive.Parallel
 /-! # DC-voltage based grid forming: DC energy balance, matching control, DC droop
 
 Model boundary.
-Directions (internal T-dc-voltage-gfm §1.0): `v` is the DC-link voltage, `i_dc` the source
+Directions: `v` is the DC-link voltage, `i_dc` the source
 current injected into the capacitor (IN-positive), `i_x` the current the converter draws from
 the capacitor to the AC side (positive when exporting), `G` the DC-link conductance; AC power
 export-positive (`v i_x = P_ac,export`, lossless converter). Continuous time, per-unit or SI.
-* Matching control (§1.2, Arghir–Jouini–Dörfler): state order `(θ, v)` (converter modulation
+* Matching control (Arghir–Jouini–Dörfler): state order `(θ, v)` (converter modulation
   angle, DC voltage); matching law `θ' = η v`; DC node `C v' = i_dc − i_x(θ, v) − G v` with an
   **arbitrary** load-current law `i_x` (the AC network, filter and grid are hidden in `i_x`; no
   current limits, no PLL, no inner loops); `η, C ≠ 0`. Swing model: the swing equation with an
   arbitrary law, `Synchronous.GeneralSwing` (`PowerLib/PowerSystem/Synchronous/GeneralSwing.lean`),
   state `(θ, ω)`, `θ' = ω`, `M ω' = τ − P_e(θ, ω) − D ω`.
-* DC-voltage droop (§1.4): `ω − ω_s = K (v − v*)` on the linearized DC node
+* DC-voltage droop: `ω − ω_s = K (v − v*)` on the linearized DC node
   `C Δv' = −(3/2) ΔP_export / v* − G Δv`.
-
-Source: internal notes §1.0–§1.2, §1.4, §2.2;
-internal notes §1.7; internal notes §1.6 (`matching_swing`).
-
-Results.
-* The DC node is a shunt `Passive.ParallelRLC` (`C`, `G`) with injected current `i_dc − i_x`; its
-  energy balance `H' = P_src − P_ac − G v²` (`H = C v²/2`, `P_src = v i_dc`, `P_ac = v i_x`, §1.1)
-  is the element's own law, `Passive.SeriesRLC.hasDerivAt_energy` of the dual series element
-  `Passive.ParallelRLC.toSeries`.
-* `droop_transfer`, `droop_dcGain`: the droop has `Δω/ΔP_export = −(3/2) K /(v* (C s + G))`;
-  its DC gain `−(3/2) K /(G v*)` needs `G ≠ 0` (§1.4).
-* `matching_eq_swing`: with `M = C/η²`, `D = G/η²`, `τ = i_dc/η`,
-  `P_e(θ, ω) = i_x(θ, ω/η)/η`, the swing field `Synchronous.GeneralSwing.field` is exactly the
-  matching field in the coordinates `(θ, ω) = (θ, η v)`.
-* `matching_swing`: along a solution, the converter frequency `ω = η u_dc` obeys
-  `(C/η²) ω̇ = i_dc/η − (G/η²) ω − i_x/η` (T-gfm-control §1.6 table).
 
 Family and connection conclusions.
 * `droopFamily : Family DroopNode Spectral.Requirement 1 1` reads the droop small-signal model as
@@ -61,10 +45,8 @@ Family and connection conclusions.
   the load current depends on the DC voltage, so the matching family reads through the swing
   family with an arbitrary law, and through the canonical swing hub only on a speed-independent
   sinusoidal law (`Synchronous.GeneralSwing.mem_den_iff_hub_of_sinusoid`).
-* Global stability (Arghir–Dörfler 2020, quoted in T-dc-voltage-gfm §1.2 and T-gfm-control §1.6:
-  `(G_dc + K_p)/η² > L_s² μ² v*²/(4 R_s ‖Z_s‖²)` ⇒ global stability via a shifted Hamiltonian
-  and LaSalle). The internal notes quote only the condition; the closed loops are not written
-  there and are not obtainable from `matching_den_eq` (the two-state model hides the AC side in
+* Global stability (Arghir–Dörfler 2020). The closed loops are not written out and are not
+  obtainable from `matching_den_eq` (the two-state model hides the AC side in
   `i_x`). They are formalized from the sources in separate modules:
   `PowerLib.GridTiedConverter.GFM.Matching.ClosedLoop` (Arghir–Jouini–Dörfler, Automatica 2018: the
   converter with filter, DC P-control and load, global exponential stability of the steady state in
@@ -80,18 +62,6 @@ Family and connection conclusions.
   `Dynamics.not_globallyAsymptoticallyStable_of_equilibrium_ne`). The source's "global" result is
   stability of the set of equilibria modulo `2π` (a set-stability notion outside the sentence
   language).
-
-Correction (T-dc-voltage-gfm §2.2 ROCOF). Exactly, `ω' = η v' = η (i_dc − i_x − G v)/C` (the
-DC-node row of `matchingField`); a step `ΔP` of exported power from equilibrium gives the initial
-ROCOF `−η ΔP/(C v*)` `= −ω_s ΔP/(C v*²)` (`matching_rocof`). With the note's data
-(`C = 20 mF`, `v* = 1500 V`, `ω_s = 100π`, `ΔP = 100 kW`) this is `2000π/9 ≈ 698 rad/s²`
-(`rocof_note_data`), not `∼10⁴ rad/s²`. The note's own formula `ΔP ω_s²/(C v*³)` evaluates to
-`400π²/27 ≈ 146` (`note_formula_value`) but is dimensionally inconsistent (one factor
-`η = ω_s/v*` too many).
-ViSynC (§1.3) is formalized in `PowerLib.GridTiedConverter.GFM.Matching.ViSynC`: with a constant
-modulation amplitude on a lossless line it is exactly the VSM with a first-order power filter
-(inertia `K_J`, damping `K_D`, the DC link as the filter, `ω_c = (G + K_p)/C`), not the swing
-equation `M = K_J C/2`, `D = K_D C/2` the note states (`ViSynC.slowLink_mem_den_unstable`).
 -/
 
 noncomputable section
@@ -151,7 +121,7 @@ frequency `ω = η u_dc` obey `(C/η²) ω̇ = i_dc/η − (G/η²) ω − i_x/�
     ωs / v * ΔP / (C * v) = ωs * ΔP / (C * v ^ 2) := by
   field_simp
 
-/-- The note's data: `ω_s ΔP/(C v*²) = 2000π/9 ∈ (698, 699)` rad/s². -/
+/-- Sample data: `ω_s ΔP/(C v*²) = 2000π/9 ∈ (698, 699)` rad/s². -/
 @[tmio T, powerlib_foundation] theorem rocof_note_data :
     (100 * Real.pi) * 100000 / ((20 / 1000) * 1500 ^ 2) = 2000 * Real.pi / 9 ∧
       698 < 2000 * Real.pi / 9 ∧ 2000 * Real.pi / 9 < 699 := by
@@ -161,7 +131,7 @@ frequency `ω = η u_dc` obey `(C/η²) ω̇ = i_dc/η − (G/η²) ω − i_x/�
   · have := Real.pi_lt_d6
     linarith
 
-/-- The note's formula `ΔP ω_s²/(C v*³)` with the same data: `400π²/27 ∈ (146, 147)`. -/
+/-- The uncorrected formula `ΔP ω_s²/(C v*³)` with the same data: `400π²/27 ∈ (146, 147)`. -/
 @[tmio T, powerlib_foundation] theorem note_formula_value :
     100000 * (100 * Real.pi) ^ 2 / ((20 / 1000) * 1500 ^ 3) = 400 * Real.pi ^ 2 / 27 ∧
       146 < 400 * Real.pi ^ 2 / 27 ∧ 400 * Real.pi ^ 2 / 27 < 147 := by
@@ -366,7 +336,7 @@ in `θ`. Static evidence on the model, not a connection conclusion. -/
       matchingField C G η idc ix (WithLp.toLp 2 ![θ, v]) := by
   simp [matchingField, hper]
 
-/-- **Boundary of the global matching claim** (T-dc-voltage-gfm §1.2, Arghir–Dörfler, Theorem 3).
+/-- **Boundary of the global matching claim** (Arghir–Dörfler, Theorem 3).
 A load law `2π`-periodic in the modulation angle — every AC network seen through `e^{jθ}` — gives
 the matching model the equilibria `(θ* + 2πk, v*)`, so no selected point is globally
 asymptotically stable on `ℝ²`, whatever the gains. The global result of the source is stability

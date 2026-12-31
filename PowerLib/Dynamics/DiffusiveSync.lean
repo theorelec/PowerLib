@@ -19,15 +19,7 @@ Scope.
   algebraic connectivity `λ = λ₂` (from `⟪u, L u⟫ ≥ λ₂ (‖u‖² − (∑ u)²/N)` and zero column sums).
   It is a hypothesis here.
 
-Source: internal notes §1.1–§1.5 (diffusive coupling, the
-synchronization manifold and the threshold `σ μ₂ > a`; here for a nonlinear node with a
-one-sided Lipschitz bound, the QUAD condition); W. Lu and T. Chen, *Physica D* 213 (2006) 214–230
-(QUAD-type synchronization criterion).
-
-Results.
-* `hasDerivAt_disagreement`: along a solution, `Ẇ = 2 ∑ₖ ∑ⱼ ⟪Xₖ − Xⱼ, Ẋₖ − Ẋⱼ⟫`.
-* `disagreement_le`: `W(X(t)) ≤ e^{2(c − σλ) t} W(X(0))` for `t ≥ 0`; in particular every solution
-  synchronizes exponentially when `σ λ > c`.
+Source: W. Lu and T. Chen, *Physica D* 213 (2006) 214–230 (QUAD-type synchronization criterion).
 -/
 
 noncomputable section

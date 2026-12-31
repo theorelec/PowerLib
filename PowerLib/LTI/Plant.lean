@@ -11,41 +11,6 @@ Scope.
   physical system and no family is defined. It is the common template layer of the converter
   modules; the spectral `Family` templates built on these plants are in
   `PowerLib/Spectral/Family.lean`.
-
-Source: standard state-space algebra, used by internal notes §1.4,
-internal notes §1.4–§1.5, internal notes §2.2.
-
-Results.
-* `transfer_fin_one`, `transfer_fin_two`: closed forms of `Linear.transfer` for one- and
-  two-state single-input single-output plants `⟨A, B, C, D⟩` (one port), off the
-  characteristic roots. These are plain resolvent computations (adjugate of a 1×1 / 2×2
-  matrix). `transfer_eq_of_solution`: a solution `X` of `(sI − A) X = B` gives the transfer
-  matrix `C X + D`.
-* `negOutput`, `transfer_negOutput`: reversing the output sign of a plant negates its transfer
-  matrix. With the output read as a port current, this is the `Y^IN = −Y^OUT` translation
-  between the IN-positive and OUT-positive current conventions (internal
-  internal notes §1.4 / §2.2, the project conventions §D8).
-* `tendsto_equilibrium`: under a constant input with an equilibrium `e`, every forward-complete
-  solution of a plant with a Hurwitz state matrix converges to `e` (the hub's global asymptotic
-  stability, `Linear.globallyAsymptoticallyStable_of_isHurwitz`, about the shifted
-  equilibrium).
-* Constant inputs (a forward solution from `t = 0` is a Mathlib integral curve on `[0, ∞)`,
-  `IsIntegralCurveOn x (fun _ y => M.inputField u y) (Ici 0)`): `inputField_apply`; every
-  forward solution is the matrix-exponential solution `Linear.solution` by `inputField_eq` and
-  `Linear.trajectory_eq_solution`; `solution_hasDerivAt`,
-  `solution_continuous`; `tendsto_apply_of_isHurwitz` (componentwise convergence);
-  `hasDerivWithinAt_apply_zero` (the right derivative at `t = 0` of a coordinate of a forward
-  solution of any field is that coordinate of the field at the initial state, so initial rates
-  such as RoCoF are read off the field); `inputField_shift` (in deviation coordinates about an
-  equilibrium the field is the zero-input field); `exists_not_tendsto_of_eigenvector` (a real
-  eigenvector of a positive eigenvalue gives a solution through the equilibrium that converges
-  to no value along every component where the eigenvector is nonzero).
-* Derivative output: `derivModel` (`(A, B, C A, C B)`) — along any input–state solution of a
-  strictly proper plant its output is the time derivative of `C x + D u` (`hasDerivAt_output`),
-  and its transfer matrix is `s G(s)` (`transfer_derivModel`).
-* Common input: `plantOutput` (`C x + D u`); `tendsto_sub_of_isHurwitz`: two forward solutions of
-  a plant with Hurwitz state matrix under the same input signal converge to each other,
-  componentwise (their difference solves the zero-input field).
 -/
 
 noncomputable section

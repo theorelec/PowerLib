@@ -11,30 +11,13 @@ Conventions:
 * Phase axes `φ_a = 0`, `φ_b = 2π/3`, `φ_c = −2π/3` (`phase`); `cvec θ = (cos(θ − φ_x))_x`,
   `svec θ = (sin(θ − φ_x))_x`.
 * Power-invariant Park matrix `T_P(θ)` with rows `√(2/3) cos(θ − φ_x)`, `−√(2/3) sin(θ − φ_x)`,
-  `1/√3` (the project conventions §4); `k = √(2/3)` is the row scale.
-
-Source: internal notes §1.1–§1.5 (Park-transform algebra of the stator).
+  `1/√3`; `k = √(2/3)` is the row scale.
 
 (the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
 
-Results.
-* Three-phase constants `√3² = 3`, `cos(2π/3) = −1/2`, `sin(2π/3) = √3/2`; dot products and sums
-  of `cvec`, `svec`; their Park images `parkMatrix_mulVec_cvec` (d axis), `parkMatrix_mulVec_svec`
-  (q axis).
-* `parkMatrix_mul_transpose`: `T_P T_Pᵀ = I` (orthogonality; `T_P⁻¹ = T_Pᵀ`).
-* `parkMatrix_mul_deriv_transpose`: `T_P (dT_P/dθ)ᵀ = J₀` (`J₀` = 90° rotation in the dq plane);
-  the opposite order is not `J₀` (`deriv_transpose_mul_parkMatrix_ne`).
-* Power invariance `(T_P v)·(T_P i) = v·i` is the generic `orthogonal_dotProduct`
-  (`PowerLib/Transform/Planar.lean`) at `parkMatrix_transpose_mul`.
-* `parkMatrix 0` is the power-invariant Clarke matrix `clarkePI` (`PowerLib/Transform/Park.lean`).
-
 The synchronous-machine stator model built on this transform is
 `PowerLib/PowerSystem/Synchronous/ParkModel.lean`.
-
-Correction (§1.4): "`Ṫ_P⁻¹ T_P = ω J`" has the product in the wrong order:
-`T_P · d(T_P⁻¹)/dt = ω J₀` holds, `d(T_P⁻¹)/dt · T_P` does not
-(`deriv_transpose_mul_parkMatrix_ne`).
 -/
 
 noncomputable section

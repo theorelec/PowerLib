@@ -17,40 +17,6 @@ idealization): voltage columns `σ_d (K_p, 1)ᵀ` (amplitude) and `g (K_p, 1)ᵀ
 phase), frequency column `(−ε, 0)ᵀ`.  All statements are algebraic identities at one state
 (gradient `g = ∇𝓗(x)`, Hessian `K = ∇²𝓗(x) = diag(𝒱'', K_i)`), domain model identities
 only (Rules §3): no SDE solution, stationary density or escape statement is made here.
-
-Source: internal notes §2 (Itô
-form, `h_noise` with columns `(d, q, ω)`), §2b (invariant noise coordinates: rank-1 voltage block
-`(K_p, 1)ᵀ(σ_d, g)` plus the transverse frequency column `(−1, 0)ᵀ`; per-channel FDT), §3
-(`𝓛𝓗 = −K_p h² + Δ_Itô`, sign correction), §4 (port split); and
-`escape-quasipotential.md` §0 (constant-structure pH form `ẋ = (J − R)∇𝓗`,
-`J = [[0, 1], [−1, 0]]`, `R = diag(K_p, 0)`).
-
-Results.
-* `embDrift_eq_pH`, `embDrift_dot_grad`: the drift is the pH field `(J − R)∇𝓗` of the PI-PLL,
-  with its skew `J = PLL.pllJ = [[0, 1], [−1, 0]]` (skew by `PH.transpose_symplectic_two`) and
-  `R = PLL.pllR K_p ⪰ 0` (`PLL.pllR_posSemidef`, `K_p ≥ 0`); the frequency column is
-  `ε` times the PLL input port `PLL.pllB` (`PowerLib/GridTiedConverter/PLL/PIPLLPH.lean`).
-* `voltageBlock_eq_vecMulVec`, `voltageBlock_det`, `voltageBlock_rank_le`: the voltage block, the
-  PLL voltage coupling `PLL.StochasticPH.pllNoise K_p (σ_d, g)`, is the rank-one matrix
-  `(K_p, 1)ᵀ(σ_d, g)`; the frequency column `freqNoise` is the sparse column
-  `Synchronous.SM.sparseNoise` and the full port `embNoise` is `PLL.StochasticPH.pllNoiseFreq`.
-* `freqNoise_fdt`: the frequency channel satisfies `B Bᵀ = 2 T_eff R`, `T_eff = ε²/(2K_p)`
-  (exact FDT); `voltage_alignment`, `voltage_alignment_lt_one`, `freq_alignment`: the voltage
-  channel is structurally non-FDT (normalized alignment `K_p²/(1 + K_p²) < 1` with `R`), the
-  frequency column has alignment one.
-* `ito_emb`, `genL_emb`: the Itô correction (read from `PLL.StochasticPH.pllIto_freq`)
-  `Δ_Itô = ½ (σ_d² + g²)(K_p² 𝒱'' + K_i) + ½ ε² 𝒱''` (frequency channel only, `σ_d = g = 0`:
-  `½ ε² 𝒱''`) and the generator `𝓛𝓗 = −K_p h² + Δ_Itô` (the generic stochastic-pH balance
-  `Stochastic.SPH.genL_pH` with no control port).
-* `ito_emb_neg_iff`, `ito_emb_sign_indefinite`: the sign of `Δ_Itô` (Correction below).
-* `gflIto`: the form-B voltage channel, the noise row `σ_v(θ_e)` of the quasi-steady reduction
-  (`GFL.LCLine.Network.sigmaV`, `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean`), gives
-  `Δ_Itô = ½ (K_p² 𝒱'' + K_i)/Δ` (T-gfl-sph §1.1–§1.3).
-
-Correction (sphs-embedding §3, already noted there on 2026-08-13).  `Δ_Itô` is **not** a
-nonnegative function: it is affine in `𝒱''(θ_e)` with positive slope, hence negative wherever
-`𝒱''` is negative enough (`ito_emb_neg_iff`, `ito_emb_sign_indefinite`); with the frequency
-channel only it equals `½ ε² 𝒱''`, negative on the saddle side.
 -/
 
 noncomputable section
@@ -71,7 +37,7 @@ def embGrad (Ki hθ η : ℝ) : Fin 2 → ℝ := ![-hθ, Ki * η]
 /-- Drift `f = (K_p h + K_i η, h)` of the 2D slow model. -/
 def embDrift (Kp Ki hθ η : ℝ) : Fin 2 → ℝ := ![Kp * hθ + Ki * η, hθ]
 
-/-- The drift is the pH vector field `(J − R)∇𝓗` (escape-quasipotential §0). -/
+/-- The drift is the pH vector field `(J − R)∇𝓗`. -/
 @[tmio M, powerlib_domain] theorem embDrift_eq_pH (Kp Ki hθ η : ℝ) :
     embDrift Kp Ki hθ η = (pllJ - pllR Kp) *ᵥ embGrad Ki hθ η := by
   ext i; fin_cases i <;> simp [embDrift, pllJ, pllR, embGrad, mulVec, dotProduct,
@@ -82,7 +48,7 @@ def embDrift (Kp Ki hθ η : ℝ) : Fin 2 → ℝ := ![Kp * hθ + Ki * η, hθ]
     embDrift Kp Ki hθ η ⬝ᵥ embGrad Ki hθ η = -(Kp * hθ ^ 2) := by
   simp [embDrift, embGrad, dotProduct, Fin.sum_univ_two]; ring
 
-/-! ## Noise ports (§2b) -/
+/-! ## Noise ports -/
 
 /-- Voltage block in invariant coordinates: columns `σ_d (K_p, 1)ᵀ`, `g (K_p, 1)ᵀ`, the PLL
 voltage-noise coupling `PLL.StochasticPH.pllNoise K_p σ_v` with the row `σ_v = (σ_d, g)`. -/
@@ -167,7 +133,7 @@ is the constant `K_p²/(1 + K_p²)` (independent of `σ_d`, `g`), never `1` (`K_
   rw [h1, h2, h3, Real.sqrt_sq hε2.le, Real.sqrt_sq hKp.le]
   field_simp
 
-/-! ## Generator of `𝓗` (§3) -/
+/-! ## Generator of `𝓗` -/
 
 /-- **Itô correction of the embedding**:
 `Δ_Itô = ½ (σ_d² + g²)(K_p² 𝒱'' + K_i) + ½ ε² 𝒱''`, the PLL correction with the frequency
@@ -182,13 +148,13 @@ channel (`PLL.StochasticPH.pllIto_freq`, `pllIto`; the column order does not mat
   rw [h, pllIto_freq, pllIto, show ![σd, g] ⬝ᵥ ![σd, g] = σd ^ 2 + g ^ 2 by simp [dotProduct, sq]]
   ring
 
-/-- **Generator identity (§3)**: `𝓛𝓗 = f ⬝ ∇𝓗 + ½ tr(h hᵀ ∇²𝓗) = −K_p h² + Δ_Itô`. -/
+/-- **Generator identity**: `𝓛𝓗 = f ⬝ ∇𝓗 + ½ tr(h hᵀ ∇²𝓗) = −K_p h² + Δ_Itô`. -/
 @[tmio M, powerlib_domain] theorem genL_emb (Kp Ki σd g ε hθ η V2 : ℝ) :
     genL (embDrift Kp Ki hθ η) (embNoise Kp σd g ε) (embGrad Ki hθ η) (pllHess V2 Ki) =
       -(Kp * hθ ^ 2) + itoCorrection (embNoise Kp σd g ε) (pllHess V2 Ki) := by
   unfold genL; rw [embDrift_dot_grad]
 
-/-- **Form-B Itô correction** (T-gfl-sph §1.1–§1.3): with the EMF noise row `σ_v(θ_e)` of the
+/-- **Form-B Itô correction**: with the EMF noise row `σ_v(θ_e)` of the
 quasi-steady reduction (`GFL.LCLine.Network.sigmaV`, `hE_noise_split`), whose squared norm is
 `1/Δ` at every angle (`sigmaV_dot_self`), `Δ_Itô = ½ (K_p² 𝒱'' + K_i)/Δ`. -/
 @[tmio M, powerlib_domain] theorem gflIto (p : LCLine.Network) (hΔ : p.Δ ≠ 0) (Kp Ki V2 θ : ℝ) :

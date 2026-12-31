@@ -4,8 +4,7 @@ import PowerLib.Dynamics.Transport
 
 /-! # The 10-state GFL-VSC model, its quasi-steady set, and its equilibria
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Domain module (`vsc-stochastic-stability`, rigid-DC baseline "M1").
 
@@ -17,46 +16,29 @@ Model boundary.
   `x 6 = ξ_d`, `x 7 = ξ_q` (current-loop PI integrators `ξ = ∫ (i* − i^c)`, controller frame),
   `x 8 = η` (PLL integrator), `x 9 = θ_e` (PLL angle error).
 * Frames: system dq aligned with the grid EMF `(V_g, 0)`; controller frame obtained with the
-  Park matrix `T(θ_e)` (the project conventions §D4; `decisions.md` §D1.2), `θ_e = θ̂_g − θ_g`
-  (§D1.1, text convention).
-* Direction: currents and references IN-positive (into the converter). The source project
-  writes the model OUT-positive (`decisions.md` §D1.6); that form is `literatureField10`, read
-  through the reversal of the six current coordinates by `field10_eq_transport_literatureField10`
-  (conventions §D8).
+  Park matrix `T(θ_e)`, `θ_e = θ̂_g − θ_g`
+  (text convention).
+* Direction: currents and references IN-positive (into the converter). The OUT-positive
+  writing of the model that form is `literatureField10`, read
+  through the reversal of the six current coordinates by `field10_eq_transport_literatureField10`.
 * Continuous time, autonomous (no grid-frequency drift: `δω_g ≡ 0`), no noise.
   Plant: `L_f i̇ = v_c − u − R_f i − ω_g L_f J i`, `C_f v̇_c = i_g − i − ω_g C_f J v_c`,
   `L_g i̇_g = (V_g, 0) − v_c − R_g i_g − ω_g L_g J i_g` written component-wise as in
-  `reduction-pipeline.md` §1 (`J = [[0, −1], [1, 0]]`). Current loop (controller frame), reversed
-  as the IN-positive plant requires (§D8): `ξ̇ = i* − i^c`,
+  (`J = [[0, −1], [1, 0]]`). Current loop (controller frame), reversed
+  as the IN-positive plant requires: `ξ̇ = i* − i^c`,
   `u^c = −(K_p^cc (i* − i^c) + K_i^cc ξ) − ω_g L_f J i^c + v_c^c`, `u = T(−θ_e) u^c`.
-  The decoupling term uses the nominal `ω_g` (as in the project code `models.py::full_dynamics`);
-  the note's `ω_p` coincides with `ω_g` at every equilibrium.
-  PLL (SRF, `decisions.md` §D1.3): `η̇ = v_cq^c`, `θ̇_e = K_p v_cq^c + K_i η`.
+  The decoupling term uses the nominal `ω_g`;
+  a PLL frequency `ω_p` in its place coincides with `ω_g` at every equilibrium.
+  PLL (SRF): `η̇ = v_cq^c`, `θ̇_e = K_p v_cq^c + K_i η`.
 * Included: rigid (ideal) DC source, frozen references `i_d*, i_q*`. Excluded: DC-link dynamics
   (see `PowerLib/GridTiedConverter/GFL/LCLine/FullModelDC.lean`), outer P/Q loops, saturation /
   limiters, modulation limits, PWM, sampling delay, measurement filters, harmonics and unbalance.
 * Level: algebraic quasi-steady set and equilibrium set of the full 10-state field. No claim is
   made here about time-scale separation or about how well the reduced model approximates
-  trajectories (the project notes show the LC/line step is averaging, not a slow manifold).
+  trajectories (not a slow manifold).
 
 Nondegeneracy hypotheses: `L_f, C_f, L_g ≠ 0`, `ω_g C_f ≠ 0`, `Δ ≠ 0`, `K_i^cc ≠ 0`
 (and `K_i ≠ 0` for the equilibrium statement).
-
-Source: internal notes
-§1–§5; `validity-boundary.md` §2 (D1: "10D equilibrium equations ⇔ `h(θ*) = 0`") and §8(a);
-`equilibria-and-bifurcation.md` §1.
-
-Results.
-* `field10_eq_transport_literatureField10` (§D8): the field is the OUT-positive source field
-  transported by `diag(−1, −1, 1, 1, −1, −1, −1, −1, 1, 1)`, with the references reversed.
-* `fastAtRest_iff` : the eight fast rows (current, capacitor, line, current-loop integrators)
-  vanish iff the state lies on the explicit quasi-steady set `qssState θ_e η`
-  (`i = T(−θ_e) i*`, capacitor and corrected line solution, `ξ = R_f i*/K_i^cc`).
-* `field10_eq_zero_iff` (`validity-boundary.md` §2 D1 / §8(a)): for `K_i ≠ 0`,
-  `x` is an equilibrium of the 10-state field iff `x = qssState θ* 0` with `h(θ*) = 0`.
-* `reducedField` is *defined* as the slow rows `(θ̇_e, η̇)` of the 10-state field evaluated on the
-  quasi-steady set; `reducedField_apply` shows it equals `(K_p h(θ) + K_i η, h(θ))` with the
-  closed-form `h` of `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean`.
 
 Family and connection conclusions.
 The module states no behaviour of the 10-state field: it has
@@ -102,7 +84,7 @@ def uD (x : State 10) : ℝ := iparkD (x 9) (p.ucD x) (p.ucQ x)
 /-- Bridge voltage in the system frame, `u = T(−θ_e) u^c`, q-axis. -/
 def uQ (x : State 10) : ℝ := iparkQ (x 9) (p.ucD x) (p.ucQ x)
 
-/-- The complete 10-state field (`reduction-pipeline.md` §1, `δω_g = 0`). -/
+/-- The complete 10-state field (`δω_g = 0`). -/
 def field10 (x : State 10) : State 10 :=
   WithLp.toLp 2 ![
     (x 2 - p.uD x - p.Rf * x 0 + p.ωg * p.Lf * x 1) / p.Lf,
@@ -137,10 +119,9 @@ def field10 (x : State 10) : State 10 :=
 @[tmio M, simp, powerlib_domain] theorem field10_9 (x : State 10) :
     p.field10 x 9 = p.Kp * vccQ x + p.Ki * x 8 := rfl
 
-/-! ### The OUT-positive form of the source (conventions §D8) -/
+/-! ### The OUT-positive form of the source -/
 
-/-- The OUT-positive form of the source model (`reduction-pipeline.md` §1,
-`models.py::full_dynamics`; the project conventions §D8): the converter current `x 0, x 1` flowing
+/-- The OUT-positive form of the source model: the converter current `x 0, x 1` flowing
 bridge → filter, the line current `x 4, x 5` filter → grid, the integrators `x 6, x 7` and the
 references read in the same direction; filter `L_f i̇ = u − v_c − R_f i − ω_g L_f J i`, capacitor
 `C_f v̇_c = i − i_g − ω_g C_f J v_c`, line `L_g i̇_g = v_c − (V_g, 0) − R_g i_g − ω_g L_g J i_g`,
@@ -167,7 +148,7 @@ namespace Params
 
 variable (p : Params)
 
-/-- §D8 boundary translation: the IN-positive 10-state field is the OUT-positive source field
+/-- Boundary translation: the IN-positive 10-state field is the OUT-positive source field
 transported by the reversal `diag(−1, −1, 1, 1, −1, −1, −1, −1, 1, 1)` of the six current
 coordinates (converter current, line current, current-loop integrators), with the references
 reversed. -/
@@ -199,7 +180,7 @@ def qssState (θ η : ℝ) : State 10 :=
 /-- The fast rows `0 … 7` (current, capacitor, line, current-loop integrators). -/
 def FastAtRest (x : State 10) : Prop := ∀ i : Fin 10, i.val < 8 → p.field10 x i = 0
 
-/-- `reduction-pipeline.md` §2–§4 as an exact algebraic statement: the eight fast rows of the
+/-- As an exact algebraic statement: the eight fast rows of the
 10-state field vanish iff the state is on the explicit quasi-steady set. -/
 @[tmio M, powerlib_domain] theorem fastAtRest_iff (hLf : p.Lf ≠ 0) (hCf : p.Cf ≠ 0) (hLg : p.Lg ≠ 0)
     (hwC : p.wC ≠ 0) (hΔ : p.Δ ≠ 0) (hKicc : p.Kicc ≠ 0) (x : State 10) :
@@ -323,7 +304,7 @@ def FastAtRest (x : State 10) : Prop := ∀ i : Fin 10, i.val < 8 → p.field10 
 
 /-! ### Equilibria of the 10-state field -/
 
-/-- `validity-boundary.md` §2 (D1) / §8(a): the equilibria of the complete 10-state field are
+/-- The equilibria of the complete 10-state field are
 exactly the quasi-steady states `qssState θ* 0` with `h(θ*) = 0`. This is an exact statement;
 it does not depend on any time-scale separation.
 Static evidence on the model, not a connection conclusion. -/
@@ -357,7 +338,7 @@ Static evidence on the model, not a connection conclusion. -/
 /-! ### The reduced field, derived from the 10-state field -/
 
 /-- The reduced `(θ_e, η)` field, *defined* as the slow rows `(θ̇_e, η̇)` of the 10-state field
-evaluated on the quasi-steady set (`reduction-pipeline.md` §5). Coordinates `y 0 = θ_e`,
+evaluated on the quasi-steady set. Coordinates `y 0 = θ_e`,
 `y 1 = η`. -/
 def reducedField (y : State 2) : State 2 :=
   WithLp.toLp 2 ![p.field10 (p.qssState (y 0) (y 1)) 9, p.field10 (p.qssState (y 0) (y 1)) 8]

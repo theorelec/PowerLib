@@ -16,24 +16,6 @@ Scope.
   spaces and density families with the differentiation-under-the-integral premise stated
   explicitly) is `PowerLib/Estimation/CramerRaoMatrix.lean`.
 
-Source: internal notes §1.1 (real scalar samples
-`y_k = g_s ρ_k(θ) + n_k`, `n_k ~ N(0, σ_n²)` independent, log-likelihood
-`ℓ = −Σ (y_k − g_s ρ_k)²/(2σ_n²)`, Fisher matrix `𝓘_ij = (g_s²/σ_n²) Σ_k ∂_iρ_k ∂_jρ_k`,
-`Cov(θ̂) ⪰ 𝓘⁻¹`, prefactor `1` for real samples); internal notes §2 (same derivation, "the prefactor is derived, not copied").
-
-Results.
-* `score_hasDerivAt`, `fisherDiscrete_eq` — for the sampled model the score is
-  `∂_iℓ = (g/σ²) Σ_k n_k ∂_iρ_k` (derivative of the log-likelihood along parameter direction
-  `i`), and its second moment under independent `N(0, σ²)` noise (`Measure.pi`) is exactly
-  `(g²/σ²) Σ_k ∂_iρ_k ∂_jρ_k`: the Fisher matrix computed from its definition.
-* `gaussian_location_fisher` — for the scalar Gaussian location family `N(θ, v)` the Fisher
-  information is `1/v`.
-* `gaussian_location_crb` — **Cramér–Rao bound for the scalar Gaussian location family**: every
-  estimator `T` that is unbiased for all `θ` and square integrable satisfies
-  `E_θ[(T − θ)²] ≥ v = 1/𝓘(θ)`. The proof is the Hammersley–Chapman–Robbins argument (finite
-  shifts `θ ↦ θ + h` and Cauchy–Schwarz, `h² ≤ Var(T)(e^{h²/v} − 1)`, then `h → 0`), so no
-  differentiation under the integral sign is needed.
-
 Not formalized.
 * The multi-parameter Gaussian instance with the differentiation-under-the-integral premise
   discharged (Mathlib has no Fisher-information theory).
@@ -254,7 +236,7 @@ def lr (θ h : ℝ) (v : ℝ≥0) (y : ℝ) : ℝ := exp ((h * (y - θ) - h ^ 2 
 
 end Location
 
-/-! ## Discrete Fisher matrix of the sampled model (§1.1) -/
+/-! ## Discrete Fisher matrix of the sampled model -/
 
 section Discrete
 
@@ -321,7 +303,7 @@ def score (g : ℝ) (v : ℝ≥0) (D : Matrix (Fin p) (Fin N) ℝ) (i : Fin p) (
     rw [this, Finset.prod_eq_zero (Finset.mem_univ k)]
     simp [f, integral_id_gaussianReal]
 
-/-- **Discrete Fisher matrix from its definition (§1.1)**: under `N` independent `N(0, v)` noise
+/-- **Discrete Fisher matrix from its definition**: under `N` independent `N(0, v)` noise
 samples, `E[s_i s_j] = (g²/v) Σ_k ∂_iρ_k ∂_jρ_k` (real samples: prefactor `1`, no factor `2`). -/
 @[tmio T, powerlib_foundation] theorem fisherDiscrete_eq (g : ℝ) (D : Matrix (Fin p) (Fin N) ℝ)
     (i j : Fin p) :

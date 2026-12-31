@@ -20,44 +20,6 @@ Model boundary.
   `Δθ = θ − θ̂` sees `x̂ = R(Δθ) x_dq` (`R` = `Transform.rot`).
 * High-frequency injection neglects resistance and rotation (`ω_h ≫ ω_r`), the "LPF" is the
   average over one carrier period.
-
-Source: internal notes §1.1, §1.4, §1.5, §1.9, §2.7.
-
-Results.
-* `backEMF_estimate`, `angle_of_backEMF` (atan2 / `Complex.arg` recovers `θ` on `(−π, π]`
-  for `ωψ_f > 0`), `norm_backEMF` (`‖e‖/ψ_f = |ω|`), `arctan_formula_wrong`.
-* SMO: error dynamics of the observer `dî/dt = (v − r î)/L + K sgn(i − î)`
-  (`smo_error_dynamics`), the Lyapunov inequality
-  `Σ s ṡ ≤ −(K − max|e|/L) Σ|s|` (`smo_lyapunov_bound`, reaching condition `smo_reaching`),
-  and the equivalent control `K sgn_eq = −e/L` (`smo_equivalentControl`).
-* HF injection: estimated-frame inverse inductance (`estInvInductance_eq`, `estCurrent_eq`)
-  `R(Δθ) diag(1/L_d, 1/L_q) R(−Δθ) =
-  [[Σ + Δ' cos 2Δθ, Δ' sin 2Δθ], [Δ' sin 2Δθ, Σ − Δ' cos 2Δθ]]`
-  (`Σ = (1/L_d + 1/L_q)/2`, `Δ' = (1/L_d − 1/L_q)/2`), the HF currents (`hf_current`,
-  `hf_current_aligned`) `î_d = (V_h/ω_h)(Σ + Δ' cos 2Δθ) sin ω_h t` (`= V_h/(ω_h L_d)` at
-  `Δθ = 0`), `î_q = (V_h/ω_h) Δ' sin 2Δθ sin ω_h t`, and the demodulated error
-  `(V_h/(4ω_h))(1/L_d − 1/L_q) sin 2Δθ` (`hf_demodulation`).
-* IM: voltage model (`Passive.Coupled.flux₂_eq_leakage` of the windings
-  `InductionMachine.Params.windings`), stationary-frame current model
-  `dψ_r/dt = (L_m/T_r) i_s − (1/T_r − jω_r) ψ_r` (`currentModel_stationary`).
-* Angle-tracking PI with a demodulation gain `k_ε`: the linearized loop `trackingLoopModel` is
-  the linearized SRF-PLL phase model `PLL.phaseModel` with `k_ε` in place of the grid amplitude
-  `V` (`PowerLib/GridTiedConverter/PLL/Linear.lean`), so
-  `θ̂/θ = k_ε (K_p s + K_i)/(s² + k_ε K_p s + k_ε K_i)` (`PLL.transfer_phaseModel`); the
-  small-signal gain of `K sin 2Δθ` is `2K` (`demod_smallSignal_gain`).
-
-Corrections.
-* §1.1: `θ̂ = arctan(−ê_α/ê_β)` loses the quadrant whenever `cos θ < 0`
-  (`arctan_formula_wrong`); use `atan2(−ê_α, ê_β)`; `‖ê‖/ψ_f` gives only `|ω|`.
-* §1.4: with the attractive observer the equivalent control is `K sgn_eq = −e/L`, i.e.
-  `ê = −L · LPF[K sgn(i − î)]`; the note's `+` sign (and the `−ê` term inside its observer) is
-  inconsistent with its own `V̇` derivation, which uses the observer without `ê`.
-* §1.5: the note's `î_d` has `−Δ' cos 2Δθ` (giving `1/L_q` at `Δθ = 0`,
-  `hf_note_d_axis_wrong`) and the demodulated amplitude `V_h/(2ω_h)(…)` is too large by a
-  factor 2 (and has the opposite sign for `Δθ = θ − θ̂`).
-* §2.7: the tracking-loop transfer function omits the demodulation gain; with
-  `ε = k_ε Δθ` it is `k_ε(K_p s + K_i)/(s² + k_ε K_p s + k_ε K_i)` (`PLL.transfer_phaseModel`
-  at `V = k_ε`).
 -/
 
 noncomputable section
@@ -95,7 +57,7 @@ def backEMF (ω ψf θ : ℝ) : ℂ := ⟨-(ω * ψf * Real.sin θ), ω * ψf * 
     nlinarith [Real.sin_sq_add_cos_sq θ]
   exact (pow_left_inj₀ (norm_nonneg _) (by positivity) (by norm_num)).mp h
 
-/-- The note's `arctan(−e_α/e_β)` misses the angle whenever `cos θ < 0`. -/
+/-- The formula `arctan(−e_α/e_β)` misses the angle whenever `cos θ < 0`. -/
 @[tmio M, powerlib_domain] theorem arctan_formula_wrong (ω ψf θ : ℝ) (hcos : Real.cos θ < 0) :
     Real.arctan (-(backEMF ω ψf θ).re / (backEMF ω ψf θ).im) ≠ θ := by
   intro h
@@ -225,7 +187,7 @@ def estInvInductance (Δ Ld Lq : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   field_simp
   ring
 
-/-- **Correction witness**: the note's d-axis coefficient `Σ − Δ' cos 2Δθ` equals `1/L_q` at
+/-- **Correction witness**: the uncorrected d-axis coefficient `Σ − Δ' cos 2Δθ` equals `1/L_q` at
 `Δθ = 0`. -/
 @[tmio T, powerlib_foundation] theorem hf_note_d_axis_wrong (Ld Lq : ℝ) (hd : Ld ≠ 0) (hq : Lq ≠ 0)
     (hne : Ld ≠ Lq) :

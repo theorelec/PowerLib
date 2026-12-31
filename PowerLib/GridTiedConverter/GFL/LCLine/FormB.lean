@@ -4,8 +4,7 @@ import PowerLib.SpecialFunctions.TrigZeros
 
 /-! # GFL form-B reduction: quasi-steady algebra and the phase-detector characteristic
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Model boundary.
 Grid-following VSC with LC filter and an `R_g`–`L_g` line to an infinite bus
@@ -15,7 +14,7 @@ the converter current `i` flows from the filter into the bridge, the line curren
 grid into the filter, Park matrix `T(θ) = [[cos θ, sin θ], [−sin θ, cos θ]]`. The parameters are
 the network record `Network` of `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean` (filter
 capacitor, line, `ω_g`, `V_g`, `i_d*`, `i_q*`), which the full parameter set `Params` extends.
-What is formalized is the algebra of the form-B reduction of `T-gfl-dynamics` §1.4–§1.7:
+What is formalized is the algebra of the form-B reduction:
 * step 1 (`Network.iD`, `Network.iQ`): ideal current tracking `i^c = i*`, rotated to the system
   frame, `i = T(−θ) i*`;
 * steps 2–3 (`QuasiSteady`): the LC-capacitor equation `C_f v̇_c = i_g − i − ω_g C_f J v_c` and the
@@ -27,34 +26,10 @@ What is formalized is the algebra of the form-B reduction of `T-gfl-dynamics` §
 The singular-perturbation (Tikhonov) justification of the reduction and its error are **not**
 formalized; the reduced 2D model is `piPLLField p.h K_p K_i δω` of
 `PowerLib/GridTiedConverter/PLL/PIPLL.lean` (`Network.h`, the PLL error signal of the reduction),
-valid as a model only under the note's assumptions (strong grid, time-scale separation, frozen
+valid as a model only under the standard assumptions (strong grid, time-scale separation, frozen
 outer loops). Continuous time; no saturation, PWM or
-delay. The same reduction with the parametrization `a, b, Δ` of the `vsc-stochastic-stability`
-project is `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean` (`h_eq`, `h_eq_polar`).
-
-Source: internal notes §1.0 (frame rotations), §1.4–§1.9, §1.11, §1.14.
-
-Results.
-* The current-loop part of `ω_g C_f v_cq^c` is identically `i_d*`
-  (`Network.sin_iQ_add_cos_iD`, `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean`).
-* `pllInput_expansion`: for any line solution `i_g = α + β sin θ + γ cos θ`, the double-angle
-  expansion with the coefficients `c₀ … c₄` of §1.7 (written for the IN-positive currents: the
-  line current coefficients and `i_d*` enter with the opposite sign).
-* `quasiSteady_iff`: with `ω_g C_f ≠ 0` and the added premise
-  `R_g² + (ω_g L_g − 1/(ω_g C_f))² ≠ 0`, the quasi-steady equations have exactly one solution,
-  given in closed form.
-* `lineCurrent_rotational`: that solution has `γ_q = −β_d`, `γ_d = β_q`, hence `c₃ = c₄ = 0`.
-* `pllInput_of_quasiSteady`: along the quasi-steady manifold the PLL input is exactly the PLL
-  error signal `h θ` of `PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean`, and `h_eq_formB`:
-  `h θ = (1/(ω_g C_f)) [c₀ + c₁ sin θ + c₂ cos θ]` (first-order trigonometric) for every network
-  (`lineDet = Δ/(ω_g C_f)²`, `α_q/(ω_g C_f) = (1 − b) V_g/Δ`, `α_d/(ω_g C_f) = a V_g/Δ`, the
-  constant terms are both `c₀`): the form-B reduction is the reduction of `Reduction.lean` read
-  with the parameters `R_g, X, lineDet` instead of `a, b, Δ`. `h_eq_formBH`: it is `PLL.formBH`
-  (`T-gfl-ph` (1.3)) with `c₃ = c₄ = 0`.
-* `formB_equilibria_ncard_le_two`: the reduced form-B GFL-PLL has at most two equilibria
-  per `2π` window of `θ` (for `V_g ≠ 0`, `K_i ≠ 0`).
-* The two rotation matrices are mutually inverse: `Transform.park_mul_rot`,
-  `Transform.rot_mul_park` (`T(θ) = park θ`, `T(−θ) = rot θ`), not repeated here.
+delay. The same reduction with the parametrization `a, b, Δ` is
+`PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean` (`h_eq`, `h_eq_polar`).
 
 Family and connection conclusions.
 This module states no behaviour and defines no family: every
@@ -64,24 +39,8 @@ connection conclusion. Behavioural conclusions about the reduced 2D model go thr
 family of `PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean` with the detector `p.h`
 (`Network.contDiff_h`).
 
-Correction (§1.4–§1.6, current direction): the note declares its currents IN-positive (§D1) but
-writes `C_f v̇_c = i − i_g − ω_g C_f J v_c` and
-`L_g i̇_g = v_c − (V_g, 0) − R_g i_g − ω_g L_g J i_g`, in which `i` flows from the bridge into the
-filter and `i_g` from the filter to the grid: these are the OUT-positive equations (those of the
-`vsc-stochastic-stability` source frame). The equations above are the IN-positive ones
-(`i^IN = −i^note`, `i_g^IN = −i_g^note`, `i*^IN = −i*^note`); the PLL error signal `h`, a voltage,
-is the same function in both writings.
-Correction (§1.6, added premise): the line/LC algebraic system is uniquely solvable only when
-`R_g² + (ω_g L_g − 1/(ω_g C_f))² ≠ 0` (and `ω_g C_f ≠ 0`); the note does not state it.
-Correction (§1.7–§1.8, §1.9 table, §1.11, §1.14 region E): the exact quasi-steady line solution
-has the rotational structure `γ_q = −β_d`, `γ_d = β_q`, so `c₃ = (γ_q + β_d)/2 = 0` and
-`c₄ = (γ_d − β_q)/2 = 0` identically: the form-B characteristic `h` has **no** `sin 2θ`, `cos 2θ`
-terms. Consequently the claims "4 equilibria per period (two stable, two saddles; region E)" and
-"the `2θ` terms make the potential/basins asymmetric" are false for the form-B model of this note:
-there are at most 2 equilibria per period. (The general double-angle bookkeeping of §1.7 is right;
-only its conclusion that `c₃, c₄` are generically nonzero is wrong.)
-Not formalized: §1.11 "every bounded trajectory is attracted by some basin" (not proved in the
-note and possibly false); the Tikhonov error estimates.
+Not formalized: "every bounded trajectory is attracted by some basin"; the Tikhonov error
+estimates.
 -/
 
 noncomputable section
@@ -216,7 +175,7 @@ def γq : ℝ := (p.lineX * p.iqRef - p.Rg * p.idRef) / (p.ωg * p.Cf * p.lineDe
   ring
 
 /-- Rotational structure of the exact line solution: `γ_q = −β_d`, `γ_d = β_q`; hence the
-double-angle coefficients of §1.7 vanish, `c₃ = (γ_q + β_d)/2 = 0`, `c₄ = (γ_d − β_q)/2 = 0`. -/
+double-angle coefficients vanish, `c₃ = (γ_q + β_d)/2 = 0`, `c₄ = (γ_d − β_q)/2 = 0`. -/
 @[tmio M, powerlib_domain] theorem lineCurrent_rotational : p.γq = -p.βd ∧ p.γd = p.βq := by
   constructor
   · simp only [γq, βd]
@@ -226,7 +185,7 @@ double-angle coefficients of §1.7 vanish, `c₃ = (γ_q + β_d)/2 = 0`, `c₄ =
 
 end Network
 
-/-- The double-angle expansion of §1.7 for an arbitrary line solution
+/-- The double-angle expansion for an arbitrary line solution
 `i_g = α + β sin θ + γ cos θ`:
 `−sin θ (i_gq − i_q) + cos θ (i_d − i_gd) = c₀ + c₁ sin θ + c₂ cos θ + c₃ sin 2θ + c₄ cos 2θ`,
 `c₀ = i_d* − (β_q + γ_d)/2`, `c₁ = −α_q`, `c₂ = −α_d`, `c₃ = −(γ_q + β_d)/2`,
@@ -314,7 +273,7 @@ reduction (no `2θ` terms). -/
   simp only [SpecialFunctions.trigPoly2]
   ring
 
-/-- The PLL error signal is the characteristic `PLL.formBH` of `T-gfl-ph` (1.3) with
+/-- The PLL error signal is the characteristic `PLL.formBH` with
 `c₀ = i_d* − β_q`, `c₁ = −α_q`, `c₂ = −α_d` and no double-angle terms, `c₃ = c₄ = 0`; its
 potential is `PLL.formBPotential` with these coefficients (`PLL.hasDerivAt_formBPotential`). -/
 @[tmio M, powerlib_domain] theorem h_eq_formBH :

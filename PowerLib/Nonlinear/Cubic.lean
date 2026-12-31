@@ -18,12 +18,6 @@ Model boundary.
 Source: the quadratic-decay certificates of `PowerLib/Flow/Certificate.lean` (forward
 completeness from compact energy sublevels); the family interface of `PowerLib/Family/Basic.lean`.
 
-Results.
-* Static: `field`, `energy`, `field_smooth`, `not_lipschitzWith` (with a nonnegative gain
-  the field admits no global Lipschitz constant), `energy_lie`, `certificate` (the energy is a
-  quadratic-decay certificate with rate `2α`), `Requirement`, `Meets`, `translate`,
-  `family_isAutonomous`.
-
 Family and connection conclusions.
 * `Nonlinear.Cubic.family : Family SpecialFunctions.Positive Requirement n 0`: every gain read as
   its autonomous field.

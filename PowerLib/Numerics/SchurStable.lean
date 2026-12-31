@@ -30,16 +30,6 @@ and `LTI.SchurStable` of `PowerLib/LTI/Discrete.lean`; Jury, *Theory and Applica
 z-Transform Method* (1964) (the necessary conditions `p(1) > 0`, `(−1)ⁿ p(−1) > 0` of the
 stability test); the intermediate value theorem (`intermediate_value_Icc`).
 
-Results.
-* `LTI.schurStable_iff_det_characteristicMatrix`: `LTI.SchurStable A` iff every root of
-  `det(z I − A)` has `‖z‖ < 1`.
-* `exists_cubic_root_ge`, `exists_cubic_root_le`: a monic real cubic nonpositive (nonnegative)
-  at `x₀` vanishes at some `x ≥ x₀` (`x ≤ x₀`).
-* `LTI.SchurStable.cubic_pos`, `LTI.SchurStable.cubic_neg`: the signs of a monic cubic
-  characteristic polynomial of a Schur stable matrix outside `(−1, 1)`.
-* `LTI.not_schurStable_of_det_eq_zero`: a characteristic root `z` with `1 ≤ ‖z‖` refutes Schur
-  stability.
-
 Corrections.
 * The characteristic-polynomial predicate `Numerics.SchurStable` duplicated `LTI.SchurStable`
   (eigenvector form); it is deleted and its reading is the bridge

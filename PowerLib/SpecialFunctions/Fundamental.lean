@@ -27,30 +27,6 @@ six-step limit of a voltage-source inverter leg). The proof is the `L∞`–`L¹
 amplitude is the largest projection `aₙ cos θ + bₙ sin θ = (2/T) ∫₀ᵀ v(t) cos(nωt − θ) dt`
 (`exists_sqrt_eq_mul_cos_add_mul_sin` of `PowerLib/SpecialFunctions/FundamentalDirection.lean`),
 and `∫₀ᵀ |cos(nωt − θ)| dt = 2T/π` (the integrand runs through `n` periods of `|cos|`).
-
-Results.
-* `cosCoeff v T`, `sinCoeff v T`, `harmonicCos v T n`, `harmonicSin v T n`: the coefficients
-  defined above; `squareWave V T t = V · (if 0 ≤ cos(ωt) then 1 else −1)`; `harmonicCos_one`,
-  `harmonicSin_one`: for `n = 1` the harmonic coefficients are `cosCoeff v T`, `sinCoeff v T`.
-* `integral_abs_cos_period`: `∫₀ᵀ |cos(ωt − θ)| dt = 2T/π` for `T > 0` and every phase `θ`;
-  `integral_abs_cos_harmonic`: `∫₀ᵀ |cos(nωt − θ)| dt = 2T/π` for `T > 0`, `n ≠ 0`.
-* `harmonicCos_mul_cos_add_harmonicSin_mul_sin`: for `v` interval integrable on `[0, T]`,
-  `aₙ cos θ + bₙ sin θ = (2/T) ∫₀ᵀ v(t) cos(nωt − θ) dt`.
-* `harmonic_projection_le`: if moreover `T > 0`, `n ≠ 0` and `|v t| ≤ V` on `[0, T]`, then
-  `aₙ cos θ + bₙ sin θ ≤ 4V/π` for every `θ`.
-* `harmonic_le` (the `4/π` law for every harmonic): under the same hypotheses,
-  `√(aₙ² + bₙ²) ≤ 4V/π`; `fundamental_le` (the `4/π` law): its case `n = 1`,
-  `√(a² + b²) ≤ 4V/π`.
-* `harmonicSin_eq_zero_of_symm`: a signal with `v(T − t) = v(t)` for all `t` has `bₙ = 0` for every
-  `n`; `cos_two_pi_div_mul_sub`: `cos(ω(T − t)) = cos(ωt)` for `ω = 2π/T`, the symmetry of the
-  even waveforms.
-* `abs_squareWave`: `|squareWave V T t| = |V|`; `intervalIntegrable_squareWave`: the square wave
-  is interval integrable on every interval.
-* `squareWave_cosCoeff`: `cosCoeff (squareWave V T) T = 4V/π`; `squareWave_sinCoeff`:
-  `sinCoeff (squareWave V T) T = 0`; `squareWave_fundamental`: its fundamental amplitude is
-  `4|V|/π`, so the bound of `fundamental_le` is attained.
-* `isGreatest_fundamental`: for `T > 0`, `V ≥ 0`, `4V/π` is the greatest fundamental amplitude
-  of an interval-integrable signal bounded by `V` on `[0, T]`.
 -/
 
 noncomputable section

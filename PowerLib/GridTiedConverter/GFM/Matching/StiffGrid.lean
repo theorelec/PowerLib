@@ -8,7 +8,7 @@ import PowerLib.Transform.Park
 
 /-! # Energy-shaping matching control on a stiff grid: what the "global stability condition" proves
 
-The internal notes quote, as the global stability condition of matching control,
+A global stability condition quoted for matching control is
 `(G_dc + K_p)/η² > L_s² μ² v*²/(4 R_s ‖Z_s‖²)`. This module formalizes the closed loop that
 condition belongs to, its energy balance, and the stability conclusions that can be stated in
 the sentence language, and records what the source's LaSalle argument does and does not give.
@@ -41,39 +41,7 @@ Model boundary.
   time-scale-separated pendulum (21) and the weak-grid voltage controller `μ̂_f`.
 * Parameter ranges: `C_dc, L_s, R_s > 0`; `G_dc`, `K_p`, `η`, `μ`, `u*_dc`, `v₀` real.
 
-Source: internal notes §1.2, internal notes §1.6,
-internal notes; equations from the TPEL author version as listed above.
-
-Provenance. Equations from C. Arghir, F. Dörfler, author version "Direct angle control and
-energy-shaping techniques for grid-connected converters" of "The electronic realization of
-synchronous machines: model matching, angle tracking, and energy shaping techniques", IEEE Trans.
-Power Electron. 35(4) (2020) 4398–4410 (ETH Research Collection, `bare_jrnl.pdf`, text read):
-the converter model (4), modulation `m_αβ = μ (−sin θ, cos θ)` (11), matching `θ' = η u_dc` (12),
-the stiff grid `v_g = v₀ (−sin θ_g, cos θ_g)`, `θ_g' = ω₀` (Fig. 5), the internal model
-`î_s = Z_s⁻¹ (v_g − μ u*_dc (−sin θ, cos θ))` (14), `î_x = −m_αβᵀ î_s` (15), the synchronization
-potential `S = î_sᵀ L_s î_s / 2` (16)–(17), the control
-`i_dc = −K_p (u_dc − u*_dc) + G_dc u*_dc + î_x(θ_dq) − η ∇S(θ_dq)` (18), `η∇S = (μ v₀ ω₀ L_s/‖Z_s‖²)
-sin θ_dq` (20), the energy `H = C_dc ũ_dc²/2 + S(θ_dq) + ĩ_dqᵀ L_s ĩ_dq/2` (22) and the appendix
-("Energy-based stabilization of the eSM"): error system (42),
-`dH/dt = −(G_dc+K_p) ũ_dc² − ĩᵀR_s ĩ − ĩᵀ T(θ_dq) ũ_dc`, `T = μ ω₀ L_s Z_s⁻¹ (cos θ_dq, sin θ_dq)`,
-and the condition `(G_dc+K_p)/η² > L_s²μ²u*_dc²/(4R_s‖Z_s‖²)`, from which the source concludes by
-LaSalle that all trajectories converge to the set `{ũ_dc = 0, ∇S(θ_dq) = 0, ĩ_dq = 0}`. None of
-these equations is written in the internal notes, which contain only the condition.
-
-Results.
-* Static (source link): `cD_sq_add_cQ_sq` (the internal model `î = (cD, cQ)` at
-  `(c, s) = (cos θ, sin θ)` has `|î|² = ‖μ u* (−s, c) − v₀ e₂‖²/N`), `potential_eq` (the potential
-  is (16)), `potential_sub_potential_zero`
-  (`S(θ) − S(0) = k (1 − cos θ)`, `k = L_s μ u* v₀/N`), `eta_mul_k` (`η ∇S` is the
-  synchronizing term `κ sin θ` of (18), (20)), `N_eq_absSq` (`N = ‖Z_s(jω₀)‖²`,
-  `Passive.SeriesRLC.absSq`), `N_pos` (`‖Z_s‖² > 0` for `R_s ≠ 0`), `field_point`,
-  `field_add_two_pi`, `field_eq_zero_of_kappa_mul_sin_eq_zero` (every `θ_dq` with
-  `κ sin θ_dq = 0` gives an equilibrium `(θ_dq, u*, î(θ_dq))`), `field_eq_zero_of_sin_eq_zero`
-  (its case `θ_dq ∈ πℤ`).
-* Static (energy balance): `energy_lie` (the appendix formula for `dH/dt`, as a Lie derivative of
-  `H − S(0)` along the closed-loop field), `energy_lie_eq_sos` (the same balance with the square
-  completed, using `‖T‖² = μ²ω₀²L_s²/N`), `energy_lie_le` (`dH/dt ≤ −margin ũ_dc²`),
-  `margin_pos_iff` (for `η ≠ 0`, `margin > 0` is exactly the source's (and the note's) condition).
+Source: equations from the TPEL author version as listed above.
 
 Family and connection conclusions.
 * Family `family : Family Model Requirement 4 0`: the closed loop about `x*`, the family of the
@@ -117,22 +85,6 @@ Family and connection conclusions.
   (`mem_den_unstable_of_mu_eq_zero` for `η ≠ 0`). Decided: for `μ u* v₀ = 0` and `margin ≥ 0` the
   operating point is Lyapunov stable iff `margin > 0 ∨ μ ≠ 0 ∨ η = 0`
   (`mem_den_lyapunovStable_iff_of_no_sync`), and never locally asymptotically stable.
-
-Corrections.
-* The note's condition is the source's condition (`margin_pos_iff`), but it is not a global
-  stability condition of the operating point: it makes `H` nonincreasing (dissipation in
-  `(ũ_dc, ĩ_dq)` only), which gives Lyapunov stability of `θ_dq = 0` (with `μ u* v₀ > 0`),
-  local exponential stability (with `η ≠ 0`, `mem_den_locallyExponentiallyStable`) and LaSalle
-  convergence to `{ũ_dc = 0, ∇S = 0, ĩ_dq = 0}` (`PowerLib.GridTiedConverter.GFM.Matching.LaSalle`).
-  That set contains the saddle equilibria `θ_dq = π` (`field_eq_zero_of_sin_eq_zero`), and no point
-  is globally asymptotically stable on `ℝ⁴` (`exact_globallyAsymptoticallyStable`).
-* The note attributes the condition to "[[@arghir2020matching]] Theorem 3" inside a section
-  headed "Arghir-Jouini-Dörfler 2018 Automatica"; in the author version it is an unnumbered
-  appendix argument of the 2020 TPEL paper, and the Automatica closed-loop condition is a
-  different inequality (`PowerLib.GridTiedConverter.GFM.Matching.ClosedLoop`, `margin_pos_iff`
-  there).
-* Source typo (not in the notes): the caption of Fig. 7 writes the pendulum damping as
-  `(C_dc + K_p)/η²`; from (21b) it is `(G_dc + K_p)/η²`.
 -/
 
 noncomputable section
@@ -850,7 +802,7 @@ def Meets (m : Model) : Requirement → Prop
   | .damped => 0 < m.margin
   | .matching => m.η ≠ 0
 
-/-- For `η ≠ 0`, `margin > 0` is the source's (and the note's) condition
+/-- For `η ≠ 0`, `margin > 0` is the source's condition
 `(G_dc+K_p)/η² > L_s²μ²u*²/(4R_s‖Z_s‖²)`. An equivalent form of the damping requirement. -/
 @[tmio M, powerlib_domain] theorem margin_pos_iff (m : Model) (hη : m.η ≠ 0) :
     connection% (m ∈ TMIO.realize Meets {.damped} ↔
@@ -888,7 +840,7 @@ def family : Family Model Requirement 4 0 :=
     m ∈ family.den (.flow P) ↔ P.Holds m.field m.point :=
   Spectral.mem_den_flow_iff_shift (f := Model.field) (pt := Model.point) family_isAutonomous
 
-/-- **Local exponential stability of the operating point** under the source's (and the note's)
+/-- **Local exponential stability of the operating point** under the source's
 strict condition `margin > 0`, with `C_dc, L_s, R_s > 0`, `μ u* v₀ > 0` and `η ≠ 0`: the
 linearization is Hurwitz (`jac_isHurwitz`). -/
 @[tmio TM, powerlib_domain] theorem mem_den_locallyExponentiallyStable (m : Model) (hC : 0 < m.Cdc)
@@ -923,7 +875,7 @@ Static evidence on the model, not a connection conclusion. -/
   rw [this]
   positivity
 
-/-- **Lyapunov stability of the operating point** under the note's condition in its non-strict
+/-- **Lyapunov stability of the operating point** under that condition in its non-strict
 form (`margin ≥ 0`), `C_dc, L_s, R_s > 0` and `μ u* v₀ > 0`: the energy `H − S(0)` is a local
 Lyapunov function on `|θ_dq| < 2π`. -/
 @[tmio TM, powerlib_domain] theorem mem_den_lyapunovStable (m : Model) (hC : 0 < m.Cdc)

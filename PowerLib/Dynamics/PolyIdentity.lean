@@ -35,23 +35,6 @@ Source: the reflection pattern of `PowerLib/Dynamics/PolyCertificate.lean` (univ
 ring expressions and their denotation are those of Lean core's `grind` ring solver
 (`Init/Grind/Ring/CommSolver.lean`); Gödel's prime-power encoding of exponent vectors.
 
-Results.
-* Monomial codes: `primes` (prime and increasing, checked by the kernel by trial division;
-  `primes_length`), `code`, `mval` (the value `∏_{i<n} xᵢ^{v_{pᵢ}(m)}`); `mval_one`,
-  `mval_mul` (multiplicative on nonzero codes), `mval_code` (the code of `xᵢ` is read as `xᵢ`).
-* Sparse polynomials (`SPoly`) and their value `eval`: `merge` (sum of ordered lists),
-  `scale`, `pairs`, `sumRounds`, `sum`, `mul`, `pow`, `const`, `sgn`, the flattening `toTerms`
-  and the normal form `toSPoly`; `eval_merge`, `eval_scale`, `eval_sum`, `eval_mul`, `eval_pow`,
-  `eval_const`, `eval_sgn`, `evalSum_toTerms`, **`eval_toSPoly`** (the normal form has the value
-  of the expression), and the nonvanishing of the codes (`Pos`, `pos_*`, `allPos_toTerms`).
-* The check `check` (variables below `n ≤ 1024`, empty normal form of `a − b`) and
-  **`eq_of_check`**: a passed check proves `a.denote ctx = b.denote ctx` in every commutative
-  ring.
-* The tactic `poly_rfl`: reification of `lhs = rhs` over its atoms and `decide +kernel` on
-  `check`. Atoms are identified up to reducible definitional equality (as in `ring`), tested
-  only against the atoms of the same skeleton (`skelKey`, `AtomTable`), and against all atoms
-  when the first check fails.
-
 Family and connection conclusions.
 * None: static algebra, a proof device for polynomial identities of model statements.
 -/

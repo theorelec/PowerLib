@@ -41,34 +41,6 @@ Oscillations in Power Systems" (2023) §3.1 and §3.5 (forced response harmonic 
 ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2026) (parametric excitation of
 converter-dominated systems, frequency coupling and probing tests).
 
-Results.
-* `cresponse`, `cforced_eq_cresponse`, `cforced_eq_of_eq`, `reVec_cresponse`, `imVec_cresponse` —
-  complex variation of constants for the real periodic system, obtained from the real one
-  (`Periodic.ForcedRegime.forced_eq_of_eq`) through real and imaginary parts.
-* `twisted_iff`, `exists_twisted_iff` — for `f(t + T) = z f(t)`: a global solution has
-  `x(t + T) = z x(t)` iff `(zI − M) x(0) = ∫₀ᵀ Φ(T, s) f(s) ds`; such a solution exists iff the
-  forcing vector lies in the range of `zI − M`.
-* `twisted_existsUnique`, `eq_twistedResponse` — if `det(zI − M) ≠ 0`, exactly one such solution,
-  `twistedResponse`, with `x(0) = (zI − M)⁻¹ ∫₀ᵀ Φ(T, s) f(s) ds` (uniqueness needs no
-  periodicity: `characteristicMatrix_mulVec_of_twisted`, from `x(T) = z x(0)` alone);
-  `cperiodForcing_ofReal` — for a real input the forcing vector is the real
-  `Periodic.periodForcing` of `PowerLib/Periodic/ForcedRegime.lean`.
-* `twisted_not_unique`, `not_exists_twisted`, `free_twisted_unique_iff` — at a multiplier no
-  twisted solution is unique (free mode `Φ(t, 0) v`), and none exists when a left eigenvector `w`
-  (`wᵀ M = z wᵀ`) has `wᵀ ∫₀ᵀ Φ(T, s) f(s) ds ≠ 0` (resonance).
-* `fourierCoeffOn_map_clm`, `fourierCoeffOn_apply`, `fourierCoeffOn_deriv`,
-  `fourierCoeffOn_const`, `fourierCoeffOn_sum`, `fourierCoeffOn_add`, `fourierCoeffOn_mulVec`,
-  `norm_fourierCoeffOn_le` — vector Fourier coefficients over one period: continuous linear maps
-  and evaluation commute with them, derivative rule, constants, linearity, sup bound.
-* `emp_existsUnique`, `empProfile_periodic` — the EMP steady state: for `det(e^{iωT} I − M) ≠ 0`,
-  exactly one global solution `x = e^{iωt} p`, `p` `T`-periodic, with the closed form of `p(0)`.
-* `emp_unique_iff` — every input `e^{iωt} B ū` has exactly one EMP response iff
-  `det(e^{iωT} I − M) ≠ 0`.
-* `harmonicTransfer`, `fourierCoeffOn_empProfile` — `H_k(ω)` maps the input phasor `ū` to the
-  `k`-th coefficient of the profile, i.e. to the response phasor at `ω + kΩ`.
-* `empResponse_const`, `harmonicTransfer_const` — for constant `A₀`: `x(t) = e^{iωt} (iωI − A₀)⁻¹ b`
-  and `H_k(ω) = 0` for `k ≠ 0`, `H_0(ω) = (iωI − A₀)⁻¹ B` (`LTI.HarmonicTransfer.coeffVec_eq`).
-
 Corrections.
 * "The EMP solution exists iff `e^{iωT}` is not an eigenvalue of `M`" is false as an equivalence
   for a given input: at a multiplier an EMP response exists exactly when the forcing vector lies in

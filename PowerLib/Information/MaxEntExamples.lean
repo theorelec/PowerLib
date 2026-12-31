@@ -9,24 +9,6 @@ The geometric, exponential and Gaussian laws as closed-form maximum-entropy solu
 
 Scope.
 * General probability, not an engineering result.
-
-Source: internal notes §1.2 (Gauss), §1.4 (exponential), §1.5
-(geometric).
-
-Results.
-* `geometric_partition`, `geometric_gibbs_mass`, `geometric_mean`, `geometric_q_of_mean` —
-  geometric (§1.5): on `k ∈ {1, 2, …}` with counting reference, `q = e^{-λ} ∈ (0,1)`:
-  `Z = ∑_{k≥1} q^k = q/(1-q)`, Gibbs masses `q^k / Z = (1-q) q^{k-1}`, mean
-  `∑ k (1-q) q^{k-1} = 1/(1-q)`, hence `q = 1 - 1/k̄`. Indices are shifted: `k = n + 1`, `n : ℕ`.
-* `exponential_partition`, `exponential_first_moment`, `exponential_gibbs_mean`,
-  `exponential_gibbs_density` — exponential (§1.4): reference Lebesgue on `(0, ∞)`, `λ > 0`:
-  `Z = ∫ e^{-λx} = 1/λ`, `∫ x e^{-λx} = 1/λ²`, so the Gibbs mean is `1/λ` and the density is
-  `λ e^{-λx}`.
-* `tilted_gaussTilt`, `gaussianReal_maxEnt`, `relEntropy_gaussianReal` — Gaussian (§1.2):
-  reference Lebesgue on `ℝ`; the Gibbs measure of the tilt `-(x-μ)²/(2v)` is `gaussianReal μ v`,
-  and it maximises the differential entropy among all probability laws `p ≪ Lebesgue` with
-  `E_p x = μ`, `E_p x² = μ² + v` (uniquely). Its relative entropy against Lebesgue is
-  `-(1/2) - log √(2πv)`.
 -/
 
 noncomputable section
@@ -193,7 +175,7 @@ entropy is `(1/2) + log √(2πv) = (1/2) log (2πe v)`. -/
   field_simp
   ring
 
-/-- **Gaussian maximum entropy** (§1.2): among probability laws `p ≪ Lebesgue` with mean `μ` and
+/-- **Gaussian maximum entropy**: among probability laws `p ≪ Lebesgue` with mean `μ` and
 second moment `μ² + v` (and integrable log-density), `N(μ, v)` has the largest differential
 entropy, and it is the unique maximiser. -/
 @[tmio T, powerlib_foundation] theorem gaussianReal_maxEnt (hv : v ≠ 0) {p : Measure ℝ}

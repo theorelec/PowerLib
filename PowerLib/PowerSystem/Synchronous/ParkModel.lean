@@ -19,48 +19,10 @@ Model boundary.
   (`statorInductance_apply`), i.e. `l_aa = L_aa0 + L_aa2 cos 2θ`,
   `l_ab = −L_ab0 + L_aa2 cos(2θ − 2π/3)` with `L_aa0 = L_ℓ + L_A`, `L_ab0 = L_A/2`, `L_aa2 = L_B`.
 * Power-invariant Park matrix `T_P(θ)` with rows `√(2/3) cos(θ − φ_x)`, `−√(2/3) sin(θ − φ_x)`,
-  `1/√3` (the project conventions §4): `Transform.parkMatrix` in `PowerLib/Transform/ParkABC.lean`.
+  `1/√3`: `Transform.parkMatrix` in `PowerLib/Transform/ParkABC.lean`.
 * **Direction**: generator (OUT-positive) stator current, Kundur convention — the single
-  exception to the internal IN-positive default (conventions §D2). Stator voltage
+  exception to the internal IN-positive default. Stator voltage
   `v_abc = dψ_abc/dt − r_s i_abc` (`e = pψ − R i`), flux `ψ_d = −L_d i_d + …`.
-
-Source: internal notes §1.1–§1.5, §1.8, §1.9 (machine algebra only).
-
-Results.
-* `Transform.parkMatrix_mul_transpose`: `T_P T_Pᵀ = I` (orthogonality; `T_P⁻¹ = T_Pᵀ`).
-* `park_statorInductance`: `T_P(θ) L(θ) T_P(θ)ᵀ = diag(L_d, L_q, L_0)` with
-  `L_d = L_ℓ + (3/2)(L_A + L_B)`, `L_q = L_ℓ + (3/2)(L_A − L_B)`, `L_0 = L_ℓ`, **independent
-  of θ**; stator–rotor mutual inductances also become constant (`park_mutual_d`,
-  `park_mutual_q`).
-* `Transform.parkMatrix_mul_deriv_transpose`: `T_P (dT_P/dθ)ᵀ = J₀` (`J₀` = 90° rotation in the
-  dq plane); the opposite order is not `J₀` (`Transform.deriv_transpose_mul_parkMatrix_ne`).
-* `park_apply_flux_derivative`, `park_flux_hasDerivAt`, `dq0_voltage_equations`: from
-  `v_abc = dψ_abc/dt − r i_abc`, `v_d = ψ̇_d − ω ψ_q − r i_d`, `v_q = ψ̇_q + ω ψ_d − r i_q`,
-  `v_0 = ψ̇_0 − r i_0`.
-* `Transform.orthogonal_dotProduct` at `Transform.parkMatrix_transpose_mul`, `power_dq0`:
-  `v_abc·i_abc = v_dq0·i_dq0
-  = Σ ψ̇ i − r|i|² + ω(ψ_d i_q − ψ_q i_d)`; the speed-voltage power defines
-  `T_e = ψ_d i_q − ψ_q i_d` (`torque`).
-* `spaceVector_torque_eq`: the amplitude-invariant space-vector torque
-  `SpaceVector.torque np ψ i = (3/2) np T_e(ψ, i)` (`PowerLib/Transform/SpaceVector.lean`, motor
-  convention): the same cross product of flux and current, with the factor `(3/2) np`.
-* `twoAxis_power`, `twoAxis_noteSign_ne`. The classical power `P_e = E' V sin δ / X_d'` is the
-  real part of `Grid.gridSide_power` (`PowerLib/Grid/PowerFlow.lean`); its linearization
-  `P_e'(δ₀) = (E' V / X_d') cos δ₀` is `SwingParams.hasDerivAt_Pe` at the classical swing
-  parameters (`PowerLib/PowerSystem/Synchronous/Swing.lean`).
-
-Corrections.
-* §1.1/§1.4: `v_abc = −r i − dψ/dt` together with §1.3's `ψ_d = −L_d i_d + …` mixes two sign
-  conventions. In the Kundur generator convention used by §1.3 the stator equation is
-  `v = dψ/dt − r i`, giving `v_d = −r i_d + ψ̇_d − ω ψ_q`, `v_q = −r i_q + ψ̇_q + ω ψ_d`
-  (`dq0_voltage_equations`); the note's boxed `−ψ̇` terms have the wrong sign.
-* §1.4: "`Ṫ_P⁻¹ T_P = ω J`" has the product in the wrong order: `T_P · d(T_P⁻¹)/dt = ω J₀`
-  holds, `d(T_P⁻¹)/dt · T_P` does not (`Transform.deriv_transpose_mul_parkMatrix_ne`).
-* §1.8: with the two-axis stator equations (`r_s = 0`) `v_d = E_d' + X_q' i_q`,
-  `v_q = E_q' − X_d' i_d`, the reluctance term is `(X_q' − X_d') i_d i_q`, not
-  `(X_d' − X_q') i_d i_q` (`twoAxis_power`, `twoAxis_noteSign_ne`).
-* §1.9: the linearisation is `sin δ ≈ sin δ₀ + cos δ₀ Δδ` (`SwingParams.hasDerivAt_Pe`), not
-  `δ − δ₀ + cos δ₀ Δδ`.
 -/
 
 noncomputable section
@@ -193,7 +155,8 @@ pairs) is `(3/2) np` times the air-gap torque of the same flux and current. -/
     vd * id + vq * iq = Ed * id + Eq * iq + (Xq' - Xd') * id * iq := by
   subst hd hq; ring
 
-/-- The note's reluctance coefficient `(X_d' − X_q')` disagrees with the stator algebra whenever
+/-- The uncorrected reluctance coefficient `(X_d' − X_q')` disagrees with the stator algebra
+whenever
 the machine is salient and `i_d i_q ≠ 0`. -/
 @[tmio T, powerlib_foundation] theorem twoAxis_noteSign_ne (Ed Eq Xd' Xq' id iq : ℝ) (hs : Xd' ≠ Xq')
     (hi : id * iq ≠ 0) :

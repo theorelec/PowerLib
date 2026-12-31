@@ -21,12 +21,6 @@ Source: the converse step `Dynamics.isEquilibrium_of_lyapunovStable`
 (`PowerLib/Dynamics/ConverseLinearization.lean`); the network swing and PSC families (audit of the
 library).
 
-Results.
-* `exactUnder_of_equilibrium`: within a context, the translation of Lyapunov, local asymptotic or
-  local exponential stability is exact when it is sound, the fields are `C¹`, every equilibrium
-  outside a guard `G` fails the sentence and every equilibrium on the guard meets the translated
-  requirements; `exact_of_equilibrium`, the same without a context.
-
 Family and connection conclusions.
 * `exactUnder_of_equilibrium` is a generic foundation connection establishing translation
   exactness. Model modules instantiate it for their own engineering conclusions.

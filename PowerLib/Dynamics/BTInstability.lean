@@ -32,20 +32,6 @@ the normal form are `NormalForm.BogdanovTakens.IsBTChain.exists_centerManifold_b
 `Dynamics.unstable_of_chetaev_lipschitzOn` (`PowerLib/Dynamics/Instability.lean`) and the
 instability transfer is `Dynamics.CenterManifold.unstable_of_unstable_chartField`
 (`PowerLib/Dynamics/CenterReduction.lean`).
-
-Results.
-* `Dynamics.CenterManifold.btChetaev_pos`: the real inequality behind the Chetaev function: for
-  `u, v > 0` small, `v² + |a| u³ − |b| u² v − (u + v) E > 0` whenever `E ≤ (|a|/8)(u² + v²)`.
-* **`Dynamics.CenterManifold.unstable_of_btNormalForm_isLittleO`** (the planar law): a planar
-  field `G`, Lipschitz near `0`, carried by a quadratic near-identity map `Φ(w) = w + H(w, w)` to
-  the truncated normal form up to `o(‖w‖²)` (`DΦ(w) G(w) − N_{a,b}(Φ(w)) = o(‖w‖²)`), with
-  `a ≠ 0`, is unstable at `0`. Chetaev function `V(w) = (a Φ(w)₀)₊² (a Φ(w)₁)₊²` (`C¹` by
-  `Dynamics.contDiff_one_sq_max_zero`, `PowerLib/Dynamics/Lyapunov.lean`): positive exactly
-  where `Φ(w)` lies in the open quadrant `{a y₀ > 0, a y₁ > 0}`, where
-  `V̇ = 2a⁴ y₀ y₁ (y₁² + a y₀³ + b y₀² y₁ + o(‖y‖³)) > 0`; the transformed coordinates enter only
-  through `V = W ∘ Φ`, no inverse of `Φ` is needed.
-* **`NormalForm.BogdanovTakens.IsBTChain.unstable_of_coeffA_ne_zero`** (the law in `ℝⁿ`): under
-  the hypotheses of the reduction, `coeffA F 0 q₀ p₁ ≠ 0` ⇒ `Unstable F 0`.
 -/
 
 noncomputable section

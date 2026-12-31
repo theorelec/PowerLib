@@ -26,33 +26,6 @@ Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 (eq
 planar formula), §5.4 (the projection method: `h₂₀ = (2iω − A)⁻¹(1 − P)B(q, q)`,
 `h₁₁ = −A⁻¹(1 − P)B(q, q̄)`, eq. (5.39)); Carr, *Applications of Centre Manifold Theory* (1981),
 §2.5.
-
-Results.
-* The critical chart: `reV`, `imV` (real and imaginary parts); for a critical pair
-  `IsCritical (cmat A) ω q p` (declared in the namespace of `IsCritical`, so read by dot notation)
-  `IsCritical.apply_re`, `apply_im` (`Aa = −ωb`, `Ab = ωa`),
-  `IsCritical.pairing_mulVec`, `pairing_star` (`⟨p, q̄⟩ = 0`), `inner_values`, `inner_apply`;
-  `critι`, `critπ`, `critP`, `rotL` and `IsCritical.critπ_critι` (`π ι = 1`),
-  `apply_critι` (`A ι = ι L`), `critπ_apply` (`π A = L π`), `isChart`,
-  `isCommutingProjection`, `critπ_comp` (the reduced linear part is the rotation `rotL ω`),
-  `rotL_rotL` (`L² = −ω²`).
-* Complexification: `cmapR`, `cmapR_toC`, `clin_ext`, `cmapR_comp`, `cmapR_critι_critVec`
-  (`ι_ℂ critVec = q`), `pairing_critVec_cmapR_critπ` (the planar pairing with `critVec` reads
-  `⟨p, ·⟩`), `cmat_rotL`, `IsCritical.cmat_cmapR_critι`, `cmapR_critπ_cmat`, `inv_cmapR`,
-  `inv_shift2_cmapR` (the resolvents restricted to the centre plane).
-* The reduced data: `triQH`; the quadratic and cubic parts in arbitrary chart coordinates
-  `chartQ`, `chartC`, `chartQ_apply`, `chartC_apply` (`π Q(ι·, ι·)`,
-  `π [Q(ι·, H(ι·, ι·)) + Q(H(ι·, ι·), ι·) + C(ι·, ι·, ι·)]`); `redQ`, `redC` (their reading in the
-  critical chart, real), `cbiOf`, `ctriOf`, `sym6`, `redB`, `redT`
-  (complexified), `redB_jet`, `redT_jet` (their jet in the rotation coordinates of `rotL ω`),
-  `redB_eq` (`B₂ = π B(ι·, ι·)`).
-* Homological equation and resolvents: `homological_polarized`, `homological_vectors`,
-  `IsCritical.rs_eq` (`A⁻¹(1 − P)B(q, q̄) = −(H(v₀, v₀) + H(v₁, v₁))`), `IsCritical.ss_eq`
-  (`(2iω − A)⁻¹(1 − P)B(q, q) = H(v₀, v₁) + H(v₁, v₀) + i(H(v₀, v₀) − H(v₁, v₁))`).
-* `lyap1_transport` (Kuznetsov's formula transported along a reduction), `cubic_identity` (the
-  cubic part of the reduced field carries the complement resolvent terms).
-* **`IsCritical.l1_reduced_eq_firstLyapunov`**:
-  `PlanarFocus.l1 (rotL ω) (redQ q p Q) (redC q p Q H C) ω = firstLyapunov F 0 ω q p`.
 -/
 
 noncomputable section

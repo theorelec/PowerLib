@@ -1,31 +1,19 @@
 import PowerLib.TMIO.Relation
 
-/-! # Finite existence witnesses (v0.3 §8)
+/-! # Finite existence witnesses
 
 Two finite instances of the same generator.
 
 Scope.
-* `witness`: the strict four-layer chain of v0.3 §8. Theory, model, implementation and
+* `witness`: the strict four-layer chain of Theory, model, implementation and
   observation points are `Bool`, `Bool²`, `Bool³` and `Bool`; the first two edges keep every
   extension (`kern` of a coordinate projection, generating its preimage) and the last edge
   observes the second coordinate (`preimage`, generating the direct image).
-* The satisfaction witness of v0.3 §4 on two-bit implementations: a coupled space is generated
+* The satisfaction witness of on two-bit implementations: a coupled space is generated
   exactly by two different requirement sets, and a narrower family is legal but not the space.
 * Finite Boolean instances only; no model of the library.
 
-Source: TMIO v0.3 §4 and §8; the constructors of `PowerLib/TMIO/Relation.lean`.
-
-Results.
-* The strict chain: `dropModel`, `dropImplementation`, `observe`, `witness`; its generated maps
-  `witness_l₁`, `witness_l₂`, `witness_l₃`; `witness_closure₁` (the extension edge loses
-  nothing), `witness_whole_true`, `witness_whole_empty`, `witness_roundtrip_strict` (the
-  observation edge compresses information, so the generated adjoints are not inverse functions).
-* The satisfaction witness: `Member`, `coupled`, `requirementsOne`, `requirementsTwo`,
-  `requirementsOne_space`, `requirementsTwo_space`, `narrow_legal_not_space`.
-* A concrete counterexample shows that, once implementations are ordered by reverse inclusion
-  (the requirement family), the possible-observation image cannot be a generated lower adjoint
-  for either order on observations (`image_not_lowerAdjoint_inclusion`,
-  `image_not_lowerAdjoint_reverse`); prediction is therefore derived by complement (`predict`).
+Source: the constructors of `PowerLib/TMIO/Relation.lean`.
 -/
 
 namespace PowerLib.TMIO.Finite
@@ -43,7 +31,7 @@ def dropImplementation : Bool × Bool × Bool → Bool × Bool := fun x => (x.1,
 /-- The observation reads the second coordinate of an implementation point. -/
 def observe : Bool × Bool × Bool → Bool := fun x => x.2.1
 
-/-- The finite existence witness of v0.3 §8. -/
+/-- The finite existence witness of -/
 def witness : Seed (Set Bool) (Set (Bool × Bool)) (Set (Bool × Bool × Bool)) (Set Bool) where
   u₁ := kern dropModel
   u₂ := kern dropImplementation

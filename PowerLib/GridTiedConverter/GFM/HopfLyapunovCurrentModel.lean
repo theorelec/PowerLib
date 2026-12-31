@@ -41,47 +41,12 @@ Model boundary.
   `Line.VSM.Model.exists_hopfCycle_of_bautinFormAngle_ne`). Not stated: uniqueness and orbital
   stability of the cycles, the degenerate points `𝔅_δ = 0` themselves.
 
-Source: study note internal notes (c, the VSM without filter on a dynamic
-R–L line); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and §5.4
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and §5.4
 (`NormalForm.LyapunovCoefficient.firstLyapunov`); Carr, *Applications of Centre Manifold Theory*
 (1981), §2.4. The closed form was derived with SymPy in exact rational arithmetic in the rotated
 frame (Gröbner reduction modulo the boundary relations, exact division, factorisation over `ℚ`;
 untrusted discovery); every identity is proved here by `linear_combination` with its polynomial
 certificate. The family laws are `PowerLib/GridTiedConverter/GFM/HopfLineInstability.lean`.
-
-Results.
-* The slice: `Line.VSM.angleZero`, `angleZero_point`, `angleZero_balanced`, `angleZero_Q`.
-* The derivatives at any state (`δ = x₀ 0`): `bilinC_field_eq`
-  (`B(u, w) = (0, (E/M)(sin δ (u₀w₂ + u₂w₀) − cos δ (u₀w₃ + u₃w₀)) + (P_e/M) u₀w₀,
-  −(E/L) cos δ u₀w₀, −(E/L) sin δ u₀w₀)`) and `trilinC_field_eq`
-  (`C(u, w, z) = (0, (E/M)(cos δ Σ₂ + sin δ Σ₃) − (Q_e/M) u₀w₀z₀, (E/L) sin δ u₀w₀z₀,
-  −(E/L) cos δ u₀w₀z₀)`, `Σₖ = u₀w₀zₖ + u₀wₖz₀ + uₖw₀z₀`), by the generic laws `bilinC_ridge`,
-  `bilinC_prodRidge`, `trilinC_ridge`, `trilinC_prodRidge`; at the operating point
-  `Line.VSM.Model.bilinC_field`, `Line.VSM.Model.trilinC_field`, `Line.VSM.Model.jac_eq`.
-* `Line.VSM.Model.coeff_atoms`; `Line.VSM.Model.R_pos_of_boundary` (the boundary forces `R > 0`);
-  `Line.VSM.Model.freq_relations_of_boundary` (at `ω² = a₁/a₃`: `d(ρ − ω²) = 2σ(κ + ω²)`,
-  `abω₀ = κρ + ω²(ρ − ω² + 2σd − κ)`).
-* The critical pair at every angle: `rotC`, `rotC_zero`; `Line.VSM.Model.critQ`,
-  `Line.VSM.Model.critP` (the vectors `angleZeroQ`, `angleZeroP` of the rotated frame read in the
-  grid frame), `Line.VSM.Model.isCriticalPair_crit`; `Line.VSM.Model.angleShift_eq`.
-* **`ℓ₁` in closed form at every angle**: `Line.VSM.Model.firstLyapunov_crit`,
-  `ℓ₁ = −a² d σ (4ω²a₀𝔅_Q + t(2(d + σ)ω² − t)𝔊) / ((2σ + d)⁴ ω a₀ |r(iω)|² |r(2iω)|²)`,
-  `𝔅_Q = bautinFormQ`, `𝔊 = bautinCorr` (degree 11, 75 terms), polynomials in
-  `(d, σ, ω₀, κ)`, `r(z) = z² + (2σ + d) z + ρ − ω² + 2σd − κ` the stable factor
-  (`angleZeroR1`, `angleZeroR2`).
-* **The symbolic boundary between sub- and supercritical at every angle**:
-  `Line.VSM.Model.sign_firstLyapunov_crit` (every critical pair:
-  `sign ℓ₁ = −sign 𝔅_δ(D/M, R/L, ω₀, Q/M, t)`, `𝔅_δ = bautinFormAngle =
-  4a₁²(a₃a₂ − a₁)𝔅_Q + t(2a₃²(d + σ)a₁ − a₃³t)𝔊`, a polynomial in the parameters).
-* **The angle term decides the criticality** (section docstring): the witness `angleWitness`
-  (`E = 1`, `V = 25/7`, `R = L = ω₀ = M = 1`, `D = 1/4`, `δ* = arctan(4/3)`; `angleWitness_meets`:
-  physical, balanced, `Q = −2`, `t = 20/7`) and the slice point `angleZero 1 5 1 1 1 1 (1/4)`
-  have the same monic quartic `(s² + 2)(s² + 9s/4 + 5/2)` on the boundary
-  (`angleWitness_coeffs`) and opposite criticality (connection conclusions below).
-* The slice `δ* = 0` (`t = 0`, `𝔅_δ = 4a₁²(a₃a₂ − a₁)𝔅_Q`) as an instance:
-  `angleZero_firstLyapunov`
-  (`ℓ₁ = −4 a² d σ ω 𝔅_Q / ((2σ + d)⁴ |r(iω)|² |r(2iω)|²)`), `angleZero_sign_firstLyapunov`
-  (`sign ℓ₁ = −sign 𝔅_Q(D/M, R/L, ω₀, Q/M)`).
 
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSM.family`.

@@ -28,38 +28,6 @@ Model boundary.
   source): `(X/ω_b) i' + (R + jX) i = u`, continuous time. The quasi-static current is
   `i₀ = u/(jX)` and its first-order correction `i₁ = −i₀'/(jω_b) = u'/(ω_b X)` (lossless link).
 
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §5.3 (measurement-point rule (18), Table 7), §5.4 ((20)–(22)) and
-Appendix B (first-order network current, port power, PCC power).
-
-Results.
-* `measuredPower_eq` — `P_M(Ψ) = [E V (X sin Ψ + (R_u − R_d) cos Ψ) + R_d E² − R_u V²]/(R² + X²)`;
-  `measuredPower_zero_upstream` — at the source terminal (`Z_u = 0`) it is the line power
-  `Grid.lineP` of `PowerLib/Grid/PowerFlow.lean`.
-* `hasDerivAt_measuredPower`, `deriv_measuredPower`, `deriv_deriv_measuredPower` — the first and
-  second derivatives in `Ψ`.
-* Measurement-point rule (18), exact (`measuredPower_curvature`): for `X > 0` and
-  `cos(Ψ + φ_R) ≠ 0`, `P_M''(Ψ) = −tan(Ψ + φ_R) P_M'(Ψ)` with `φ_R = arctan((R_u − R_d)/X)`.
-  Port measurement (`R_u = 0`): `φ_R = −arctan(R_d/X)` (Table 7, dVOC and matching rows;
-  `Real.arctan_neg`).
-* `tone_solves` — the tone `u = U e^{jωt}` drives the dynamic link with the current
-  `U e^{jωt}/(R + jX(1 + ω/ω_b))`: at the sidebands `ω = ±ω_p` the link reactance is
-  `X(1 ± μ_p)`, `μ_p = ω_p/ω_b`.
-* `firstOrder_residual` — `i₀ + i₁` solves the lossless link equation up to the residual
-  `u''/ω_b²` (second order in `d/dt ÷ ω_b`).
-* `portPower_firstOrder_unit`, `portPower_firstOrder` — the port power of `i₀ + i₁` is exactly
-  `(E V sin(δ − θ_g)/X)(1 − θ̇_g/ω_b)`: the `δ̇` term vanishes at the port (20).
-* `normSq_quasiStatic` — `|i₀|² = (E² + V² − 2EV cos(δ − θ_g))/X²` (the law of cosines
-  `SpecialFunctions.normSq_affine_exp`, also used for `|E e^{jΨ} − V|²` in `measuredPower_eq`).
-* `pointPower_eq` — for a lossless upstream reactance `x_up` with the dynamic element law, the
-  power past it is `p_M = p_conv − (x_up/(2ω_b)) d|i|²/dt` (20).
-
-Corrections.
-* §5.3 states (18) with `φ_R ≈ (R_up − R_down)/X` and a remainder `O((R/X)²)`. For the
-  quasi-static series R–L link with constant `E`, `V` the rule is exact with
-  `φ_R = arctan((R_up − R_down)/X)`; there is no remainder. The approximation enters only through
-  `arctan x ≈ x`.
-
 Not formalized here.
 * The reduced, full-order sideband ratio (22): it combines the network sideband with the Floquet
   coefficient of a specific control loop; only its exact network ingredients are stated here.

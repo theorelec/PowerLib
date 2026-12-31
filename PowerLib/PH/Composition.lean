@@ -17,37 +17,9 @@ Model boundary.
 * The data are static: their behaviour is the behaviour of the linear port-Hamiltonian plant
   `toPH e e' : Port.PortHamiltonian n p` obtained by numbering the states by `e : ι ≃ Fin n` and
   the ports by `e' : κ ≃ Fin p`.
-* Power-preserving interconnection (T-ph §1.5, (1.9)–(1.10)): two diagonal models
+* Power-preserving interconnection ((1.9)–(1.10)): two diagonal models
   `m₁ : DiagonalPH ι₁ κ₁`, `m₂ : DiagonalPH ι₂ κ₂` are coupled by
   `u₁ = −Mᵀ y₂ + g₁ u`, `u₂ = M y₁ + g₂ u` (`M : κ₂ × κ₁`, external input `u : κ → ℝ`).
-
-Source: internal notes §1.5 (1.9)–(1.10);
-internal notes §1.2, §1.4, §1.5, §1.5.2, §1.7, §1.8.
-
-Results.
-* Numbering: the field, output, supplied power and stored energy of `toPH e e'` are those of the
-  data read through the numbering (`toPH_field`, `toPH_output`, `toPH_supply`,
-  `toPH_storage`), and data related by a coordinate change give similar plants (`toPH_similar`).
-* Linear port-Hamiltonian plants: `lossless_lyapunov` (no dissipation conserves the stored
-  energy), `fderiv_storage_field` (power balance of the stored energy
-  `Linear.quadraticEnergy Q`),
-  `exists_quadraticDecay` (strict dissipation gives a quadratic-decay certificate,
-  `Linear.quadraticDecay_of_lyapunov` with `Port.PortHamiltonian.energy_rate`).
-* Interconnection (`interconnect`): the composite is again a `DiagonalPH (ι₁ ⊕ ι₂) κ` with
-  `J = [[J₁, −B₁ Mᵀ B₂ᵀ], [B₂ M B₁ᵀ, J₂]]`, `R = blkdiag(R₁, R₂)`, `H = H₁ + H₂`,
-  `B = [B₁ g₁; B₂ g₂]`; its field restricts to the two subsystem fields under the coupling law
-  (`interconnect_field_inl`, `interconnect_field_inr`), and it is passive (compositionality).
-* Block structure (T-power-system-ph §1.4–§1.5.2): block-diagonal PSD dissipation
-  (`blockDiag_posSemidef`), adding skew pairs keeps `J` skew (`skew_add`,
-  `skew_add_sum_skewPair`), adding a nonnegative diagonal (constant-impedance loads) keeps
-  `R ⪰ 0` (`posSemidef_add_diagonal`).
-* Strictly damped diagonal models: a model whose every state is damped is globally
-  exponentially stable in every numbering (`toPH_mem_den_globallyExponentiallyStable`).
-* Related results elsewhere: frame rotation (T-power-system-ph §1.2, `v·i` is frame invariant)
-  is `Transform.frameRotation_power_invariant` in `PowerLib/Transform/Park.lean`; Kron reduction
-  (§1.7) is `Network.kron_current`, `Network.kron_power`, `Network.kron_posSemidef` in
-  `PowerLib/PowerSystem/Network/WeightedLaplacian.lean`; the state dimension (§1.8, `7N + ℓ + n_C`)
-  is `Synchronous.powerSystem_state_dim` in `PowerLib/PowerSystem/Synchronous/SMIB11PH.lean`.
 
 Family and connection conclusions.
 * No new family is introduced: every numbered model is a member of the linear port-Hamiltonian
@@ -528,7 +500,7 @@ Implementation evidence: trajectory-level result outside the sentence language (
 
 end Interconnection
 
-/-- Compositionality (T-ph §1.5), for numbered components (connection statements quantify only
+/-- Compositionality, for numbered components (connection statements quantify only
 over values, so the index types are `Fin`): every numbering of the interconnected model is
 passive, with no new Lyapunov analysis; its stored energy is `H₁ + H₂` (`toPH_storage`,
 `interconnect_energy`). -/
@@ -569,7 +541,7 @@ variable {ι ι₁ ι₂ : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι₁] 
   linarith
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- §1.5.2: adding skew-symmetric interconnection blocks keeps `J` skew. -/
+/-- Adding skew-symmetric interconnection blocks keeps `J` skew. -/
 @[tmio T, powerlib_foundation] theorem skew_add {J K : Matrix ι ι ℝ} (hJ : Jᵀ = -J) (hK : Kᵀ = -K) :
     (J + K)ᵀ = -(J + K) := by
   rw [transpose_add, hJ, hK, neg_add]
@@ -584,7 +556,7 @@ omit [Fintype ι] in
   simp [skewPair, transpose_sub, transpose_single, smul_sub, neg_sub]
 
 omit [Fintype ι] in
-/-- §1.5.2 recursion: any finite sum of elementary pairs added to a skew `J` stays skew. -/
+/-- Recursion: any finite sum of elementary pairs added to a skew `J` stays skew. -/
 @[tmio T, powerlib_foundation] theorem skew_add_sum_skewPair {J : Matrix ι ι ℝ} (hJ : Jᵀ = -J)
     (s : Finset (ι × ι × ℝ)) :
     (J + ∑ p ∈ s, skewPair p.1 p.2.1 p.2.2)ᵀ = -(J + ∑ p ∈ s, skewPair p.1 p.2.1 p.2.2) := by
@@ -593,7 +565,7 @@ omit [Fintype ι] in
   exact Finset.sum_congr rfl fun p _ => skewPair_skew _ _ _
 
 omit [Fintype ι] in
-/-- §1.7: a constant-impedance load adds a nonnegative diagonal term to `R`, keeping `R ⪰ 0`. -/
+/-- A constant-impedance load adds a nonnegative diagonal term to `R`, keeping `R ⪰ 0`. -/
 @[tmio T, powerlib_foundation] theorem posSemidef_add_diagonal {R : Matrix ι ι ℝ} (hR : R.PosSemidef)
     {G : ι → ℝ} (hG : ∀ i, 0 ≤ G i) : (R + diagonal G).PosSemidef :=
   hR.add (PosSemidef.diagonal hG)

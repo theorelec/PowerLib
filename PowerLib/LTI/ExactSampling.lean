@@ -29,11 +29,7 @@ Scope.
 Source: `PowerLib/LTI/SampledFlow.lean` (`holds_iff_holdsMap_exp`), `PowerLib/LTI/Sampling.lean`
 (`isHurwitz_iff_schurStable_exp`, `zoh_step`: the exact one-period step of `ẋ = A x` is `e^{TA}`),
 `PowerLib/Map/LinearReading.lean`, `PowerLib/Linear/Family.lean`, `PowerLib/Spectral/Family.lean`
-(`Spectral.linearFamily`), `PowerLib/Stack/Implementation.lean`; internal
-internal notes §1.4 (ZOH), internal notes §2.7.
-
-Results.
-* Static: `continuousFamily_isLinear`, `sampledFamily_isAutonomousMap`.
+(`Spectral.linearFamily`), `PowerLib/Stack/Implementation.lean`.
 
 Family and connection conclusions.
 * `LTI.continuousFamily : Family (ContinuousModel n) Spectral.Requirement n 0`

@@ -25,37 +25,6 @@ Model boundary.
   `Z_c ≠ 0`, `γ = Z_c Y`, `Z = Z_c γ` (so `γ² = ZY`, `Z_c² Y = Z`). For `Z, Y ≠ 0` such a pair
   exists (`exists_params`) with the principal square root `Z_c = (Z/Y)^{1/2}`; the sign of
   the square root is immaterial for every identity below.
-
-Source: internal notes §1.2, §1.3, §1.3.1, §1.3.2, §1.7.2, §1.8;
-internal notes §1.4.5.
-
-Results.
-* Exact solution of the line ODE (`propagation_solves`) and its uniqueness (`eq_propagation`).
-* The ABCD relation `[V₁; I₁] = T [V₂; I₂]` (`chain_relation`), `det T = 1` (`det_chain`),
-  `A = D` (`chain_A_eq_D`), `BC = sinh²` (`chain_B_mul_C`), cascade `T(ℓ₁)T(ℓ₂) = T(ℓ₁+ℓ₂)`
-  (`chain_mul`; the port relations compose by Mathlib `Matrix.mulVec_mulVec`).
-* Short/open-circuit impedances and parameter inversion (`shortCircuit`, `openCircuit`,
-  `Zsc_mul_Zoc`, `Zsc_div_Zoc`, `one_sub_Zsc_div_Zc_ne_zero`, `exp_two_mul_gammaL`,
-  `two_mul_gammaL_eq_log_add`).
-* Exact Π equivalent and its short-line limit (`piChain_exact`, `piSeries_shortLine`,
-  `piShunt_shortLine`); input impedance with a load (`input_relation`,
-  `inputImpedance_tanh`, `matched_inputImpedance`, `lossless_quarterWave`).
-* Multi-conductor second-order equations (`multiconductor_second_order`).
-
-Corrections.
-* Parameter inversion (§1.3.1): `γℓ = ½ ln((1+ρ)/(1-ρ))` holds only modulo `iπℤ`
-  (`exp (2γℓ) = (1+ρ)/(1-ρ)`, `two_mul_gammaL_eq_log_add`), and `ρ` must be `Z_sc/Z_c`
-  (`= tanh γℓ`); `ρ = √(Z_sc/Z_oc)` determines it only up to sign.
-* §1.8 "`tanh` 是整函数": wrong, `tanh` is meromorphic; it is not even continuous at
-  `iπ/2` (`tanh_not_continuousAt`).
-* §1.8 "`Z_in` 极点在四分之一波长": the denominator of `Z_in` is `Z_c cosh γℓ + Z_L sinh γℓ`; it
-  vanishes on the quarter-wave set `cosh γℓ = 0` only for `Z_L = 0`
-  (`shorted_denominator_zero_iff`). A matched load `Z_L = Z_c` gives no pole at all and
-  `Z_in = Z_c` (`matched_inputImpedance`).
-* §1.7.2 matrix ABCD: with matrix-valued `Z, Y` the voltage satisfies `V'' = ZY V` while the
-  current satisfies `I'' = YZ I` (`multiconductor_second_order`), so the (2,2) block of the
-  chain matrix is `cosh(Γ'ℓ)` with `Γ'² = YZ`, not `cosh(Γℓ)` with `Γ² = ZY`, unless
-  `ZY = YZ`, which fails in general (`matrix_mul_not_comm_example`).
 -/
 
 noncomputable section

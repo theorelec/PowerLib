@@ -17,8 +17,8 @@ Model boundary.
 * Excluded: pre-filters (SOGI/DDSRF/MAF), sampling, delay, PWM, current loop, LCL filter,
   grid impedance, saturation, anti-windup, amplitude or frequency variations of the grid.
   Continuous time. Parameters are arbitrary reals unless a theorem states a sign condition.
-* Canonical (error-coordinate) model: state `x = (θ̃, η)` in this order, `θ̃ = θ̂ − θ_g`
-  (the project conventions §D5 swing sign), autonomous field
+* Canonical (error-coordinate) model: state `x = (θ̃, η)` in this order, `θ̃ = θ̂ − θ_g`, autonomous
+  field
   `θ̃̇ = (ω_s − ω_g) − K_p V sin θ̃ + K_i η`, `η̇ = −V sin θ̃` (`srfField V K_p K_i δω`,
   `δω = ω_g − ω_s`). It is *literally* the general PI-PLL `PLL.piPLLField h K_p K_i δω` of
   `PowerLib/GridTiedConverter/PLL/PIPLL.lean` with `h = srfPD V = −V sin` (defined there); all
@@ -26,31 +26,16 @@ Model boundary.
 * Coordinate versions (vector-field conjugacies, domain):
   - physical `(θ̂, η)` ↔ error `(θ̃, η)` along trajectories (`physical_iff_error`):
     the non-autonomous physical loop becomes autonomous in error coordinates;
-  - `(θ_err, ξ)`, `ξ = η / V` (T-invariant-coordinates §1.2, T-gfl-multiscale §1.3:
-    `θ̇ = Δω − a sin θ + b ξ`, `ξ̇ = −sin θ`, `a = V K_p`, `b = V K_i`, `Δω = ω_s − ω_g`):
+  - `(θ_err, ξ)`, `ξ = η / V` (`ξ̇ = −sin θ`, `a = V K_p`, `b = V K_i`, `Δω = ω_s − ω_g`):
     `xiField a b Δω` is (by definition) `srfField 1 a b (−Δω)`, and
     `transportField (scaleCoord V⁻¹) 0 (srfField V K_p K_i δω) = srfField 1 (V K_p) (V K_i) δω`;
-  - `(e_θ, x_I)`, `x_I = ω_s + K_i η` (T-frequency-measurement §1.1: `ω̂ = K_p V_q + x_I`):
+  - `(e_θ, x_I)`, `x_I = ω_s + K_i η`:
     `measField`, equilibrium `(0, ω_g)`;
-  - the port-Hamiltonian coordinates of T-pll-ph are the canonical ones
+  - the port-Hamiltonian coordinates are the canonical ones
     (`PowerLib/GridTiedConverter/PLL/PH.lean`).
 * Level: equilibrium set (every constant `δω`) and local behaviour at an equilibrium via the
   Jacobian computed by `fderiv` from the field. The Jacobian at the in-phase equilibrium is
   `linA` of `PowerLib/GridTiedConverter/PLL/Linear.lean` (state matrix of the linear models there).
-
-Source: internal notes §1.2–§1.4; internal notes
-§1.2; internal notes §1.3, §1.8; internal notes
-§1.1; internal notes §1.1.
-
-Results.
-* Equilibria (`V ≠ 0`, `K_i ≠ 0`): exactly `(kπ, δω / K_i)`, `k ∈ ℤ`, for every constant
-  frequency offset (the integrator absorbs any offset; T-pll-dynamics §1.4).
-* In-phase equilibria `(2kπ, δω/K_i)`: locally exponentially stable if `V K_p > 0 ∧ V K_i > 0`;
-  unstable (saddle) if `V K_i < 0`; unstable if `V K_p < 0` (`K_i ≠ 0`). The Jacobian there is
-  Hurwitz iff `V K_p > 0 ∧ V K_i > 0`.
-* Anti-phase equilibria `((2k+1)π, δω/K_i)`: unstable (saddle) whenever `V K_i > 0`.
-  (These local results are proved in `PIPLLFamily` on the SRF members; the Jacobian at the in-phase
-  points is `linA`, `srf_fderiv_inPhase`.)
 
 Family and connection conclusions.
 No new family: the SRF-PLL read about a selected phase `θ*` is the member `PLL.PIPLL.srf V K_p K_i
@@ -69,9 +54,9 @@ with gains `(K_p, K_i)` is the unit-amplitude loop with gains `(V K_p, V K_i)`).
 `measField_eq_zero_iff`) are static evidence on the model, not connection conclusions; the
 coordinate conjugacies are domain model identities.
 
-Sign note: `T-pll-dynamics` §1.3 writes the linearized error equation with
+Sign note: the linearized error equation is often written
 `Δθ̃̇ = −Δω_g − V(K_p Δθ̃ + K_i ξ)`, `ξ̇ = Δθ̃` (normalized integrator `ξ = −η / V`); this module
-uses the raw integrator `η` of §1.2 (same closed loop). T-pll-ph's `δω_g` is this `δω`.
+uses the raw integrator `η` (same closed loop).
 -/
 
 noncomputable section
@@ -200,7 +185,7 @@ error field describe the same solutions: `x` solves the physical loop on `s` iff
 
 /-! ## The `(θ_err, ξ)` coordinates and the gains `a = V K_p`, `b = V K_i` -/
 
-/-- T-invariant-coordinates §1.2 / T-gfl-multiscale §1.3 field in `(θ_err, ξ)`:
+/-- Field in `(θ_err, ξ)`:
 `θ̇ = Δω − a sin θ + b ξ`, `ξ̇ = −sin θ`, `Δω = ω_s − ω_g`: the canonical field at unit amplitude
 with gains `a, b` and offset `−Δω`. -/
 abbrev xiField (a b Δω : ℝ) : State 2 → State 2 := srfField 1 a b (-Δω)
@@ -215,7 +200,7 @@ the unit-amplitude PLL with loop gains `a = V K_p`, `b = V K_i`. -/
   simp [Dynamics.transportField, hV]
   field_simp
 
-/-- Amplitude invariance on the semantics connection (T-invariant-coordinates §1.2): for
+/-- Amplitude invariance on the semantics connection: for
 `V ≠ 0`, every flow sentence holds for the SRF-PLL of amplitude `V` and gains `(K_p, K_i)` about
 `θ*` exactly when it holds for the unit-amplitude SRF-PLL with loop gains `(V K_p, V K_i)` about
 `θ*` (the conjugacy `ξ = η / V` maps the selected point `(θ*, δω / K_i)` to
@@ -238,7 +223,7 @@ the unit-amplitude PLL with loop gains `a = V K_p`, `b = V K_i`. -/
   simp [Dynamics.affineCoord]
   field_simp
 
-/-! ## The `(e_θ, x_I)` coordinates of T-frequency-measurement §1.1 -/
+/-! ## The `(e_θ, x_I)` coordinates -/
 
 /-- `ė_θ = K_p h(e_θ) + x_I − ω_g`, `ẋ_I = K_i h(e_θ)`; frequency estimate `ω̂ = K_p h + x_I`. -/
 def measField (V Kp Ki ωg : ℝ) (y : State 2) : State 2 :=

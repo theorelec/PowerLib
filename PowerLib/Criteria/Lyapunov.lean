@@ -11,24 +11,6 @@ Scope.
 * Static linear algebra of one real square matrix `M` on any finite index type; nothing here
   describes a physical system and no model family is defined.
 
-Source: the standard Lyapunov-inequality argument, used by the composite Lyapunov proof of
-internal notes §1.1–§1.4.
-
-Results.
-* `mulVec_re_im_of_eigenpair`: a complex eigenpair `(μ, a + i b)` of a real `M` gives
-  `M a = Re μ • a - Im μ • b` and `M b = Im μ • a + Re μ • b`.
-* `lyapunov_form_eigenpair` (the Lyapunov form at an eigenvector): for symmetric `P`,
-  `aᵀ P M a + bᵀ P M b = Re μ · (aᵀ P a + bᵀ P b)`.
-* `re_neg_of_lyapunov_observable` (semidefinite dissipation and observability): if
-  `P = Pᵀ ⪰ 0`, `wᵀ P (M w) ≤ 0` for every `w`, and the only real eigen-pair `(a, b)` of `M`
-  (`M a = x a − y b`, `M b = y a + x b`, `x ≥ 0`) without dissipation is zero, every complex
-  eigenvalue of `M` has negative real part.
-* `re_neg_of_lyapunov`: if `P = Pᵀ` is positive definite and `wᵀ P (M w) < 0` for every
-  `w ≠ 0`, every complex eigenvalue of `M` has negative real part (on `Fin N` this is
-  `LinearSystems.IsHurwitz M`); `re_nonpos_of_lyapunov`: with `wᵀ P (M w) ≤ 0`, nonpositive
-  real part.
-* `dotProduct_mulVec_comm_of_symm`: `uᵀ P w = wᵀ P u` for symmetric `P`.
-
 Used by the Lyapunov certificates of `PowerLib/Linear/Certificate.lean`, the spectrum of linear
 port-Hamiltonian systems (`PowerLib/PH/PositiveReal.lean`, `PowerLib/PH/Observability.lean`,
 `PowerLib/PH/Composition.lean`), the two-time-scale linear theorem

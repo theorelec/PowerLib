@@ -11,9 +11,6 @@ Scope.
 * Generic linear algebra; real matrices over finite index types; no model.
 
 Source: Mathlib's `Matrix.PosSemidef.mul_mul_conjTranspose_same` (`ᴴ = ᵀ` over `ℝ`).
-
-Results.
-* `posSemidef_congr` — `A ⪰ 0 ⇒ B A Bᵀ ⪰ 0`.
 -/
 
 namespace PowerLib.LinearAlgebra

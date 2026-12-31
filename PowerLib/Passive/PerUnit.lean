@@ -15,32 +15,6 @@ identities are `PowerLib/Transform/PerUnit.lean`.
 Scope.
 All statements are exact identities between SI and per-unit quantities for explicitly given
 nonzero bases; no approximation.
-
-Source: internal notes §1.6, §1.10, §1.12.
-
-Results.
-* `SeriesRLC.perUnit` (`R̂ = R / Z_B`, `L̂ = ω_B L / Z_B`, the per-unit reactance at `ω_B`,
-  `Ŝ = S/(ω_B Z_B)`), `ParallelRLC.perUnit` (`Ĝ = G Z_B`, `Ĉ = ω_B C Z_B`, `Γ̂ = Γ Z_B/ω_B`);
-  `ParallelRLC.perUnit_C_eq_susceptance`: without a shunt inductor `Ĉ` is the per-unit
-  susceptance at `ω_B`.
-* `SeriesRLC.perUnit_conventionA_iff`, `SeriesRLC.perUnit_conventionB_iff`: the R–L equation
-  `L i̇ = v − R i` holds iff `L̂ ω_B⁻¹ dî/dt = v̂ − R̂ î` (time in seconds, convention (A)) and iff
-  `L̂ dî/dτ = v̂ − R̂ î` (per-unit time `τ = ω_B t`, convention (B)); a series capacitor's voltage
-  is part of `v`. `SeriesRLC.flux_perUnit_iff`: with the flux base `Ψ_B = V_B / ω_B`,
-  `Ψ = L i ⇔ Ψ̂ = L̂ î`.
-* `Line.telegrapher_pu_iff`: per-unit scaling of space (`z_B > 0`), time, voltage and current maps
-  telegrapher solutions (`Line.IsTelegrapherSolution`) of a line with unit length
-  `(series, shunt)` on `[a, b] × ℝ` to telegrapher solutions of the per-unit line
-  `(series.perUnit ω_B (Z_B / z_B), shunt.perUnit ω_B (Z_B z_B))` on `[a/z_B, b/z_B] × ℝ`, and
-  back.
-* `ParallelRLC.dcInertia` (`H_dc = C_dc (V_B^dc)² / (2 S_B)`), `ParallelRLC.energy_pu`,
-  `ParallelRLC.energy_div_S`: the capacitor energy `ParallelRLC.capacitorEnergy` on the energy
-  bases `S_B / ω_B` and `S_B`.
-
-Correction (`T-PU.md` §1.12): the note concludes `Ŵ_dc = H_dc V̂_dc²` for the energy base
-`S_B / ω_B`. With that base the exact value is `Ŵ_dc = ω_B H_dc V̂_dc²` (`ParallelRLC.energy_pu`);
-`H_dc V̂_dc²` is the energy normalised by `S_B` (in seconds), which is the normalisation under
-which `W_kin / S_B = H ω̂²` (`ParallelRLC.energy_div_S`).
 -/
 
 noncomputable section
@@ -131,8 +105,7 @@ def ParallelRLC.perUnit (e : ParallelRLC) (ωB Zb : ℝ) : ParallelRLC :=
 /-- DC equivalent inertia constant `H_dc = C_dc (V_B^dc)² / (2 S_B)` of a DC-link capacitor. -/
 def ParallelRLC.dcInertia (e : ParallelRLC) (VBdc SB : ℝ) : ℝ := e.C * VBdc ^ 2 / (2 * SB)
 
-/-- The capacitor energy on the base `S_B / ω_B`: `Ŵ_dc = ω_B H_dc V̂_dc²` (corrected; the note
-omits `ω_B`). -/
+/-- The capacitor energy on the base `S_B / ω_B`: `Ŵ_dc = ω_B H_dc V̂_dc²` (corrected). -/
 @[tmio M, powerlib_domain] theorem ParallelRLC.energy_pu {e : ParallelRLC} {VBdc SB ωB Vdc : ℝ}
     (hV : VBdc ≠ 0)
     (hS : SB ≠ 0) (hω : ωB ≠ 0) :
@@ -192,8 +165,8 @@ of any line with the scaled constants
 /-- Per-unit scaling of space (`z_B > 0`), time (`ω_B`), voltage (`V_B`) and current (`I_B`)
 maps telegrapher solutions of the line `(series, shunt)` on `[a, b] × ℝ` to telegrapher
 solutions of the per-unit line `(series.perUnit ω_B (Z_B / z_B), shunt.perUnit ω_B (Z_B z_B))`,
-`Z_B = V_B / I_B`, on `[a/z_B, b/z_B] × ℝ` (§1.10: `R̂' = R' z_B / Z_B`,
-`L̂' = ω_B L' z_B / Z_B`, `Ĝ' = G' z_B Z_B`, `Ĉ' = ω_B C' z_B Z_B`), and back: the per-unit
+`Z_B = V_B / I_B`, on `[a/z_B, b/z_B] × ℝ` (`L̂' = ω_B L' z_B / Z_B`, `Ĝ' = G' z_B Z_B`,
+`Ĉ' = ω_B C' z_B Z_B`), and back: the per-unit
 telegrapher equation has the same form, for the per-unit fields
 `(v̂, î) = (puField V_B z_B ω_B v, puField I_B z_B ω_B i)`. -/
 @[tmio M, powerlib_domain] theorem telegrapher_pu_iff {series : SeriesRLC} {shunt : ParallelRLC}

@@ -28,25 +28,12 @@ Model boundary.
   its remark that the angle dynamics are first order with the equilibria of (21); PI/PID DC
   control in place of (24b).
 
-Source: C. Arghir, F. Dörfler, "The electronic realization of synchronous machines: model
-matching, angle tracking, and energy shaping techniques", IEEE Trans. Power Electron. 35(4)
-(2020) 4398–4410, author version (ETH Research Collection, `bare_jrnl.pdf`, text layer read):
-§III-D "Direct angle control", eq. (24a) `dθ/dt = η u_dc − κ ∇S`, (24b)
-`i_dc = −K_p ũ_dc + G_dc u*_dc + î_x`, with the model (4), (11) and the internal model (14)–(16)
-of §III. The source states no stability result for (24); internal
-internal notes ("direct angle control 变体").
-
-Results.
-* Static: `field_eq_zero_of_kappaA_mul_sin_eq_zero` (every `θ_dq` with `κa sin θ_dq = 0` gives an
-  equilibrium `(θ_dq, u*, î(θ_dq))`), `eq_of_field_eq_zero` (**these are all equilibria** when
-  `G_dc + K_p + μ² R_s/N ≠ 0`), `field_point`, `field_add_two_pi`.
-* Linearization: `hasFDerivAt_field_point`, `jac`, `det_jac`
-  (`det J = κa ((G_dc+K_p) N + R_s μ²)/(C_dc L_s²)`), the Lyapunov matrix `lyap`
-  (`β δθ² + C_dc δu² + L_s ‖δi − î'(0) δθ‖²`, `β = 2 κa (G_dc+K_p)/η²`; `lyap_form`) and its
-  dissipation as a sum of squares (`lyap_jac`), `jac_isHurwitz` (**`κa > 0` and the stiff-grid
-  condition `margin > 0` give a Hurwitz linearization, with no condition on the sign of
-  `μ u* v₀`**), `jac_isHurwitz_iff` (under `margin > 0`, Hurwitz iff `κa > 0`, by Stodola:
-  `Criteria.charpoly_coeff_pos_of_isHurwitz`).
+Source: C. Arghir, F. Dörfler, "The electronic realization of synchronous machines: model matching,
+angle tracking, and energy shaping techniques", IEEE Trans. Power Electron. 35(4) (2020) 4398–4410,
+author version (ETH Research Collection, `bare_jrnl.pdf`, text layer read): §III-D "Direct angle
+control", eq. (24a) `dθ/dt = η u_dc − κ ∇S`, (24b) `i_dc = −K_p ũ_dc + G_dc u*_dc + î_x`, with the
+model (4), (11) and the internal model (14)–(16) of §III. The source states no stability result for
+(24).
 
 Family and connection conclusions.
 * `family : Family Model Requirement 4 0`: the translated loops (`family_isAutonomous`).

@@ -23,32 +23,18 @@ Model boundary.
   `ℓ₁ ≠ 0`, private evidence) are `PowerLib/GridTiedConverter/GFM/LineVSMHopfCycle.lean`. Not
   stated: uniqueness and orbital stability of the cycles, the degenerate points `ℓ₁ = 0`
   (`PowerLib/GridTiedConverter/GFM/HopfBautinLine.lean`, `HopfBautinPoint.lean`). The
-  `ε = 1/ω_b` law of the source note — on every line of time scale `ε < ε₀` the Hopf boundary is
+  `ε = 1/ω_b` law — on every line of time scale `ε < ε₀` the Hopf boundary is
   nonempty and every boundary point is unstable if `(X² − R²)(5K² − P''²) > 0`, locally
   asymptotically stable if it is negative — is `PowerLib/GridTiedConverter/GFM/HopfLineScale.lean`
   (`Line.VSM.Model.atScale_mem_den_unstable`,
   `Line.VSM.Model.atScale_mem_den_locallyAsymptoticallyStable`), through the family laws below.
 
-Source: study note internal notes (c, "Subcritical EXISTS: VSM without
-filter on dynamic RL line"); Carr, *Applications of Centre Manifold Theory* (1981), §2.4 (the
-reduction principle); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and §5.4
-(the projection formula). The generic laws are `PowerLib/Dynamics/HopfDichotomy.lean` (the
-dichotomy of a Hopf point from the factorized characteristic polynomial, analytic fields),
+Source: Carr, *Applications of Centre Manifold Theory* (1981), §2.4 (the reduction principle);
+Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 and §5.4 (the projection
+formula). The generic laws are `PowerLib/Dynamics/HopfDichotomy.lean` (the dichotomy of a Hopf point
+from the factorized characteristic polynomial, analytic fields),
 `PowerLib/Dynamics/CenterReduction.lean` and `PowerLib/Dynamics/CenterReductionStability.lean`
 (centre-manifold reduction).
-
-Results.
-* `Line.VSM.Model.analyticAt_field` (the field is analytic: `sin`, `cos` and polynomials, so its
-  second and third derivatives at the operating point are symmetric and give the cubic Taylor
-  expansion), `Line.VSM.Model.charpoly_eq_of_boundary` (the factorization on the boundary,
-  through `Line.VSM.Model.jacobianC_field` of
-  `PowerLib/GridTiedConverter/GFM/HopfCoefficientLine.lean`),
-  `Line.VSM.Model.sq_freq_of_isCriticalPair` (a critical pair has `ω² = a₁/a₃`),
-  `Line.VSM.Model.exists_charpoly_factor_of_boundary` (at `ω² = a₁/a₃` the characteristic
-  polynomial is `(s² + ω²) r(s)` with `r` Hurwitz).
-* `ℓ₁` is a property of the model: `Line.VSM.Model.exists_isCriticalPair_of_boundary` (every
-  balanced physical boundary model has a critical pair, at `ω = √(a₁/a₃)`),
-  `Line.VSM.Model.sign_firstLyapunov_eq_of_boundary` (all critical pairs give the same sign).
 
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSM.family`.

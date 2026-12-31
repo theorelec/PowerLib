@@ -51,27 +51,6 @@ Describing Functions and Nonlinear System Design*, McGraw-Hill, 1968); the `4/π
 `PowerLib/SpecialFunctions/Fundamental.lean`; the balanced link of `PowerLib/WPT/PTSymmetry.lean`
 (`PT.Oscillates` of `PowerLib/WPT/PTSymmetryModel.lean`, `PT.normSq_eq` of
 `PowerLib/WPT/PTSymmetryBalance.lean`, `PT.exists_oscillation_iff`).
-
-Results.
-* The bridge: `gain` (`g = ρ/‖I‖`), `bridgeVoltage` (`V = ρ I/‖I‖`), `gainCoils` (the coil pair
-  with the primary resistance `R₁ − g`); `bridgeVoltage_eq` (`V = g I`), `norm_bridgeVoltage`
-  (`‖V‖ = ρ` for `ρ ≥ 0`, `I ≠ 0`), `inputPower_bridgeVoltage` (the bridge delivers
-  `Re(V Ī) = ρ‖I‖`), `gain_lt_of_norm_lt` (`ρ > 0`, `I ≠ 0`, `‖I‖ < ‖I'‖`: the gain falls
-  strictly as the amplitude grows).
-* The negative resistance: `solves_iff_oscillates` (the link driven by `V₁ = g I₁` solves its
-  equations **iff** the link with primary resistance `R₁ − g` oscillates freely),
-  `solves_bridge_iff` (the same for the bridge, with `g = ρ/‖I₁‖`).
-* The two regimes at equal reactances: `balanced_of_solves` (`X ≠ 0`, `I₁ ≠ 0`:
-  `R₁ − g = −(R₂ + R_L)`), `gain_eq_of_resonant` (`X₁ = X₂ = 0`, `I₁ ≠ 0`, `R₂ + R_L ≠ 0`:
-  `g = R₁ + (ωM)²/(R₂ + R_L)`).
-* The balanced bridge-driven link (`R₁ − ρ/‖I₁‖ = −(R₂ + R_L)`, `X₁ = X₂`, `ωM ≠ 0`,
-  `R₁ + R₂ + R_L ≠ 0`): `norm_currents_eq` (`‖I₁‖ = ‖I₂‖ = ρ/(R₁ + R₂ + R_L)`),
-  `outputPower_eq` (`R_L ‖I₂‖² = R_L ρ²/(R₁ + R₂ + R_L)²`), `efficiency_eq`
-  (`R_L/(R₁ + R₂ + R_L)`).
-* Existence: `exists_operatingPoint_iff` (identical coils tuned at `ω₀ > 0`, `0 < M² < L²`,
-  `ρ > 0`, `R₁ + R₂ + R_L > 0`: a bridge-driven operating point with `‖I₁‖ = ρ/(R₁ + R₂ + R_L)`
-  exists at a positive frequency **iff** `γ² < 2` and `γ² − γ⁴/4 ≤ k²`,
-  `γ = (R₂ + R_L)/(ω₀ L)`, `k² = M²/L²`).
 -/
 
 noncomputable section

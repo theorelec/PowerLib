@@ -11,28 +11,6 @@ Model boundary.
 * Single uniform conductor, constant `L', C' > 0`, `R', G' ≥ 0`, unknowns
   `v, i : ℝ × ℝ → ℝ` of `(x, t)` on the whole plane (current along `+x`, the through convention
   of `PowerLib/Passive/Line/Bergeron.lean`), continuous time, no frequency dependence.
-
-Source: internal notes §1.1 (elimination of `i` gives the
-second-order lossy hyperbolic equation), §1.1.2 (distortionless line `R'/L' = G'/C'`,
-factorization and undistorted attenuated travelling waves); internal notes §1.4.5.
-
-Results.
-* `dx F`, `dt F` are the partial derivatives `fderiv ℝ F p (1,0)`, `fderiv ℝ F p (0,1)`
-  (`PDE.dx`, `PDE.dt`, with the mixed-partial lemmas, in `PowerLib/PDE/Partial.lean`).
-* `dx_eq_of_isTelegrapherSolution`: the telegrapher solutions of
-  `PowerLib/Passive/Line/Bergeron.lean` (`IsTelegrapherSolution`) on every strip solve the
-  equations in `dx`, `dt` at every point, so the second-order form below applies to them.
-* `second_order_v`: if `v, i ∈ C²` solve `∂ₓv = −L'∂ₜi − R'i`, `∂ₓi = −C'∂ₜv − G'v`, then
-  `∂ₓₓv = L'C' ∂ₜₜv + (L'G' + R'C') ∂ₜv + R'G' v`; the same holds for `i`
-  (`second_order_v C L G R hi hv h2 h1`, roles `v ↔ i`, `L ↔ C`, `R ↔ G`). (The proof uses the
-  symmetry of second derivatives of `C²` functions, Mathlib `ContDiffAt.isSymmSndFDerivAt`.)
-* `factor_distortionless`: for `v ∈ C²`, `(∂ₜ + c∂ₓ + τ_d)(∂ₜ − c∂ₓ + τ_d) v =
-  ∂ₜₜv − c²∂ₓₓv + 2τ_d ∂ₜv + τ_d² v`; with `R' = τ_d L'`, `G' = τ_d C'`, `c² L'C' = 1` this is
-  `c²` times the second-order telegrapher operator (`distortionless_iff`), i.e. the operator
-  factors.
-* `distortionless_isSolution`: on a distortionless line every attenuated travelling-wave pair
-  `v = e^{−τ_d t}(f(x − ct) + g(x + ct))`, `i = e^{−τ_d t}(f(x − ct) − g(x + ct))/Z_c` solves the
-  lossy first-order system: waves decay as `e^{−τ_d t}` without changing shape.
 -/
 
 set_option linter.unnecessarySeqFocus false

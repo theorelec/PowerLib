@@ -55,26 +55,6 @@ beyond the fundamental-harmonic approximation (Steigerwald, *IEEE Trans. Power E
 equations `CurrentLimits.Driven` of `PowerLib/WPT/CurrentLimits.lean`, the series RLC reactance of
 `PowerLib/Passive/Series.lean` and the harmonics of the bridge waveforms of
 `PowerLib/SpecialFunctions/Harmonics.lean`.
-
-Results.
-* `harmonicReactance L ω n` (`ωL(n² − 1)/n`), `determinant w ω n`
-  (`δ = a c − b²` with `a = harmonicReactance L₁ ω n`, `b = nωM`, `c = harmonicReactance L₂ ω n`),
-  `determinant_swap` (`δ` is unchanged by exchanging the windings, `Passive.Coupled.swap`).
-* `reactance_harmonic`: a coil tuned at `ω ≠ 0` has `X(nω) = ωL(n² − 1)/n` for `n ≠ 0`.
-* `driven_iff`: for the lossless link tuned at `ω`, `Driven w (nω)` iff `V₁ = j(a I₁ + b I₂)` and
-  `V₂ = j(b I₁ + c I₂)`.
-* `currents_eq`: with `δ ≠ 0`, `I₁ = −j(c V₁ − b V₂)/δ`, `I₂ = −j(a V₂ − b V₁)/δ`;
-  `driven_currents`: these currents solve the harmonic equations for every `V₁`, `V₂`.
-* `power₁_eq` (`Re(V₁ Ī₁) = b Im(V₁ V̄₂)/δ`), `power₂_eq` (`Re(V₂ Ī₂) = −b Im(V₁ V̄₂)/δ`).
-* `determinant_eq` (`δ = (ω²/n²)((n² − 1)²L₁L₂ − n⁴M²)` for `n ≠ 0`), `determinant_one`
-  (`δ = −(ωM)²` at `n = 1`: the gyrator), `harmonicReactance_one` (`a = c = 0` at `n = 1`),
-  `determinant_pos_iff` (`0 < δ ↔ n⁴M² < (n² − 1)²L₁L₂`, `ω ≠ 0`, `n ≠ 0`),
-  `forall_determinant_pos_iff` (`δ > 0` for every `n ≥ 3` iff `81M² < 64L₁L₂`, `ω ≠ 0`).
-* Bounds with `‖V_k‖ ≤ ρ_k/n` and `δ ≠ 0`: `abs_power_le` (`|Re(V₁ Ī₁)| ≤ |ωM|ρ₁ρ₂/(n|δ|)`),
-  `abs_power_le_fundamental` (if `n⁴M² < (n² − 1)²L₁L₂`:
-  `|Re(V₁ Ī₁)| ≤ nM²/((n² − 1)²L₁L₂ − n⁴M²) · ρ₁ρ₂/|ωM|`), `norm_current₁_le`
-  (`‖I₁‖ ≤ (|c|ρ₁ + |b|ρ₂)/(n|δ|)`), `norm_current₂_le` (`‖I₂‖ ≤ (|b|ρ₁ + |a|ρ₂)/(n|δ|)`,
-  `norm_current₁_le` for the exchanged windings).
 -/
 
 noncomputable section

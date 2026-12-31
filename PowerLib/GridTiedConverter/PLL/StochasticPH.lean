@@ -21,25 +21,7 @@ These are algebraic identities of the selected PLL models and supporting signal 
 escape rate or stability claim is made (Rules §3).
 
 Source: `PowerLib/Stochastic/SPH.lean` (`itoCorrection`, `itoCorrection_merged`),
-`PowerLib/PowerSystem/Synchronous/StochasticPH.lean` (`sparseNoise`, `itoCorrection_sparseNoise`);
-internal notes §1.1–§1.2 (noise coupling `h_noise = (K_p σ_v, σ_v)ᵀ`,
-Hessian `diag(𝒱'', K_i)`, `Δ_Itô = ½ σ_v²[K_p² 𝒱'' + K_i]` (1.6), saddle value and the
-`ζ = 1/2` threshold (1.7), frequency-channel supplement `½ σ_ω² 𝒱''`), internal notes
-(potential `𝒱(θ) = V_g(1 − cos θ)`, `PLL.srfPotential`),
-internal notes §1.2.a (Park projection `σ_v^bare`).
-
-Results.
-* `pllIto`: `Δ_Itô = ½ σ_v σ_vᵀ (K_p² 𝒱'' + K_i)` for the SRF-PLL noise coupling;
-  `pllIto_freq` adds the frequency channel `½ σ_ω² 𝒱''`.
-* `pllIto_saddle`, `pllIto_saddle_neg_iff`, `pllIto_saddle_pos_iff`, `pllIto_bottom_pos`: at the
-  saddle `θ_e = π` the correction is negative iff `ζ > 1/2`; at the well bottom it is positive.
-* `pllIto_bare`, `park_q_eq_sigmaBare`, `park_isotropic_cov`, `park_q_variance`: the bare
-  grid-disturbance coupling `σ_v^bare = (−sin θ, cos θ)` (unit norm) of the Park projection.
-
-Correction (T-gfl-sph §1.3 / T-pll-sph (1.6)).  `σ_v` is a **row vector**, so "σ_v²" must be
-read as `σ_v σ_vᵀ = σ_v ⬝ σ_v` (`pllNoise_mul_transpose`).  With that reading the closed forms of
-the note are reproduced exactly (`pllIto`; for the form-B row,
-`GFL.LCLine.Network.sigmaV_dot_self`).
+`PowerLib/PowerSystem/Synchronous/StochasticPH.lean` (`sparseNoise`, `itoCorrection_sparseNoise`).
 -/
 
 noncomputable section
@@ -53,7 +35,7 @@ open PowerLib.Stochastic.SPH
 /-- Hessian `∇²𝓗 = diag(𝒱''(θ), K_i)` of `𝓗 = 𝒱(θ) + ½ K_i η²` (separable, no cross term). -/
 def pllHess (V2 Ki : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![V2, 0; 0, Ki]
 
-/-! ## Noise coupling and the Itô correction (T-pll-sph (1.6)) -/
+/-! ## Noise coupling and the Itô correction -/
 
 /-- Voltage-noise coupling `h_noise = (K_p σ_v, σ_v)ᵀ` (rows: `θ_e`, `η`; columns: `d`, `q`). -/
 def pllNoise (Kp : ℝ) (σv : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
@@ -74,7 +56,7 @@ def pllNoise (Kp : ℝ) (σv : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   ring
 
 /-- Saddle value: `Δ_Itô^PLL(π) = ½ σ_v σ_vᵀ K_i (1 − 4ζ²)`, with the PLL damping ratio
-`ζ = PLL.zeta V_g K_p K_i = K_p √V_g / (2 √K_i)` (T-pll-dynamics §1.3). -/
+`ζ = PLL.zeta V_g K_p K_i = K_p √V_g / (2 √K_i)`. -/
 @[tmio M, powerlib_domain] theorem pllIto_saddle {Kp Vg Ki : ℝ} (hVg : 0 ≤ Vg) (hKi : 0 < Ki)
     (σv : Fin 2 → ℝ) :
     itoCorrection (pllNoise Kp σv) (pllHess (Vg * cos π) Ki)
@@ -164,7 +146,7 @@ correction of the two independent channels (`SPH.itoCorrection_merged`) with the
   simp [pllHess]
   ring
 
-/-! ## Grid-voltage disturbance: Park projection (T-grid-disturbance-stochastic §1.2.a) -/
+/-! ## Grid-voltage disturbance: Park projection -/
 
 /-- The `q` component of the Park-rotated grid disturbance is `σ_v^bare(θ) ⬝ ξ`. -/
 @[tmio M, powerlib_domain] theorem park_q_eq_sigmaBare (θ : ℝ) (ξ : Fin 2 → ℝ) :

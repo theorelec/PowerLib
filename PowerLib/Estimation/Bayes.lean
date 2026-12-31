@@ -15,35 +15,8 @@ Scope.
 * Mathlib's posterior kernel `κ†μ` (`ProbabilityTheory.posterior`), defined by disintegration of
   the joint law; it is unique only `κ ∘ₘ μ`-almost everywhere.
 
-Source: internal notes §1.2 (Bayes' theorem), §1.3 (likelihood
-principle, Fisher–Neyman factorisation), §1.5 (posterior predictive), §1.6 (Bayes factor),
-§1.7 (sequential updating).
-
-Results.
-* Mathlib's Bayes theorems are used directly: `ProbabilityTheory.cond_eq_inv_mul_cond_mul`
-  (events), `ProbabilityTheory.posterior_eq_withDensity` (Radon–Nikodym form),
-  `ProbabilityTheory.posterior_comp` (posterior through a composite channel `θ → x → y`).
-* `posterior_ae_eq_bayesPosterior` — for a dominated model `κ θ = ν.withDensity (p θ)` with
-  jointly measurable density, Mathlib's posterior is a.e. the density-level `bayesPosterior`
-  (Bayes' theorem in density form). `posterior_ae_eq_bayesPosterior_of_countable` specialises to
-  countable data with `p θ x = κ θ {x}`.
-* `bayesPosterior_const_mul`, `bayesPosterior_smul`, `bayesPosterior_eq_of_statistic_eq`,
-  `posterior_ae_eq_of_factorizesThrough` — likelihood principle; prior scaling; sufficiency and
-  its kernel form.
-* `bayesPosterior_bayesPosterior`, `posterior_prod_ae_eq_sequential` — sequential updating.
-* `compProd_posteriorPredictive` — posterior predictive.
-* `posterior_odds`, `posterior_odds_toReal` — Bayes factor.
-
-Corrections.
-* §1.7: the note writes the simplification condition as `d_n ⊥ θ D_{1:n-1}`. The correct
-  condition is conditional independence of the new datum from the past data *given* `θ`,
-  `d_n ⊥ D_{1:n-1} | θ`. Formally this is the product kernel `κ₁ ×ₖ κ₂` (the joint likelihood
-  factorises as `p₁(d₁|θ) p₂(d₂|θ)`), which is the hypothesis of
-  `posterior_prod_ae_eq_sequential`.
-
 Not formalized.
-* Cox's theorem (§1.1) and Bernstein–von Mises (§1.10); the note also omits their regularity
-  hypotheses.
+* Cox's theorem and Bernstein–von Mises, with their regularity hypotheses.
 -/
 
 noncomputable section

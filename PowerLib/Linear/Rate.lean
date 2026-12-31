@@ -13,13 +13,6 @@ Scope.
 Source: the Lyapunov certificates of `PowerLib/Linear/Certificate.lean`
 (`nonempty_certificate_iff`, `Certificate.exists_energy_bounds`) and the arbitrary-rate energy
 estimate of `PowerLib/Flow/Certificate.lean` (`Flow.norm_bound_of_dissipation`).
-
-Results.
-* `RateMargin A a`: `A + a • 1` is Hurwitz (shifting the spectrum turns a requested rate into the
-  hub's Hurwitz requirement).
-* `decay_of_rateMargin`: the margin gives decay at the rate `a`.
-* `Family.IsLinear.mem_den_decay_of_rateMargin`: every linear family consumes the matrix rate
-  criterion through its generated denotation.
 -/
 
 noncomputable section

@@ -16,25 +16,6 @@ Scope.
   remainder-controlled correction orders — interior `1 + O(1/X)`, endpoint `1 + O(X^{−1/2})` —
   are `laplace_interior_rate` / `laplace_endpoint_rate` (and their `IsBigO` forms) in
   `Asymptotics/LaplaceMethod.lean`.
-
-Source: internal notes §1.1 (moment table and the
-`X^{-1/2}` vs `X^{-1}` comparison).
-
-Results.
-* `endpointTable_eq` — on the half line the table sums to
-  `½ g₀ √(2π/(X φ₂)) (1 + c X^{-1/2})` with
-  `c = √(2/π) (g₁/g₀ - φ₃/(3 φ₂)) / √φ₂`; the prefactor `½` is the half Gaussian, and both
-  odd terms contribute at relative order `X^{-1/2}`.
-* `endpointCorrection_ne_zero_iff` — the half-order term is present iff
-  `g₁/g₀ ≠ φ₃/(3 φ₂)`.
-* `interiorTable_eq` — on the full line the odd terms vanish identically and the table is
-  `g₀ √(2π/(X φ₂))`, with no `X^{-1/2}` term.
-
-Corrections.
-* The note states "端点处……修正从 `O(X^{-1})` 变成 `O(X^{-1/2})`" and, for the guard barrier,
-  "修正确为半阶" from `U''' ≠ 0` alone. The half-order coefficient is
-  `√(2/π)(g₁/g₀ - φ₃/(3φ₂))/√φ₂`, so `φ₃ ≠ 0` is not sufficient: the half-order term is absent
-  exactly when `g₁/g₀ = φ₃/(3φ₂)`. The formal statement carries this extra hypothesis.
 -/
 
 noncomputable section

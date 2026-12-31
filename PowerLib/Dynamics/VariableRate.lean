@@ -18,14 +18,6 @@ Source: the integrating-factor form of Grönwall's inequality (P. Hartman, *Ordi
 Equations*, Ch. III, Theorem 1.1 with the linear comparison equation); Barbalat's lemma in the
 derivative form (H. K. Khalil, *Nonlinear Systems*, 3rd ed., Lemma 8.2, with the integral of `h`
 bounded through `Ψ`).
-
-Results.
-* `le_mul_exp_integral`: `g' ≤ λ g` on `[0, ∞)` ⇒ `g(t) ≤ g(0) e^{∫₀ᵗ λ}`.
-* `mul_exp_integral_le`: `λ g ≤ g'` on `[0, ∞)` ⇒ `g(0) e^{∫₀ᵗ λ} ≤ g(t)`; a positive start stays
-  positive.
-* `eq_mul_exp_integral`: `g' = λ g` on `[0, ∞)` ⇒ `g(t) = g(0) e^{∫₀ᵗ λ}`.
-* `tendsto_zero_of_hasDerivAt_le`: `Ψ ≥ 0`, `Ψ' ≤ −k h`, `k > 0`, `h ≥ 0`, `h' ≥ −L` ⇒
-  `h(t) → 0`.
 -/
 
 noncomputable section

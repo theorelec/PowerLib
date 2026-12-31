@@ -15,30 +15,8 @@ Model boundary.
   or PWM; continuous time. Statements concern the selected angle profile `θ*` of a model. The
   four-machine results are for `n = 3`; the cut lemmas hold for every `n`.
 
-Source: internal notes §1.7 and §2.2 (swing network
-`Mᵢ θ̈ᵢ = P_{m,i} − Dᵢ θ̇ᵢ − ∑ⱼ Bᵢⱼ sin(θᵢ − θⱼ)` and its energy function); the potential, the
-Hessian and cubic forms and the characterization of local asymptotic stability are in
-`PowerLib/PowerSystem/Network/Swing/Degenerate.lean`.
-
-Results.
-* Static cut identities, every number of machines: `potential_add_groupIndicator` (turning a
-  group `X` of machines rigidly by `t` changes the potential by `W (1 − cos t) + K (sin t − t)`,
-  `W = ∑ Bᵢⱼ cos(θᵢ − θⱼ)` the total linearization weight and `K` the total flow of the lines
-  leaving `X`), `hessForm_groupIndicator` (`A₂` of the turn is `2W`); the grounded direction of
-  a rigid turn is `ground_relRate` at `u = groupIndicator X` (`Basic.lean`).
-* The four-cycle (superadditivity of `tan`): `tan_add_tan_lt`, `sq_sum_le_mul`
-  (Cauchy–Schwarz), `tan_sum_mul_sq_lt` (three angles in `(−π/2, π/2)` summing past `π/2`:
-  `tan(∑β)(∑a)² < ∑ a² tan β`), `exists_rep_of_cos_pos`, `quad_tan_ne_zero`,
-  `quad_cubic_ne_zero` and `ring_cubic_ne_zero` (a circulation `κ ≠ 0` through four lines whose
-  weights have nonnegative pairwise sums has a nonzero cubic term: exactly one weight is
-  negative, and with representatives `βᵢ ∈ (−π/2, π/2)` of the three positive lines the cubic
-  term is `κ³` times `∑ aᵢ² tan βᵢ − tan(∑βᵢ)(∑aᵢ)² ≠ 0`, `aᵢ = 1/Wᵢ`).
-* Four machines in a labelled order `σ`: `hessForm_four`, `cubicForm_four` (the forms as six
-  line terms, `weightOf`, `flowOf`), `null_four` (node balances of a null direction).
-* The remaining four-machine networks (at least five lines: the diamond and the complete graph)
-  are decided in `PowerLib/PowerSystem/Network/Swing/FourDense.lean` (`diamond_cubic_ne_zero` by a
-  branch identity, `sorted_cubic_ne_zero` by sorted lifted angles and cycle bounds from
-  `tan_sum_mul_sq_lt`). No UNPROVED residual remains for `n = 3`.
+Source: the potential, the Hessian and cubic forms and the characterization of local asymptotic
+stability are in `PowerLib/PowerSystem/Network/Swing/Degenerate.lean`.
 
 Family and connection conclusions.
 * The family is `Swing.family`; the public behavioural conclusions are `connection%` statements

@@ -7,10 +7,7 @@ The state space of the Flow semantics, as reducible notation.
 Scope.
 * Reducible notation only: it introduces no structure, definition of behaviour or semantics.
 
-Source: library infrastructure (no internal note).
-
-Results.
-* `State n` — abbreviates the state space `ℝⁿ = EuclideanSpace ℝ (Fin n)` of the Flow semantics.
+Source: library infrastructure.
 -/
 
 namespace PowerLib.Dynamics

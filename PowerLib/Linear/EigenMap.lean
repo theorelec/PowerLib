@@ -23,31 +23,7 @@ Scope.
 * Excluded: the exponential `e^{TA}` (`PowerLib/Periodic/LTI.lean`), and rational images of higher
   degree.
 
-Source: standard spectral mapping for polynomial and Möbius images of a matrix; internal
-internal notes §1.3, §2.7 (the recursion `x_{k+1} = R(hA) x_k`),
-internal notes §1.6 (a time base scales the spectrum).
-
-Results.
-* Polynomial images: `mulVec_aeval_of_eigen` (an eigenpair `(μ, v)` of `M` gives `(p(μ), v)` for
-  `p(M)`, over any commutative ring), `mulVec_pow_of_eigen`.
-* Möbius images: `eigen_mobius_denom_ne_zero`, `eigen_mobius` (an eigenpair `(λ, v)` of `A` gives
-  `γ λ + δ ≠ 0` and the eigenpair `((α λ + β)/(γ λ + δ), v)` of `M`, when `γ A + δ` is
-  invertible), `exists_eigen_of_mobius` (every eigenpair of `M` is such an image, when
-  `α δ − β γ ≠ 0`), and `forall_eigen_mobius_iff`: a
-  property holds for every eigenvalue of `M` exactly when it holds for the image of every
-  eigenvalue of `A`. `isUnit_det_affine_of_forall_eigen`: `γ A + δ` is invertible when no eigenvalue
-  has `γ λ + δ = 0`. Instances: `isHurwitz_mobius_iff`, `schurStable_mobius_iff`; positive
-  scaling keeps spectral stability and the Hurwitz property (`spectrallyStable_smul_iff`,
-  `isHurwitz_smul_iff`).
-* Similarity `T A S` with `S T = 1`: `charpoly_conj`, `spectrallyStable_conj`; the eigen-data
-  and forced responses are transported (`conj_right`, `conj_left`, `conj_dot`, their real
-  versions `conj_right_real`, `conj_left_real`, `conj_dot_real`, and `conj_forced`).
-* Characteristic polynomials: `spectrallyStable_iff_forall_eigen`,
-  `spectrallyStable_iff_forall_spectrum` (the same through the complex spectrum),
-  `spectrallyStable_congr_charpoly` (matrices with the same characteristic polynomial, possibly on
-  different index types, are spectrally stable together), `isHurwitz_congr_charpoly`;
-  `charpoly_conj` (`S T = 1` gives `χ(T A S) = χ(A)`), `spectrallyStable_conj`,
-  `isHurwitz_transpose_iff`.
+Source: standard spectral mapping for polynomial and Möbius images of a matrix.
 
 Family and connection conclusions.
 * None: static facts about matrices, used by `PowerLib/Transform/Rebase.lean`,

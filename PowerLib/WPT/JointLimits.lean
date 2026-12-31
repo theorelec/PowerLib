@@ -31,15 +31,6 @@ Model boundary.
 Source: the realization of currents of the gyrator, `Gyrator.exists_realization`, the flux identity
 `Gyrator.normSq_flux₁_eq`, the box–ellipse optimum `SpecialFunctions.isGreatest_productMax`
 (`PowerLib/SpecialFunctions/ProductBound.lean`) and the bridge limit `CurrentLimits.power_le`.
-
-Results.
-* `fluxBudget` (`K = Ψ₁² − 2(L₁/ω)Q_min`), `productLimit` (the largest current product `S`, the
-  `productMax` of `L₁`, `|M|`, `K` and the bridge radii `ρ₂/|ωM|`, `ρ₁/|ωM|`).
-* `power_sq_le` (every admissible operating point with `|ψ₁| ≤ Ψ₁` and `Q ≥ Q_min ≥ 0` has
-  `P² + Q_min² ≤ (ωM)² S²`), `exists_power_eq` (attained at `Q = Q_min` with
-  `P = √((ωM)² S² − Q_min²)`), `isGreatest_power` (the exact largest power).
-* `isGreatest_power_of_flux_slack` (no sign condition on `Q`: if the flux limit holds at the bridge
-  optimum, `L₁²(ρ₂/|ωM|)² + M²(ρ₁/|ωM|)² ≤ Ψ₁²`, the exact largest power is `ρ₁ρ₂/|ωM|`).
 -/
 
 noncomputable section

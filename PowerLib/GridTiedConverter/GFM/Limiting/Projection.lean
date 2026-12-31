@@ -9,23 +9,8 @@ here.
 
 Model boundary.
 `radialLimit I x = x` if `‖x‖ ≤ I`, otherwise `(I/‖x‖) x` — the current saturation algorithm
-`i* ← I i*/|i*|` of internal T-current-limiting §1.1 / T-gfm-control §1.10, on any real inner
+`i* ← I i*/|i*|`, on any real inner
 product space (in particular dq or αβ current vectors `EuclideanSpace ℝ (Fin 2)`).
-
-Source: internal notes §1.1, internal notes §1.10.
-
-Results.
-* `norm_radialLimit_le`, `norm_radialLimit_of_lt`: the output never exceeds `I` and saturates
-  exactly at `I` when the input exceeds it.
-* `radialLimit_of_norm_le`: no action inside the limit.
-* `radialLimit_direction`: the direction is preserved (`radialLimit I x = c • x` with `c > 0`).
-* `radialLimit_inner_le`, `radialLimit_nearest`: it is the metric projection onto the closed
-  ball of radius `I` (variational inequality, nearest point).
-* `radialLimit_dist_le`: it is nonexpansive (1-Lipschitz).
-* `radialLimit_isometry`: it commutes with every linear isometry, in particular with the Park
-  rotation; hence circular limiting in the αβ frame and in any dq frame give the same physical
-  current (T-current-limiting §1.1 "αβ 圆形限幅"). Component-wise clipping does not have this
-  property (`clamp_not_rotation_invariant` in `DAxisPriority.lean`).
 -/
 
 noncomputable section

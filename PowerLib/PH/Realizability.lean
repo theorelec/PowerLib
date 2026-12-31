@@ -18,24 +18,10 @@ Scope.
   differentiable with gradient field `dH`, as in `NonlinearModel`. The Jacobian of the field is
   supplied by the caller (`HasFDerivAt f (A x) x`).
 
-Source: T-ph §1.10 (linear pH form `A = (J − R) Q`); the symmetry of second derivatives
-(Schwarz–Clairaut; Mathlib `second_derivative_symmetric`); Khalil, *Nonlinear Systems*, Thm. 4.6
-(Lyapunov equation of a Hurwitz matrix, LeanForControl
-`IsHurwitz.exists_posDef_unique_solution_continuous_lyapunov` through
+Source: the symmetry of second derivatives (Schwarz–Clairaut; Mathlib
+`second_derivative_symmetric`); Khalil, *Nonlinear Systems*, Thm. 4.6 (Lyapunov equation of a
+Hurwitz matrix, LeanForControl `IsHurwitz.exists_posDef_unique_solution_continuous_lyapunov` through
 `Linear.nonempty_certificate_iff`).
-
-Results.
-* `hessian_symm`: the derivative of a gradient field is a symmetric matrix (Schwarz).
-* Obligations of a constant structure `N = J₀ − R₀` (used to refute that a model's field has one):
-  `NonlinearModel.exists_covector_of_det_eq_zero` (a singular `N` puts every value of the field in
-  one hyperplane), `NonlinearModel.constStructure_hessian_symm` (for invertible `N`, `N⁻¹ A(x)` is
-  the Hessian of `H`, hence symmetric at every state), `NonlinearModel.constStructure_inv_nonpos`
-  (`vᵀ N⁻¹ v ≤ 0`).
-* `exists_linearPH_posDef_iff`: a real matrix is `(J − R) Q` with `J` skew, `R ≻ 0`, `Q ≻ 0`
-  exactly when it is Hurwitz. With `R ⪰ 0` only the closed half plane follows
-  (`PH.phSpectral_det_ne_zero`, `PowerLib/PH/PositiveReal.lean`); exactly, a form with `R ⪰ 0`
-  exists iff the matrix has a quadratic Lyapunov matrix `Q ≻ 0`, `Aᵀ Q + Q A ⪯ 0`
-  (`exists_linearPH_posSemidef_iff`).
 
 Family and connection conclusions.
 * None: generic static facts. Models use them to decide whether their fields carry a pH structure

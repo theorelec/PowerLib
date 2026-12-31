@@ -20,20 +20,6 @@ data can be smoothed using a moving average filter … this is not recommended, 
 possible existing forced oscillations at the high end of the frequency range"), Tables 3–10
 ("Span = 5").
 
-Results.
-* `maResp` (`H(ω) = (1/L) Σ_{k<L} e^{−jωk}`), `movingAverage_cexp` (the average of `e^{jωn}` is
-  `H(ω) e^{jωn}`), `maResp_zero` (unit DC gain).
-* `maResp_eq` (closed form `e^{−jω(L−1)/2} sin(Lω/2)/(L sin(ω/2))` for `ω ∉ 2πℤ`),
-  `norm_maResp_le` (`|H| ≤ 1`), `norm_maResp_lt` (`|H| < 1` for `L ≥ 2`, `ω ∉ 2πℤ`: every
-  oscillation component is strictly attenuated), `maResp_eq_zero_iff` (nulls exactly at
-  `sin(Lω/2) = 0`, i.e. `f = j f_s / L`).
-* `sin_mul_div_sin_antitoneOn`, `norm_maResp_antitoneOn` (`|H|` decreases on the main lobe
-  `(0, 2π/L]`: the higher the frequency, the stronger the attenuation).
-* `maResp_top_of_band` (at `f_s = 10 Hz`: the 5-point average removes `2 Hz` completely, the
-  3-point average keeps `(1 + √5)/6 ≈ 0.54` of it).
-* `norm_sampleHold_jω_lt_one` (continuous window average: `|H(jω)| = |sinc(ωT/2)| < 1` for
-  `ω ≠ 0`).
-
 Sharpening (§3.1). The attenuation is strict at every nonzero frequency and total at
 `f = j f_s / L`. If the tables' "Span = 5" denotes a 5-point moving average of the 10 Hz data
 (the report does not define it), that smoothing annihilates the 2 Hz top of the assessed band.

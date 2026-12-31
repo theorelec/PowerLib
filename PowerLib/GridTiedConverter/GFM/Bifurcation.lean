@@ -20,42 +20,8 @@ Model boundary.
   (computed from `fderiv`, `VSMLPF.hasFDerivAt_field`, `VSMLPFLossy.hasFDerivAt_field`,
   `Synchronous.SwingParams.hasFDerivAt_field`); no family is defined.
 
-Source: GFM counterpart study, note t3-bifurcation (a) (`L2`, third-order Liénard form) and (b)
-(`B1`, `B2`, no double zero eigenvalue for `D ≠ 0`), derived and checked symbolically (scratch
-notes outside the repository); Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.,
-2004), §8.4 (a Bogdanov–Takens point is an equilibrium with a double zero eigenvalue).
-
-Results.
-* Third-order Liénard form (`VSMLPFLossy.lienardField_eq_transport`): in the coordinates
-  `(δ, δ̇, δ̈) = (δ, ω, (P_ref − P_f − D ω)/M)` (`VSMLPFLossy.lienardCoord`, the matrix
-  `VSMLPFLossy.lienardMatrix` with determinant `−1/M`, `VSMLPFLossy.det_lienardMatrix`, plus the
-  offset `(0, 0, P_ref/M)`), the lossy field is the jerk field `ẋ = y`, `ẏ = z`,
-  `ż = −λ z − H y − (ω_c/M)(P(x) − P_ref)`, `λ = ω_c + D/M`, `H = D ω_c/M`
-  (`VSMLPFLossy.lienardField`), i.e. `M δ⃛ + (D + M ω_c) δ̈ + D ω_c δ̇ + ω_c (P(δ) − P_ref) = 0`.
-  The friction coefficients `D + M ω_c` and `D ω_c` are constants: unlike the PI-PLL Liénard form
-  (`PowerLib/GridTiedConverter/PLL/PIPLLLienard.lean`), where the friction is proportional to the
-  slope of the characteristic, the GFM friction does not depend on the operating point.
-* Jacobian of the lossy field (`VSMLPFLossy.hasFDerivAt_field`): the lossless Jacobian
-  `VSMLPF.jacobian` of `⟨M, D, ω_c, P_ref − c₀, A⟩` at `δ − α`.
-* Characteristic polynomial (`VSMLPF.charpoly_jacobian` in
-  `PowerLib/GridTiedConverter/GFM/VSMLPF.lean`, from the 3×3 law
-  `Criteria.det_characteristicMatrix_fin_three`):
-  `χ(s) = s³ + (D/M + ω_c) s² + (D ω_c/M) s + ω_c K₀ cos δ / M`.
-* No Bogdanov–Takens point with damping (three states): the eigenvalue `0` has algebraic
-  multiplicity at least two iff `D = 0` and `K₀ cos δ = 0` (`M, ω_c ≠ 0`,
-  `VSMLPF.two_le_rootMultiplicity_zero_iff`, read through the two-lowest-coefficients law
-  `SpecialFunctions.two_le_rootMultiplicity_zero_iff`); with `D ≠ 0` it is at most simple
-  (`VSMLPF.rootMultiplicity_zero_le_one`): the fold `K = 0` of a damped model is a simple zero
-  eigenvalue (a saddle-node), never a double zero. The same holds on a lossy line through
-  `VSMLPFLossy.hasFDerivAt_field` (its Jacobian is `VSMLPF.jacobian` at `δ − α`).
-* The undamped corner `D = 0`, `K₀ cos δ = 0` is the Bogdanov–Takens point of the three-state
-  model; Kuznetsov's nondegeneracy condition (BT.3) for the unfolding in `(P_ref, D)` holds there
-  for `M, ω_c, A ≠ 0` (determinant `ω_c³(P(δ*) − c₀)/M³ = ± ω_c³A/M³`,
-  `VSMLPFLossy.Model.bijective_fderiv_btMap` in
-  `PowerLib/GridTiedConverter/GFM/BTTransversality.lean`); the normal form there is
-  `PowerLib/GridTiedConverter/GFM/BTCoefficient.lean`.
-* Two states: `0` is a double eigenvalue of the swing Jacobian iff `D = 0` and `K = 0`
-  (`swing_two_le_rootMultiplicity_zero_iff`); so with `D ≠ 0` it is at most simple.
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed., 2004), §8.4 (a Bogdanov–Takens
+point is an equilibrium with a double zero eigenvalue).
 -/
 
 noncomputable section

@@ -18,31 +18,6 @@ Scope.
   probability `p ≪ m` and is the Kullback–Leibler divergence when `m` is itself a probability
   measure. Mathlib's `klDiv` is used only between probability measures, where it is the usual
   divergence.
-
-Source: internal notes — boxed MaxEnt form (head), §1.1 (dual and its
-derivatives), §1.6 (exponential families are MaxEnt solutions), §1.7 (I-projection).
-
-Results.
-* `relEntropy_eq_klDiv_tilted_add` — Pythagorean identity: if `E_p g = E_{p_λ} g` then
-  `relEntropy p m = KL(p‖p_λ) + relEntropy p_λ m`.
-* `relEntropy_tilted_le`, `relEntropy_eq_relEntropy_tilted_iff` — `p_λ` minimises relative
-  entropy (maximises `H[·‖m]`) on the moment class, uniquely.
-* `gibbs_isIProjection` — for finitely many constraints, the Gibbs measure whose multipliers
-  close the constraints is the unique I-projection of `m` onto the linear moment family; with
-  `F` its own moments (`hclose` by `rfl`), every exponential-family member is the MaxEnt
-  solution for its own moments (§1.6).
-* `klDiv_eq_klDiv_tilted_add` — the same identity in `klDiv` form when `m` is a probability
-  measure.
-* `deriv_dual`, `deriv_dual_eq_zero_iff`, `iteratedDeriv_two_dual`,
-  `iteratedDeriv_two_dual_nonneg` — one constraint: the dual `D(λ) = log Z(λ) + λ F` has
-  `D' = F - E_{p_λ}[f]` and `D'' = Var_{p_λ}[f] ≥ 0`. These are thin wrappers of Mathlib
-  `ProbabilityTheory.integral_tilted_mul_self` and `ProbabilityTheory.variance_tilted_mul`.
-
-Corrections.
-* The note states the maximiser exists whenever "the constraints close". The formal statement
-  makes the closure hypothesis explicit: the multipliers must satisfy `E_{p_λ}[f_k] = F_k`,
-  `exp(-∑ λ_k f_k)` must be `m`-integrable and the constraint functions must be integrable under
-  both measures. Existence of such `λ` is not proved here.
 -/
 
 noncomputable section
@@ -189,7 +164,7 @@ def momentFamily (m : Measure α) (f : ι → α → ℝ) (F : ι → ℝ) : Set
 /-- **MaxEnt as I-projection.** If the multipliers `λ` close the constraints
 (`gibbs m f λ` lies in the moment family), then `gibbs m f λ` is the unique minimiser of
 `relEntropy · m` over the moment family. At `F` the Gibbs measure's own moments
-(`hclose := fun _ => rfl`): every exponential-family member is a MaxEnt solution (§1.6). -/
+(`hclose := fun _ => rfl`): every exponential-family member is a MaxEnt solution. -/
 @[tmio T, powerlib_foundation] theorem gibbs_isIProjection
     {m : Measure α} [SigmaFinite m] [NeZero m] {f : ι → α → ℝ} {lam F : ι → ℝ}
     (hZ : Integrable (fun x => exp (-∑ i, lam i * f i x)) m)

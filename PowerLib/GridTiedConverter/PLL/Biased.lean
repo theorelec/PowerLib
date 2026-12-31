@@ -6,31 +6,13 @@ import PowerLib.SpecialFunctions.Sinusoid
 Model boundary.
 * System: the general PI-PLL of `PowerLib/GridTiedConverter/PLL/PIPLL.lean` (state `(θ, η)` in this
   order, `θ̇ = K_p h(θ) + K_i η − δω`, `η̇ = h(θ)`, constant `δω`) with the phase-detector
-  characteristic of the "simple pendulum" model of T-pll-dynamics §1.13.2,
+  characteristic of the "simple pendulum" model,
   `h(θ) = −V sin θ + μ` (`biasedPD V μ`), `V > 0`; `μ` is a constant bias of the phase
-  detector (small-signal frequency/offset bias in the note). Continuous time, autonomous; no
+  detector. Continuous time, autonomous; no
   pre-filter, delay, PWM, current loop or saturation. All equilibrium and stability results are
   instantiations of `PowerLib/GridTiedConverter/PLL/PIPLL.lean` and of the PI-PLL family
   (`PowerLib/GridTiedConverter/PLL/PIPLLFamily.lean`).
 * Level: equilibrium set and local behaviour at equilibria (linearization).
-
-Source: internal notes §1.13.2.
-
-Results.
-* `|μ| > V`: no equilibrium at all (frequency-drift / loss of lock).
-* `|μ| < V`: in every period window `[−π/2, 3π/2)` the zeros of `h` are exactly
-  `θ₁ = arcsin(μ/V)` and `θ₂ = π − arcsin(μ/V)`, `θ₁ ≠ θ₂`; with `K_p, K_i > 0` the
-  equilibrium `(θ₁, δω/K_i)` is locally exponentially stable and `(θ₂, δω/K_i)` is unstable
-  (saddle): exactly one stable and one saddle per period.
-* `|μ| = V` (fold): `θ* = ±π/2` is a double zero (`h' = 0`), so the equilibrium
-  `(±π/2, δω/K_i)` (`piPLLField_eq_zero_iff`) has the Jacobian `piPLLJacobian K_p K_i 0`
-  (`fderiv_piPLLField` at slope `0`), a nonzero nilpotent matrix (non-hyperbolic;
-  `piPLLJacobian_zero_sq`, `piPLLJacobian_zero_ne_zero`).
-* `biasedPD` is the trigonometric polynomial `SpecialFunctions.trigPoly2 μ 0 (−V) 0 0` and
-  `biasedModel` the member `trigModel μ 0 (−V) 0 0` of `PowerLib/GridTiedConverter/PLL/TrigPD.lean`
-  (definitions), so the stable and saddle equilibria are the trigonometric laws
-  `trigPLL_mem_den_locallyExponentiallyStable`, `trigPLL_mem_den_unstable` at `θ₁`, `θ₂`;
-  `biasedPD_apply`: `h(θ) = −V sin θ + μ`.
 
 Family and connection conclusions.
 No new family: the biased PLL is the member

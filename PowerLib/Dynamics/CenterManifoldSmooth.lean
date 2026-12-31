@@ -26,28 +26,6 @@ larger weight `ζ < β`); Vanderbauwhede & van Gils, "Center manifolds and contr
 of Banach spaces" (1987); Carr, *Applications of Centre Manifold Theory* (1981), Ch. 2.
 The fibre contraction theorem (Hirsch–Pugh) is not used: the derivative candidate is the fixed
 point of the variational equation, and the loss of weight `η → ζ` replaces the fibre iteration.
-
-Results.
-* The a priori bound of the linear Lyapunov–Perron equation `r = lpMap w (B r + b)`,
-  `‖B‖ ≤ δ` (`norm_le_of_eq_lpMap`); the solutions of the variational equation are the
-  time-dependent fixed points `LyapunovPerron.exists_fixedPoint_timeDep`.
-* `exists_uniform_taylor`: on the balls of a proper space, a `C¹` map has a uniformly small
-  first-order remainder and a uniformly small oscillation of its derivative at small distances.
-* **Smoothness of the fixed points** (`hasFDerivAt_fixedPoint`, `contDiff_fixedPoint`): for a
-  `C¹` nonlinearity `g` with `‖Dg‖ ≤ δ` and `Kδκ < 1` at two weights `ε < η < ζ < β`, the fixed
-  points `x_u` of `x = lpMap u (g ∘ x)` satisfy, for every `t`, `u ↦ x_u(t)` is `C¹`; its
-  derivative `D_u(t)` solves the variational equation `D_u v = lpMap v (Dg(x_u) D_u v)` and is
-  continuous in `u`.
-* `invarianceDefect_eq_zero_of_mem_graph`: a graph carrying, through each of its points, a
-  solution that stays on it satisfies the invariance equation wherever `h` is differentiable.
-* `exists_contDiff_small_cutoff`: a `C¹` cutoff `g` of `f` with `‖Dg‖ ≤ δ` (the cutoff
-  `exists_contDiff_cutoff` of `f/δ`, rescaled).
-* **The theorem**: `exists_centerManifold_contDiff_data` (the construction with its parameters,
-  the cutoff field and the whole-line solutions on the graph),
-  `exists_centerManifold_contDiff_of_contDiffAt` (finite-dimensional inner product space) and
-  `exists_centerManifold_contDiff` (`ℝⁿ`, canonical local-invariance form): a locally invariant
-  Lipschitz centre manifold `h` with `h(u) = o(‖u‖)`, `h` of class `C¹`, `Dh(0) = 0`, and
-  the invariance equation near `0` (`IsInvariantGraph`).
 -/
 
 noncomputable section

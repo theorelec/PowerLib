@@ -10,28 +10,11 @@ Trigonometric model identities (domain) about the switching signal of the adapti
 switching logic itself is not modelled.
 
 Model boundary.
-Wu–Wang (2023) current magnitude of a grid-forming converter before current limiting
-(internal T-dc-voltage-gfm §1.7): internal voltage `E∠δ` behind the total reactance
+Wu–Wang (2023) current magnitude of a grid-forming converter before current limiting: internal
+voltage `E∠δ` behind the total reactance
 `X = X_f + X_g` against the grid `V_g∠0`,
 `I_omag(δ) = √(E² + V_g² − 2 E V_g cos δ)/X` (`iMag`, `X > 0`); a static formula, no converter
 dynamics.
-
-Source: internal notes §1.7.
-
-Results.
-* `iMag` is the current magnitude `currentMag` of
-  `PowerLib/GridTiedConverter/GFM/Limiting/Formulas.lean` behind the inductive branch
-  `⟨0, X, 0⟩ : Passive.SeriesRLC` at `s = j` (per-unit reactance, `ω = 1`), whose impedance is
-  `jX`; the results below are instances of the `currentMag` laws there.
-* `iMag_hasDerivAt`: `dI_omag/dδ = E V_g sin δ / (X² I_omag)` wherever `I_omag > 0` (the
-  note's derivative).
-* `iMag_strictMonoOn`: for `E, V_g, X > 0`, `I_omag` is strictly increasing in `δ` on
-  `[0, π]` (in particular on `(0, π)`), so `I_omag` can replace the unmeasurable `δ` as the
-  switching signal.
-* `iMag_isLeast`: for `δ_th ∈ [0, π]` and `E ≥ 0`, `E sin δ_th/X ≤ I_omag(δ_th; V_g)` for
-  every `V_g`, with equality at `V_g = E cos δ_th`: the note's threshold
-  `I_omag,th,min = E sin δ_th/(X_f + X_g)` is exactly the minimum over the grid voltage.
-  (It is attained by a positive grid voltage iff `cos δ_th > 0`, i.e. `δ_th < π/2`.)
 -/
 
 noncomputable section

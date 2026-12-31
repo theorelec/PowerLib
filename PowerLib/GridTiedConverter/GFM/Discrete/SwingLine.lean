@@ -20,14 +20,6 @@ Model boundary.
   `z = x − (δ*, 0)`.
 * Excluded: power filter, reactive-power/voltage loop (constant `E`), inner loops, line dynamics,
   current limiting, PLL, delays, PWM.
-
-Source: an internal GFM study note t9 (internal notes); base model
-internal notes, Layer 1.
-
-Results.
-* `SwingLine.Params` (the common parameters), `SwingLine.Params.power` (the power
-  characteristic), `SwingLine.Model` (a parameter set of a reading with a selected angle),
-  `SwingLine.Model.point` (the selected point `(δ*, 0)`). Definitions only.
 -/
 
 noncomputable section

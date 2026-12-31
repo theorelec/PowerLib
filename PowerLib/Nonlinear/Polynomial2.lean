@@ -37,32 +37,6 @@ Lyapunov synthesizer (`PowerLib/Linear/Synthesis.lean`) and pole stability
 Lyapunov; coordinate and planar helpers (`PowerLib/Dynamics/Coordinates.lean`,
 `PowerLib/PhasePlane/Planar.lean`).
 
-Results.
-* Data: `Term`, `Polynomial`, `Model`, `WeightedSquare`, `Witness`; exact arithmetic (`scale`,
-  `mul`, `coeff`, `vanishes`, `Witness.quadPoly`, `circle`, `sosPoly`, `Witness.liePoly`,
-  `Witness.lowerGap`, `Witness.upperGap`, `Witness.decayGap`).
-* The check: `Witness.check`, `Certificate` (indexed by the model), `Witness.check_spec` (what the
-  check establishes), `sosPoly_nonneg`, `Certificate.quadraticDecay` (an accepted certificate is a
-  quadratic-decay certificate of the model's field).
-* The untrusted synthesizer: `Model.linearPart`, `support`, `basis`, `addAt`, `gram`, `ldlStep`,
-  `gramSquares`, `synthWith`, `energies`, `synth`, `accepts`, `certificateOf`.
-* Evaluation and smoothness: `eval` (with `eval_nil`, `eval_cons`, `eval_append`, `eval_scale`,
-  `eval_map_mul`, `eval_mul`, `coeff_cons`, `coeff_eq_zero_of_not_mem`, `eval_eq_sum`,
-  `eval_eq_zero_of_vanishes`, `eval_zero`), `Model.field` (`Model.field_zero_apply`,
-  `Model.field_one_apply`, `Model.field_smooth`), `eval_smooth` (with `Dynamics.contDiff_coord`),
-  `Witness.energy` (`Witness.energy_apply`, `Witness.energy_smooth`, `Witness.energy_derivative`,
-  `Witness.energy_lie`), `eval_circle` (through `PhasePlane.norm_sq_eq`).
-* The linearization: `coord`, `hasFDerivAt_monomial_zero`, `hasFDerivAt_eval_zero`,
-  `Model.linearization` (the matrix of linear coefficients), `hasFDerivAt_field_zero` (it is the
-  Jacobian of the field at the origin), `Model.field_eq_zero`.
-* Static evidence: `family_isAutonomous`; the boundary models `cubicModel`,
-  `cascadeModel`, `quarticModel` with `cubicModel_field`, `cubicModel_not_certified`,
-  `cubicModel_linearization`, `cascadeModel_field`, `cascadeEnergy`, `cascadeEnergy_lie`,
-  `cascade_rejected`, `quarticModel_field`, `quarticEnergy`, `quarticEnergy_smooth`,
-  `quarticEnergy_lie`, `quarticEnergy_le_norm_pow`, `norm_pow_le_two_mul_quarticEnergy`,
-  `quarticEnergy_compact`, `nonpos_of_sq_bound`,
-  `quartic_leading_nonpos`.
-
 Family and connection conclusions.
 * `Nonlinear.Polynomial2.family : Family Model Requirement 2 0`: every model read as its
   autonomous field. The family's requirement language speaks of the origin as an equilibrium, of

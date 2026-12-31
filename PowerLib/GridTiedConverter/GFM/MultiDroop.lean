@@ -23,27 +23,6 @@ Model boundary.
   rotation `θ + c·1` is removed). The selected state of a model is its angle profile `θ*` with
   every droop frequency at the synchronous frequency `Ω = ω_s + (Σ P* − Σ P_L)/Σ K_R`.
 
-Source: internal notes §1.6–§1.8; internal notes §2.3;
-internal notes §1.7 (the swing network the units are read as).
-
-Results.
-The rotating curve's initial state is a relative equilibrium — the field there is the
-uniform rotation `(ω·1, 0)` — iff `P_{f0} = P(θ₀)` and every unit's droop frequency equals `ω`
-(`relativeEquilibrium_iff`); then every unit obeys `ΔP_k = −K_{R,k} (ω − ω_s)`
-(`synchronous_sharing`), the common frequency is `ω = ω_s − (P_L − Σ P*)/Σ K` (consensus
-formula, `steadyState_frequency` with `D_eff = 0`), and the per-rating shares are equal iff
-`K_{R,k} ∝ S_{N,k}`.
-Units on a lossless network (static): `Net.reducedField_reduce` (the reduction intertwines the
-units' field and the reduced field), `Net.sum_toSwing_P`, `Model.relativeEquilibrium_iff_balanced`
-(at a balanced profile the selected state is the relative equilibrium rotating at `Ω`), and
-`Net.swing_reducedField_eq_transport`: in the coordinates `(δ, ω_s − Ω − (P_f − P*)/K_R)` the
-reduced field is the reduced swing-network field (`Network.Swing.reducedField`) with inertia
-`τ K_R`, damping `K_R` and power `P* − P_L + K_R(ω_s − Ω)` (`Net.toSwing`).
-`isHurwitz_jacobian_iff` (the exact Laplacian test of the swing network): the reduced swing
-Jacobian at `θ` is Hurwitz iff `A₂(u) = ∑ₖ ∑ⱼ Bₖⱼ cos(θₖ − θⱼ)(uₖ − uⱼ)² > 0` for every nonzero
-grounded `u`, i.e. the Laplacian of `Bₖⱼ cos(θₖ − θⱼ)` is positive definite on `u₀ = 0`
-(necessity added here to `Network.Swing.jacobian_isHurwitz_of_hessForm`).
-
 Family and connection conclusions.
 * `family : Family (Model n) Spectral.Requirement (n + (n + 1)) 0` reads a droop network with an
   angle profile as its reduced field translated to the selected state (`Spectral.localFamily`).

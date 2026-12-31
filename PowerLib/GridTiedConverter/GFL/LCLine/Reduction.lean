@@ -8,28 +8,26 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! # GFL-VSC algebraic reduction chain and the closed form of the PLL error signal `h`
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
+Port current IN-positive; active power absorbed-positive.
 
-
-Foundation layer for the `vsc-stochastic-stability` project (single grid-following VSC with
+Foundation layer for a single grid-following VSC (with
 LC filter, series R–L line and infinite bus). Everything in this module is an algebraic
 identity about the quasi-steady algebra of the 10-state model; no dynamical approximation
 (Tikhonov, averaging) is asserted or used.
 
 Model boundary.
 * Frames. System dq frame (aligned with the nominal grid EMF) and controller (PLL) dq frame.
-  System → controller is the Park matrix `T(θ_e) = [[cos θ_e, sin θ_e], [−sin θ_e, cos θ_e]]`
-  (the project conventions §D4, project `decisions.md` §D1.2); controller → system is `T(−θ_e)`. Their
+  System → controller is the Park matrix `T(θ_e) = [[cos θ_e, sin θ_e], [−sin θ_e, cos θ_e]]`;
+  controller → system is `T(−θ_e)`. Their
   scalar components are `Transform.parkD`, `parkQ`, `iparkD`, `iparkQ`
   (`PowerLib/Transform/Park.lean`).
-  `θ_e = θ̂_g − θ_g` (`decisions.md` §D1.1, the mathematical-text convention, not the code frame;
+  `θ_e = θ̂_g − θ_g` (the mathematical-text convention, not the code frame;
   the code frame is `θ_code = −θ_text`, see `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`).
 * Direction. The converter current `i` flows from the filter into the bridge and the line
-  current `i_g` from the grid into the filter (IN-positive, conventions §D1), and so do the
-  references `i*`. The source project writes the whole model OUT-positive (`decisions.md` §D1.6,
-  `i_out = −i`, `i_g,out = −i_g`, `i*_out = −i*`); the PLL error signal `h`, a voltage, is the
-  same function in both writings, and so are `c₀`, `A`, `φ` (§D8 boundary translation of the
-  source's `c₀ = [((1 − b) i*_d,out + a i*_q,out)/Δ − i*_d,out]/(ω_g C_f)`).
+  current `i_g` from the grid into the filter (IN-positive), and so do the
+  references `i*`. The OUT-positive writing has `i_out = −i`, `i_g,out = −i_g`,
+  `i*_out = −i*`; the PLL error signal `h`, a voltage, is the same function in both writings, and so
+  are `c₀`, `A`, `φ`.
 * Parameters: `L_f, R_f, C_f, L_g, R_g, ω_g, V_g` (filter, line, nominal grid frequency and
   EMF), frozen current references `i_d*, i_q*`, current-loop PI `K_p^cc, K_i^cc`, PLL PI `K_p, K_i`.
   The network part `C_f, L_g, R_g, ω_g, V_g, i_d*, i_q*`, all the quasi-steady algebra below
@@ -37,55 +35,18 @@ Model boundary.
   `Δ`, the line solution, `hE`, `h`, `c₀`, `A`, `φ`) is defined on `Network`.
   `a = ω_g C_f R_g`, `b = ω_g² C_f L_g`, `Δ = (1 − b)² + a²`. Nondegeneracy hypotheses
   (`ω_g C_f ≠ 0`, `Δ ≠ 0`) are explicit in each statement.
-* Quasi-steady algebra (`reduction-pipeline.md` §2–§4), capacitor
+* Quasi-steady algebra, capacitor
   `C_f v̇_c = i_g − i − ω_g C_f J v_c`, line `L_g i̇_g = E − v_c − R_g i_g − ω_g L_g J i_g`:
   current-loop integrator at rest ⇔ `i^c = i*` ⇔ `i = T(−θ_e) i*`;
   capacitor at rest ⇔ `v_c = ((i_gq − i_q), (i_d − i_gd)) / (ω_g C_f)`;
   line at rest (grid EMF `(E_d, E_q)` in the system frame) ⇔
   `[[1 − b, −a], [a, 1 − b]] i_g = (i_d − ω_g C_f E_q, i_q + ω_g C_f E_d)`.
-* `h(θ_e) := v_cq^c` on that algebraic set (`reduced-2d-equation.md` §2), with the nominal EMF
+* `h(θ_e) := v_cq^c` on that algebraic set, with the nominal EMF
   `(E_d, E_q) = (V_g, 0)`; `hE` keeps a general EMF for the noise-sensitivity identities.
-* The same reduction written with the parameters `R_g, X, lineDet` of `T-gfl-dynamics` form B, on
+* The same reduction written with the parameters `R_g, X, lineDet` (form B), on
   the same record `Network`, is `PowerLib/GridTiedConverter/GFL/LCLine/FormB.lean`
   (`Network.pllInput_of_quasiSteady`); its closed form of `h` is `Network.h_eq_formB`: both find
   no `2θ` term in the PLL error signal.
-
-Source: internal notes
-§1–§4; `reduced-2d-equation.md` §1–§2; `sn-critical-scaling.md` §3; internal notes
-§1.1–§1.3 (form-B noise row `σ_v(θ_e)`).
-
-Results.
-* `h_eq` : `h θ = c₀ − (V_g/Δ)((1 − b) sin θ + a cos θ)`,
-  `c₀ = [i_d* − ((1 − b) i_d* + a i_q*)/Δ]/(ω_g C_f)`.
-* `h_eq_polar` : `h θ = c₀ − A sin(θ + φ)`, `A = V_g/√Δ`, `φ = arg((1 − b) + j a)`
-  (`= atan2(a, 1 − b)`).
-* `hasDerivAt_h`, `contDiff_h`.
-* `hE_rotate` : rotating the grid EMF by `α` is the same as shifting `θ_e` by `α`
-  (rotational covariance of the whole algebraic chain).
-* `hasDerivAt_hE_q` (gauge identity, `sn-critical-scaling.md` §3): `∂h/∂E_q = −h′(θ)/V_g` exactly
-  (with `g := −h′ > 0` at a stable point this is `σ_q = g/V_g`); `hasDerivAt_hE_d` with
-  `σ_d = −c₀/V_g` at every equilibrium.
-* `hE_noise_split`, `sigmaV_dot_self` (T-gfl-sph §1.1–§1.3): a grid-voltage disturbance `ξ`
-  (EMF `(V_g + ξ_d, ξ_q)`) enters the PLL error signal exactly as `h(θ) + σ_v(θ) ⬝ ξ`, with the
-  noise row `σ_v = (σ_d, σ_q)` of squared norm `1/Δ` at every angle; the Itô correction of the PLL
-  with this row is `PLL.StochasticPH.pllIto`, `½ (K_p² 𝒱'' + K_i)/Δ`
-  (`GFL.Noise.Embed.gflIto`).
-
-Correction (`reduction-pipeline.md` §4): the boxed line system is printed with (2,1) entry `−a`.
-The correct entry is `+a` (`lineMatrix`); with `−a` the line and capacitor equations force
-`a · i_gd = 0` (`noteLineSystem_forces`). The project code `models.py::_ig_at_thetae` uses the
-correct sign.
-
-Correction (`reduced-2d-equation.md` §1–§2): the note states (OUT-positive)
-`−sin θ · i_q − cos θ · i_d = −i_d* cos 2θ − i_q* sin 2θ` on `i = T(−θ) i*`. In fact the left side
-is identically `−i_d*`; written IN-positive, the current part `sin θ · i_q + cos θ · i_d` of
-`ω_g C_f v_cq^c` is identically `i_d*` (`Network.sin_iQ_add_cos_iD`), and the double-angle form is
-false whenever `i_d* ≠ 0` (`current_part_ne_doubleAngle`). Hence `h` has no `2θ` term: it is
-exactly a shifted sinusoid (`h_eq_polar`). The note's "`2θ` term makes `h` non-sinusoidal /
-basin asymmetric" does not hold for this model.
-
-Correction (`sn-critical-scaling.md` §3): the note supports `σ_q = g/V_g` by a numerical check
-`|σ_q V_g/g − 1| < 1e−5`; here it is an exact identity.
 -/
 
 noncomputable section
@@ -197,7 +158,7 @@ def wC : ℝ := p.ωg * p.Cf
 of `(1 − b) + j a`. -/
 def lineMatrix : Matrix (Fin 2) (Fin 2) ℝ := complexSymm (1 - p.b) p.a
 
-/-- The matrix printed in `reduction-pipeline.md` §4 (wrong (2,1) entry). -/
+/-- The line matrix with the wrong (2,1) entry `−a`. -/
 def noteLineMatrix : Matrix (Fin 2) (Fin 2) ℝ := !![1 - p.b, -p.a; -p.a, 1 - p.b]
 
 @[tmio M, powerlib_domain] theorem det_lineMatrix : p.lineMatrix.det = p.Δ :=
@@ -211,7 +172,7 @@ def noteLineMatrix : Matrix (Fin 2) (Fin 2) ℝ := !![1 - p.b, -p.a; -p.a, 1 - p
 
 /-! ### Step 1: current loop at rest -/
 
-/-- `reduction-pipeline.md` §2: the current-loop integrators are at rest
+/-- The current-loop integrators are at rest
 (`ξ̇^c = i* − T(θ) i = 0`) iff `i = T(−θ) i*`. -/
 @[tmio M, powerlib_domain] theorem current_qss_iff (θ id iq : ℝ) :
     (p.idRef - parkD θ id iq = 0 ∧ p.iqRef - parkQ θ id iq = 0) ↔
@@ -226,7 +187,7 @@ def noteLineMatrix : Matrix (Fin 2) (Fin 2) ℝ := !![1 - p.b, -p.a; -p.a, 1 - p
   · rintro ⟨rfl, rfl⟩
     simp [Network.iD, Network.iQ]
 
-/-- Correction: the double-angle form printed in `reduced-2d-equation.md` §1 (here with the
+/-- Correction: the double-angle form of the current part (here with the
 IN-positive currents) is false as soon as `i_d* ≠ 0` (it fails at `θ = π/2`). -/
 @[tmio M, powerlib_domain] theorem current_part_ne_doubleAngle (hid : p.idRef ≠ 0) :
     ¬ ∀ θ : ℝ, -sin θ * (-p.iQ θ) + cos θ * p.iD θ =
@@ -242,7 +203,7 @@ IN-positive currents) is false as soon as `i_d* ≠ 0` (it fails at `θ = π/2`)
 
 /-! ### Steps 2–3: capacitor and line at rest -/
 
-/-- `reduction-pipeline.md` §3–§4 with a general grid EMF `(E_d, E_q)`: the capacitor
+/-- With a general grid EMF `(E_d, E_q)`: the capacitor
 equations `C_f v̇_c = i_g − i − ω_g C_f J v_c = 0` and the line equations
 `L_g i̇_g = E − v_c − R_g i_g − ω_g L_g J i_g = 0` hold iff `v_c` is given by the capacitor formula
 and `i_g` solves the corrected line system. -/
@@ -282,7 +243,7 @@ and `i_g` solves the corrected line system. -/
       · exact absurd h hwC
       · exact h
 
-/-- Correction witness: the line system with the note's (2,1) entry `−a`, together with the
+/-- Correction witness: the line system with the wrong (2,1) entry `−a`, together with the
 capacitor and line equations, forces `a · i_gd = 0`. -/
 @[tmio M, powerlib_domain] theorem noteLineSystem_forces (hwC : p.wC ≠ 0)
     (Ed Eq id iq vcd vcq igd igq : ℝ)
@@ -466,7 +427,7 @@ def phase : ℝ := Complex.arg ⟨1 - p.b, p.a⟩
   simpa using ((hasDerivAt_id e).const_mul (((1 - p.b) * cos θ - p.a * sin θ) / p.Δ)).const_add
     (p.c0 + ((1 - p.b) * (-(sin θ * Ed)) - p.a * (cos θ * Ed)) / p.Δ)
 
-/-- Gauge identity (`sn-critical-scaling.md` §3), exact: the q-axis EMF sensitivity of the PLL
+/-- Gauge identity, exact: the q-axis EMF sensitivity of the PLL
 error signal is `σ_q = ∂h/∂E_q = −h′(θ)/V_g` (text convention; `= g/V_g` with `g = −h′`). -/
 @[tmio M, powerlib_domain] theorem sigma_q_eq (hwC : p.wC ≠ 0) (hΔ : p.Δ ≠ 0) (hVg : p.Vg ≠ 0) (θ : ℝ) :
     HasDerivAt (fun Eq => p.hE θ p.Vg Eq) (-deriv p.h θ / p.Vg) 0 := by
@@ -496,12 +457,12 @@ in particular it stays finite at the saddle-node. -/
   linarith
 
 /-- The EMF noise row `σ_v(θ) = (σ_d, σ_q) = (∂h_E/∂E_d, ∂h_E/∂E_q)` of the PLL error signal
-(`hasDerivAt_hE_d`, `hasDerivAt_hE_q`; T-gfl-sph §1.1): a grid-voltage disturbance `ξ` enters
+(`hasDerivAt_hE_d`, `hasDerivAt_hE_q`): a grid-voltage disturbance `ξ` enters
 the reduced PLL through `σ_v(θ) ⬝ ξ`. -/
 def sigmaV (θ : ℝ) : Fin 2 → ℝ :=
   ![-((1 - p.b) * sin θ + p.a * cos θ) / p.Δ, ((1 - p.b) * cos θ - p.a * sin θ) / p.Δ]
 
-/-- **Noise split** (T-gfl-sph (1.1)): with the grid EMF `(V_g + ξ_d, ξ_q)` the PLL error signal is
+/-- **Noise split**: with the grid EMF `(V_g + ξ_d, ξ_q)` the PLL error signal is
 exactly `h(θ) + σ_v(θ) ⬝ ξ` (the quasi-steady algebra is affine in the EMF). -/
 @[tmio M, powerlib_domain] theorem hE_noise_split (hwC : p.wC ≠ 0) (hΔ : p.Δ ≠ 0) (θ : ℝ)
     (ξ : Fin 2 → ℝ) : p.hE θ (p.Vg + ξ 0) (ξ 1) = p.h θ + p.sigmaV θ ⬝ᵥ ξ := by

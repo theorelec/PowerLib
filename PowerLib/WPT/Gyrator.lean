@@ -38,30 +38,6 @@ Source: the fundamental-harmonic analysis of the series–series link driven by 
 and its zero-voltage-switching condition (inductive bridge load), as for the dual-active-bridge
 converter; the coil pair of `PowerLib/Passive/Coupled.lean` (`normSq_flux₁`, `normSq_flux₂`) and the
 gyrator law of `PowerLib/WPT/CurrentLimits.lean`.
-
-Results.
-* Mirror: `driven_mirror` (lossless windings, any tuning: `(−V̄₂, −V̄₁, Ī₂, Ī₁)` drives the pair
-  with exchanged windings `Passive.Coupled.swap`), `power_mirror` (it carries the same power
-  `Re(V₁Ī₁)`): the secondary-side power limits are the primary-side limits of `w.swap`.
-* `voltages_eq` (`V₁ = jωM I₂`, `V₂ = jωM I₁`), `power₁_eq` (`Re(V₁Ī₁) = ωM Im(I₁Ī₂)`),
-  `power₂_eq` (`Re(V₂Ī₂) = −ωM Im(I₁Ī₂)`: what one bridge delivers the other absorbs),
-  `reactive₁_eq`, `reactive₂_eq` (both bridges see `Im(V_kĪ_k) = ωM Re(I₁Ī₂)`; these need only
-  the resonance `X_k(ω) = 0` of the coil, any winding resistance, so they hold on the lossy
-  resonant link as well),
-  `power_sq_add_reactive_sq` (`P² + Q² = (ωM)²|I₁|²|I₂|²`).
-* Realization: `exists_realization` (every `(a, b, P, Q)` with `0 ≤ a ≤ ρ₂/|ωM|`, `0 ≤ b ≤ ρ₁/|ωM|`
-  and `P² + Q² = (ωM)² a² b²` is realized by admissible bridge phasors with `‖I₁‖ = a`, `‖I₂‖ = b`).
-* Soft switching: `power_sq_le_of_reactive` (with `‖V_k‖ ≤ ρ_k` and `Q ≥ Q_min ≥ 0`:
-  `P² + Q_min² ≤ (ρ₁ρ₂/|ωM|)²`), `exists_power_reactive` (attained, with `Q = Q_min`, from
-  `exists_realization`).
-* Flux: `normSq_flux₁_eq`, `normSq_flux₂_eq` (`|ψ₁|² = L₁²|I₁|² + M²|I₂|² + 2(L₁/ω)Q` and the
-  secondary counterpart, for a resonant coil of any winding resistance: an inductive margin adds
-  flux, a capacitive one removes it),
-  `power_sq_le_of_flux₁` (`|ψ₁| ≤ Ψ₁`, `Q ≥ Q_min ≥ 0`, `ω, L₁ > 0`:
-  `P² + Q_min² ≤ ((ωΨ₁² − 2L₁Q_min)/(2L₁))²`), `abs_power_eq_of_flux₁` (quadrature currents with
-  `L₁|I₁| = |M||I₂|` and `|ψ₁| = Ψ₁` transfer exactly `|P| = ωΨ₁²/(2L₁)`),
-  `exists_power_gt_of_flux₁` (without a sign condition on `Q`: for every `Ψ₁ > 0` and every
-  level, capacitive currents with `|ψ₁| = Ψ₁` transfer more).
 -/
 
 noncomputable section

@@ -22,13 +22,8 @@ Model boundary.
 * Level: local exponential stability of the selected point.
 
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
-`not_eulerStep_realizationSoundUnder`),
-`PowerLib/PowerSystem/Network/Swing/Basic.lean` (`reducedField_contDiff`,
-`mem_den_locallyExponentiallyStable`); internal notes §1.2, §2.7.
-
-Results.
-* The translated field is `C¹` (`Numerics.contDiff_shift` of `reducedField_contDiff`), the
-  smoothness hypothesis of the generic laws.
+`not_eulerStep_realizationSoundUnder`), `PowerLib/PowerSystem/Network/Swing/Basic.lean`
+(`reducedField_contDiff`, `mem_den_locallyExponentiallyStable`).
 
 Family and connection conclusions.
 * `Network.Swing.eulerFamily : Family (Network.Swing.Euler n) Requirement (n + (n + 1)) 0`: every

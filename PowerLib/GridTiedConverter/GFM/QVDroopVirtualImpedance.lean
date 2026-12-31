@@ -47,80 +47,15 @@ Model boundary.
   Excluded: the active-power filter, line dynamics, inner voltage and current loops, current
   limiting, PLL, delay, PWM.
 
-Source: study note GFM equilibrium counting (topic t6 (b), virtual impedance: the terminal-power
-identity `|Z_t|² S̄_t = Z_g E² − Z_v V² − Z_g ζ + Z_v ζ*` with `ζ = E V e^{jδ}`, the R-linear map of
-`ζ` with determinant `|Z_g|² − |Z_v|²`, the quartic and its sign pattern, the degenerate case;
-checked numerically there, derived here); Descartes' rule of signs (Mathlib
-`Polynomial.roots_countP_pos_le_signVariations`, read through
-`PowerLib/SpecialFunctions/PolynomialSigns.lean`); the zeros of a shifted sinusoid
+Source: Descartes' rule of signs (Mathlib `Polynomial.roots_countP_pos_le_signVariations`, read
+through `PowerLib/SpecialFunctions/PolynomialSigns.lean`); the zeros of a shifted sinusoid
 (`PowerLib/SpecialFunctions/Sinusoid.lean`); injectivity of `θ ↦ e^{jθ}` on a window
 (`SpecialFunctions.injOn_cexp_mul_I_Ico`); the Routh–Hurwitz criterion of the droop-loop Jacobian
-(`Criteria.isHurwitz_droopJacobian_iff`, `PowerLib/Criteria/DroopJacobian.lean`). The
-balanced-point identities of the linearization (`gain_of_balance`, `PtE_of_balance`,
-`coupling_of_lossless`, and for `dz = 0` `pAmpSq_mul_Qtδ_of_balance`, `routhFold_of_dz_eq_zero`,
-`routhHopf_of_dz_eq_zero`) were derived with exact computer algebra (sympy, symbolic in all
-parameters) and are proved by `ring` and `linear_combination`.
-
-Results.
-* Terminal power, derived from the circuit: the identity
-  `|Z_t|² S̄_t = Z_g E² − Z_v V² − Z_g ζ + Z_v ζ*`, `ζ = Ē V` (`ztsq_mul_terminalPower`), and with
-  `u = E V cos δ`, `w = E V sin δ`, `|Z_t|² P_t = R_g E² − R_v V² + (R_v − R_g) u + (X_g + X_v) w`,
-  `|Z_t|² Q_t = X_g E² − X_v V² + (X_v − X_g) u − (R_g + R_v) w` (`Pt_eq`, `Qt_eq`).
-* Equilibria (`field_eq_zero_iff`, `balance_of_field_eq_zero`): `Δω = 0`, `P_t = P_ref` and
-  `Q_t = Q_f`.
-* Elimination: the balance `P_t = P_ref`, `Q_t = Q_ref + (E₀ − E)/n_q` (`qOf`) is the linear
-  system `A (u, w) = (b₁(E), b₂(E))` (`b1`, `b2`, `balance_linear`) with `det A = dz`; it implies
-  `dz u = U(E)`, `dz w = W(E)` with the adjugate combinations `U`, `W` (`balance_imp`), and is
-  equivalent to them for `dz ≠ 0` (`balance_iff`). `U`, `W` are quadratics in `E` (`eval_Upoly`,
-  `eval_Wpoly`) with the leading coefficients `u₂ = (|Z_t|² + dz)/2` (`two_mul_u2`),
-  `w₂ = R_g X_v − R_v X_g`.
-* The terminal quartic `F(E) = U(E)² + W(E)² − dz² V² E²` (`quartic`, `eval_quartic`; `dz²` times
-  the study's `f`), its coefficients (`quartic_eq`), leading coefficient `|Z_g|² |Z_t|²`
-  (`u2_sq_add_w2_sq`) and cubic coefficient `2 |Z_t|² (X_g(|Z_g|² + |Z_v|²) + 2 X_v |Z_g|²)/n_q`
-  (`u2_mul_u1_add_w2_mul_w1`). The EMF of every balanced point is a root of `F`
-  (`quartic_isRoot_of_balance`, `quartic_isRoot_of_field_eq_zero`); for `dz ≠ 0` the equilibria
-  of a window with EMF in a set `T ∌ 0` are as many as the roots of `F` in `T`
-  (`ncard_equilibriaWindow`, a bijection through the EMF, `eq_of_balance`, `injOn_emf`,
-  `V ≠ 0`).
-* At most two physical equilibria per window, for every virtual impedance with `X_v ≥ 0`
-  (`encard_physical_le_two`; `encard` also gives finiteness): for `dz ≠ 0` the coefficients of `F`
-  have the sign pattern `(+, ≥ 0, ?, ?, ≥ 0)` (`countP_pos_roots_le_two`, Descartes;
-  `encard_physical_le_two_of_dz_ne_zero`); for the degenerate `dz = 0` every physical equilibrium
-  has the one positive root of the quadratic `U(E) = 0` (`U_eq_zero_of_dz_eq_zero`,
-  `eq_of_U_eq_zero`) as its EMF, and the active-power balance is then a shifted sinusoid in `δ`
-  with at most two zeros per window (`encard_physical_le_two_of_dz_eq_zero`).
-* Parity for `dz ≠ 0` in the physical range: `F(0) > 0` (`eval_zero_quartic_pos`), so the positive
-  roots of `F` counted with multiplicity are `0` or `2` (`countP_pos_roots_eq_zero_or_two`).
-* Linearization, derived by `fderiv` (`hasFDerivAt_field`, `fderiv_field`, `contDiff_field`): the
-  Jacobian `jacobian δ E` has the terminal partials `∂P_t/∂δ`, `∂P_t/∂E`, `∂Q_t/∂δ`, `∂Q_t/∂E`
-  (`Ptδ`, `PtE`, `Qtδ`, `QtE`) and is the droop-loop pattern `Criteria.droopJacobian`
-  (`jacobian_eq_droopJacobian`). With `K_t = 1 + n_q ∂Q_t/∂E` (`gain`),
-  `h_t = n_q ∂P_t/∂E ∂Q_t/∂δ` (`coupling`), `A = D + M ω_q K_t` (`routhTrace`),
-  `C = K_t ∂P_t/∂δ − h_t` (`routhFold`) and `G = D (∂P_t/∂δ + D ω_q K_t + M ω_q² K_t²) + M ω_q h_t`
-  (`routhHopf`), for `M, ω_q > 0` the Jacobian is Hurwitz iff `A, C, G > 0`
-  (`isHurwitz_jacobian_iff`).
-* At a balanced point with EMF `E ≠ 0`: `E |Z_t|² K_t = n_q X_g E² + n_q X_v V² + c |Z_t|²`
-  (`gain_of_balance`, `c = E₀ + n_q Q_ref`; the virtual reactance adds `n_q X_v V²`), and
-  `E |Z_t|² ∂P_t/∂E = R_g E² + R_v V² + |Z_t|² P_ref` (`PtE_of_balance`); on a lossless grid branch
-  with a reactive virtual impedance (`R_g = R_v = 0`) the coupling is
-  `h_t = n_q P_ref² (X_g − X_v)/(E (X_g + X_v))` (`coupling_of_lossless`), of the sign of
-  `X_g − X_v`.
-* Closed forms for every branch with `dz ≠ 0` (lossy grid branch, resistive virtual impedance),
-  through the elimination `dz E V cos δ = U(E)`, `dz E V sin δ = W(E)`: at a balanced point
-  `dz |Z_t|² ∂P_t/∂δ = PtδPoly E`, `dz |Z_t|² ∂Q_t/∂δ = QtδPoly E` (`Ptδ_of_balance`,
-  `Qtδ_of_balance`), and with `E ≠ 0`: `E |Z_t|² A = tracePoly E`, `dz E |Z_t|⁴ C = foldPoly E`
-  (degree four in `E`) and `dz E² |Z_t|⁴ G = hopfPoly E` (degree five) (`routhTrace_of_balance`,
-  `routhFold_of_balance`, `routhHopf_of_balance`).
-* Closed forms for the degenerate impedance `dz = 0` (`|Z_v| = |Z_g|`), where the elimination
-  leaves `cos δ`, `sin δ` free up to the active-power sinusoid. The EMF is the positive root of
-  `U`, `E* = (−u₁ + √(u₁² − 4u₂u₀))/(2u₂)` (`emf_eq_of_dz_eq_zero`); the active-power balance
-  gives `|Z_t|⁴ (∂P_t/∂δ)² + b₁(E)² = pAmpSq E² V²` (`slope_sq_of_balance`, every `dz`;
-  `pAmpSq = (R_v − R_g)² + (X_g + X_v)²`), so `|Z_t|² |∂P_t/∂δ| = √(pAmpSq E² V² − b₁(E)²)`
-  (`abs_Ptδ_of_balance`), and `pAmpSq |Z_t|² ∂Q_t/∂δ = dz b₁(E) − 2 crossRX |Z_t|² ∂P_t/∂δ`
-  (`pAmpSq_mul_Qtδ_of_balance`, `crossRX = R_g X_v + R_v X_g`). With `E |Z_t|² A = tracePoly E`
-  (every `dz`): `pAmpSq E |Z_t|² C = (∂P_t/∂δ) foldPolyDz E` (`routhFold_of_dz_eq_zero`) and
-  `pAmpSq E² |Z_t|⁴ G = (∂P_t/∂δ) E |Z_t|² hopfSlopeDz E + hopfRestDz E`
-  (`routhHopf_of_dz_eq_zero`); `foldPolyDz > 0` for `R_g, R_v, P_ref ≥ 0` (`foldPolyDz_pos`).
+(`Criteria.isHurwitz_droopJacobian_iff`, `PowerLib/Criteria/DroopJacobian.lean`). The balanced-point
+identities of the linearization (`gain_of_balance`, `PtE_of_balance`, `coupling_of_lossless`, and
+for `dz = 0` `pAmpSq_mul_Qtδ_of_balance`, `routhFold_of_dz_eq_zero`, `routhHopf_of_dz_eq_zero`) were
+derived with exact computer algebra (sympy, symbolic in all parameters) and are proved by `ring` and
+`linear_combination`.
 
 Family and connection conclusions.
 * `QVDroopVirtual.family`: a complete system (`QVDroopVirtual.Model`) is a parameter set with a
@@ -158,7 +93,7 @@ Family and connection conclusions.
 * Static evidence on the model: the terminal-power identity, the elimination, the quartic, the
   counts, the parity, the linearization and the balanced-point identities.
 
-Corrections and limits (study note, topic t6 (b)).
+Corrections and limits.
 * The bound of four zeros per period of a second-order trigonometric polynomial
   (`PowerLib/SpecialFunctions/TrigZeros.lean`) is not the physical count here: at most two.
 * The Jacobian and the stability of these equilibria (the study tested them only for `Z_v = 0`)

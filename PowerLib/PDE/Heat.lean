@@ -11,17 +11,6 @@ Model boundary.
   classical (smooth) solutions; the statement is about continuous dependence on the initial data
   in the sup norm.
 * A canonical PDE, not an engineering model: no model family; foundation results.
-
-Source: internal notes §1.8.2 ("反向时间 … `u_t = −ν u_xx`，高频成分指数爆炸 ⇒
-反向 ill-posed").
-
-Results.
-* `backward_heat_solution`, `boundary_zero`: `uₙ(x, t) = e^{νn²t} sin(nx)/n` (`hadamard`,
-  `n ≠ 0`) solves the backward heat equation `∂ₜu = −ν ∂ₓₓu` with `uₙ(0, t) = uₙ(π, t) = 0`.
-* `initial_small`: its initial data satisfy `|uₙ(x, 0)| ≤ 1/n → 0`.
-* `blowup`: for every `t > 0`, `uₙ(π/(2n), t) = e^{νn²t}/n → ∞`.
-* `not_continuous_dependence`: arbitrarily small initial data produce arbitrarily large solutions
-  after any positive time, so the solution does not depend continuously on the data.
 -/
 
 noncomputable section

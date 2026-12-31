@@ -32,16 +32,6 @@ Model boundary.
 Source: the coil pair of `PowerLib/Passive/Coupled.lean` (`two_mul_magneticEnergy`,
 `magneticEnergy_pos_iff`); the exact primary-flux limit `ReactiveLimits.isGreatest_power₁`
 (`PowerLib/WPT/ReactiveLimits.lean`); elementary algebra of the singular inductance matrix.
-
-Results.
-* `flux₂_eq_of_det_eq_zero`: for `L₁ ≠ 0` and `L₁L₂ − M² = 0`, `ψ₂ = (M/L₁) ψ₁` at every current
-  pair.
-* `flux_bounds_iff`: for `L₁ > 0`, `M ≠ 0`, `L₁L₂ − M² = 0` and `Ψ₁, Ψ₂ ≥ 0`,
-  `normSq ψ₁ ≤ Ψ₁² ∧ normSq ψ₂ ≤ Ψ₂² ↔ normSq ψ₁ ≤ min(Ψ₁, L₁Ψ₂/|M|)²`.
-* `isGreatest_power_perfect`: the exact largest power of the lossless resonant link at perfect
-  coupling under both bridges and both flux limits is `√limit₁(ρ₁, ρ₂, min(Ψ₁, L₁Ψ₂/|M|))`.
-* `magneticEnergy_neg_of_det_neg`: for `L₁ > 0` and `L₁L₂ − M² < 0` the stored energy at
-  `(i₁, i₂) = (−M, L₁)` is negative.
 -/
 
 noncomputable section

@@ -60,22 +60,6 @@ Source: the coil pair and its flux linkages `Passive.Coupled.flux₁`, `Passive.
 `LossyLimits.outputPower_le`, `LossyLimits.outputPower_optimum` and `LossyLimits.outputLimit_eq`
 of `PowerLib/WPT/LossyLimits.lean`; the maximum-power-transfer (matched-load) bound of a source
 behind a resistance.
-
-Results.
-* `secondaryFluxLimit` (`ω²Ψ₂²/(4R₂)`), `primaryFluxLimit` (`(ωM)²Ψ₁²/(4L₁²R₂)`).
-* `outputPower_eq_flux₂` (`−Re(V₂ Ī₂) = ω Im(ψ₂ Ī₂) − R₂‖I₂‖²`, every tuning),
-  `outputPower_eq_flux₁` (`−Re(V₂ Ī₂) = (ωM/L₁) Im(ψ₁ Ī₂) − R₂‖I₂‖²`, every tuning, `L₁ ≠ 0`).
-* `outputPower_le_secondaryFluxLimit`, `isGreatest_secondaryFluxLimit` (under `‖ψ₂‖² ≤ Ψ₂²`
-  the output is at most `ω²Ψ₂²/(4R₂)`, the exact maximum); `outputPower_le_primaryFluxLimit`,
-  `isGreatest_primaryFluxLimit` (under `‖ψ₁‖² ≤ Ψ₁²` at most `(ωM)²Ψ₁²/(4L₁²R₂)`, exact).
-* Bridges and flux (under both, the output is at most `min(outputLimit, flux limit)` by `le_min`
-  of `LossyLimits.outputPower_le` and the flux bounds): `normSq_flux₁_at_optimum`,
-  `normSq_flux₂_at_optimum` (the flux at the bridge optimum in closed form);
-  `isGreatest_outputLimit_flux₁`, `isGreatest_outputLimit_flux₂` (`outputLimit` is the exact
-  maximum under the bridges and the flux bound when the flux at the bridge optimum meets it);
-  `isGreatest_primaryFluxLimit_bridges`, `isGreatest_secondaryFluxLimit_bridges` (the flux limit
-  is the exact maximum under the bridges and the flux bound when the bridge voltages of the flux
-  optimizer fit the bridges).
 -/
 
 noncomputable section

@@ -24,60 +24,9 @@ Scope.
   through the two normal forms whose Lyapunov and Chetaev functions the library proves
   (`PowerLib/Dynamics/Degenerate/WeakFocus.lean`); no centre-manifold theorem is used or claimed.
 
-Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 eq. (3.20) and §5.4
-eq. (5.39) (`ℓ₁ = Re(⟨p, C(q, q, q̄)⟩ − 2⟨p, B(q, A⁻¹B(q, q̄))⟩ +
-⟨p, B(q̄, (2iω₀ − A)⁻¹B(q, q))⟩)/(2ω₀)`); study note internal notes (c)
-and its scripts `lyap.py`, `s3_hopf_l1.py` (discovery evidence only).
-
-Results.
-* Definitions: the basis vectors `basisVec`, the complexified matrix `cmat` of a real linear map,
-  the complexified Jacobian `jacobianC`, the critical pairs `IsCritical`, `IsCriticalPair`, the
-  coefficients `hess`, `third` of `iteratedFDeriv ℝ 2`
-  and `iteratedFDeriv ℝ 3`, their complex multilinear extensions `bilinC`, `trilinC`, the pairing
-  `⟨p, x⟩ = Σ p̄ₖ xₖ` (`pairing`), and `firstLyapunov f x₀ ω₀ q p`, which is
-  `NormalForm.Hopf.lyap1` of these data (the projection formula is defined once, there).
-* `cmat L` is real: `star_cmat_mulVec`, `star_cmat_transpose_mulVec` (conjugation commutes with
-  `cmat L` and its transpose).
-* Computation (`firstLyapunov_eq_of_solve`): when `A` and `2iω₀ − A` are invertible and
-  `A r = B(q, q̄)`, `(2iω₀ − A) s = B(q, q)`, `ℓ₁` is the formula with `r` and `s`.
-* Normalisation: rescaling `q ↦ s q`, `p ↦ p/s̄` keeps a critical pair critical
-  (`isCriticalPair_smul`) and multiplies `ℓ₁` by `|s|²` (`firstLyapunov_smul`, read from
-  `NormalForm.Hopf.lyap1_scale`). When the eigenvalue `iω₀` has one-dimensional right and left
-  eigenspaces, any two critical pairs are so related (`exists_smul_of_isCriticalPair`), so the
-  sign of `ℓ₁` does not depend on the normalisation (`sign_firstLyapunov_eq`).
-* Translation (`firstLyapunov_comp_add`, `isCriticalPair_comp_add`, `jacobianC_comp_add`): `ℓ₁`
-  and the critical pairs of `z ↦ f(z + x₀)` at `0` are those of `f` at `x₀`.
-* Linear coordinates (`firstLyapunov_conj`): for a linear isomorphism `T`, `ℓ₁` of
-  `y ↦ T f(T⁻¹ y)` at `T x₀` with `(T q, T⁻ᵀ p)` equals `ℓ₁` of `f` at `x₀` with `(q, p)`, and
-  critical pairs correspond (`isCriticalPair_conj`). The abstract form is `lyap1_conj`.
-* One-nonlinearity fields `f x = L x + c + φ(ℓ x) v` (`ridge`, `φ` of class `C³`): the Jacobian
-  `L + φ'(ℓ x₀) v ℓ` (`jacobianC_ridge`), the forms `φ''(ℓ x₀) ℓ(u) ℓ(w) v` and
-  `φ'''(ℓ x₀) ℓ(u) ℓ(w) ℓ(z) v` (`bilinC_ridge`, `trilinC_ridge`), and the closed form
-  `ℓ₁ = Re(⟨p, v⟩ ℓ(q)² ℓ(q̄) (φ''' − 2φ''² ℓ(r) + φ''² ℓ(s)))/(2ω₀)` with `A r = v`,
-  `(2iω₀ − A) s = v` (`firstLyapunov_ridge`).
-* Computation from explicit derivatives (`hess_eq_of_hasFDerivAt`, `third_eq_of_hasFDerivAt`):
-  the coefficients from a derivative `L₁` of `f` and the derivatives of its columns; additivity
-  (`hess_add`, `third_add`, `bilinC_add`, `trilinC_add`); products of the complex extensions
-  `funC` as coordinate sums (`funC_mul_funC`, `funC_mul_funC_mul_funC`); products
-  `φ(ℓ x) ψ(m x) v` of two ridge nonlinearities (`biRidge`, `contDiff_biRidge`, `hess_biRidge`,
-  `third_biRidge`; `bilinC_biRidge`: `B(u, w) = (φ''ψ ℓu ℓw + φ'ψ' (ℓu mw + mu ℓw) +
-  φψ'' mu mw) v`; `trilinC_biRidge`: the groups `φ'''ψ`, `φ''ψ'`, `φ'ψ''`, `φψ'''` with their
-  symmetrized monomials; all derivatives at `ℓ x₀`, `m x₀`, by the Leibniz rule); its case
-  `ψ = id`, a nonlinearity times a linear functional `φ(ℓ x) m(x) v` (`prodRidge`,
-  `contDiff_prodRidge`, `hess_prodRidge`, `third_prodRidge`, `bilinC_prodRidge`,
-  `trilinC_prodRidge`), the bilinear terms of line models.
-* Relation to the library's weak-focus laws (`PowerLib/Dynamics/Degenerate/WeakFocus.lean`).
-  Planar sine–Liénard field (`sineLienardField`, the normal form of
-  `Dynamics.Degenerate.localAsymptoticStable_of_sineLienard`): at the critical pair
-  `sineLienardQ`, `sineLienardP` with `ω₀ = √(αA)`, `ℓ₁ = −(4/ω₀) κ`, `κ = hopfκ A B β`
-  (`firstLyapunov_sineLienard`); hence `ℓ₁ < 0` gives local asymptotic stability and `ℓ₁ > 0`
-  instability, for every critical pair (`localAsymptoticStable_of_firstLyapunov_neg`,
-  `unstable_of_firstLyapunov_pos`). Three-state weak focus (`weakFocusField`,
-  `ȧ = b, ḃ = −H a − G, ċ = −λ c − G`, `G = g₂ ξ² + g₃ ξ³`): at `weakFocusQ`, `weakFocusP`,
-  `ℓ₁ = −κ/(2λω₀³(λ² + ω₀²)²(λ² + 4ω₀²))`, `κ = hopfCoeff H λ g₂ g₃`, `ω₀² = H`
-  (`firstLyapunov_weakFocus`); hence a field in the hypotheses of
-  `Dynamics.Degenerate.localAsymptoticStable_of_hopf_weakFocus` whose cubic normal form has
-  `ℓ₁ < 0` is locally asymptotically stable (`localAsymptoticStable_of_weakFocus_firstLyapunov`).
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 eq. (3.20) and §5.4 eq.
+(5.39)
+(`ℓ₁ = Re(⟨p, C(q, q, q̄)⟩ − 2⟨p, B(q, A⁻¹B(q, q̄))⟩ + ⟨p, B(q̄, (2iω₀ − A)⁻¹B(q, q))⟩)/(2ω₀)`).
 -/
 
 noncomputable section

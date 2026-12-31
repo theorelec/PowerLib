@@ -26,43 +26,6 @@ preserved by linearity, and the statement is proved through typed constructions 
 one naturality theorem (`Construction.eval_rebase`): a construction of rebased matrices is the
 rebased construction whenever the bases of the spaces it passes through are invertible.
 
-Source: internal notes §1.2, §1.6, §1.11 (state and time bases, per-unit impedance);
-the project conventions §D1, §D8 (IN-positive current, translation of the direction convention);
-internal notes §2.2 (`Y^IN = −Y^OUT`).
-
-Results.
-* Constructions (generic): `Construction`, `Construction.eval`, `Construction.inner` (the spaces a
-  construction passes through), `Construction.rebase`; `Construction.eval_rebase` (naturality).
-* Matrices and plants: `rebaseMatrix` (`w⁻¹ T A S`); solutions correspond
-  (`solves_rebaseMatrix_iff`, `τ = w t`, `x̂ = T x`); spectral stability (hence the Hurwitz
-  property, `spectrallyStable_iff_isHurwitz`) and the attractive sentences are invariant for
-  `w > 0` (`spectrallyStable_rebaseMatrix_iff`, `holds_rebaseMatrix_iff`), and for every `w > 0`
-  every flow sentence with its decay rate scaled by `w` (`holds_rebaseMatrix_timeScale_iff`,
-  through the time-scaling law `Dynamics.holds_timeScale_linear_iff`; at `w = 1` every flow
-  sentence is invariant, `Flow.Property.timeScale_one`); `transfer_rebase`:
-  `Ĝ(ŝ) = T_y G(w ŝ) S_u`. Scaling and similarity of spectra are the generic eigenvalue maps of
-  `PowerLib/Linear/EigenMap.lean` (`Linear.spectrallyStable_smul_iff`,
-  `Linear.spectrallyStable_conj`).
-* Interconnections: the closed-loop state, input and output blocks of the rebased components are
-  the rebased blocks (`closedLoopBlocks_rebase`, `inputBlocks_rebase`, `outputBlocks_rebase`; only
-  the port bases need inverses), hence the closed loop is the rebased closed loop
-  (`closedLoop_rebase`); the source impedance and load admittance change bases
-  (`sourceImpedance_rebase`, `loadAdmittance_rebase`), the return difference is only
-  re-parametrized (`returnDifference_rebase`), so the impedance criterion is invariant for
-  `w > 0` (`impedanceStable_rebase_iff`); closed-loop pole stability is `den_rebase` at the
-  globally exponentially stable sentence.
-* Instances: state coordinate changes are rebasings (`changeCoordinates_eq`); the current
-  direction convention `flipCurrent` reverses the injected current and leaves the closed-loop
-  state matrix unchanged (`closedLoop_flipCurrent`), negates the source impedance and the load
-  admittance (`sourceImpedance_flipCurrent`, `loadAdmittance_flipCurrent`) and keeps the return
-  difference (`returnDifference_flipCurrent`). Reversing the output sign of one plant,
-  `LTI.negOutput` (`Y^IN = −Y^OUT`), is the output basis `−1` (`plant_negOutput`). Port passivity
-  is not preserved by a change of port bases (reversing the current reverses the supplied power)
-  and is not claimed.
-* Port bases over any commutative ring: `det_one_add_mul_rebase`, `det(1 + (T_v Z S_i)(T_i Y S_v))
-  = det(1 + Z Y)`; complex bases such as the dq ↔ sequence form
-  (`Transform.returnDifference_toSeq`) are instances.
-
 Family and connection conclusions.
 * `den_rebase`: on the interconnection family, the denotation of every attractive sentence and of
   sampled contraction is its own pull-back along any change of bases with invertible bases and

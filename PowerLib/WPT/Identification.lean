@@ -40,23 +40,6 @@ of `PowerLib/WPT/Compensation.lean` (`ssLink_inputImpedance`); the real and imag
 `a/(x + y j)` (`SpecialFunctions.re_ofReal_div_ofReal_add_ofReal_mul_I`,
 `SpecialFunctions.im_ofReal_div_ofReal_add_ofReal_mul_I`); the identification algebra is derived
 here from these.
-
-Results.
-* The model: `Candidate` (`M`, `load`), `Candidate.coils`, `Candidate.inputImpedance`,
-  `Candidate.resistance` (`R = R₂ + R_L`), `Candidate.reflected` (`Z_r = Z_in − Z₁`).
-* The reflected impedance: `Candidate.reflected_eq` (`Z_r(ω) = (ωM)²/(R + jX₂(ω))`),
-  `Candidate.reflected_re` (`Re Z_r = (ωM)² R/(R² + X₂²)`), `Candidate.reflected_im`
-  (`Im Z_r = −(ωM)² X₂/(R² + X₂²)`).
-* Non-identifiability: `Candidate.inputImpedance_resonant_eq` (two candidates with equal
-  `(ω₀M)²/R` have equal input impedance at `ω₀`), `Candidate.inputImpedance_resonant_rescale`
-  (the explicit witness: `2M` and the load `3R₂ + 4R_L`, i.e. `4R`, give the same value at `ω₀`,
-  with a different load when `R ≠ 0`), `Candidate.inputImpedance_neg` (`−M` gives the same input
-  impedance at every frequency).
-* Identifiability: `Candidate.load_eq_of_inputImpedance_eq` (equal input impedances at one
-  frequency with `X₂(ω) ≠ 0`, and `M ≠ 0`, force equal loads and equal `M²`).
-* Recovery: `Candidate.resistance_eq_reflected` (`R = −X₂ Re Z_r/Im Z_r` when `X₂ ≠ 0`,
-  `ωM ≠ 0`), `Candidate.mutualReactance_sq_eq_reflected` (`(ωM)² = Re Z_r (R² + X₂²)/R` when
-  `R ≠ 0`).
 -/
 
 noncomputable section

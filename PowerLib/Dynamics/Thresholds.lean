@@ -17,14 +17,6 @@ Source: elementary real analysis; the first-crossing primitive `exists_first_le`
 step `forall_Icc_of_forall_Ico` of `PowerLib/Dynamics/Calculus.lean`; the basis `nhdsGT_basis` of
 Mathlib.
 
-Results.
-* `exists_first_hit` — a continuous `g` with `g a < c ≤ g t` (`a ≤ t`) reaches `c` at a first
-  time `s ∈ [a, t]`: `c ≤ g s` and `g ≤ c` on `[a, s]`.
-* `exists_forall_of_eventually_nhdsGT_zero` — an eventual property on the right of `0` holds on
-  some interval `(0, ε₀)`.
-* `exists_forall_le_of_eventually_nhdsGT_zero` — the same on a closed interval `(0, ε₁]`.
-* `one_div_two_mul_add_one_mul_le_half` — `x/(2(x + 1)) ≤ 1/2` for `x ≥ 0`.
-
 Corrections.
 None.
 

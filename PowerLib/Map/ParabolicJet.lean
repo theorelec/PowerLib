@@ -28,18 +28,7 @@ Scope.
 * Real variable, two chart functions; the expressions are formal (no simplification).
 * Generic; nothing here describes a physical system (foundation).
 
-Source: wave-17 brief K2 (higher regularity of the `1:4` fast curve), the jet prolongation of
-an invariance relation (Hirsch, Pugh and Shub, *Invariant Manifolds*, Lecture Notes in Math. 583
-(1977), the `Cʳ` section theorem); Faà di Bruno's formula in prolonged form.
-
-Results.
-* `JExpr`, `eval`, `D`, `order`, `depth`, `wb`, `wt`, `npow`, `zeroTop` — the expression layer
-  (definitions).
-* `eval_npow`, `order_npow`, `depth_npow` — powers.
-* `order_D`, `depth_D`, `wt_D`, `wt_D_npow` — the total derivative raises order and depth by at
-  most one and lowers the weight by at most one; `wt_zeroTop`, `order_zeroTop`, `depth_zeroTop`.
-* `hasDerivAt_eval`, `continuousOn_eval` — calculus of evaluated expressions.
-* `bound_eval` — the weighted bound.
+Source: Faà di Bruno's formula in prolonged form.
 
 Corrections.
 None: new module.

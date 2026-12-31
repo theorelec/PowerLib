@@ -7,37 +7,20 @@ import PowerLib.SpecialFunctions.TrigZeros
 Model boundary.
 * System: the general PI-PLL of `PowerLib/GridTiedConverter/PLL/PIPLL.lean`, state `(θ_e, η)` in
   this order, `θ̇_e = K_p h(θ_e) + K_i η − δω`, `η̇ = h(θ_e)`, constant `δω`, continuous time,
-  autonomous, with the 5-coefficient phase-detector characteristic of T-pll-dynamics §1.13,
+  autonomous, with the 5-coefficient phase-detector characteristic
   `h(θ) = a sin θ + b cos θ + c sin 2θ + d cos 2θ + e`, read as the trigonometric polynomial
-  `SpecialFunctions.trigPoly2 c₀ c₁ s₁ c₂ s₂ θ = c₀ + c₁ cos θ + s₁ sin θ + c₂ cos 2θ + s₂ sin 2θ`
-  (the note's `(a, b, c, d, e)` is `(s₁, c₁, s₂, c₂, c₀)`); the coefficients are arbitrary reals
+  `SpecialFunctions.trigPoly2 c₀ c₁ s₁ c₂ s₂ θ = c₀ + c₁ cos θ + s₁ sin θ + c₂ cos 2θ + s₂ sin 2θ`;
+  the coefficients are arbitrary reals
   (they are produced by the embedding closed loop, e.g. the GFL form B of
   `PowerLib/GridTiedConverter/GFL/LCLine/FormB.lean`; that derivation is not part of this model).
 * Excluded: the derivation of `h` (time-scale reduction), current loop, LC filter, line, outer
-  loops, saturation, delay, PWM, noise. Basins of attraction (§1.13.3) and the stochastic
-  basin-hopping of §1.13.4 are not formalized.
+  loops, saturation, delay, PWM, noise. Basins of attraction and the stochastic
+  basin-hopping are not formalized.
 * Level: equilibrium set per period window and local behaviour at equilibria (linearization,
   instantiating `PowerLib/GridTiedConverter/PLL/PIPLL.lean`; zero counting from
   `PowerLib/SpecialFunctions/TrigZeros.lean`).
 
-Source: internal notes §1.13 (§1.13.1 zero count and alternation,
-§1.13.5 `Σ_SN`). The table of "typical `N`" by dominant coefficient in §1.13.1 is heuristic and is
-not formalized; only the general bound `N ≤ 4` and the parity (`N` even for simple zeros) are.
-
-Results.
-* Equilibria (`K_i ≠ 0`) with `θ_e` in a window `[α, α + 2π)` are exactly `(θ*, δω/K_i)` with
-  `h(θ*) = 0` (`piPLL_equilibria_window`, `piPLL_ncard_equilibria_window` of `PIPLL.lean`); there
-  are at most 4 of them when the coefficients are not all zero, and their number
-  is `0`, `2` or `4` when every zero of `h` is simple (`h' ≠ 0`).
-* `K_p, K_i > 0`: `h'(θ*) < 0` ⇒ locally exponentially stable, `h'(θ*) > 0` ⇒ unstable (saddle).
-* Alternation: for two consecutive simple zeros `θ₁ < θ₂` of `h` (no zero in between) exactly one
-  of the two equilibria is stable and the other a saddle.
-* `h(θ*) = h'(θ*) = 0` (the saddle-node set `Σ_SN` of §1.13.5): the Jacobian is
-  `piPLLJacobian K_p K_i 0` (`fderiv_piPLLField` with `SpecialFunctions.hasDerivAt_trigPoly2`), a
-  nonzero nilpotent matrix (non-hyperbolic; `piPLLJacobian_zero_sq`, `piPLLJacobian_zero_ne_zero`).
-* The form-B characteristic `formBH` of T-gfl-ph (1.3)
-  (`PowerLib/GridTiedConverter/PLL/PIPLLPH.lean`) is defined as `trigPoly2 c₀ c₂ c₁ c₄ c₃` scaled by
-  `1/(ω_g C_f)`.
+Only the general zero bound `N ≤ 4` and the parity (`N` even for simple zeros) are formalized.
 
 Family and connection conclusions.
 No new family: the trigonometric-detector PLL read about a
@@ -105,7 +88,7 @@ def trigModel (c₀ c₁ s₁ c₂ s₂ Kp Ki δω θ : ℝ) : PIPLL.Model :=
     connection% (trigModel c₀ c₁ s₁ c₂ s₂ Kp Ki δω θ ∈ PIPLL.family.den (.flow .unstable)) :=
   PIPLL.mem_den_unstable_of_pos _ hKi hz (by rw [trigModel_deriv]; exact hd)
 
-/-- Alternation (T-pll-dynamics §1.13.1): for consecutive simple zeros `θ₁ < θ₂` of `h` (no zero
+/-- Alternation: for consecutive simple zeros `θ₁ < θ₂` of `h` (no zero
 of `h` in `(θ₁, θ₂)`) and `K_p, K_i > 0`, one of the two equilibria `(θᵢ, δω/K_i)` is locally
 exponentially stable and the other is unstable. -/
 @[tmio TM, powerlib_domain] theorem trigPLL_stable_saddle_alternate

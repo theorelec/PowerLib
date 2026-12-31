@@ -25,19 +25,6 @@ Scope.
 * The scalar case is `PowerLib/Estimation/KalmanGaussian.lean`; the matrix algebra of the update
   (Joseph form, optimal gain, information form) is `PowerLib/Estimation/Kalman.lean`.
 
-Source: internal notes §1.1 (measurement update `S = H P Hᵀ + R`,
-`K = P Hᵀ S⁻¹`, `x̂⁺ = x̂ + K (y − H x̂)`, `P⁺ = (I − K H) P`; "for linear-Gaussian models the
-Kalman update is the exact conditional mean and covariance").
-
-Results.
-* `gaussian_error_indep` — `X − K Y` is independent of `Y`.
-* `gaussian_condExp_eq` — `E[X_i | Y] = E X_i + Σ_j K_ij (Y_j − E Y_j)` a.s.
-* `gaussian_condCov_eq` — `E[(X_i − x̂_i)(X_i' − x̂_i') | Y] = Σ_XX,ii' − Σ_j K_ij Σ_XY,i'j` a.s.
-* `kalman_update_condExp_condCov` — one-step measurement update: prior `X` Gaussian with mean
-  `m`, covariance `P⁻`; noise `V` Gaussian, mean `0`, covariance `R`, independent of `X`;
-  `Y = H X + V`. For `K (H P⁻ Hᵀ + R) = P⁻ Hᵀ` (the Kalman gain, Mathlib `nonsing_inv_mul`),
-  `E[X | Y] = m + K (Y − H m)` and the conditional covariance is `(I − K H) P⁻` a.s.
-
 Proof (orthogonal decomposition). The error `e = X − K Y` and `Y` are jointly Gaussian (a
 continuous linear image of `(X, Y)`) and uncorrelated (`K Σ_YY = Σ_XY`), hence independent
 (Mathlib `HasGaussianLaw.indepFun_of_covariance_eval`). So `E[e | Y] = E e` and

@@ -20,38 +20,9 @@ Scope.
   (`0 ≤ V_N ≤ 1`, measurable); `stayIn X A k N = ∏_{i<N} 1_A(X_{k+1+i})`: indicator that the
   path stays in `A` during the next `N` steps after time `k`.
 
-Source: internal notes (reach / safety probability
-`r(x, t)` of a Markov process, Abate et al. 2008 dynamic programming recursion for discrete-time
-Markov kernels: `V_N = 1`, `V_k(x) = ∫ 1_A(y) V_{k+1}(y) Q(x, dy)`).
-
-Results.
-* `condExp_add_mul_markov_step` — one backward Markov step: `E[Z | 𝓕_{k+1}] = G(X_{k+1})`
-  implies `E[a + b Z | 𝓕_k] = a + b ∫ G dQ(X_k)` for `𝓕_k`-measurable `a`, `b`; both recursions
-  below are inductions over it.
-* `safety_dp` — `P(X_{k+1}, …, X_{k+N} ∈ A | 𝓕_k) = V_N(X_k)` a.s. (dynamic programming).
-* `safety_prob_eq` — `P(X_1, …, X_N ∈ A) = E[V_N(X_0)]`; the hitting probability of `Aᶜ`
-  within `N` steps is `1 − E[V_N(X_0)]`.
-* `reachAvoid_eq_indicator`, `reachAvoid_dp` — reach-avoid (the note's
-  `r(x, t) = P_x(τ_T ≤ t, τ_∂D > τ_T)` in discrete time): `reachAvoid X T D k N` is defined by
-  the recursion `R_{k,0} = 1_T(X_k)`, `R_{k,N+1} = 1_T(X_k) + 1_{D∖T}(X_k) R_{k+1,N}`, and is the
-  indicator of `{∃ j ≤ N, X_{k+j} ∈ T ∧ ∀ i < j, X_{k+i} ∈ D ∖ T}`; `reachValue` is
-  `W_0 = 1_T`, `W_{N+1} = 1_T + 1_{D∖T} ∫ W_N dQ` (`0 ≤ W_N ≤ 1`), and
-  `P(reach-avoid within N | 𝓕_k) = W_N(X_k)` a.s. (Abate et al. 2008 recursion).
-* Continuous-time HJB (deterministic optimal control; verification direction):
-  * `hjb_le_cost`: a `C¹` function `V` satisfying the HJB inequality
-    `∂ₜV + D_yV · f(t, y, w) + L(t, y, w) ≥ 0` (all states `y`, all admissible `w`) and
-    `V(T, ·) = g` is a lower bound for the cost of every admissible pair from `x(0)`;
-  * `hjb_eq_cost`: equality along a pair on which the HJB expression vanishes;
-  * `hjb_verification`: hence `V(0, x₀)` is the least admissible cost (the value) and a pair
-    attaining the minimum in the HJB equation along its trajectory is optimal;
-  * `lq_value` (non-vacuity): for `ẋ = u`, cost `∫₀ᵀ (x² + u²)`, the Riccati solution
-    `V(t, x) = tanh(T − t) x²` verifies HJB and the minimal cost from `x₀` is `tanh(T) x₀²`.
-  Proof: chain rule for `t ↦ V(t, x(t))` and the integral comparison
-  `intervalIntegral.sub_le_integral_of_hasDeriv_right_of_le` / FTC.
-
 Not formalized.
 * The converse direction (the value function, when `C¹`, satisfies HJB) and the stochastic HJB
-  `∂ₜr + sup_u Lᵘ r = 0` of the note (the latter needs the generator of a controlled diffusion /
+  `∂ₜr + sup_u Lᵘ r = 0` (the latter needs the generator of a controlled diffusion /
   Itô calculus).
 -/
 

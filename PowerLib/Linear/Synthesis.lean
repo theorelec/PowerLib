@@ -26,14 +26,6 @@ Scope.
 Source: the certificates of `PowerLib/Linear/Certificate.lean`; the complete verified backend of
 `PowerLib/Linear/VerifiedSynthesis.lean` (`VerifiedSynthesis.check`, `candidate`,
 `solutionCheck`); LeanForControl's `IsHurwitz`.
-
-Results.
-* The untrusted synthesizer: `eliminate`, `solve`, `pairs`, `lyapunovSystem`, `ofRows`,
-  `Witness`, `synth`.
-* Acceptance: `selectedMatrix`, `accepts`, `certificateOf`, `accepts_of_isHurwitz` (no Hurwitz
-  matrix is lost), `accepts_iff_isHurwitz` (the synthesizer decides the Hurwitz property of every
-  finite rational matrix).
-* Synthesis during elaboration: `rows`, `selectedRows`, and the term elaborator `lyapunov_certificate%` (a `Certificate (real A)`).
 -/
 
 namespace PowerLib.Linear.Synthesis

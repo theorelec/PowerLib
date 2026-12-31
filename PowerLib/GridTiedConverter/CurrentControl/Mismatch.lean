@@ -6,33 +6,19 @@ import PowerLib.Stack.Implementation
 
 Model boundary.
 * System: the two-axis (dq) converter current loop through one series R–L filter, in a frame
-  rotating at the constant speed `ω` (PLL locked, `ω̂ = ω`: case A of T-decoupling-control
-  §1.4), closed by per-axis PI control plus ideal PCC-voltage feedforward plus cross-decoupling
+  rotating at the constant speed `ω` (PLL locked), closed by per-axis PI control plus ideal
+  PCC-voltage feedforward plus cross-decoupling
   computed with the controller's inductance estimate `L̂`. Continuous time, linear.
-* State order `(i_d, i_q, ξ_d, ξ_q) ∈ EuclideanSpace ℝ (Fin 4)`; currents IN-positive
-  (the project conventions §D1); `ξ_k = ∫ (i_k* − i_k) dt`.
-* Plant (T-decoupling-control §1.2, true inductance `L > 0`):
+* State order `(i_d, i_q, ξ_d, ξ_q) ∈ EuclideanSpace ℝ (Fin 4)`; currents IN-positive;
+  `ξ_k = ∫ (i_k* − i_k) dt`.
+* Plant (true inductance `L > 0`):
   `L di_d/dt = v_d − v^conv_d − R i_d + ω L i_q`, `L di_q/dt = v_q − v^conv_q − R i_q − ω L i_d`.
 * Controller: `v^conv = v^PI + v^ff + v^dec` with `v^PI_k = −(Kp (i_k* − i_k) + Ki ξ_k)`,
   ideal feedforward `v^ff = v` (no low-pass), decoupling `v^dec_d = +ω L̂ i_q`,
-  `v^dec_q = −ω L̂ i_d` (§1.3). `ΔL = L − L̂` is a constant; `ω`, `ΔL` have any sign.
+  `v^dec_q = −ω L̂ i_d`. `ΔL = L − L̂` is a constant; `ω`, `ΔL` have any sign.
 * Inputs: references `(i_d*, i_q*)` and the PCC voltage `v` (which cancels exactly); the plant
   of the closed loop has the references as its two ports and the currents as outputs.
 * Excluded: PLL dynamics and `ω̂ ≠ ω`, feedforward low-pass, delay, PWM, limits, DC link.
-
-Source: internal notes §1.2–§1.4, §2.2;
-internal notes §1.4.3–§1.4.4.
-
-Results.
-* `model_field`: the closed loop is `L i' = Kp (i* − i) + Ki ξ − R i − j ω ΔL i` in complex
-  notation, i.e. the residual `±ω ΔL i` of §1.4; its characteristic polynomial factors as
-  `p(s) p̄(s)` with `p(s) = L s² + (R + Kp + j ω ΔL) s + Ki` (`det_characteristicMatrix`).
-* `stateMatrix_isHurwitz_iff` (static): exact Hurwitz condition `(R + Kp)/L > 0 ∧ Ki/L > 0`,
-  for every `ω` and every mismatch `ΔL` (via `complexQuadratic_realConst_roots_re_neg_iff`: an
-  imaginary perturbation of the `s` coefficient alone never moves a root across the imaginary
-  axis); with `L > 0` it reads `R + Kp > 0 ∧ Ki > 0` through the family (`mem_den_iff`).
-* `equilibrium_current` (static): every equilibrium has `i = i*` (the integrators absorb the
-  mismatch bias).
 
 Family and connection conclusions.
 `family : Family MismatchParams Spectral.Requirement 4 2` reads a decoupled loop as the port
@@ -52,11 +38,6 @@ monic coefficients `(R + Kp)/L`, `Ki/L` positive (`stable`) or `(R + Kp)/L` nega
   contraction are realized exactly, without constraints (from `den_eq_base`).
 * `tracks_reference` (`i → i*` for constant references) is a trajectory-level result outside the
   sentence language, kept as private implementation evidence.
-
-Correction (T-decoupling-control §2.2 "ΔL ≠ 0 时 PI 仍能驱动稳态 i = i*"): zero steady-state
-error needs closed-loop stability, which the note does not state. Here it is the exact premise
-`R + Kp > 0 ∧ Ki > 0`; without it the claim fails (`PIParams.mem_den_unstable_of_Ki_neg`, the
-`ΔL = 0` instance). The note's mismatch does not alter the stability region at all.
 -/
 
 noncomputable section

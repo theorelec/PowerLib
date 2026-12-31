@@ -26,36 +26,6 @@ Scope.
 Source: Vanderbauwhede, "Centre manifolds, normal forms and elementary bifurcations" (1989),
 §2 (the Lyapunov–Perron operator on spaces of exponentially weighted functions); Carr,
 *Applications of Centre Manifold Theory* (1981), Ch. 2; Kelley (1967).
-
-Results.
-* The linear flow: `expFlow`, `expFlow_zero`, `expFlow_add`, `expFlow_neg_mul`,
-  `expFlow_mul_neg`, `expFlow_apply_neg_apply`, `expFlow_apply_apply`, `hasDerivAt_expFlow`,
-  `expFlow_mul_comm`, `continuous_expFlow`, `expFlow_commute` (a map commuting with `A` commutes
-  with `e^{tA}`), `hasDerivAt_expFlow_neg_apply`, `continuous_expFlow_neg_apply`;
-  `nonneg_of_stable_bound` (the stable bound forces `K ≥ 0`).
-* Dichotomy bounds from a polynomial identity: if `((A + c)² + ν²) P = 0`, `ν ≠ 0`, then
-  `e^{tA} P = e^{−ct}(cos(νt) P + sin(νt) ν⁻¹ (A + c) P)` (`expFlow_mul_eq_of_rotation`, by
-  constancy of `e^{−tA} F(t)`) and `‖e^{tA} P‖ ≤ (‖P‖ + ‖(A + c) P‖/|ν|) e^{−ct}`
-  (`norm_expFlow_mul_le_of_rotation`): `c = 0` gives the centre bound with `ε = 0` for a pair of
-  imaginary eigenvalues `±iν`, `c > 0` the stable bound for a pair `−c ± iν`.
-* Scalar estimates: `norm_integral_le_center` (`|∫₀ᵗ e^{ε|t−s|} e^{η|s|}| ≤ e^{η|t|}/(η − ε)`),
-  `integrableOn_Iic_stable` (`∫_{−∞}^t e^{−β(t−s)} e^{η|s|} ≤ 2e^{η|t|}/(β − η)`).
-* The transform: `stableInit b = ∫_{−∞}^0 e^{−sA}(1 − P) b(s) ds`, `lpMap u b t =
-  e^{tA}(P u + stableInit b + ∫₀ᵗ e^{−sA} b(s) ds)`; it solves `ẋ = A x + b`
-  (`hasDerivAt_lpMap`, `continuous_lpMap`), splits into centre and stable parts (`lpMap_eq`),
-  is affine (`lpMap_sub`) and satisfies the weighted estimate
-  `‖lpMap u b t‖ ≤ K (‖u‖ + C κ) e^{η|t|}`, `κ = gapConst ε η β = 1/(η − ε) + 2/(β − η)`
-  (`norm_lpMap_le`, `gapConst_pos`); integrability: `integrableOn_stable`,
-  `integrableOn_stableInit`.
-* Fixed points for a `δ`-Lipschitz `g` with `g 0 = 0` and `K δ κ < 1`: existence
-  (`exists_fixedPoint_timeDep` for a time-dependent nonlinearity `G(s, ·)`, `δ`-Lipschitz for
-  every `s`, by the contraction principle on bounded continuous functions; its autonomous case
-  `exists_fixedPoint`),
-  Lipschitz dependence on the centre datum (`norm_sub_fixedPoint_le`) and uniqueness
-  (`fixedPoint_unique`), with the iteration bound `le_of_contract` and the weight
-  `continuous_weight`.
-* The converse (`eq_lpMap_of_hasDerivAt`): a solution of `ẋ = A x + b` of weighted growth is
-  the transform of its initial value (variation of constants on `[a, t]`, `a → −∞`).
 -/
 
 noncomputable section

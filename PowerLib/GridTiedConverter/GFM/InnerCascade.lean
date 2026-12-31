@@ -31,29 +31,13 @@ Model boundary.
   (`PowerLib/GridTiedConverter/GFM/LimitedCascade.lean`), the synchronization loop, the
   reactive-power loop, the line, DC-link dynamics, PWM.
 
-Source: internal notes §1.9 (the inner-loop taxonomy: the cascaded voltage
-and current loops of a grid-forming converter), internal notes; S. D'Arco,
-J. A. Suul and O. B. Fosso, Electr. Power Syst. Res. 122 (2015) 180–197 (the cascade of
-`PowerLib/GridTiedConverter/GFM/FullModel/Basic.lean`, its current loop
+Source: S. D'Arco, J. A. Suul and O. B. Fosso, Electr. Power Syst. Res. 122 (2015) 180–197 (the
+cascade of `PowerLib/GridTiedConverter/GFM/FullModel/Basic.lean`, its current loop
 `FullModel.Params.currentMatrix` and its exact current-loop criterion
 `FullModel.Params.spectrallyStable_currentMatrix_iff` in
 `PowerLib/GridTiedConverter/GFM/FullModel/BoundaryLayer.lean`); the quartic Routh–Hurwitz criterion
-`Criteria.isHurwitz_iff_of_det_characteristicMatrix_quartic`
-(`PowerLib/Criteria/Routh4.lean`); the mirrored GFL current loop
-`PowerLib/GridTiedConverter/CurrentControl/PILoop.lean`.
-
-Results.
-* `model_field` (the plant is the field), `isEquilibrium` (the equilibrium `(0, 0, v*, 0)` of a
-  constant reference), `equilibrium_voltage` (every equilibrium has `v = v*`).
-* `det_characteristicMatrix` (`L, C ≠ 0`): `det (sI − A) = s⁴ + a₃ s³ + a₂ s² + a₁ s + a₀` with
-  `a₃ = (R + K_pc)/L`, `a₂ = (C K_ic + K_pc K_pv)/(C L)`, `a₁ = (K_ic K_pv + K_iv K_pc)/(C L)`,
-  `a₀ = K_ic K_iv/(C L)`, i.e. `C s² (L s² + (R + K_pc) s + K_ic) + (K_pv s + K_iv)(K_pc s + K_ic)`
-  over `C L`: the current loop closed around the capacitor and the voltage PI.
-* `exists_root_of_unstable`: a strict violation of the quartic Routh conditions
-  `0 < a₃, 0 < a₁, 0 < a₀, a₁² + a₃² a₀ < a₃ a₂ a₁` gives a characteristic root in the open right
-  half plane.
-* `currentBlock`, `currentBlock_eq`: the `(i, ξ)` block of the state matrix is the real part of
-  the full model's current loop `FullModel.Params.currentMatrix` (`ofParams`).
+`Criteria.isHurwitz_iff_of_det_characteristicMatrix_quartic` (`PowerLib/Criteria/Routh4.lean`); the
+mirrored GFL current loop `PowerLib/GridTiedConverter/CurrentControl/PILoop.lean`.
 
 Family and connection conclusions.
 * `family : Family InnerCascade Spectral.Requirement 4 1` (`Spectral.linearFamily` of the plants,

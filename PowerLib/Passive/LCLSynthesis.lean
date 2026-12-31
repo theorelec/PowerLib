@@ -26,22 +26,6 @@ certificates of `PowerLib/Linear/Certificate.lean`; the rational synthesizer
 (`PowerLib/Linear/Synthesis.lean`); requirement extensions (`Family.extend`,
 `PowerLib/Family/Basic.lean`).
 
-Results.
-* Symmetric matrices: `SymmetricMatrix`, `SymmetricMatrix.toMatrix`, `SymmetricMatrix.minor2`,
-  `SymmetricMatrix.det_toMatrix` (first-row expansion), `SymmetricMatrix.form_pos` (positive
-  leading minors `p₁₁`, `minor2`, `det toMatrix` make the form positive; Sylvester's criterion
-  `Linear.Positive.posDef_of_minors_fin_three`).
-* The symbolic witness (`PassiveWitness`): `coupling`, `gap`, `denominator`, the numerators
-  `n11` … `n33`, `minorNumerator`, `detNumerator`, `matrix`; `PassiveWitness.form_pos` (positive
-  definite for nonnegative decays, not both zero, and positive gains: its leading minors are
-  positive, by closed-form minor and determinant identities) and `PassiveWitness.lyapunov` (it
-  solves `Aᵀ P + P A = −1` for the LCL state matrix whenever its denominator is nonzero).
-* Closed-form synthesis: `synthesizeState` (nonnegative decays, not both zero), `synthesize` (a
-  passive, damped circuit).
-* Rational synthesis: `RationalCircuit`, `RationalCircuit.circuit`, `RationalCircuit.matrix`,
-  `RationalCircuit.real_matrix` (the exact rational matrix is the circuit's plant matrix),
-  `RationalCircuit.certificate`, `Synthesis`, `rationalFamily_isLinear`.
-
 Family and connection conclusions.
 * `Passive.LCL.rationalFamily : Family RationalCircuit (Requirement ⊕ Synthesis) 3 2`: the LCL
   family read through the submitted parameters (`family.extend`), with the circuit requirements

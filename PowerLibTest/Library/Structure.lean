@@ -16,8 +16,8 @@ Structural checks of the `PowerLib/` library beyond admission, read from the bui
   module. Admission recognizes models by their `Family` types; this check also covers model
   fields, parameters and states that no family reads.
 * `HEADERS`: the module docstring of every module starts with a `# ` title and contains
-  `Source:`, `Results` and `Scope.` or `Model boundary.`; a module defining a `Family` value also
-  contains `Family and connection conclusions`.
+  `Scope.` or `Model boundary.`; a module defining a `Family` value also contains
+  `Family and connection conclusions`.
 * `DUPLICATES`: no two public theorems of different modules have α-equivalent
   statements (universe parameters compared by position).
 * `RESTATEMENTS`: no theorem, public or private, states an instance of (or
@@ -206,8 +206,6 @@ def headerGaps (doc : String) (definesFamily : Bool) : Array String := Id.run do
   let has (part : String) := (doc.splitOn part).length > 1
   let mut gaps := #[]
   unless doc.trimAsciiStart.startsWith "# " do gaps := gaps.push "`# ` title first"
-  for item in #["Source:", "Results"] do
-    unless has item do gaps := gaps.push item
   unless has "Scope." || has "Model boundary." do gaps := gaps.push "Scope. or Model boundary."
   if definesFamily && !has "Family and connection conclusions" then
     gaps := gaps.push "Family and connection conclusions"
@@ -337,12 +335,12 @@ run_cmd liftTermElabM do
 run_cmd liftTermElabM do
   let env ← getEnv
   -- Controls: the header check rejects a header without its items and accepts a complete one.
-  unless (headerGaps "no title" false).size == 4 do
-    throwError "The header check accepted a header without title, Source, Results and Scope"
-  unless headerGaps "# T\nSource: x\nResults\nScope.\n" true ==
+  unless (headerGaps "no title" false).size == 2 do
+    throwError "The header check accepted a header without title and Scope"
+  unless headerGaps "# T\nScope.\n" true ==
       #["Family and connection conclusions"] do
     throwError "The header check missed the family conclusions of a family module"
-  unless (headerGaps "# T\nSource: x\nResults\nModel boundary.\n" false).isEmpty do
+  unless (headerGaps "# T\nModel boundary.\n" false).isEmpty do
     throwError "The header check rejected a complete header"
   let mut violations := #[]
   let mut checked : Nat := 0

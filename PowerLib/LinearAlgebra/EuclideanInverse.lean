@@ -17,9 +17,6 @@ Source: `Matrix.toEuclideanCLM` is a star-algebra equivalence (Mathlib,
 `Mathlib/Analysis/CStarAlgebra/Matrix.lean`), so it maps `J J⁻¹ = J⁻¹ J = 1`
 (`Matrix.mul_nonsing_inv`, `Matrix.nonsing_inv_mul`) to the identity operator.
 
-Results.
-* `toEuclideanCLM_inv_apply` — `J (J⁻¹ v) = v` and `J⁻¹ (J v) = v` as Euclidean operators.
-
 Corrections.
 None.
 

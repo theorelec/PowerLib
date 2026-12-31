@@ -18,27 +18,6 @@ Scope.
 * No model family is defined here. Every statement is generic in the scalar field `g`
   (behaviour is LeanForControl's predicates for the lifted field, linearization goes through
   `PowerLib.Dynamics`'s Jacobian theorems), so all results are public foundation support.
-
-Source: internal notes §1.1–1.2, internal notes §1.2
-(the 1D `Σ_SN` statement), internal notes §1.2.
-
-Results.
-* `embed`, `lift`: the embedding `ℝ → State 1` and the lifted field; norms and trajectories
-  of the lifted system are exactly those of the scalar ODE (`isIntegralCurveOn_lift_iff`).
-* Jacobian of the lifted field: `fderiv ℝ (lift g) (embed r) = toEuclideanCLM !![g' r]`
-  (`fderiv_lift`).
-* Scalar linearization wrappers: `g r = 0`, `deriv g r < 0` ⇒ local exponential stability
-  (`lift_locallyExponentiallyStable`); `deriv g r > 0` ⇒ instability (`lift_unstable`). They only
-  repackage `hurwitz_linearization_locally_exponentially_stable` and
-  `unstable_of_exists_complex_eigenvalue_re_pos` for `n = 1`;
-  `lift_locallyExponentiallyStable_iff`: with the converse linearization
-  (`Dynamics.locallyExponentiallyStable_iff_isHurwitz_jacobian`), local exponential stability of
-  `r` holds exactly when `g r = 0` and `g'(r) < 0`.
-* Scalar ODE helpers: sign preservation (`pos_of_pos`, `neg_of_neg`), constancy
-  (`eq_of_hasDerivWithinAt_zero`) and the quadratic ODE `ρ̇ = c ρ²` (`1/ρ` is affine,
-  `inv_eq_of_isIntegralCurveOn_sq`, read by the critical fold).
-* One-dimensional saddle-node hypersurface: `SaddleNodeCondition g ↔ ∃ x, g x = 0 ∧ deriv g x = 0`
-  (`saddleNodeCondition_iff`).
 -/
 
 noncomputable section

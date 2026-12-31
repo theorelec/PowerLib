@@ -25,72 +25,11 @@ Scope.
   field with a quadratic remainder about a matrix `J` and a quadratic Lyapunov function of `J`.
 
 Source: Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods in Control* (1986), Ch. 7
-(composite Lyapunov functions, region of attraction independent of `ε`); Khalil, *Nonlinear
-Systems* (3rd ed., 2002), Thm. 11.4 and §11.5 (the composite Lyapunov function in the
-boundary-layer coordinate `y = z − h(x)`, exponential stability with an estimate of the region of
-attraction valid for all `ε < ε*`); internal notes §1.3–§1.5,
-internal notes §1.2 (the boundary-layer coordinate); Khalil, *Nonlinear Systems* (3rd ed.),
-§8.2 (estimating the region of attraction from a quadratic Lyapunov function).
-
-Results.
-* The split coordinates as continuous linear maps: `slowPart`, `fastPart` (the slow and fast
-  coordinates), `fastEmbed` (a fast vector as a state with zero slow part), with
-  `slowPart_fastEmbed`, `fastPart_fastEmbed`, `norm_sq_eq_fast_add_slow`, `norm_fastEmbed`,
-  `norm_slowPart_le`, `norm_fastPart_le`, `eq_add_fastEmbed` (two states with the same slow part
-  differ by a fast vector) and the two parts of the `ε`-system (`slowPart_splitScaledField`,
-  `fastPart_splitScaledField`).
-* Quadratic forms of symmetric matrices on `EuclideanSpace` over any finite index:
-  `inner_toEuclideanCLM_symm`, `inner_lyapunov` (`2 ⟪x, P M x⟫ = −|x|²` from
-  `P M + Mᵀ P = −1`), `exists_lower_bound_of_posDef` (`λ |x|² ≤ ⟪x, P x⟫`).
-* `compositeLyapunov e Φ s₀ P₀ P₂`: `V(w) = ξᵀ P₀ ξ + ηᵀ P₂ η`, `ξ = s − s₀` (`s` the slow part of
-  `w`), `η = z − (Φ s)_fast` (the boundary-layer coordinate); `contDiff_compositeLyapunov`,
-  `fderiv_compositeLyapunov` (`V'(w) h = 2⟪ξ, P₀ h_s⟫ + 2⟪η, P₂ (h_f − (Φ'(s) h_s)_fast)⟫`).
-* Matrix bounds: `norm_toEuclideanCLM_le_absSum` (`‖N‖ ≤ Σᵢⱼ |Nᵢⱼ|`), `lower_bound_fin_two`
-  (`(p r − q²)/(p + r) |x|² ≤ ⟪x, [[p, q], [q, r]] x⟫`).
-* `basinEpsStarOf p₀ p₂ n_f n_Φ n_R` (`basinEpsStarOf_pos`): from bounds `p₀ ≥ ‖P₀‖`, `p₂ ≥ ‖P₂‖`,
-  `n_f ≥ ‖f'(Φ s₀)‖`, `n_Φ ≥ ‖Φ'(s₀)‖`, `n_R ≥ ‖R‖` the explicit `ε* = 1/(2(c₁² + c₂ + 1))`,
-  `c₁ = 2p₀L + 2p₂K(n_R + 1)`, `c₂ = 2p₂KL`, `κ = basinKappa p₀ p₂ = 1/(4(p₀ + p₂ + 1))`,
-  `L = n_f + κ`, `K = n_Φ + 1`; `basinEpsStar f Φ s₀ P₀ R P₂` is it at the operator norms
-  (`basinEpsStar_pos`). The explicit radius `basinRadiusOf ρ l₀ l₂ p₀ p₂ n_Φ` from a working
-  radius `ρ` and lower bounds `l₀, l₂` of the two Lyapunov forms (`basinRadiusOf_pos`), the
-  overshoot `basinOvershoot` and the rate `basinRate = 1/(8(p₀ + p₂ + 1))`.
-* **`uniform_basin_of_lt_basinEpsStar`** — under the hypotheses of
-  `locallyExponentiallyStable_of_lt_graphEpsStar` (fast block `A`, reduced Jacobian `R` at the
-  equilibrium `Φ s₀`, positive definite Lyapunov matrices `P₀ R + Rᵀ P₀ = −1`,
-  `P₂ A + Aᵀ P₂ = −1`), with `f` and `Φ` globally `C¹`: there are `r > 0`, `C ≥ 1`, `a > 0` such
-  that for every `ε ∈ (0, basinEpsStar f Φ s₀ P₀ R P₂)` the ball of radius `r` about `Φ s₀` lies
-  in the region of attraction of the `ε`-system and every solution segment from the ball
-  satisfies `|φ(t) − Φ s₀| ≤ C e^{−a(t − t₀)} |φ(t₀) − Φ s₀|`. Proof (the private core
-  `uniform_basin_core`, with explicit constants): on a ball `W` chosen independently of `ε` the
-  mean value inequality gives `|a_s − R ξ| ≤ κ|ξ| + L|η|` for the slow rows and
-  `|f_fast − A η| ≤ κ|η|` for the fast rows (they vanish on the graph), so
-  `V̇ ≤ −|ξ|²/2 − |η|²/(2ε) + c₁|ξ||η| + c₂|η|² ≤ −|ξ|²/4 − |η|²` for `ε < ε*` (`lie_le`,
-  `composite_le`); the sublevel set `{w ∈ W | V w ≤ c}` is compact, positively invariant
-  (`Dynamics.LaSalle.isPositivelyInvariant_sublevel_of_isOpen`), and LaSalle's principle
-  (`Dynamics.LaSalle.regionOfAttraction_of_lasalle_sublevel`) puts it in the region of
-  attraction; `V̇ ≤ −V/(4(p₀ + p₂ + 1))` and Grönwall (`Dynamics.le_exp_mul_of_hasDerivWithinAt`)
-  give the decay with `a = 1/(8(p₀ + p₂ + 1))`. Here the working radius `W` comes from
-  continuity (of `f'`, `Φ'`, `Φ` and the reduced field's derivative at the equilibrium).
-* **The explicit radius.** `uniform_basin_of_lipschitz`: with explicit lower and norm bounds and
-  Lipschitz bounds of the derivatives (`‖f'(u) − f'(Φ s₀)‖ ≤ L_f |u − Φ s₀|` on the ball of
-  radius `ρ_f`, `‖Φ'(s) − Φ'(s₀)‖ ≤ L_Φ |s − s₀|` on the ball of radius `ρ_Φ`) the ball of the
-  explicit radius `basinRadius l₀ l₂ p₀ p₂ n_f n_Φ L_f L_Φ ρ_f ρ_Φ` (`basinRadius_pos`, working
-  radius `basinWorkingRadius`, `basinWorkingRadius_pos`) lies in the region of attraction for
-  every `ε ∈ (0, basinEpsStarOf p₀ p₂ n_f n_Φ n_R)`, with the decay of overshoot
-  `basinOvershoot` and rate `basinRate`; the reduced field's derivative `(f'(Φ u) Φ'(u))_slow`
-  stays within `(L_f K² + n_f L_Φ)|u − s₀|` of `R`. `uniform_basin_of_norm_fderiv_fderiv_le`:
-  the same from bounds on the second derivatives, `‖f''‖ ≤ L_f`, `‖Φ''‖ ≤ L_Φ` on the stated
-  balls (`f`, `Φ` globally `C²`). A model instance with every constant in closed form:
-  `PowerLib/GridTiedConverter/GFM/VSMLPFBasin.lean`.
-* `exists_epsStar_uniform_basin_of_graph`: the same with spectrally stable `A` and `R` and some
-  `ε* > 0` (`exists_posDef_lyapunov_of_spectrallyStable`).
-* **The regular case.** `sublevel_subset_regionOfAttraction_of_quadratic`: if `f` equals on the
-  ball of radius `ρ` about `x₀` a globally `C¹` field `g` with `|g(x₀ + z) − J z| ≤ K |z|²`, and
-  `P` is symmetric with `P J + Jᵀ P = −1`, `l |z|² ≤ ⟪z, P z⟫`, `‖P‖ ≤ p`, then the sublevel set
-  `{⟪x − x₀, P (x − x₀)⟫ ≤ quadraticBasinLevel l p K ρ}` (level `l (r/2)²`,
-  `r = min ρ (1/(4pK + 1))`, `quadraticBasinLevel_pos`) lies in the region of attraction of `x₀`
-  for `f`. Used for the VSM–DC converter on `V > 0`
-  (`PowerLib/GridTiedConverter/GFM/DCLink/VSMDCBasin.lean`).
+(composite Lyapunov functions, region of attraction independent of `ε`); Khalil, *Nonlinear Systems*
+(3rd ed., 2002), Thm. 11.4 and §11.5 (the composite Lyapunov function in the boundary-layer
+coordinate `y = z − h(x)`, exponential stability with an estimate of the region of attraction valid
+for all `ε < ε*`); Khalil, *Nonlinear Systems* (3rd ed.), §8.2 (estimating the region of attraction
+from a quadratic Lyapunov function).
 -/
 
 noncomputable section

@@ -34,27 +34,6 @@ transform", Proc. IEEE 66(1) (1978) (leakage, the Dirichlet and Fejér (Bartlett
 A. V. Oppenheim, R. W. Schafer, "Discrete-Time Signal Processing", 3rd ed. (2010), Ch. 10
 (spectral analysis with windows); summation by parts (Abel), Mathlib `Finset.sum_range_by_parts`.
 
-Results.
-* `winVar`, `winVar_nonneg`, `winVar_rect` — the variation constant; `1/M` for the rectangular
-  window `w ≡ 1/M`.
-* `norm_sum_range_le_of_antiperiodic`, `norm_sum_range_le_of_periodic`,
-  `norm_sum_mul_le_of_partial`, `norm_sum_mul_le_of_antiperiodic` — bounded partial sums of
-  antiperiodic and of zero-mean periodic sequences, windowed sums `≤ V(w) B` from partial sums
-  `≤ B`, so `≤ V(w) Σ_{n<N} |u_n|` for antiperiodic `u`.
-* `wdft_eq_sum`, `norm_wdft_le_of_bound` — the windowed DFT from sample `0` as a plain sum;
-  `|y_k| ≤ η` on the window gives `|Σ_{k<M} w_k y_k e^{−iθk}| ≤ (Σ_{k<M} |w_k|) η`.
-* `norm_wdft_periodic_half_le`, `norm_wdft_antiperiodic_int_le` — leakage of periodic content
-  into half-integer probes and of antiperiodic content into integer probes, any window length.
-* `norm_dft_periodic_half_le`, `norm_dft_antiperiodic_int_le` — rectangular window: leakage at
-  most `(T/L) · rms` (`N/M = T/L`).
-* `one_div_le_abs_sin_odd`, `div_le_abs_sin_offset` — `|sin((2r + 1)π/(2N))| ≥ 1/N`;
-  `|sin(dh/2)| ≥ h/T` for `π/T ≤ |d|`, `|d| h ≤ π`.
-* `norm_winTF_odd_le`, `norm_winTF_offset_le`, `norm_wdft_lines_le` — Dirichlet-type bounds
-  `N V(w)` and `(T/h) V(w)`; leakage of a sum of lines `≤ (T/h) V(w) Σ |a_i|`.
-* `fejer`, `winTF_fejer`, `winTF_fejer_zero`, `norm_winTF_fejer_le`,
-  `norm_winTF_fejer_offset_le` — the Fejér window: `W = D²`, `W(0) = M²`, `|W| ≤ 1/sin²`, and at
-  the offsets `|W| ≤ N²`, `|W(dh)| ≤ (T/h)²`.
-
 Corrections.
 None: an extension of the window bounds of `PowerLib/Signal/Window.lean` to the leakage between
 integer and half-integer frequencies.

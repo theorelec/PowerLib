@@ -21,21 +21,11 @@ time-scaled model for small `ε`; nothing is claimed at `ε = 1`.
 Source: the transfer law `dcFamily_exists_epsStar_mem_den_LES` of
 `PowerLib/GridTiedConverter/GFM/FullModel/TimeScale.lean` and the boundary layer of the 13-state
 witness (`witness_fastBlock_spectrallyStable`). The DC gains were chosen by exact symbolic
-computation (rational arithmetic; derivation notes outside the repository): at the point the
-reduced characteristic polynomial is `(s + 1)(s⁵ + 2s⁴ + 21s³ + 20s² + 10s + 1)`, whose quintic
-factor has the Hurwitz determinants `2, 22, 402, 3577, 3577`; the kernel checks the Hurwitz
-property through a rational Lyapunov certificate (`lyapunov_certificate%`,
-`PowerLib/Linear/Synthesis.lean`), not through these determinants.
-
-Results.
-* `witness_bridgeCoeff`: the harmonic coefficient of the quasi-steady bridge power of the witness
-  is `κ = −j`; `witness_bridgeSlope`: `∂P_br/∂δ (0, 2) = 2`; `witness_PbrQ`: `P_br(0, 2) = 0`
-  (lossless filter: the bridge power is the line power).
-* `dcWitness_reducedJacobian`: the reduced Jacobian `DCParams.reducedJacobian 0 2 1` of the DC
-  witness is the real image of the rational matrix `dcWitnessJac`
-  `[[0, 1, 0, 0, 0, 0], [−20, −1, 0, 0, 1/2, 5], [0, 0, −1, 0, 0, 0], [−2, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 1], [0, 0, 0, 1, 0, −1]]`;
-  `dcWitness_isHurwitz_reducedJacobian`: it is Hurwitz (`dcWitnessCertificate`).
+computation (rational arithmetic): at the point the reduced characteristic polynomial is
+`(s + 1)(s⁵ + 2s⁴ + 21s³ + 20s² + 10s + 1)`, whose quintic factor has the Hurwitz determinants
+`2, 22, 402, 3577, 3577`; the kernel checks the Hurwitz property through a rational Lyapunov
+certificate (`lyapunov_certificate%`, `PowerLib/Linear/Synthesis.lean`), not through these
+determinants.
 
 Family and connection conclusions.
 * `dcWitness_exists_epsStar_mem_den_LES` (connection, family `FullModel.dcFamily`): there is

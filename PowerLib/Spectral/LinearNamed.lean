@@ -30,29 +30,6 @@ strict rate margins (`PowerLib/Linear/Rate.lean`); the
 families of `PowerLib/PowerSystem/Frequency/` and
 `PowerLib/GridTiedConverter/CurrentControl/DigitalPI.lean` (audit of the library).
 
-Results.
-* The table: `linearTable Rs Ru Rc Rp Rd` — Lyapunov stability, the attractive sentences and
-  sampled contraction to `Rs`, instability to `Ru`, conservation to `Rc`, passivity to `Rp`, decay
-  at the rate `a` to `Rd a`; it is `globalTable Rs Rs Ru Rc Rp Rd`. The common table sends
-  conservation and passivity to the whole language (`Rc = Rp = univ`, unavailable coverage)
-  (`linearTable_flow`: the attractive and contractive values).
-* Soundness: `chain_le_semantics_of_linearTable`, when `Rs` gives a Hurwitz state matrix, `Ru` a
-  characteristic root in the open right half plane, `Rd a` decay at the rate `a`, `Rc`
-  conservation and `Rp` passivity; `chain_le_semantics_of_linearTable_univ`, the common table, in
-  which the whole language is inconsistent by itself (`realize_univ_of_linearTable`).
-* Exactness: `exactUnder_of_linearTable` (within a context on which `Rs` is equivalent to the
-  Hurwitz property, the attractive and contractive translations are exact) and
-  `exact_of_linearTable` (without a context).
-* Linear rate families: the language `RateRequirement` (`stable`, `unstable`, `rate a`), its
-  satisfaction `RateMeets S U R`, the translation `rateTranslate` (the linear table on it) and the
-  constructor `rateFamily plant S U R` (`rateFamily_isLinear`); `MeetsMatrix A`, the language read
-  on a state matrix (Hurwitz, a right-half-plane root, a strict spectral margin). For every linear
-  family with this language and translation: `realize_univ_of_rate` (inconsistency of the whole
-  language), `chain_le_semantics_of_rate` (soundness of every translation when `stable` gives a
-  Hurwitz matrix, `unstable` a right-half-plane root and `rate a` a strict margin at `a`) and
-  `exact_of_rate` (with `stable` equivalent to the Hurwitz property, the attractive and
-  contractive translations are exact).
-
 Family and connection conclusions.
 * `chain_le_semantics_of_linearTable` and `chain_le_semantics_of_rate` are generic foundation
   connections establishing translation soundness. Model modules instantiate them for their own

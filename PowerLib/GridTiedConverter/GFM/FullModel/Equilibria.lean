@@ -21,52 +21,10 @@ Model boundary.
   cardinality; no stability statement (the saddle branch is unstable by
   `PowerLib/GridTiedConverter/GFM/FullModel/Saddle.lean`).
 
-
-
-Source: GFM counterpart study, full-order model note (t5 (b): "n_q = 0: two angles iff
-|P_ref − c₀| ≤ A") and equilibria note (t6 (a): "count per window: 2 if |P_ref − c₀| < A, 1 double
-zero if =, 0 if >"; t6 (b): the droop quartic; t6 (c): the full-order equilibria with `(c₀, A, α)`
-from `Z_g` only), checked numerically there; the counting laws of the reduced models
-`PowerLib/GridTiedConverter/GFM/Equilibria.lean` and `PowerLib/GridTiedConverter/GFM/QVDroop.lean`
-(elimination, droop quartic, Descartes bound, parity); the intermediate value theorem and the
-factorization `f = (X − r₁)(X − r₂) Q` over two positive roots for the droop count.
-
-Results.
-* `Params.lift`: a reduced swing state `(δ, Δω)` read as the full-order quasi-steady state
-  `qssState δ Δω Q(δ, E₀)` (reactive-power filter at the quasi-steady reactive power), the
-  quasi-steady graph `Params.graph` at `(δ, Δω, Q(δ, E₀))`; injective (`Params.lift_injective`,
-  from `Params.graph_injective`).
-* `Params.equilibria_window`: the equilibria of the 13-state field with angle in a window are the
-  lifts of the equilibria of the reduced swing machine `Params.swingParams` with angle in the same
-  window (`Params.field_eq_zero_iff`, `Params.Pq_eq_swing`); `Params.ncard_equilibria_window`: they
-  are as many.
-* The count per window, read from the reduced laws `Reduced.two_equilibria_per_period` and
-  `Reduced.fold_equilibrium_per_period`: `Params.two_equilibria_per_period`
-  (`|P_ref − E₀²R_g/|Z_g|²| < E₀V/|Z_g|`: exactly two equilibria, the lifts of `δ_s` and `δ_u`
-  reduced into the window) and `Params.fold_equilibrium_per_period` (equality: exactly one, the
-  double zero `δ_s = δ_u`). Beyond the bound there is no equilibrium at all
-  (`Params.exists_equilibrium_iff`).
-* With Q–V droop (`Z_v = 0`, any droop gain): `Params.equilibria_window_droop` — the equilibria
-  with angle in a window and droop EMF in a set `T` are the quasi-steady lifts `Params.graph`
-  (injective, `Params.graph_injective`) of the equilibria of the reduced droop model
-  `Params.qvDroop` in the same window with EMF in `T`; `Params.ncard_equilibria_window_droop`
-  (`0 ∉ T`): as many as the roots of the droop quartic `f(E) = u(E)² + w(E)² − V²E²` in `T`
-  (`QVDroop.ncard_equilibriaWindow`).
-* The exact count of physical equilibria per window with droop, in the physical range, for every
-  controller gain — `0`, `1` or `2` (at most two: Descartes, `QVDroop.countP_pos_roots_le_two`),
-  decided by the balance point `(u(E), w(E))` (`QVDroop.u = E² + βE − γ`,
-  `QVDroop.w = ρE + κ`, `β = ω₀L_g/n_q`, `ρ = R_g/n_q`, `q₀ = E₀/n_q + Q_ref`,
-  `γ = R_g P_ref + ω₀L_g q₀`, `κ = ω₀L_g P_ref − R_g q₀`) against the circle of radius `V E`:
-  `Params.two_physical_equilibria_iff` (exactly two iff `u(E)² + w(E)² < V²E²` for some `E > 0`),
-  `Params.fold_physical_equilibrium_iff` (exactly one iff `u(E)² + w(E)² ≥ V²E²` for every
-  `E > 0` with equality at some `E > 0`: the fold, a positive double root of `f`,
-  `QVDroop.rootMultiplicity_eq_two_of_ncard_eq_one`), `Params.no_physical_equilibrium_iff`
-  (none iff `u(E)² + w(E)² > V²E²` for every `E > 0`) — the droop counterparts of
-  `Params.two_equilibria_per_period`, `Params.fold_equilibrium_per_period` and
-  `Params.exists_equilibrium_iff`. The polynomial step (private): a real polynomial with
-  `f(0) > 0`, positive leading coefficient and at most two positive roots counted with
-  multiplicity has two distinct positive roots iff it is negative somewhere on `(0, ∞)`, and none
-  iff it is positive there.
+Source: the counting laws of the reduced models `PowerLib/GridTiedConverter/GFM/Equilibria.lean` and
+`PowerLib/GridTiedConverter/GFM/QVDroop.lean` (elimination, droop quartic, Descartes bound, parity);
+the intermediate value theorem and the factorization `f = (X − r₁)(X − r₂) Q` over two positive
+roots for the droop count.
 
 Family and connection conclusions.
 The module defines no Family and states no behaviour: the equilibrium sets and their counts are

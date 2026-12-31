@@ -23,34 +23,8 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFM/VSMLPFHopf.lean` and `VSMLPFLossy.lean` from the weak-focus
   coefficient, which the results here identify with `ℓ₁` up to a negative factor.
 
-Source: study note internal notes (c) and its scripts `s3_hopf_l1.py`
-(H1–H6), `s3b_display_check.py` (discovery evidence only); Kuznetsov, *Elements of Applied
-Bifurcation Theory* (3rd ed.), §3.5 (first Lyapunov coefficient).
-
-Results.
-* `HopfCoefficient.field_eq_ridge`: the field is a one-nonlinearity field
-  (`NormalForm.LyapunovCoefficient.ridge`) with the nonlinearity `ω_c P(δ)` in the filter row.
-* `HopfCoefficient.isCriticalPair`: on the boundary `(hopfQ, hopfP)` is a critical pair at
-  `ω₀ = √(D ω_c/M)`, `q = (1, iω₀, ω₀² M − iω₀ D)`.
-* `HopfCoefficient.firstLyapunov_eq`: with `P'' = P''(δ*)`, `P''' = P'''(δ*)`,
-  `ℓ₁ = M² ω₀ (D (D + Mω_c)(D² + 6DMω_c + M²ω_c²) P''' − M (D² + 10DMω_c + M²ω_c²) P''²) /
-  (4 D² (D + Mω_c)(D² + 3DMω_c + M²ω_c²)(D² + 6DMω_c + M²ω_c²))`.
-* `HopfCoefficient.firstLyapunov_eq_neg_mul_hopfCoeff`: `ℓ₁ = −c κ`, `c > 0`
-  (`HopfCoefficient.hopfFactor_pos`), `κ = hopfCoeff H λ g₂ g₃` the weak-focus coefficient of
-  `Dynamics.Degenerate.localAsymptoticStable_of_hopf_weakFocus` with `H = Dω_c/M`,
-  `λ = ω_c + D/M`, `g₂ = ω_c P''/(2M)`, `g₃ = ω_c P'''/(6M)`.
-* General curve (`HopfCoefficient.firstLyapunov_pos_iff`): `ℓ₁ > 0` (subcritical) iff
-  `P''' > ρ P''²/K_H`, `K_H = Dω_c + D²/M`, `ρ = (8H + λ²)/(4H + λ²)`, and `1 < ρ < 2`
-  (`HopfCoefficient.one_lt_rho`, `HopfCoefficient.rho_lt_two`).
-* Lossless model (`VSMLPF.firstLyapunov_eq`, `VSMLPF.firstLyapunov_neg`): at a balanced angle on
-  the boundary (`P'' = −P₀`, `P''' = −K`),
-  `ℓ₁ = −M ω₀ (D²(D + Mω_c)²(D² + 6DMω_c + M²ω_c²) + M² P₀² (D² + 10DMω_c + M²ω_c²)) /
-  (4 D² (D + Mω_c)(D² + 3DMω_c + M²ω_c²)(D² + 6DMω_c + M²ω_c²)) < 0`, and
-  `VSMLPF.firstLyapunov_eq_neg_mul_hopfCoeff` with the coefficients `g₂ = −ω_c P₀/(2M)`,
-  `g₃ = −ω_c K/(6M)` of `VSMLPF.mem_den_locallyAsymptoticallyStable_of_hopf`.
-* Lossy model (`VSMLPFLossy.firstLyapunov_eq`, `VSMLPFLossy.firstLyapunov_neg`): the same with
-  `P₀ = P_ref − c₀`; every physical lossy boundary model has `ℓ₁ < 0` (a supercritical Hopf
-  point), at every load and line angle.
+Source: Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5 (first Lyapunov
+coefficient).
 -/
 
 noncomputable section

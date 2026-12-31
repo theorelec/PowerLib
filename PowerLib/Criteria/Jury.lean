@@ -23,31 +23,6 @@ polynomial `(1 − s)ⁿ p((1 + s)/(1 − s))` by the Routh–Hurwitz criteria
 `Criteria.quadratic_roots_re_neg_iff` and `Criteria.cubic_roots_re_neg_iff`; the real-root lemmas
 `Criteria.exists_quadratic_root_pos_of_const_neg`, `Criteria.exists_cubic_root_pos_of_const_neg`
 give the necessary signs at `z = ±1`.
-
-Results.
-* `norm_lt_one_iff_re_neg_of_cayley`: if `z (1 − s) = 1 + s` and `s ≠ 1`, then
-  `‖z‖ < 1 ↔ Re s < 0`.
-* Degree two (`quadratic_roots_norm_lt_one_iff`): every complex root of `z² + a₁ z + a₀` lies in
-  the open unit disk iff `|a₀| < 1 ∧ |a₁| < 1 + a₀` (that is `p(1) > 0`, `p(−1) > 0`, `a₀ < 1`).
-* Degree three (`cubic_roots_norm_lt_one_iff`): every complex root of `z³ + a₂ z² + a₁ z + a₀`
-  lies in the open unit disk iff `p(1) = 1 + a₂ + a₁ + a₀ > 0`,
-  `−p(−1) = 1 − a₂ + a₁ − a₀ > 0` and `|a₁ − a₀ a₂| < 1 − a₀²` (Jury's `|b₀| > |b₂|`, with
-  `|a₀| < 1` implied); equivalently (`cubic_roots_norm_lt_one_iff_cayley`, the Routh–Hurwitz
-  conditions of the Cayley transform) `p(1) > 0`, `−p(−1) > 0`, `3 − a₂ − a₁ + 3 a₀ > 0` and
-  `a₁ − a₀ a₂ < 1 − a₀²`.
-* Matrix forms: `schurStable_iff_of_det_characteristicMatrix_quadratic`,
-  `schurStable_iff_of_det_characteristicMatrix_cubic` (given the characteristic determinant),
-  `schurStable_fin_two_iff` (`|det A| < 1 ∧ |tr A| < 1 + det A`), its determinant form
-  `schurStable_fin_two_of_jury` (`det A < 1`, `det(I − A) > 0`, `det(I + A) > 0`) and
-  `schurStable_fin_three_iff` (`1 − tr A + m₂ − det A > 0`, `1 + tr A + m₂ + det A > 0`,
-  `|m₂ − det A · tr A| < 1 − (det A)²`, `m₂ = Criteria.principalMinorSum A`).
-
-Corrections.
-* The matrix forms were stated for the duplicate predicate `Numerics.SchurStable` (deleted); they
-  now conclude `LTI.SchurStable`. The two-state Jury lemmas `Averaging.norm_lt_one_of_jury`
-  (the `a₁ = −a` reading of `quadratic_roots_norm_lt_one_iff`) and `Averaging.schurStable_of_jury`
-  of non-public work are replaced by
-  `schurStable_fin_two_of_jury`.
 -/
 
 noncomputable section

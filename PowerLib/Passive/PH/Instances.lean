@@ -12,9 +12,9 @@ flows **into** the model). Their elements are the shunt `Passive.ParallelRLC` an
 (`Passive.ParallelRLC.capacitorEnergy`, `Passive.SeriesRLC.inductorEnergy`).
 
 Model boundary.
-DC-link capacitor (`dcLink`, T-low-inertia-frequency §1.4):
+DC-link capacitor (`dcLink`):
 * The DC link is a shunt `cap : Passive.ParallelRLC` with `C_dc = cap.C > 0` and leakage conductance
-  `G_dc = cap.G ≥ 0` (`G_dc = 0`: the ideal capacitor of the note).
+  `G_dc = cap.G ≥ 0`.
 * State `x = (q)`, `q = C_dc V_dc` the capacitor charge. `H = q² / (2 C_dc) = ½ C_dc V_dc²`.
 * Inputs `u = (i_in, i_out)`: current into the positive rail from the source side and current
   drawn by the inverter side. Dynamics `C_dc V̇_dc = i_in − i_out − G_dc V_dc`.
@@ -22,35 +22,21 @@ DC-link capacitor (`dcLink`, T-low-inertia-frequency §1.4):
   Output `y = (V_dc, −V_dc)`, so `uᵀ y = V_dc (i_in − i_out)`.
 * Lumped, continuous time; the converter switching, its controller and the AC side are not
   modelled (they only enter through the two current inputs).
-dq LC filter (`dqLC`, T-invariant-coordinates §1.4):
+dq LC filter (`dqLC`):
 * Rotating dq frame at a **constant** angular frequency `ω` (any real number); the filter branch
   `filter : Passive.SeriesRLC` and the capacitor `capacitor : Passive.ParallelRLC` with
-  `L_f, C_f > 0`, both lossless (`R_f = 0`, `G_f = 0`, stated as fields). Topology of the note:
+  `L_f, C_f > 0`, both lossless (`R_f = 0`, `G_f = 0`, stated as fields). Topology:
   `C_f` from the PCC node to ground, `L_f` from the PCC to the converter terminal; the PCC voltage
   is the capacitor state.
 * Energy variables: state order
   `x = (φ_d, φ_q, q_d, q_q) = (L_f I_d, L_f I_q, C_f V_d, C_f V_q)`.
   `H = ½ L_f |I|² + ½ C_f |V|²`.
-* Inputs `u = (V_d^conv, V_q^conv, I_d^src, I_q^src)`. Dynamics (note §1.4):
+* Inputs `u = (V_d^conv, V_q^conv, I_d^src, I_q^src)`. Dynamics:
   `L_f İ_d = V_d − V_d^conv + ω L_f I_q`, `L_f İ_q = V_q − V_q^conv − ω L_f I_d`,
   `C_f V̇_d = I_d^src − I_d + ω C_f V_q`, `C_f V̇_q = I_q^src − I_q − ω C_f V_d`.
 * pH data: constant skew `J` containing the frame-rotation entries `± ω L_f`, `± ω C_f` and the
   inductor/capacitor coupling `± 1`; no damping; `B = diag(−1, −1, 1, 1)`.
 * No PLL, no converter control, no switching, no grid impedance.
-
-Source: internal notes §1.4 (DC link);
-internal notes §1.4 and "跟端口哈密顿建模的关系" (dq LC filter).
-
-Results (static evidence on the models).
-* `dcLink_field`, `dcLink_supply`, `dcLink_energy`, `dcLink_energy_sub` — the pH field is
-  `C_dc V̇_dc = i_in − i_out − G_dc V_dc`, the port power is `V_dc (i_in − i_out)`, the stored
-  energy is the element's `½ C_dc V_dc²`, and `ΔE_dc = ½ C_dc (V_dc² − V_dc,0²)`.
-* `dqLC_energy` — the pH energy is the sum of the inductor and capacitor energies.
-* `dqLC_field_eq_kirchhoff` — the pH field reproduces the dq LC rate equations exactly;
-  `dqLC_power_balance` — `Ḣ = P_src − P_conv` with `P_src = V·I^src`, `P_conv = V^conv·I`.
-* The deterministic disturbance-channel energy balance on a nonlinear pH model
-  (`PH.gridDisturbance_field`, `PH.gridDisturbance_power_balance`) is in
-  `PowerLib/PH/Nonlinear.lean`.
 
 Family and connection conclusions.
 * No new family. The DC link and the dq LC filter are diagonal port-Hamiltonian data
@@ -222,7 +208,7 @@ def dqLC (p : DqLCParams) : DiagonalPH (Fin 4) (Fin 4) where
     intro i
     fin_cases i <;> simp [p.L_pos, p.C_pos]
 
-/-- The rate equations of the note, in energy variables
+/-- The rate equations, in energy variables
 (`φ = L_f I`, `q = C_f V`). -/
 def dqLC_kirchhoffField (p : DqLCParams) (x u : Fin 4 → ℝ) : Fin 4 → ℝ :=
   ![x 2 / p.C - u 0 + p.ω * x 1,

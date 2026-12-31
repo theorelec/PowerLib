@@ -55,24 +55,14 @@ Model boundary.
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
 `not_eulerStep_realizationSoundUnder` and their `_local` forms, `contDiffAt_shift`,
 `contDiff_shift`), `PowerLib/GridTiedConverter/GFM/Matching/StiffGrid.lean` (`field_contDiff`,
-`mem_den_locallyExponentiallyStable`),
-`PowerLib/GridTiedConverter/GFM/Matching/Matching.lean` (`matching_den_eq`),
-`PowerLib/PowerSystem/Synchronous/GeneralSwing.lean`
+`mem_den_locallyExponentiallyStable`), `PowerLib/GridTiedConverter/GFM/Matching/Matching.lean`
+(`matching_den_eq`), `PowerLib/PowerSystem/Synchronous/GeneralSwing.lean`
 (`mem_den_locallyExponentiallyStable_iff_of_sinusoid`),
 `PowerLib/GridTiedConverter/GFM/Matching/ClosedLoop.lean` (`abField_smooth`,
 `full_not_mem_den_locallyExponentiallyStable`, `field_smooth`, `example1_mem_den`,
 `mem_den_passive`), `PowerLib/Numerics/EulerPorts.lean`
 (`not_eulerStepPorts_realizationSoundUnder_local`, `eulerPortFamily_not_mem_den_passive`,
-`not_eulerPorts_realizationSoundUnder_passive`, `eulerPorts_sound_small_step_local`); internal
-internal notes §1.2, §2.7.
-
-Results.
-* The smoothness hypotheses of the generic laws: the translated stiff-grid and stationary-frame
-  fields are `C¹` (`Numerics.contDiff_shift` at `MatchingStiffGrid.field_contDiff`,
-  `MatchingClosedLoop.abField_smooth`); `Matching.matching_contDiffAt_field` (the translated
-  field is `C¹` near the origin when the load law is `C¹` near the selected point);
-  `MatchingClosedLoop.contDiffAt_zeroInput` (the zero-input field of the reduced port system is
-  `C¹` near the origin).
+`not_eulerPorts_realizationSoundUnder_passive`, `eulerPorts_sound_small_step_local`).
 
 Family and connection conclusions.
 * `MatchingStiffGrid.eulerFamily : Family MatchingStiffGrid.Euler Requirement 4 0`: every

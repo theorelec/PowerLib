@@ -41,25 +41,9 @@ Scope.
   `Dynamics.unstable_of_characteristic_root_re_pos` (`PowerLib/Dynamics/Linearization.lean`); it is
   not restated here.
 
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §2.2 (the Floquet multipliers of the forced trajectory as its stability
-criterion; here the direction of a multiplier outside the unit circle, for the nonlinear
-trajectory); Hahn, *Stability of Motion* (Chetaev's method); the discrete counterpart of
-LeanForControl's quadratic certificate
+Source: Hahn, *Stability of Motion* (Chetaev's method); the discrete counterpart of LeanForControl's
+quadratic certificate
 `LinearSystems.exists_instability_quadratic_certificate_of_complex_eigenvalue_re_pos`.
-
-Results.
-* `abs_dotProduct_le_card`, `gronwallBound_zero_one_nonneg` — elementary bounds for the sup norm
-  and the Grönwall factor (with `Dynamics.gronwallBound_zero_eq_mul`).
-* `clampVec`, `clampField`, `clampVec_of_norm_le`, `norm_clampVec_le`, `norm_clampVec_sub_le`,
-  `continuous_clampVec`, `clampField_eq`, `continuous_clampField`, `lipschitz_clampField` — the
-  field clamped to the tube is continuous and globally Lipschitz and equals `G` on the tube; the
-  coordinate clamp is `SpecialFunctions.clampSym` and its laws are read from
-  `PowerLib/SpecialFunctions/Clamp.lean`.
-* `unstable_of_floquet` — a Floquet multiplier `|μ| > 1` of the linearization makes the periodic
-  (or any) solution `x_*` unstable from every initial time, through the discrete Lyapunov
-  (Stein) certificate `Map.exists_stein_certificate` of `PowerLib/Map/LinearReading.lean` (which
-  also gives the map form `Map.unstable_of_eigenvalue`).
 
 Corrections.
 None: an extension (the instability direction of the multiplier criterion, for the nonlinear

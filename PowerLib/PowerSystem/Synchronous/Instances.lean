@@ -15,33 +15,18 @@ Model boundary.
   excitation or governor dynamics, ideal infinite bus.
 * `VSGInfiniteBus`: VSG / VSM with virtual inertia constant `H` (s), per-unit damping `D_p`,
   reference power `P_ref`, internal EMF `E`, grid voltage `V_g`, grid reactance `X_g`, nominal
-  frequency `ω_s`, on a lossless line.  Export-positive power (GFM family exception,
-  T-gfm-control §1.0).  The per-unit swing `2H ω̇_pu = P_ref − P − D_p ω_pu` is written with
+  frequency `ω_s`, on a lossless line. Export-positive power (GFM family exception). The per-unit
+  swing `2H ω̇_pu = P_ref − P − D_p ω_pu` is written with
   the frequency deviation in rad/s, `ω = ω_s ω_pu`, so `M = 2H/ω_s`, `D = D_p/ω_s`,
   `P = (E V_g / X_g) sin δ`.
 * `ClassicalSMIB`: classical synchronous machine model (`E'` behind `X_d'`, constant `P_m`,
-  generator OUT-positive stator convention, T-sync-machine §1.9); on its physical range it is the
+  generator OUT-positive stator convention); on its physical range it is the
   port-Hamiltonian classical machine `ClassicalSMParams` with `b = E' V_∞ / X_d'`
   (`ClassicalSMIB.toPH`), and it is the lossless slice `φ = π/2`, `θ_g = 0`, `r = X_d'` of
   `PostFaultSMIB` (`PostFaultSMIB.toSwing_classical`).
 * `PostFaultSMIB`: SMIB through a Thevenin impedance `Z_e = R_e + j X_e` with resistance; the
   power-angle curve `P_e = G_e E'² + (E' V_g / |Z_e|) sin(δ − α)` is derived from the complex
-  power `S̄ = Ē' Ī*` (generator OUT-positive, T-transient-stability §1.2).
-
-Source: internal notes §1.1, §1.2, §1.10; internal notes §1.9;
-internal notes §1.2, §1.4;
-internal notes §1, §3.
-
-Results (static evidence on the models; foundation).
-* `VSGInfiniteBus.exists_equilibrium_iff` — equilibria exist iff `|P_ref| ≤ E V_g / X_g`.
-* `VSGInfiniteBus.characteristic_polynomial`, `naturalFrequency_sq`, `dampingRatio_eq` — the
-  corrected characteristic polynomial `2H s² + D_p s + ω_s K_E`, natural frequency and damping
-  ratio (`Criteria.dampingRatio` of the Jacobian); `K_E` is the swing synchronizing
-  coefficient; `naturalFrequency_numeric` — the note's data give `ω_n ≈ 25.07 rad/s`.
-* `ClassicalSMIB.eigenvalues_real_iff` — exact overdamping threshold at the stable equilibrium.
-* `electricalPower_eq` — the electrical power from the complex power `S̄ = Ē' Ī*`,
-  `Ī = (Ē' − V̄_g)/Z_e`; `PostFaultSMIB.Pe_eq_complexPower` — the post-fault power-angle curve is
-  its real part.
+  power `S̄ = Ē' Ī*` (generator OUT-positive).
 
 Family and connection conclusions.
 * No new family: each instance is read through the swing family `Synchronous.Swing.family`
@@ -56,13 +41,6 @@ Family and connection conclusions.
   `δ_s = arcsin((P_m − k₁)/k₂) + k₃` and `δ_u = π − arcsin(·) + k₃` (`|P_m − k₁| < k₂`) are read
   at `PostFaultSMIB.toSwing` by `Swing.deltaS_mem_den_locallyExponentiallyStable` (`D > 0`),
   `Swing.deltaU_mem_den_unstable` and `Swing.deltaS_mem_den_lyapunovStable` (`D ≥ 0`).
-
-Corrections.
-* T-vsg-control §1.10 writes `Δθ̇ = Δω`, `2H Δω̇ = −K_E Δθ − D_p Δω` with `Δω` in per unit and
-  `Δθ` in rad, which drops the factor `ω_s`.  The correct characteristic polynomial is
-  `2H s² + D_p s + ω_s K_E`, so `ω_n² = ω_s K_E / (2H)` and `ζ = D_p / (2 √(2H ω_s K_E))`;
-  with the note's data (`H = 2 s`, `K_E = 8`, `ω_s = 2π·50`) `ω_n ≈ 25.07 rad/s`, not
-  `1.41 rad/s` (`VSGInfiniteBus.naturalFrequency_numeric`).
 -/
 
 noncomputable section
@@ -165,7 +143,7 @@ stable (energy function). -/
   rw [toSwing, SwingParams.sinusoid_deltaS] at this
   exact this
 
-/-- Corrected per-unit characteristic polynomial (T-vsg-control §1.10):
+/-- Corrected per-unit characteristic polynomial:
 `ω_s · M · det(sI − J) = 2H s² + D_p s + ω_s K_E`. -/
 @[tmio M, powerlib_domain] theorem characteristic_polynomial (h : v.Pos) (δ₀ : ℝ) (s : ℂ) :
     (v.ωs : ℂ) * ((v.toSwing.M : ℂ) *
@@ -217,7 +195,7 @@ stable (energy function). -/
   simp only [toSwing, SwingParams.sinusoid_D]
   field_simp
 
-/-- With the note's data `H = 2 s`, `K_E = 8 pu/rad`, `ω_s = 100π rad/s`, the corrected
+/-- With the data `H = 2 s`, `K_E = 8 pu/rad`, `ω_s = 100π rad/s`, the corrected
 natural frequency `√(ω_s K_E / (2H))` lies in `(25, 25.1) rad/s`. -/
 @[tmio T, powerlib_foundation] theorem naturalFrequency_numeric :
     25 < Real.sqrt (100 * Real.pi * 8 / (2 * 2)) ∧
@@ -277,8 +255,8 @@ def toPH (hM : 0 < m.M) (hD : 0 ≤ m.D) (hP : 0 < m.Pmax) : ClassicalSMParams :
     (by simpa using ((m.toSwing.field_eq_zero_iff hM.ne' _).mp heq).2)
     (by simpa [toSwing, SwingParams.syncCoeff] using mul_neg_of_pos_of_neg hP hδ)
 
-/-- Exact overdamping threshold at the stable equilibrium
-(damping-class-dichotomy §3): with `μ = 1 − P_m/P_max ∈ (0, 1]`, all eigenvalues of the
+/-- Exact overdamping threshold at the stable equilibrium: with `μ = 1 − P_m/P_max ∈ (0, 1]`, all
+eigenvalues of the
 linearization at `δ_s` are real iff `D² ≥ 4 M P_max √(μ (2 − μ))`.
 Static evidence on the model, not a connection conclusion. -/
 @[tmio M, powerlib_domain] theorem eigenvalues_real_iff (hM : 0 < m.M) :

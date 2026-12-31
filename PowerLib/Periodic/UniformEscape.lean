@@ -30,11 +30,6 @@ Source: uniformity in the initial time for periodic systems (W. Hahn, *Stability
 1967: for periodic right-hand sides the stability notions are uniform in the initial time);
 the instability theorem `Periodic.unstable_of_floquet` of
 `PowerLib/Periodic/OrbitalInstability.lean`, applied once and transported by periodicity.
-
-Results.
-* `unstable_of_floquet_uniform` — with `G` and `x_*` `T`-periodic: `∃ ε > 0, ∀ s, ∀ δ > 0`, a
-  solution on some `[s, t]` starts within `δ` of `x_*(s)` and reaches the distance `ε`
-  (`ε = min(ε₀, ρ)`, `ε₀` the radius of `unstable_of_floquet` at time `0`).
 -/
 
 noncomputable section

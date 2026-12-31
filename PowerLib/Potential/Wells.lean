@@ -19,53 +19,13 @@ Scope.
   system is formalized here (no model family). The Boltzmann weight `e^{−V/D}` (`D > 0`,
   `Stochastic.FP.gibbs`) is only used as a function of `θ`.
 
-Source: internal notes §1.1–1.5, §1.7 (assumptions on the tilted
-washboard), internal notes §1.4, §1.7–1.8, internal notes §1.4–1.5.
-
-Results.
-* Single well: the quartic `doubleWell a b` (`PowerLib/Potential/DoubleWell.lean`) with `a < 0 ≤ b`,
-  i.e. `V = kθ²/2 + λθ⁴/4` with `k = −a > 0`, `λ = b ≥ 0`: unique critical point and strict global
-  minimum at `0` (`doubleWell_single`); Gaussian normalization of the harmonic well
-  `∫ e^{−kθ²/(2D)} dθ = √(2πD/k)` (Mathlib `integral_gaussian`; `singleWell_normalization`).
-* Double well `V = −aθ²/2 + bθ⁴/4` (`a, b > 0`, `doubleWell`; its derivative, critical points,
-  identity, minimum and barrier are in `PowerLib/Potential/DoubleWell.lean`):
-  `V'' = −a` at `0`, `2a` at `±√(a/b)` (`doubleWell_curvatures`, `V'' = −a + 3bθ²` by
-  `hasDerivAt_doubleWell_deriv`); for every `D > 0` the weight
-  `e^{−V/D}` is
-  strictly increasing on `(−∞, −r]`, decreasing on `[−r, 0]`, increasing on `[0, r]` and
-  decreasing on `[r, ∞)` (`r = √(a/b)`): it stays bimodal (`doubleWell_weight_strictMonoOn_Iic`,
-  `doubleWell_weight_strictAntiOn_Icc_neg`, `doubleWell_weight_strictMonoOn_Icc_pos`,
-  `doubleWell_weight_strictAntiOn_Ici`; maxima `doubleWell_weight_max`, `doubleWell_weight_zero_lt`;
-  for `V` itself `doubleWell_strictAntiOn_Iic`, `doubleWell_strictMonoOn_Icc_neg`,
-  `doubleWell_strictAntiOn_Icc_pos`, `doubleWell_strictMonoOn_Ici`).
-* Washboard `V = V₀ (−cos θ − αθ)` (`V₀ > 0`, `washboard`; defined as the washboard of
-  `PowerLib/Potential/Barrier.lean` with `c = V₀α`, `A = V₀`, `φ = 0`, `washboard_eq`):
-  `V' = V₀ (sin θ − α)` (`Barrier.hasDerivAt_washboard`); a critical point exists iff `|α| ≤ 1`
-  (`washboard_critical_exists_iff`);
-  `α > 1 ⇒ V' < 0` (`washboard_deriv_neg`); at `α = 1` the critical points are `π/2 + 2πk`, where
-  also `V'' = 0` (well and barrier merge; `washboard_critical_merge`).
-* `V(θ + 2πk) = V(θ) − 2πkV₀α` (`washboard_shift_int`): all wells are translates, with
-  identical barrier heights (`washboard_barrier_translate`).
-* For `|α| ≤ 1`, with `θ_min = arcsin α`, `θ_max = π − arcsin α`:
-  `ΔV₊ = V₀[2√(1−α²) + α(2 arcsin α − π)]`, `ΔV₋ = V₀[2√(1−α²) + α(π + 2 arcsin α)]`
-  (`washboard_barriers_eq`: the barriers `Barrier.barrierUp`, `Barrier.barrierDown` at
-  `c = V₀α`, `A = V₀`, `φ = 0`, towards `π − arcsin α` and `−π − arcsin α`);
-  `ΔV₊ = ΔV₋ = 2V₀` at `α = 0` and `ΔV₊ → 0`, `ΔV₋ → 2πV₀` at the fold
-  (`Barrier.barrier_at_zero`, `Barrier.barrier_tendsto_fold`, `c → A⁻`).
-* Curvatures `V''(θ_min) = V₀√(1−α²)`, `V''(θ_max) = −V₀√(1−α²)` and
-  `√(V''(θ_min) |V''(θ_max)|) = V₀√(1−α²)` are `Barrier.washboard_curvatures` and
-  `Barrier.washboard_prefactor` (`√(A² − c²) = V₀√(1−α²)`), so the Kramers prefactor is
-  `2πγ / √(V''(θ_min) |V''(θ_max)|) = 2πγ / (V₀√(1−α²))`.
-* For `α ≠ 0` the weight `e^{−V/D}` is not integrable on `ℝ`
-  (`washboard_weight_not_integrable`, from `Stochastic.FP.gibbs_not_integrable`).
-
 Potential shapes elsewhere: the washboard barrier with a phase shift, `V(θ) = −cθ − A cos(θ + φ)`,
 its minimum over the two saddles and its fold asymptotics are in `PowerLib/Potential/Barrier.lean`;
 the users of the double well are listed in `PowerLib/Potential/DoubleWell.lean`; the washboard
 with `V₀ = A`, `α = B/A` is that of the Adler equation (`PowerLib/PhasePlane/Adler.lean`); the
 fold normal form carries the potential `−μx + x³/3` (`PowerLib/NormalForm/Fold.lean`).
 
-Corrections. (T-potential-wells §1.2–1.3):
+Corrections.:
 * the double-well identity has the opposite sign: `V = +(a²/4b)[1 − (θ/√(a/b))²]² + const`
   (`doubleWell_identity`, `PowerLib/Potential/DoubleWell.lean`), not `−(a²/4b)[…]² + const`;
 * "if `D ~ ΔV` the two peaks merge into one" is false: `e^{−V/D}` is bimodal for every `D > 0`

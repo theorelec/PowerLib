@@ -15,60 +15,29 @@ Conventions fixed by this module:
   the generic planar algebra of `PowerLib/Transform/Planar.lean`.
 * `rot θ` is the counter-clockwise rotation by `θ` (dq → αβ), the complex-symmetric matrix
   `complexSymm (cos θ) (sin θ)` of `e^{jθ}` (`rot_eq_complexSymm`). The Park matrix is
-  `park θ = [[cos θ, sin θ], [-sin θ, cos θ]]` (αβ → dq), exactly the project conventions §4.
+  `park θ = [[cos θ, sin θ], [-sin θ, cos θ]]` (αβ → dq).
   Hence `park θ = rot (-θ)` (`park_eq_rot_neg`) and, in complex form,
   `x^{dq} = x^{αβ} · e^{-jθ}`. `park_mul_rot`, `rot_mul_park`: the two are mutually inverse;
   `frameRotation_power_invariant`: `rot δ` preserves the port power `v·i` (machine frame vs
-  common DQ frame, internal notes §1.2), an instance of `orthogonal_dotProduct`.
+  common DQ frame), an instance of `orthogonal_dotProduct`.
 * `J = [[0, -1], [1, 0]]` generates the rotation (`d/dθ rot θ = J · rot θ`, `rot_mul_J`,
   `rot θ = cos θ I + sin θ J`, `rot_eq_cos_add_sin_J`; `rot_pi`, `continuous_rot`); in complex
   form it is
   multiplication by `j` (`toComplex_J_mulVec`).
 * Scalar components: `parkD θ x_d x_q`, `parkQ θ x_d x_q` are the two rows of `park θ` applied to
-  `(x_d, x_q)` (system → controller frame, the project conventions §D4) and `iparkD`, `iparkQ` those of
+  `(x_d, x_q)` (system → controller frame) and `iparkD`, `iparkQ` those of
   `rot θ` (controller → system); `parkD_ipark` … `iparkQ_park` (inverse pairs), `park_dot` (dot
   product preserved), `park_dist_sq` (`‖z − rot θ w‖ = ‖park θ z − w‖`), `parkD_J`, `parkQ_J`
   (commutation with `J`), `hasDerivWithinAt_parkD_parkQ` (their rotating-frame chain rule
   `(park θ z)' = park θ z' − θ' J park θ z`, on any set).
-* `clarke` is the amplitude-invariant Clarke matrix `(2/3)[[1, -1/2, -1/2], [0, √3/2, -√3/2]]`
-  (the project conventions §4). `clarkePI = parkMatrix 0` is the 3 × 3 power-invariant Clarke matrix
-  with the zero-sequence row (`T-impedance-modeling.md` §1.1, entries `clarkePI_explicit`); it
+* `clarke` is the amplitude-invariant Clarke matrix `(2/3)[[1, -1/2, -1/2], [0, √3/2, -√3/2]]`.
+  `clarkePI = parkMatrix 0` is the 3 × 3 power-invariant Clarke matrix
+  with the zero-sequence row (entries `clarkePI_explicit`); it
   is orthogonal (`parkMatrix_mul_transpose`), so it preserves the dot product
   (`orthogonal_dotProduct`).
 
-Source: internal notes §1.2–§1.4 and the project conventions §4 / §D4
-(Park matrix SSoT), internal notes §1.1 (power-invariant Clarke).
-
 (the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
-
-Results.
-* `parkABC θ = park θ · clarke` is the amplitude-invariant three-phase Park of `T-PU.md` §1.7;
-  `balanced V φ θ` is the balanced positive-sequence signal `V cos(θ − 2πk/3 + φ)`, i.e.
-  `V cvec(θ + φ)` (`balanced_eq_cvec`, zero sum by `cvec_sum`);
-  `negSeq V φ θ = balanced V (−φ) (−θ) = V cvec(−(θ + φ))` is the negative-sequence signal
-  (phases `b`, `c` swapped, `negSeq_eq_cvec`), which is
-  `V e^{−j(θ+φ)}` in αβ (`clarke_mulVec_negSeq`, `toComplex_clarke_negSeq`).
-* The chain rule (`hasDerivAt_rot_mulVec`, `hasDerivAt_mul_cexp`) holds for every differentiable
-  frame angle `θ(t)`, constant or time-varying; for a first-order element `X ẋ = s − Y x` it
-  gives the dq law `ẋ = X⁻¹(s − Y x) − ω J x`
-  (`hasDerivAt_rot_mulVec_firstOrder_iff`). Its first-order form at `θ = 0`
-  (`hasDerivAt_park_mulVec` at `θ = id`, `x` constant, `t = 0`: `d/dθ (park θ · x)|₀ = −J x`)
-  gives the PLL frame projections of `T-gfl-impedance.md` §1.3.
-* The element laws read through Park are with the elements: the αβ / dq KVL of one series R–L
-  branch and its trajectory correspondence (`alphaBetaRL_iff_dqRL`) in
-  `PowerLib/Passive/DqRL.lean`, the node equation of a shunt G–C element in the dq frame
-  (`Passive.ParallelRLC.capacitor_dq`: `C dv/dt = i − G v − ω C J v`, the cross term of
-  `T-gfl-impedance.md` §1.7) in `PowerLib/Passive/Dq.lean`.
-
-Correction (`T-park-transformation.md` §1.5): the note says a fundamental positive-sequence
-vector is "DC in the αβ frame". It is the reverse: `clarke_mulVec_balanced` shows it is the
-rotating vector `V (cos(θ+φ), sin(θ+φ))` in αβ, and `parkABC_mulVec_balanced` shows it is the
-constant `V (cos φ, sin φ)` in dq (in a frame at any other angle `θ'` it is
-`V (cos(θ+φ−θ'), sin(θ+φ−θ'))`, `parkABC_mulVec_balanced_frame`).
-
-Correction (`T-PU.md` §1.7): for the amplitude-invariant Park, `v_a = V cos(ωt + φ)` maps to
-`v_d = V cos φ`, `v_q = +V sin φ` (the note writes `v_q = −V sin φ`).
 -/
 
 noncomputable section
@@ -79,7 +48,7 @@ open Matrix
 def rot (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]
 
-/-- Park transformation `T_{αβ→dq}(θ)` of the project conventions §4. -/
+/-- Park transformation `T_{αβ→dq}(θ)`. -/
 def park (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ]
 
@@ -123,7 +92,7 @@ def park (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 @[tmio M, powerlib_domain] theorem park_mul_rot (θ : ℝ) : park θ * rot θ = 1 := by
   rw [park_eq_rot_neg, ← rot_add, neg_add_cancel, rot_zero]
 
-/-- T-power-system-ph §1.2: the rotation `R(δ)` is orthogonal, so the port power
+/-- The rotation `R(δ)` is orthogonal, so the port power
 `v_d i_d + v_q i_q` is the same in the machine frame and in the common DQ frame. -/
 @[tmio M, powerlib_domain] theorem frameRotation_power_invariant (δ : ℝ) (v i : Fin 2 → ℝ) :
     (rot δ *ᵥ v) ⬝ᵥ (rot δ *ᵥ i) = v ⬝ᵥ i :=
@@ -153,7 +122,7 @@ def park (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   simp only [funext rot_eq_cos_add_sin_J]
   fun_prop
 
-/-! ## Complex form versus matrix form (`T-park-transformation.md` §1.2) -/
+/-! ## Complex form versus matrix form -/
 
 /-- Matrix rotation is complex multiplication by `e^{jθ}`. -/
 @[tmio M, powerlib_domain] theorem toComplex_rot_mulVec (θ : ℝ) (x : Fin 2 → ℝ) :
@@ -161,7 +130,7 @@ def park (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   rw [rot_eq_complexSymm, toComplex_complexSymm_mulVec, mul_comm, ← Complex.exp_ofReal_mul_I_re,
     ← Complex.exp_ofReal_mul_I_im, Complex.eta]
 
-/-- Park is complex multiplication by `e^{-jθ}`: `x^{dq} = x^{αβ} e^{-jθ}` (§1.2 boxed). -/
+/-- Park is complex multiplication by `e^{-jθ}`: `x^{dq} = x^{αβ} e^{-jθ}`. -/
 @[tmio M, powerlib_domain] theorem toComplex_park_mulVec (θ : ℝ) (x : Fin 2 → ℝ) :
     toComplex (park θ *ᵥ x) = toComplex x * Complex.exp (-(θ * Complex.I)) := by
   rw [park_eq_rot_neg, toComplex_rot_mulVec]
@@ -176,9 +145,9 @@ def park (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
     EuclideanSpace.norm_sq_eq]
   simpa [Fin.sum_univ_two, Real.norm_eq_abs, sq_abs, dotProduct, sq] using h
 
-/-! ## Chain rule in a rotating frame (`T-park-transformation.md` §1.3) -/
+/-! ## Chain rule in a rotating frame -/
 
-/-- Matrix form of the §1.3 chain rule: if `x^{αβ}(t) = rot θ(t) · x^{dq}(t)` then
+/-- Matrix form of the chain rule: if `x^{αβ}(t) = rot θ(t) · x^{dq}(t)` then
 `ẋ^{αβ} = rot θ · (ẋ^{dq} + ω J x^{dq})`, with `ω = θ̇` (any differentiable frame angle). -/
 @[tmio M, powerlib_domain] theorem hasDerivAt_rot_mulVec {θ : ℝ → ℝ} {ω : ℝ} {x : ℝ → Fin 2 → ℝ}
     {x' : Fin 2 → ℝ} {t : ℝ} (hθ : HasDerivAt θ ω t) (hx : HasDerivAt x x' t) :
@@ -228,7 +197,7 @@ the dq law `ẋ = X⁻¹(s − Y x) − ω J x` does (the cross term `ω X J x`)
     rw [← this, add_sub_cancel_right]
   · rwa [hx', sub_add_cancel] at h
 
-/-- Complex form of the §1.3 boxed chain rule:
+/-- Complex form of the chain rule:
 `d/dt (x^{dq} e^{jθ}) = (ẋ^{dq} + jω x^{dq}) e^{jθ}`. -/
 @[tmio T, powerlib_foundation] theorem hasDerivAt_mul_cexp {θ : ℝ → ℝ} {ω : ℝ} {z : ℝ → ℂ} {z' : ℂ}
     {t : ℝ} (hθ : HasDerivAt θ ω t) (hz : HasDerivAt z z' t) :
@@ -238,7 +207,7 @@ the dq law `ẋ = X⁻¹(s − Y x) − ω J x` does (the cross term `ω X J x`)
   convert hz.mul he using 1
   ring
 
-/-! ## Park transformation components (the project conventions §D4) -/
+/-! ## Park transformation components -/
 
 section Components
 
@@ -327,7 +296,7 @@ def clarke : Matrix (Fin 2) (Fin 3) ℝ :=
 `[[1, 0], [−1/2, √3/2], [−1/2, −√3/2]]`. -/
 def clarkeInv : Matrix (Fin 3) (Fin 2) ℝ := (3 / 2 : ℝ) • clarkeᵀ
 
-/-- Power-invariant Clarke `abc → αβ0` with zero-sequence row (`T-impedance-modeling.md` §1.1):
+/-- Power-invariant Clarke `abc → αβ0` with zero-sequence row:
 the power-invariant Park matrix at angle `0`. -/
 abbrev clarkePI : Matrix (Fin 3) (Fin 3) ℝ := parkMatrix 0
 
@@ -373,7 +342,7 @@ zero-sequence free. -/
 /-! ## Three-phase Park and balanced positive-sequence signals -/
 
 /-- Amplitude-invariant three-phase Park `T^A(θ) = park θ · clarke` (abc → dq, zero-sequence
-row dropped), as in `T-PU.md` §1.7. -/
+row dropped). -/
 def parkABC (θ : ℝ) : Matrix (Fin 2) (Fin 3) ℝ := park θ * clarke
 
 /-- Balanced positive-sequence three-phase signal of amplitude `V` and phase `φ` at electrical

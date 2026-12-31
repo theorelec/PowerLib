@@ -16,13 +16,6 @@ Source: the converging-input converging-state argument (E. D. Sontag, "A remark 
 converging-input converging-state property", *IEEE Trans. Autom. Control* 48 (2003) 313–314)
 for the scalar logistic equation; the fences are the comparison theorem
 `image_le_of_deriv_right_lt_deriv_boundary'` of Mathlib.
-
-Results.
-* `ge_of_fence`, `le_of_fence`: a level that the derivative crosses strictly upwards
-  (downwards) is never crossed back.
-* `tendsto_zero_or_one`: under the bound above, `y(t) → 0` or `y(t) → 1`. For every
-  `δ ∈ (0, 1/2]`, once `h ≤ aδ/8`, either `y < δ²` from then on or `y` enters
-  `[(1 − δ)², (1 + δ)²]` and stays there.
 -/
 
 noncomputable section

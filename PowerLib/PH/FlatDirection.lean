@@ -15,14 +15,7 @@ Scope.
 * Generic: arbitrary `NonlinearModel n m` with entrywise `C¹` structure matrices `J`, `R` and a
   linear gradient; no model. A constant drift `c` covers frame-rotation terms that do no work.
 
-Source: `PowerLib/PH/Linearization.lean`, `PowerLib/Dynamics/ConverseLinearization.lean`;
-internal notes §1.10 (the linearization `(J* − R*) Q`).
-
-Results.
-* `NonlinearModel.not_locallyExponentiallyStable_of_col_eq_zero`.
-* Instances: the seven-state dq machine and the 11-state single machine, node and link models
-  (`PowerLib/PowerSystem/Synchronous/PH.lean`, `PowerLib/PowerSystem/Synchronous/SMIB11PH.lean`),
-  whose Hamiltonians do not depend on the rotor angle.
+Source: `PowerLib/PH/Linearization.lean`, `PowerLib/Dynamics/ConverseLinearization.lean`.
 
 Family and connection conclusions.
 * None: a generic behavioural law on fields; the instances publish their conclusions through

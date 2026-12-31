@@ -6,8 +6,7 @@ import PowerLib.Dynamics.Degenerate.WeakFocus
 
 /-! # Rate-coupled GFL PLL at the boundary angle: Hopf normal form
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Model boundary.
 The model of `PowerLib/GridTiedConverter/GFL/RatePLL.lean`, unchanged: a single
@@ -21,30 +20,8 @@ limiter, dc link, outer loop, line resistance or `L_f`. Every parameter is an ar
 in `RatePLL.family`. All statements are local, about the full nonlinear field translated to the
 selected point `(θ*, 0)` (`RatePLL.Model.field`).
 
-Source: internal notes (推论二 `tan θ_H`, 推论五 GFL 速率耦合 Hopf 全参数亚临界,
-lyap1 网格); model `GFLRate` in `.../archive/simulation/src/gfl_gfm_contrast_sim/models.py`.
-Normal form and `κ` derived in SymPy (Kuznetsov's planar `l₁` formula cross-checked numerically).
-
-Results.
-Normal form (static). Write `A = V cos θ*`, `B = V sin θ*`, `b = −L_g i_d`, `α = k_i/D₀`,
-`β = k_p/D₀`, `φ = θ − θ*`, `w = x − b φ` and `N(φ) = A(φ − sin φ) + B(1 − cos φ)` (`hopfN`). At a
-balanced point the corrected integrator obeys `ẇ = −Aφ + N(φ)` exactly, and on the boundary
-`tr J = 0` (i.e. `k_i b = k_p A`, the angle `tan θ* = ω_s k_p/k_i` of `RatePLL`) the angle obeys
-`φ̇ = αw + βN(φ)`: a sinusoidal Liénard system with `det J = αA > 0`. The normal-form
-polynomials and their identities are generic, in `Dynamics.Degenerate`
-(`PowerLib/Dynamics/Degenerate/WeakFocus.lean`):
-* `hopf_lie_poly`: for the explicit polynomial `hopfW` (quadratic part `(φ² + (α/A) w²)/2`, six
-  cubic/quartic monomials) the derivative along the cubic truncation `N₃ = Bφ²/2 + Aφ³/6` is
-  `−κ (φ² + (α/A) w²)²` plus eight monomials of degree five and six, with
-  `κ = −β(A² + B²)/(16A) = −k_p V²/(16 D₀ V cos θ*)` (`hopfκ`; first Lyapunov quantity, computed in
-  SymPy and checked here by `field_simp; ring`).
-* `hopfN_sub_hopfN3_isBigO`: `N − N₃ = O(φ⁴)` (Mathlib's `Real.sin_bound`, `Real.cos_bound`).
-* `hasFDerivAt_lyapPoly`, `contDiff_lyapPoly`: derivative and smoothness of the polynomial in the
-  coordinates `(φ, w)`.
-* The stability laws of a `C¹` field in this normal form (generic, same module):
-  `localAsymptoticStable_of_sineLienard` (`κ > 0`), `unstable_of_sineLienard` (`κ < 0`, Chetaev)
-  and `not_localAsymptoticStable_of_sineLienard_conservative` (`β = 0`, conserved energy).
-Since `α/A = det J/A² > 0`, `κ > 0 ⇔ k_p k_i < 0`.
+Source: Normal form and `κ` derived in SymPy (Kuznetsov's planar `l₁` formula cross-checked
+numerically).
 
 Family and connection conclusions.
 * `mem_den_locallyAsymptoticallyStable_of_hopf`: on the boundary (balanced, `D₀ ≠ 0`, `tr J = 0`,

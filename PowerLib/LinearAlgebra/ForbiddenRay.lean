@@ -19,31 +19,9 @@ Scope.
   (generalized Nyquist) is not formalized here; `det_one_add_ne_zero` only records that exclusion
   makes the return difference `det(1 + L)` nonzero at that frequency.
 
-Source: the specification note "分散式阻抗稳定性规范：问题表述与形式化规格" (2026-12-27), §1.2,
-§3.1–§3.4, §5.2, §6.1–§6.2, reorganizing Stojanović et al., "Decentralized Impedance
-Specifications for Grid-Connected Converters", IEEE JESTPE 2026, DOI 10.1109/JESTPE.2026.3765798;
-Gershgorin discs from Mathlib (`eigenvalue_mem_ball`), the spectral norm from Mathlib's L2
+Source: Gershgorin discs from Mathlib (`eigenvalue_mem_ball`), the spectral norm from Mathlib's L2
 operator norm (`Matrix.l2_opNorm_mulVec`), positive realness at one frequency from
 `PowerLib/PH/PositiveReal.lean` (`PH.PositiveRealAt`, `PH.positiveRealAt_iff_re`).
-
-Results.
-* Definitions: `formRe` (`Re xᴴ A x`), `vecNormSq` (`Re xᴴ x`), `forbiddenRay`, `RayExcluded`
-  (no eigenvalue in `forbiddenRay`), `rayExcluded_iff` (the ray as `−r`, `r ≥ 1`).
-* Form algebra: `formRe_add`, `formRe_smul`, `formRe_one`, `vecNormSq_nonneg`, `vecNormSq_pos`,
-  `star_dotProduct_self_im`, `positiveRealAt_iff_formRe`.
-* Exclusion lemmas: `rayExcluded_zero`; small gain `rayExcluded_of_norm_mul_lt`
-  (`σ̄(Z) σ̄(Y) < 1`); Gershgorin `rayExcluded_of_gershgorin`; similarity
-  `rayExcluded_of_similar`; multiplier `rayExcluded_of_multiplier` (`He(R) ⪰ 0`,
-  `He(R (L + I)) ≻ 0`); (rotated) net damping `rayExcluded_of_passive_grid` (matrix margin,
-  only `He(R Y_g) ⪰ 0`) and `rayExcluded_of_net_damping` (scalar margin `ν > 0`).
-* Comparison: `formRe_add_pos_of_norm_lt` (`σ̄(L) < t ⇒ He(L) + t I ≻ 0`: small gain implies the
-  identity multiplier).
-* Star-shaped reduction: `rayExcluded_iff_of_starShaped` (on a set star-shaped about `0` it is
-  enough to exclude the eigenvalue `−1`); `det_one_add_ne_zero`.
-* Exactness of passivity: `exists_formRe_pos_mulVec_eq` (given `y ≠ 0`, `Re yᴴ z > 0`, a `Z`
-  with `He(Z) ≻ 0` and `Z y = z`), `exists_eigen_neg_one_of_formRe_neg`,
-  `positiveRealAt_iff_rayExcluded` (`He(Y) ⪰ 0` iff `Z Y` excludes the ray for every `Z` with
-  `He(Z) ≻ 0`).
 -/
 
 namespace PowerLib.LinearAlgebra

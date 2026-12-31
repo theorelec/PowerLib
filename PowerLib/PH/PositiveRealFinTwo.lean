@@ -15,29 +15,10 @@ Scope.
 
 Source: the trace–determinant test for a `2 × 2` Hermitian matrix (R. A. Horn and C. R. Johnson,
 *Matrix Analysis*, 2nd ed., Cambridge 2013, §7.1, §7.2 (positive semidefiniteness of principal
-minors)); positive realness at one frequency, internal notes §1.10; the port
-admittances of `PowerLib/GridTiedConverter/GFM/Port/Admittance.lean`,
+minors)); the port admittances of `PowerLib/GridTiedConverter/GFM/Port/Admittance.lean`,
 `PowerLib/GridTiedConverter/GFM/Port/DroopAdmittance.lean` and
 `PowerLib/GridTiedConverter/GFM/Port/CascadeAdmittance.lean`, which read these laws (the
 PCC-measured droop admittance through `positiveRealAt_inv_mul_iff`).
-
-Results.
-* `syncY N T B K C_i C_v = (N + B K C_i)⁻¹ (T + B K C_v)` solves
-  `(N + B K C_i) Y = T + B K C_v` (`syncY_spec`): the elimination of two feedback channels
-  `c = −K (C_i i + C_v v)` from `N i + T v = B c`.
-* `positiveRealAt_fin_two_iff`: `G + Gᴴ ⪰ 0` iff `Re G₀₀ ≥ 0`, `Re G₁₁ ≥ 0` and
-  `|G₀₁ + conj G₁₀|² ≤ 4 Re G₀₀ Re G₁₁`; `positiveRealAt_fin_two_iff_trace`: the same test as
-  `trace (G + Gᴴ) ≥ 0` and `det (G + Gᴴ) ≥ 0`, i.e. `Re G₀₀ + Re G₁₁ ≥ 0` and
-  `|G₀₁ + conj G₁₀|² ≤ 4 Re G₀₀ Re G₁₁`.
-* `positiveRealAt_inv_mul_iff` (any size): for invertible `A`, `A⁻¹ N` is positive real iff
-  `N Aᴴ` is (`A⁻¹ N + (A⁻¹ N)ᴴ = A⁻¹ (N Aᴴ + A Nᴴ) A⁻ᴴ`): the criterion for an admittance that is
-  not the inverse of an impedance, such as a port law `syncY` with a voltage channel.
-* `positiveRealAt_complexSymm_add_iff`: for `Z = (z I + x J) + K` with `x` real and `K` traceless
-  on the diagonal (`K₁₁ = −K₀₀`), positive real iff `Re z ≥ 0` and
-  `4 (Re K₀₀)² + |K₀₁ + conj K₁₀|² ≤ 4 (Re z)²`.
-* `positiveRealAt_orthogonal_iff`: `Qᵀ G Q` is positive real iff `G` is (`Q Qᵀ = I`, real `Q`).
-* `normSq_mul_hermDefect`: for `t K₀₀ = r` (`r` real) and `t (K₀₀² + K₀₁ K₁₀) = −λ` (`λ` real),
-  `|t|² (4 (Re K₀₀)² + |K₀₁ + conj K₁₀|²) = 4 r² + |t K₀₁ + conj (t K₁₀)|²`.
 
 Family and connection conclusions.
 * None: every result is a static matrix identity or criterion (public foundation).

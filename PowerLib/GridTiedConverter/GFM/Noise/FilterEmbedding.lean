@@ -33,31 +33,8 @@ Model boundary.
 * Excluded: line and filter-capacitor dynamics, inner voltage/current loops, Q–V droop (constant
   `E`), PLL, delay, PWM, current limiting; continuous time.
 
-Source: GFM counterpart study, note t2-noise item 3 and script s8 (three-state Stratonovich and Itô
-terms; derived and checked symbolically, scratch notes outside the repository); internal
-internal notes §1.2, §1.5 (generator, Itô/Stratonovich drift conversion); Kundur, *Power
-System Stability and Control* (1994), Ch. 6 (power through a series impedance); the two-state
-counterpart `PowerLib/GridTiedConverter/GFM/Noise/Embedding.lean`.
-
-Results.
-* `Params3.noisyField_eq`: the disturbed field is the lossy three-state field
-  `GFM.VSMLPFLossy.field` plus `B(δ) w` exactly, with the noise matrix
-  `B(δ) = !![0, −1, 0, 0; 1/M, κ D/M, 0, 0; 0, 0, ω_c k sin(δ − α), −ω_c k cos(δ − α)]`
-  (`k = E/|Z|`, from `GFM.Noise.Params.sourcePower_noise`): the voltage noise reaches the
-  frequency only through the filter state.
-* `Params3.diffusion_mul_transpose`: `h hᵀ` is block diagonal, `(δ, ω)` block
-  `!![ε², −κ D ε²/M; −κ D ε²/M, (σ_P² + κ² D² ε²)/M²]`, filter entry
-  `ω_c² k² (σ_d² sin²(δ − α) + σ_q² cos²(δ − α))`.
-* `Params3.ito_eq`: for every Hessian `K` of any candidate energy,
-  `Δ_Itô = ½ (ε² K₀₀ − κ D ε²/M (K₀₁ + K₁₀) + (σ_P² + κ² D² ε²)/M² K₁₁ +
-  ω_c² k² (σ_d² sin² + σ_q² cos²) K₂₂)`: with nominal damping only diagonal Hessian entries enter,
-  and an energy with `K₁₁ = M` (any extension of the swing kinetic energy) gives the set-point term
-  `σ_P²/(2M)` of the two-state model (`GFM.Noise.Params.ito_eq`).
-* `Params3.strat_eq_zero`: the Stratonovich drift correction of the merged noise vanishes for every
-  channel, both damping references and state-dependent voltage rows: the only state-dependent
-  entries are the filter-row voltage entries, which depend on the angle only, while the angle row
-  of those columns is zero (`Stochastic.SPH.stratCorrection_comp_coord`). The Itô and
-  Stratonovich drifts coincide, as for two states (`GFM.Noise.Params.strat_eq_zero`).
+Source: Kundur, *Power System Stability and Control* (1994), Ch. 6 (power through a series
+impedance); the two-state counterpart `PowerLib/GridTiedConverter/GFM/Noise/Embedding.lean`.
 -/
 
 noncomputable section

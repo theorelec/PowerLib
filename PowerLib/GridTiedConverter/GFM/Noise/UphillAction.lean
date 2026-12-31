@@ -23,26 +23,9 @@ Model boundary.
   `F = U(δ)`.
 * Deterministic variational statements only, as in `GFM.Noise.FilterQuasiPotential`.
 
-Source: Freidlin, Wentzell, *Random Perturbations of Dynamical Systems* (1984), Ch. 4 (uphill
-paths of a damped system with momentum noise follow the feedback of the energy); the energy `F`,
-the identity and the uphill rate were derived and checked symbolically (sympy, exact, symbolic
-parameters) in the audit scratch notes outside the repository; the controlled-action objects of
-`PowerLib/Stochastic/ControlledAction.lean`.
-
-Results.
-* `Params3.uphillEnergy`, `Params3.uphillEnergyDeriv`, `Params3.hasFDerivAt_uphillEnergy`,
-  `Params3.uphillEnergy_rest` (`F(δ, 0, P_ref) = U(δ)`); `Params3.controlField_setPoint` (the
-  controlled field in coordinates).
-* `Params3.action_identity` (every control value): with `W = σ_P u`, `v = W − 2Dω` and
-  `a = ω̇` the frequency row of the controlled field,
-  `½ W² = 2D dF(ẋ) + ½ v² + (2D/ω_c) a v − (2DM/ω_c) a²`.
-* `Params3.uphill_rate`: along the uphill feedback `σ_P u = 2Dω` (`v = 0`),
-  `dF(ẋ) = D ω² + (M/ω_c) a²`, `a = (P_ref − P_f + D ω)/M`.
-* `Params3.uphillEnergy_sub_eq` (energy balance `F(φ(T)) − F(φ(0)) = D∫ω² + (M/ω_c)∫a²`
-  along an uphill path), `Params3.controlAction_uphill`, `Params3.setPointQP_le_uphill`: an
-  admissible uphill pair
-  `(φ, u)` on `[0, T]` has the action `(2D/σ_P²)(F(φ(T)) − F(φ(0)) − (M/ω_c)∫₀ᵀ a²)`, which
-  bounds the quasi-potential from `φ(0)` to `φ(T)`.
+Source: Freidlin, Wentzell, *Random Perturbations of Dynamical Systems* (1984), Ch. 4 (uphill paths
+of a damped system with momentum noise follow the feedback of the energy); the controlled-action
+objects of `PowerLib/Stochastic/ControlledAction.lean`.
 -/
 
 noncomputable section

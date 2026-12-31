@@ -34,12 +34,6 @@ eigenvalues at an exceptional point, `O(ε^{1/q})`); the standard counterexample
 `SpectralCount.isUnit_sub_of_resolvent`; Mathlib `mul_neg_geom_sum`,
 `tendsto_rpow_neg_nhdsGT_zero`.
 
-Results.
-* `eigenvalues_of_resolvent_growth` — the `O(‖F − E‖^{1/q})` bound and the count.
-* `jordanShift`, `jordanBlock`, `jordanCorner`; `jordan_resolvent`, `rootsIn_jordanBlock`,
-  `jordan_perturbation`.
-* `jordan_corner_eigenvalue`, `norm_jordanCorner_le`, `jordan_rate_sharp`.
-
 Corrections.
 None: the brief's claim "`O(ε^{1/q})` and no better in general" is proved as stated.
 

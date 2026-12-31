@@ -34,28 +34,8 @@ Scope.
 
 Source: finite-time stability over a horizon with given bounds (Dorato 1961; Amato, Ariola and
 Dorato 2001) and its stochastic form bounded through a nonnegative storage (Kushner 1966); the
-engineering reading of stability as the exceedance of thresholds on a few physical quantities
-(internal notes §1.3, F3); generated adjoints
-(`PowerLib/TMIO/Generate.lean`).
-
-Results.
-* Horizons: `exceeds_mono`, `exceeds_sSup_iff`, `exceedance_mono`, `exceedance_sSup` (continuity
-  from below, no measurability), `holds_safe_sSup` (the infinite horizon is the meet of
-  the finite horizons), `den_safe_antitone`, `holds_meanSquare_sSup`.
-* Levels: `holds_safe_iInf`, `holds_meanSquare_iInf`.
-* The connections: `certifiedHorizon F ε` and `worstExceedance F T`, arbitrary-infimum
-  preserving maps from sets of models; `le_certifiedHorizon_iff`, `gc_certifiedHorizon`,
-  `generate_certifiedHorizon`, `gc_worstExceedance`, `generate_worstExceedance` (the generated
-  adjoints are the safety denotations).
-* Safe sets: `exceeds_antitone_safe`, `exceedance_antitone_safe`, `holds_safe_iInter_null`
-  (almost surely: countable intersections), `holds_safe_undisturbed_iff`,
-  `isLeast_safe_undisturbed` (the reachable set is the least certified safe set);
-  `not_holds_safe_inter`, `not_isLeast_safe` (at a positive level, for the drift `ẋ = ω₀` from
-  the origin with `ω₀ = ±1`, each with probability `1/2`);
-  `drift_exceeds_iff` (the drift leaves a set exactly when the line `t ↦ c t` does).
-* Certificates: `exceedance_le_of_storage` (Kushner's bound), `holds_safe_of_storage`;
-  `meas_ge_le_of_meanSquare` (a mean-square bound bounds the probability of a large state at each
-  time).
+engineering reading of stability as the exceedance of thresholds on a few physical quantities (F3);
+generated adjoints (`PowerLib/TMIO/Generate.lean`).
 
 Family and connection conclusions.
 * No family: the laws hold for every family, which uses them through its own denotations.

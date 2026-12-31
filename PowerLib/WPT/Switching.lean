@@ -71,21 +71,6 @@ for zero-voltage switching (Steigerwald, *IEEE Trans. Power Electron.* 3 (1988) 
 dead-time charge balance `2 C_n V_dc ≤ |i| t_d` of soft-switched bridge legs; the waveform
 `SpecialFunctions.phasorWave` (`PowerLib/SpecialFunctions/PhasorPeak.lean`); the joint limit
 `JointLimits.exists_power_eq`, `JointLimits.isGreatest_power` (`PowerLib/WPT/JointLimits.lean`).
-
-Results.
-* `switchTime` (`t₀ = (−arg V − π/2)/ω`), `zvsReactive` (`Q_min = √2 C_n V_dc ‖V‖/t_d`),
-  `switchingLoss` (`P_sw = (ω/2π) n_sw k |i(t₀)|`), `lossReactive`
-  (`Q_max = √2 π P_max ‖V‖/(n_sw k ω)`).
-* `rising_iff` (for `ω > 0`: `v(t) = 0 ∧ v'(t) > 0` iff `V ≠ 0` and `t = t₀ + 2πk/ω`, `k ∈ ℤ`).
-* `current_eq` (at a rising crossing `i(t₀) = −√2 Q/‖V‖`), `current_falling` (at `t₀ + π/ω` the
-  voltage crosses zero falling and `i = √2 Q/‖V‖`).
-* `zvs_iff` (`i(t₀) ≤ 0` and `i(t₀ + π/ω) ≥ 0` iff `Q ≥ 0`), `transition_iff` (the node swings
-  `V_dc` within `t_d` under the switched current iff `Q ≥ Q_min`).
-* `switchingLoss_eq` (`P_sw = (ω/2π) n_sw k √2 |Q|/‖V‖`), `switchingLoss_le_iff`
-  (`P_sw ≤ P_max ↔ |Q| ≤ Q_max`).
-* `isGreatest_power_window` (with `Q_min ≤ Q_max`, the exact largest power of the lossless resonant
-  link under the bridges, the primary flux limit and the window `Q_min ≤ Q`, `|Q| ≤ Q_max` is the
-  value of `JointLimits.isGreatest_power`).
 -/
 
 noncomputable section

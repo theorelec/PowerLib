@@ -15,21 +15,6 @@ Scope.
 * That `P⁺` is the conditional covariance of a linear-Gaussian model is proved in
   `PowerLib/Estimation/KalmanGaussian.lean` (scalar, `kalman_condExp_eq`, `kalman_condVar_eq`)
   and `PowerLib/Estimation/KalmanGaussianVector.lean` (vector).
-
-Source: internal notes §1.1 (measurement update `S = H P Hᵀ + R`,
-`K = P Hᵀ S⁻¹`, `P⁺ = (I − K H) P`, Joseph form `(I − KH) P (I − KH)ᵀ + K R Kᵀ`, "symmetric PSD
-by construction"), §1.3 (Joseph form equals the short form at the exact gain), §1.8 (information
-form `Ω⁺ = Ω⁻ + Σⱼ Hⱼᵀ Rⱼ⁻¹ Hⱼ` for independent sensors).
-
-Results.
-* `joseph_posSemidef` — for **any** gain `K`, `P ⪰ 0`, `R ⪰ 0` ⇒ Joseph form `⪰ 0` (an instance
-  of the prediction law `predict_posSemidef`, `PowerLib/Estimation/KalmanPredict.lean`).
-* `joseph_eq_short` — if `K S = P Hᵀ` (exact gain), the Joseph form equals `(I − K H) P`.
-* `joseph_eq_optimal_add` — for symmetric `P, R`, `J(K) = J(K*) + (K − K*) S (K − K*)ᵀ`; hence
-  `joseph_optimal_le`: the Kalman gain minimizes the posterior covariance in the Loewner order.
-* `information_form` — `(P⁻¹ + Hᵀ R⁻¹ H)⁻¹ = (I − K H) P` (Woodbury, Mathlib
-  `Matrix.add_mul_mul_inv_eq_sub`), and `gain_information_form`: `K = P⁺ Hᵀ R⁻¹`.
-* `information_add_two_sensors` — stacked independent sensors add their information.
 -/
 
 noncomputable section
@@ -49,7 +34,7 @@ def joseph (P : Matrix (Fin n) (Fin n) ℝ) (H : Matrix (Fin p) (Fin n) ℝ)
 def innov (P : Matrix (Fin n) (Fin n) ℝ) (H : Matrix (Fin p) (Fin n) ℝ)
     (R : Matrix (Fin p) (Fin p) ℝ) : Matrix (Fin p) (Fin p) ℝ := H * P * Hᵀ + R
 
-/-- **The Joseph form is PSD for every gain** (§1.1): the prediction form `Φ P Φᵀ + Q` with
+/-- **The Joseph form is PSD for every gain**: the prediction form `Φ P Φᵀ + Q` with
 `Φ = I − K H`, `Q = K R Kᵀ` (`predict_posSemidef`). -/
 @[tmio T, powerlib_foundation] theorem joseph_posSemidef {P : Matrix (Fin n) (Fin n) ℝ}
     {R : Matrix (Fin p) (Fin p) ℝ} (hP : P.PosSemidef) (hR : R.PosSemidef)
@@ -66,7 +51,7 @@ def innov (P : Matrix (Fin n) (Fin n) ℝ) (H : Matrix (Fin p) (Fin n) ℝ)
     Matrix.mul_assoc]
   abel
 
-/-- **At the exact gain `K S = P Hᵀ` the Joseph form equals `(I − K H) P`** (§1.3). -/
+/-- **At the exact gain `K S = P Hᵀ` the Joseph form equals `(I − K H) P`**. -/
 @[tmio T, powerlib_foundation] theorem joseph_eq_short {P : Matrix (Fin n) (Fin n) ℝ}
     {H : Matrix (Fin p) (Fin n) ℝ} {R : Matrix (Fin p) (Fin p) ℝ} {K : Matrix (Fin n) (Fin p) ℝ}
     (hK : K * innov P H R = P * Hᵀ) : joseph P H R K = (1 - K * H) * P := by
@@ -113,7 +98,7 @@ def innov (P : Matrix (Fin n) (Fin n) ℝ) (H : Matrix (Fin p) (Fin n) ℝ)
 
 /-! ## Information form -/
 
-/-- **Information form (§1.8, Woodbury)**: for invertible `P`, `R` and `S = H P Hᵀ + R`,
+/-- **Information form (Woodbury)**: for invertible `P`, `R` and `S = H P Hᵀ + R`,
 `(P⁻¹ + Hᵀ R⁻¹ H)⁻¹ = P − P Hᵀ S⁻¹ H P = (I − K H) P` with `K = P Hᵀ S⁻¹`. -/
 @[tmio T, powerlib_foundation] theorem information_form {P : Matrix (Fin n) (Fin n) ℝ}
     {H : Matrix (Fin p) (Fin n) ℝ} {R : Matrix (Fin p) (Fin p) ℝ}

@@ -33,14 +33,7 @@ Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local
 `not_eulerStep_realizationSoundUnder` and their `_local` forms, `contDiffAt_shift`),
 `PowerLib/PowerSystem/Synchronous/Swing.lean` (`family_isAutonomous`, `SwingParams.contDiff_field`,
 `mem_den_locallyExponentiallyStable`), `PowerLib/PowerSystem/Synchronous/GeneralSwing.lean`
-(`family_isAutonomous`, `mem_den_locallyExponentiallyStable_iff_of_sinusoid`); internal
-internal notes §1.2, §2.7.
-
-Results.
-* The translated swing field is `C¹` (`Numerics.contDiff_shift` of
-  `SwingParams.contDiff_field`), the smoothness hypothesis of the generic laws;
-  `GeneralSwing.contDiffAt_field`: the translated field with an arbitrary law is `C¹` near the
-  origin when the law is `C¹` near the selected point.
+(`family_isAutonomous`, `mem_den_locallyExponentiallyStable_iff_of_sinusoid`).
 
 Family and connection conclusions.
 * `Swing.eulerFamily : Family Swing.Euler Requirement 2 0`: every integration read as its Euler

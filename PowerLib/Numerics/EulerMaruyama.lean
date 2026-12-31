@@ -23,31 +23,6 @@ Model boundary.
   The resulting deterministic recursions are then analysed.
 * These are statements about the discrete scheme only; nothing is claimed about the
   continuous-time SDE.
-
-Source: internal notes §1.14.1 (Euler–Maruyama step),
-§1.14.5 (mean-square stability regions of explicit and drift-implicit EM).
-
-Results.
-* `em_multiplicative_ms_tendsto_zero_iff`, `msFactorEM_lt_one_iff` — explicit EM on the
-  multiplicative-noise equation is mean-square stable iff `(1-λh)² + β²h < 1`, i.e. (for
-  `h > 0`) iff `λ²h < 2λ - β²`: a step-size restriction.
-* `em_additive_secondMoment_ge`, `em_additive_not_tendsto_zero`,
-  `em_additive_secondMoment_tendsto` — additive noise with `β ≠ 0`: the second moment is at
-  least `β²h` after one step, so it never tends to `0`; when `(1-λh)² < 1` it converges to
-  `β²h / (1 - (1-λh)²)` whatever the initial value.
-* `driftImplicit_msFactor_lt_one`, `driftImplicit_msFactor_counterexample` — drift-implicit EM:
-  when the SDE is mean-square stable (`β² < 2λ`, `λ > 0`) the factor is `< 1` for every step
-  `h > 0`; without `β² < 2λ` this fails (`λ = 1`, `β = 2`, `h = 1`).
-
-Corrections.
-* T-sde-systems §1.14.5: the note states the criterion `|1-λΔt|² + β²Δt < 1` for the
-  *additive*-noise test equation `dX = -λX dt + β dW`. That criterion is the mean-square
-  criterion of the *multiplicative*-noise equation `dX = -λX dt + βX dW`
-  (`em_multiplicative_ms_tendsto_zero_iff`). For additive noise with `β ≠ 0` the second moment
-  never tends to `0` (`em_additive_secondMoment_ge`); it converges to `β²h / (1 - (1-λh)²)` iff
-  `|1-λh| < 1` (`em_additive_secondMoment_tendsto`). Likewise the drift-implicit "A-stability"
-  holds for every step `h > 0` exactly when the SDE itself is mean-square stable, `β² < 2λ`
-  (`driftImplicit_msFactor_lt_one`), not for arbitrary `β`.
 -/
 
 noncomputable section
@@ -214,8 +189,7 @@ def addRec (a2 b m₀ : ℝ) : ℕ → ℝ
   | zero => exact hm
   | succ k ih => simp only [addRec]; positivity
 
-/-- With additive noise the second moment is bounded below by `b = β²h` after one step
-(correction to T-sde-systems §1.14.5). -/
+/-- With additive noise the second moment is bounded below by `b = β²h` after one step. -/
 @[tmio T, powerlib_foundation] theorem em_additive_secondMoment_ge {a2 b m₀ : ℝ} (ha : 0 ≤ a2)
     (hb : 0 ≤ b) (hm : 0 ≤ m₀) (n : ℕ) : b ≤ addRec a2 b m₀ (n + 1) := by
   simp only [addRec]

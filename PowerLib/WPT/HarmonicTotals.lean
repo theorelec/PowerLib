@@ -73,19 +73,6 @@ harmonic analysis of resonant converters beyond the fundamental-harmonic approxi
 there, Steigerwald, *IEEE Trans. Power Electron.* 3 (1988) 174–182); the sums of
 `PowerLib/SpecialFunctions/OddHarmonicSums.lean`; the bridge-waveform harmonics of
 `PowerLib/SpecialFunctions/Harmonics.lean` and `PowerLib/SpecialFunctions/Trapezoid.lean`.
-
-Results.
-* Per harmonic `n ≥ 3`, with `81M² < 64L₁L₂` and `‖V_k‖ ≤ ρ_k/n`: `abs_power_le_of_three_le`
-  (`|Re(V₁ Ī₁)| ≤ n/(n² − 1)² · 64M²/(64L₁L₂ − 81M²) · ρ₁ρ₂/|ωM|`),
-  `norm_current₁_le_of_three_le` (`‖I₁‖ ≤ 8/(n² − 1) · K₁`), `norm_current₂_le_of_three_le`
-  (`‖I₂‖ ≤ 8/(n² − 1) · K₂`). The secondary-current statements here are the primary-current ones
-  for the exchanged windings (`Passive.Coupled.swap`, `CurrentLimits.driven_swap`).
-* Over the odd harmonics `n = 2k + 3`, for a family of harmonic operating points as above:
-  `summable_abs_power` (`k ↦ |Re(V₁ₙ Ī₁ₙ)|` is summable), `tsum_abs_power_le`
-  (`Σ |Re(V₁ₙ Ī₁ₙ)| ≤ 4M²/(64L₁L₂ − 81M²) · ρ₁ρ₂/|ωM|`), `abs_tsum_power_le`
-  (`|Σ Re(V₁ₙ Ī₁ₙ)|` below the same bound); `summable_sq_current₁`, `summable_sq_current₂`
-  (`k ↦ ‖I_kn‖²` is summable), `tsum_sq_current₁_le` (`Σ ‖I₁ₙ‖² ≤ (4(π² − 9)/3) K₁²`),
-  `tsum_sq_current₂_le` (`Σ ‖I₂ₙ‖² ≤ (4(π² − 9)/3) K₂²`).
 -/
 
 noncomputable section

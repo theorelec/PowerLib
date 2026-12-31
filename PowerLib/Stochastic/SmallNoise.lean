@@ -30,15 +30,6 @@ Scope.
 Source: the small-noise (linear-response) expansion behind the amplitude–phase description of a
 noisy limit cycle, IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.6.1,
 eqs. (3-26)–(3-28) (`z = (√γ + p) e^{iφ}` with `p` an OU process and `φ` a Brownian phase).
-
-Results.
-* `eqOn_of_additiveNoise` — two continuous solutions of the integral equation coincide on
-  `[0, T]` (`C¹` field; Mathlib's `ODE_solution_unique_of_mem_Icc_right` for the extended field).
-* `exists_additiveNoise` — existence of a continuous solution on `[0, T]` under the growth bound.
-* `exists_variational` — the linear equation `ζ(t) = ∫₀ᵗ f'(x₀(s)) ζ(s) ds + (w(t) − w(0))` has a
-  continuous solution on `[0, T]`.
-* `norm_sub_sub_smul_le` — **small-noise expansion**: for `C²` `f` there are `σ₀ > 0` and `C`
-  with `‖x_σ(t) − x₀(t) − σ ζ(t)‖ ≤ C σ²` on `[0, T]` for every solution `x_σ`, `|σ| ≤ σ₀`.
 -/
 
 noncomputable section

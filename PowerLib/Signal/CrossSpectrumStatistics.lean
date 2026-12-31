@@ -56,25 +56,6 @@ Corrections and sharpenings.
   noise `C_rg = (|ρ|²/(v_r v_g))²` (`modelIndex_noise`). The
   separation of the two cases therefore requires channel noise that is not strongly correlated
   across channels, a condition the source does not state.
-
-Results.
-* `integral_conj_crossDiff_mul` — for independent windows,
-  `E[S̄_r S_g] = K₁K̄₂ + K₂K̄₃ − m_{r,1}m_{g,3}J̄₂ − m̄_{g,1}m̄_{r,3}J₂` in the window moments;
-  `integral_conj_crossDiff_mul_stationary` — with stationary moments and circular fluctuations
-  `E[S̄_r S_g] = 2(|K|² − |a|²|b|²)`.
-* `index_eq_momentIndex`, `index_le_one` — the empirical index `CrossSpectrum.index` is
-  `momentIndex` for the uniform probability on the data sections, hence `0 ≤ C ≤ 1`.
-* `modelDFT`, `crossSpec`, `momentIndex`, `momentIndex_le_one` — the model, the difference
-  function (3-21) of a channel, the index (3-22) with the model expectation, and `0 ≤ C ≤ 1`
-  (Cauchy–Schwarz, `integral_mul_norm_le_Lp_mul_Lq`).
-* `integral_window_moments` — `E[Y_r Ȳ_g] = c_r c̄_g + β_r β̄_g v + ρ`, `E[Y_r Y_g] = c_r c_g`;
-  `integral_conj_crossSpec_model` — `E[S̄_r S_g] = 2(|c_r c̄_g + β_r β̄_g v + ρ|² − |c_r|²|c_g|²)`;
-  `integral_norm_sq_crossSpec_model` — `E|S_r|² = 2((|c_r|² + |β_r|²v + v_r)² − |c_r|⁴)`.
-* `modelIndex`, `momentIndex_model` — the index of the window model in closed form.
-* Forced: `modelIndex_forced` (`β = 0`, `ρ = 0`: `C = 0`), `modelIndex_forced_eq`,
-  `modelIndex_forced_lt_one` (`|ρ|² < v_r v_g`: `C < 1`), `modelIndex_forced_pos_iff`,
-  `modelIndex_forced_common` (a forced index arbitrarily close to `1`), `modelIndex_noise`.
-* Natural: `modelIndex_natural`, `one_sub_modelIndex_natural_le`, `modelIndex_natural_eq_one_iff`.
 -/
 
 noncomputable section

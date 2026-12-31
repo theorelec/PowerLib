@@ -20,14 +20,14 @@ family `Swing.family` read through `ClassicalSM.Model.toSwing`, and only its por
 content (Hamiltonian, structure matrices, passivity) is proved here.
 
 Model boundary.
-Classical machine (`classicalSM`, T-ph §1.7 (1.12)), continuous time:
+Classical machine (`classicalSM`), continuous time:
 * State order `x = (δ, p)`: rotor angle `δ` (electrical radians, relative to the infinite bus)
   and angular momentum `p = M ω` (`ω` the speed deviation). Parameters `M > 0`, `D ≥ 0`,
   synchronizing coefficient `b > 0` (`b = E V / X`), mechanical power `P_m ∈ ℝ`.
 * Hamiltonian `H(δ, p) = p² / (2M) − P_m δ − b cos δ` (`PhasePlane.Conservative.separableEnergy`
   with `k = 1/M`), i.e. electrical potential `V_el(δ) = −b cos δ` so that
   `P_e = ∂V_el/∂δ = b sin δ`. Gradient `(b sin δ − P_m, p / M)`.
-* pH data `J = !![0, 1; −1, 0]`, `R = diag(0, D)` (the note's `R₂₂ = D`, no `M⁻²`),
+* pH data `J = !![0, 1; −1, 0]`, `R = diag(0, D)` (no `M⁻²`),
   `g = (0, 1)ᵀ`; external torque/power input `u`, output `y = ω`.
   Dynamics `δ̇ = ω`, `ṗ = P_m − b sin δ − D ω + u` (swing equation).
 * Not modelled: flux dynamics, AVR, governor, network beyond the single infinite bus,
@@ -37,47 +37,21 @@ Classical machine (`classicalSM`, T-ph §1.7 (1.12)), continuous time:
   coordinates `(δ, p) = (δ, M ω)` (`classicalSM_zeroInputField_eq_transport`, `T = diag(1, M)`). The
   swing family has free parameters and no port; the image of `ClassicalSM.Model.toSwing` is the part
   with `M > 0`, `D ≥ 0`, `k₁ = k₃ = 0`, `k₂ > 0`.
-Seven-state dq machine (`syncMachine7`, T-sync-machine §1.13), continuous time:
+Seven-state dq machine (`syncMachine7`), continuous time:
 * State order `x = (Ψ_d, Ψ_q, Ψ_f, Ψ_kd, Ψ_kq, p, δ) ∈ ℝ⁷` (`Ψ_0` omitted, three-wire);
   rotor dq frame; **absolute** rotor angle with `δ̇ = ω_r`; `p = M ω_r`.
 * Direction convention: stator currents are **IN-positive** (motor convention), obtained from
-  the Kundur generator convention of T-sync-machine §1.1–§1.5 by `i^IN = −i^Kun`
-  (the project conventions §D2/§D8, as done in §1.13); terminal voltages unchanged; the electromagnetic
+  the Kundur generator convention by `i^IN = −i^Kun`; terminal voltages unchanged; the
+  electromagnetic
   torque is `T_e^em = i_q Ψ_d − i_d Ψ_q` (positive in motor mode).
 * Magnetics linear: `Ψ = L i` with `L` symmetric positive definite; the model is parametrised
-  by `Γ = L⁻¹` (any symmetric positive definite `5 × 5` matrix; the structured `L` of §1.13
-  is `syncMachine7_inductance`). `H = ½ Ψᵀ Γ Ψ + p² / (2M)`; `∇H = (i, ω_r, 0)`.
+  by `Γ = L⁻¹` (any symmetric positive definite `5 × 5` matrix). `H = ½ Ψᵀ Γ Ψ + p² / (2M)`;
+  `∇H = (i, ω_r, 0)`.
 * Inputs `u = (v_d, v_q, v_f, T_m^ext)`, outputs `y = (i_d, i_q, i_f, ω_r)`.
   `J(x)` state dependent and skew, `R = diag(r_s, r_s, r_f, r_kd, r_kq, D, 0) ⪰ 0`,
   damping acting on `ω_r` (not on `ω_r − ω_s`).
 * Not modelled: network, AVR/exciter dynamics, governor, saturation, zero sequence.
   Not an instance of `Port.PortHamiltonian` (`J` depends on the state, `H` is not diagonal).
-
-Source: internal notes §1.7 (1.12); internal notes §1.13.
-
-Results.
-* Classical machine: `H` is not bounded below for `P_m ≠ 0`
-  (`classicalSM_hamiltonian_not_bddBelow`), while the dissipation inequality
-  `H(x(t₁)) − H(x(t₀)) ≤ ∫ u ω` holds on every solution segment (the generic
-  `PH.NonlinearModel.integral_dissipation` at `classicalSM p`); energy balance `Ḣ = u ω − D ω²`
-  (the generic `PH.NonlinearModel.power_balance`: supply `u y` with `y = ω`, damping power
-  `D ω²` by `classicalSM_dampingPower`); equilibria `b sin δ = P_m`, `p = 0`
-  (`classicalSM_isEquilibrium_iff`).
-* Classical machine, local structure of `H`: `H − H(x*)` has a strict local minimum at a stable
-  equilibrium `δ* ∈ (−π/2, π/2)`, `b sin δ* = P_m`, `p* = 0` (`classicalSM_isStrictLocalMin`,
-  `classicalSM_potential_pos`). (`H − H(x*)` is in general **not** positive on all of
-  `|δ − δ*| < π`: it changes sign beyond the unstable equilibrium `π − δ*`; positivity is only
-  claimed on `|δ| < π/2`.) Hessian `diag(b cos δ, 1/M)` (`classicalSM_hasFDerivAt_dH`) and
-  linearization `(J − R) ∇²H = [[0, 1/M], [−b cos δ*, −D/M]]` (`classicalSM_linearization`); at a
-  fold `cos δ* = 0` the Hamiltonian and the accelerating power (`ClassicalSM.classicalSM_H_fold`;
-  `Swing.Pe_fold` at `ClassicalSM.Model.toSwing`).
-* Seven-state machine: the pH field reproduces every rate equation of §1.13
-  (`syncMachine7_field`); the energy balance
-  `Ḣ = (v_d i_d + v_q i_q + v_f i_f + T_m ω_r) − (r_s(i_d²+i_q²) + r_f i_f² + r_kd i_kd² +
-  r_kq i_kq² + D ω_r²)` is the generic `PH.NonlinearModel.power_balance` with port power
-  `syncMachine7_supply` and damping power `syncMachine7_dampingPower` (the speed-voltage and
-  electromagnetic-torque terms cancel in the skew `J`); `H ≥ 0` (`syncMachine7_H_nonneg`);
-  passivity with storage `H` (`SyncMachine7.mem_den_passive`).
 
 Family and connection conclusions.
 * `ClassicalSM.family`: a complete system is the classical machine together with a selected
@@ -143,14 +117,6 @@ Family and connection conclusions.
 * The rate equations, energies, damping powers, supplies, power balances, equilibrium
   characterization, unboundedness of `H`, the linearization and the swing reading are static
   evidence.
-
-Correction.
-* T-ph §1.1, structural assumption 3 `H ≥ H_min > −∞`: the classical-machine `H` contains
-  `−P_m δ` and is **not bounded below** whenever `P_m ≠ 0`
-  (`classicalSM_hamiltonian_not_bddBelow`), so (1.12) violates assumption 3 and the global
-  passivity inequality (1.4) with storage `H − H_min` is unavailable; the dissipation
-  inequality (`PH.NonlinearModel.integral_dissipation`, which assumes no lower bound) still
-  holds.
 -/
 
 noncomputable section
@@ -195,7 +161,7 @@ with `(−P_m δ − b cos δ)' = b sin δ − P_m`. -/
   convert PhasePlane.Conservative.hasGradientAt_separableEnergy (k := 1 / p.M) (b := 0) hU using 1
   simp [classicalSM_dH, PhasePlane.mk, div_eq_inv_mul]
 
-/-- The classical machine (T-ph (1.12)) as a nonlinear pH model. -/
+/-- The classical machine as a nonlinear pH model. -/
 def classicalSM (p : ClassicalSMParams) : NonlinearModel 2 1 where
   J _ := !![0, 1; -1, 0]
   R _ := diagonal ![0, p.D]
@@ -226,7 +192,7 @@ def classicalSM (p : ClassicalSMParams) : NonlinearModel 2 1 where
   ring
 
 /-- Correction: the classical-machine Hamiltonian is unbounded below whenever `P_m ≠ 0`,
-so T-ph §1.1 structural assumption 3 fails for (1.12): at `p = 0` it is the tilted washboard
+so the boundedness assumption fails: at `p = 0` it is the tilted washboard
 `−P_m δ − b cos δ` (`Potential.Barrier.washboard_not_bddBelow`). -/
 @[tmio M, powerlib_domain] theorem classicalSM_hamiltonian_not_bddBelow (p : ClassicalSMParams)
     (hPm : p.Pm ≠ 0) : ¬ BddBelow (Set.range (classicalSM p).H) := by
@@ -900,7 +866,7 @@ structure SyncMachine7Params where
   rkq_nonneg : 0 ≤ rkq
   D_nonneg : 0 ≤ D
 
-/-- The structured inductance matrix of T-sync-machine §1.13 (IN-positive currents),
+/-- The structured inductance matrix (IN-positive currents),
 order `(d, q, f, kd, kq)`. -/
 def syncMachine7_inductance (Ld Lq Lad Laq Lff Lfkd Lkdkd Lkqkq : ℝ) :
     Matrix (Fin 5) (Fin 5) ℝ :=
@@ -941,7 +907,7 @@ def syncMachine7_current (p : SyncMachine7Params) (x : State 7) : Fin 5 → ℝ 
 /-- Rotor speed `ω_r = p / M`. -/
 def syncMachine7_speed (p : SyncMachine7Params) (x : State 7) : ℝ := x 5 / p.M
 
-/-- Interconnection matrix `J(x)` of §1.13 (state dependent through `Ψ_d, Ψ_q`). -/
+/-- Interconnection matrix `J(x)` (state dependent through `Ψ_d, Ψ_q`). -/
 def syncMachine7_J (x : State 7) : Matrix (Fin 7) (Fin 7) ℝ :=
   !![0, 0, 0, 0, 0, x 1, 0;
      0, 0, 0, 0, 0, -x 0, 0;
@@ -965,7 +931,7 @@ def syncMachine7_g : Matrix (Fin 7) (Fin 4) ℝ :=
      0, 0, 0, 1;
      0, 0, 0, 0]
 
-/-- The seven-state dq synchronous machine of T-sync-machine §1.13 as a nonlinear pH model: the
+/-- The seven-state dq synchronous machine as a nonlinear pH model: the
 quadratic pH model (`PH.quadratic`) with storage matrix `syncMachine7_Q`. -/
 def syncMachine7 (p : SyncMachine7Params) : NonlinearModel 7 4 :=
   PH.quadratic syncMachine7_J (fun _ => syncMachine7_R p) (fun _ => syncMachine7_g)
@@ -987,7 +953,7 @@ def syncMachine7 (p : SyncMachine7Params) : NonlinearModel 7 4 :=
       dotProduct, Fin.sum_univ_succ]
   ring
 
-/-- The pH field reproduces the rate equations of §1.13:
+/-- The pH field reproduces the rate equations:
 `Ψ̇_d = −r_s i_d + ω_r Ψ_q + v_d`, `Ψ̇_q = −r_s i_q − ω_r Ψ_d + v_q`, `Ψ̇_f = −r_f i_f + v_f`,
 `Ψ̇_kd = −r_kd i_kd`, `Ψ̇_kq = −r_kq i_kq`, `ṗ = (i_q Ψ_d − i_d Ψ_q) + T_m^ext − D ω_r`,
 `δ̇ = ω_r`. -/
@@ -1064,7 +1030,7 @@ def family : Family SyncMachine7Params PassiveOnly.Requirement 7 4 :=
 @[tmio M, powerlib_domain] theorem family_isNonlinearPH : family.IsNonlinearPH syncMachine7 :=
   fun _ => rfl
 
-/-- Passivity of the seven-state machine with storage `H` (T-sync-machine §1.13): for every
+/-- Passivity of the seven-state machine with storage `H`: for every
 input `(v_d, v_q, v_f, T_m^ext)` and solution segment,
 `H(x(t₁)) − H(x(t₀)) ≤ ∫ (v_d i_d + v_q i_q + v_f i_f + T_m ω_r)`. Passivity is therefore translated
 exactly and every translation is sound (`PassiveOnly.exact_passive`,

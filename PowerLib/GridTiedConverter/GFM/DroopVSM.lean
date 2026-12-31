@@ -16,19 +16,6 @@ Model boundary.
 * Constant `P_ref`, damping reference frequency `= ω_s`, `K_R ≠ 0`, `τ_p ≠ 0`; continuous time;
   no voltage loop, inner loops, PLL, delay, PWM or limiter.
 
-Source: internal notes §1.9; internal notes §1.2, §1.4, §1.8;
-internal notes §1.4; internal notes §1 (item 1: `M = τ/m_p`, `D = 1/m_p`).
-
-Results.
-Under the invertible affine change of coordinates
-`(θ, P_f) ↦ (θ, ω_s − (P_f − P_ref)/K_R)` the droop + LPF field is exactly the VSM field with
-`M = τ_p K_R`, `D = K_R` (`vsmField_eq_transport`).  Hence the two closed loops have the same
-trajectories (mapped one-to-one) and the same Lyapunov stability, local exponential stability,
-local asymptotic stability and instability of corresponding equilibria.  On an infinite bus
-(`P = K₀ sin θ`, `ω_s = 0`) the droop + LPF loop is the canonical swing model
-`SwingParams.sinusoid (τ_p K_R) K_R P_ref K₀` (`vsmField_infiniteBus`). The linearization of
-droop + LPF is `droopJacobian` (`hasFDerivAt_droopField`, any differentiable power map).
-
 Family and connection conclusions.
 * `DroopVSM.vsmFamily`: a complete system (`VSMModel`) is a VSM closed loop `θ̇ = ω`,
   `M ω̇ = P_ref − P(θ) − D (ω − ω_s)` with an arbitrary power map `P`, read about a selected state
@@ -85,15 +72,6 @@ Family and connection conclusions.
 * `vsmField_eq_transport`, `VSMModel.vector_eq_conservative`, `VSMModel.field_eq_toSwing`,
   `VSMModel.vector_eq_zero_iff` and `equilibrium_iff` are static evidence on the model (field
   identities and equilibrium correspondences).
-
-Corrections.
-* T-gfm-control §1.8: "droop+LPF 单独是一阶；与 swing 端 θ̇ = ω 串联后无二阶动态" is wrong —
-  droop + LPF closed with `θ̇ = ω` is second order and is the VSM with `M = τ_p K_R`.
-* T-droop-control §1.4 (and T-gfm-control §1.4): droop + LPF is *not* the zero-inertia limit
-  of the VSM; it is the VSM with inertia `M = τ_p K_R > 0`.  The zero-inertia limit is pure
-  proportional droop (`τ_p → 0`).
-* The transfer-function equality (T-vsg-control §1.9) is only the linear shadow
-  (`droop_transfer_eq_vsm_transfer`, foundation).
 -/
 
 noncomputable section

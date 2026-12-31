@@ -42,18 +42,6 @@ Source: variation of constants for maps (the discrete Grönwall argument of, e.g
 of a fixed point at the exact rate of its linearization); the open item of
 `PowerLib/Periodic/AndronovWittRate.lean` (Scope: the rate `−log ρ/T` is not decided).
 
-Results.
-* `eq_pow_mulVec_add_sum`, `iterate_sub_eq_add_sum` — variation of constants.
-* `norm_iterate_sub_le_of_norm_pow_le` — sufficiency, with explicit `δ` and gain `2M`.
-* `iterate_sub_iterate_eq_add_sum`, `norm_iterate_sub_iterate_le_of_norm_pow_le` — the two-point
-  forms: for `F p = p` and a two-point remainder `‖F ξ − F ξ' − D (ξ − ξ')‖ ≤ c s ‖ξ − ξ'‖`, the
-  differences contract, `‖Fᵏ ξ − Fᵏ ξ'‖ ≤ 2M ρᵏ ‖ξ − ξ'‖`.
-* `norm_pow_le_of_norm_iterate_le` — necessity, through the derivative `Dᵏ` of `Fᵏ`.
-* `hasFDerivAt_of_norm_sub_le_sq` — a quadratic remainder gives the derivative.
-* **The theorem** `exists_norm_iterate_le_iff` (with `‖Dᵏ‖ ≤ M ρᵏ`),
-  `exists_norm_iterate_le_iff_spectrum` (with the eigenvalues of `D`).
-* `not_exists_norm_iterate_le_zero` — the criterion fails at `ρ = 0`.
-
 Corrections.
 None: the rate of the linear part, which `PowerLib/Periodic/AndronovWittRate.lean` leaves open.
 -/

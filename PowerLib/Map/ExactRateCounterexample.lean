@@ -41,14 +41,6 @@ formalized"); the divergence of the harmonic series (Mathlib
 `Real.tendsto_sum_range_one_div_nat_succ_atTop`); Hartman, *Ordinary Differential Equations*,
 Ch. IX (linearization at a fixed point needs more than `C¹` for exact rates).
 
-Results.
-* `slowMap`, `slowMap_eq`, `slowMap_zero`, `abs_slowMap` — the map and `|F x| = ρ |x| (1 + 1/L)`.
-* `hasDerivAt_slowMap`, `hasDerivAt_slowMap_zero`, `contDiffOn_slowMap` — `C¹` on `(−1, 1)`.
-* `not_isBigO_sq_slowMap` — the remainder is not quadratic.
-* `rate_slowMap` — every rate `q > ρ`.
-* `le_abs_iterate_slowMap`, `tendsto_slowMap`, `not_rate_slowMap` — not the rate `ρ`.
-* **The theorem** `slowMap_counterexample`.
-
 Corrections.
 None: the example announced in the Scope of `PowerLib/Map/ExactRate.lean`, now proved.
 -/

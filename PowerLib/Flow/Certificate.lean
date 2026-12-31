@@ -23,32 +23,6 @@ Scope.
 Source: LeanForControl (`IsStrictLyapunovFunction`, Picard–Lindelöf on the forward ray,
 `LeanForControl.ODEs.PicardLindelof`); Mathlib's smooth bump functions
 (`Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension`) for the cutoff.
-
-Results.
-* Forward completeness: `exists_lipschitz_cutoff`, `forwardComplete_of_lipschitzWith`,
-  `forwardComplete_of_compact_sublevel` (a C¹ field with a nonincreasing differentiable energy of
-  compact sublevels).
-* Energy estimates: `quadratic_bounds` (a continuous, quadratically homogeneous function
-  positive away from the origin lies between two positive multiples of the squared norm; halves
-  `quadratic_lower_bound`, `quadratic_upper_bound`),
-  `energy_lower_bound`, `energy_bound_of_dissipation` (the linear Grönwall inequality
-  `Dynamics.le_exp_mul_of_hasDerivWithinAt` along the solution) and `norm_bound_of_dissipation`
-  (at any rate, negative rates giving growth bounds).
-* `nonempty_quadraticDecay_of_homogeneous`: a C¹ quadratically homogeneous energy whose
-  dissipation is bounded by a continuous homogeneous positive function is a quadratic-decay
-  certificate.
-* The quadratic-decay certificate proves decay at half the energy rate
-  (`QuadraticDecay.decay`); with a C¹ field it proves global exponential stability, hence every
-  attractive sentence, Lyapunov stability and sampled contraction
-  (`QuadraticDecay.globallyExponentiallyStable`, every attractive sentence through
-  `GloballyExponentiallyStable.holds`, `QuadraticDecay.forwardComplete`); also
-  `QuadraticDecay.compact_sublevel` (the energy and state estimates are
-  `energy_bound_of_dissipation` and `norm_bound_of_dissipation` with the certificate's fields).
-* A strict Lyapunov function with compact sublevels proves global asymptotic stability of a C¹
-  field, including a solution through every state
-  (`globallyAsymptoticallyStable_of_strictLyapunov`).
-  With `V = ‖x‖²`: `isStrictLyapunovFunction_norm_sq` and
-  `globallyAsymptoticallyStable_of_inner_neg` (`f 0 = 0`, `⟪x, f x⟫ < 0` for `x ≠ 0`).
 -/
 
 noncomputable section

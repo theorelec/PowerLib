@@ -16,17 +16,6 @@ Scope.
 Source: the certificates of `PowerLib/Linear/Certificate.lean`; the Schur-elimination check of
 `PowerLib/Linear/Positive.lean`; LeanForControl's continuous Lyapunov theorem (existence and
 uniqueness of the solution for a Hurwitz matrix).
-
-Results.
-* The backend: `operatorMap`, `operator`, `inverse` (by cofactors), `candidate` (singular
-  operators produce a candidate that the check rejects), `solutionCheck`, `check`; matrices are
-  read in `ℝ` through `Positive.real` (`PowerLib/Linear/Positive.lean`).
-* Soundness: `inverse_eq`, `real_lyapunov`, `certificate` (the checked data constructs the real
-  certificate used throughout the library; `IsHurwitz` is its `Certificate.isHurwitz`).
-* Completeness: `operator_injective` (a Hurwitz real image makes the full rational operator
-  injective), `candidate_solves`, `check_of_solution` (every rational solution for a Hurwitz
-  matrix passes the positivity check), `candidate_checked` (the backend is complete for every
-  finite rational state matrix).
 -/
 
 namespace PowerLib.Linear.VerifiedSynthesis

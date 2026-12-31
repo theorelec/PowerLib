@@ -16,10 +16,10 @@ import PowerLib.GridTiedConverter.GFL.DCLink.PowerBalance
 Model boundary.
 * System: the DC-link capacitor of a two-level VSC whose AC side is an ideal current source.
   Per-unit (system base, no `3/2` factor), continuous time, nonlinear (bilinear power balance).
-* Direction (the project conventions §D1/§D3/§D9): AC current `i_d` IN-positive, AC power
+* Direction: AC current `i_d` IN-positive, AC power
   absorb-positive `P_ac = V_d i_d` (`V_q = 0`, PLL aligned); `i_src` is the DC source current
   injected into the capacitor node. DC node: `C dV_dc/dt = i_src + P_ac / V_dc` (`nodeRate`)
-  (T-vsc-dc-voltage-control §1.1 boxed, lossless bridge `P_bridge = P_ac`).
+  (lossless bridge `P_bridge = P_ac`).
 * Idealizations: ideal current tracking `i_d = i_d*` (inner loop, PWM, delay eliminated);
   stiff PCC voltage `V_d > 0` constant; no PLL dynamics; DC leakage `G_dc = 0`; filter losses
   and inductor energy neglected (`P_bridge = P_PCC`, see `PowerBalance.lean` for the exact
@@ -30,22 +30,12 @@ Model boundary.
   `I_dc0 = V_d I_d0 / V0 = P_ac0 / V0` (`> 0` rectifier, `< 0` inverter); the source current is
   `i_src = −I_dc0`.
 
-Source: internal notes §1.1, §1.3, §1.4;
-internal notes §1.2.1, §1.2.4.
-
-Results.
-Open loop (`openField`, state `(V_dc)`, `i_d = I_d0` frozen): the Jacobian is
-`−I_dc0 / (C V0)` (the pole `s_ol` of §1.4). `openLoop_mem_den_locallyExponentiallyStable_iff`:
-with `C, V0 > 0`, locally exponentially stable ⇔ rectifier (`I_dc0 > 0`);
-`openLoop_mem_den_unstable`: inverter (`I_dc0 < 0`, the VSC is a constant-power load on the DC
-side) ⇒ unstable.
-
 PI outer loop (`closedField`, state order `(V_dc, ζ)` with `ζ = ∫ (V_dc − V_dc*) dt`):
-`i_d = −Kp (V_dc − V_dc*) − Ki ζ + i_ff` (§1.3 boxed), equilibrium `V_dc = V_dc*`.
+`i_d = −Kp (V_dc − V_dc*) − Ki ζ + i_ff`, equilibrium `V_dc = V_dc*`.
 * `closedJacobian`: Jacobian `!![−(a Kp + b), −a Ki; 1, 0]`, `a = V_d/(V_dc* C)`,
   `b = I_dc0/(V_dc* C)`, computed with `fderiv` from the nonlinear field.
 * `closed_isHurwitz_iff` (static): with `V_d > 0`, `C > 0`, `V_dc* > 0`:
-  Hurwitz ⇔ `Kp > −I_dc0/V_d ∧ Ki > 0` (§1.4 boxed, plus `Ki > 0` made explicit).
+  Hurwitz ⇔ `Kp > −I_dc0/V_d ∧ Ki > 0` (plus `Ki > 0` made explicit).
 * `closedLoop_mem_den_locallyExponentiallyStable_iff`: the nonlinear closed loop is locally
   exponentially stable at `(V_dc*, ζ0)` exactly then; `closedLoop_mem_den_unstable_of_kp`,
   `closedLoop_mem_den_unstable_of_ki`: `Kp < −I_dc0/V_d` or `Ki < 0` ⇒ unstable.
@@ -352,7 +342,7 @@ def jacobian : Matrix (Fin 2) (Fin 2) ℝ := !![-(p.a * p.Kp + p.b), -(p.a * p.K
 @[tmio M, powerlib_domain] theorem jacobian_det : p.jacobian.det = p.a * p.Ki := by
   simp [jacobian, Matrix.det_fin_two]
 
-/-- Closed-loop Routh–Hurwitz (§1.4 boxed): `Kp > −I_dc0/V_d ∧ Ki > 0`. Static evidence on the
+/-- Closed-loop Routh–Hurwitz: `Kp > −I_dc0/V_d ∧ Ki > 0`. Static evidence on the
 model, not a connection conclusion. -/
 @[tmio TM, powerlib_domain] theorem closed_isHurwitz_iff (hVd : 0 < p.Vd) (hV : 0 < p.Vref)
     (hC : 0 < p.C) :
@@ -423,7 +413,7 @@ def closedFamily : Family DCParams Spectral.Requirement 2 0 :=
   exact hasDerivAt_const _ _
 
 /-- Positive `V_d`, `V_dc*`, `C`: the nonlinear DC-voltage loop is locally exponentially stable
-at `(V_dc*, ζ0)` exactly when `Kp > −I_dc0/V_d` and `Ki > 0` (§1.4 boxed, both directions). -/
+at `(V_dc*, ζ0)` exactly when `Kp > −I_dc0/V_d` and `Ki > 0` (both directions). -/
 @[tmio TM, powerlib_domain] theorem closedLoop_mem_den_locallyExponentiallyStable_iff (p : DCParams)
     (hVd : 0 < p.Vd) (hV : 0 < p.Vref) (hC : 0 < p.C) :
     connection% (p ∈ closedFamily.den (.flow .locallyExponentiallyStable) ↔
@@ -533,7 +523,7 @@ exponential stability, inverter operation instability (local linearization on `V
   · exact (Flow.Property.holds_shift_iff .unstable).mpr
       (open_mem_den_flow.mp (openLoop_mem_den_unstable m h.2.1 h.1 h.2.2))
 
-/-- Every translation of the DC-voltage loop family is sound: the §1.4 conditions give local
+/-- Every translation of the DC-voltage loop family is sound: the conditions give local
 exponential stability, their strict violation instability. -/
 @[tmio TM, powerlib_domain] theorem closedChain_le_semantics :
     connection% (∀ P, closedFamily.chain P ≤ closedFamily.semantics P) := by

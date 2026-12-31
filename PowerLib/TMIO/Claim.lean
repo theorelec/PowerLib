@@ -20,25 +20,6 @@ Source: the generated primitives (`PowerLib/TMIO/ConnectionBase.lean`: `generate
 and their public laws (`PowerLib/TMIO/Generate.lean`); the
 admission rules of `Rules.md` §3a (a published connection result carries a `ConnectionClaim`
 certificate in its proposition type).
-
-Results.
-* `Endpoint`: a value obtained from an actual upper adjoint (`upper`), its uniquely generated
-  lower adjoint (`lower`), its closure (`closed`), or a structural operation on such values
-  (`dual`, `toDual`, `preimage`, `compl`, `inter`).
-* `Condition`: the closed grammar of side conditions — comparisons (`≤`, `<`, `=`) of numbers,
-  values of a linearly and strictly ordered semiring (`ℕ`, `ℤ`, `ℚ`, `ℝ`), and their combinations
-  by `¬`, `∧`, `∨`.
-* `ConnectionClaim`: the closed grammar of admitted connection conclusions, indexed by their
-  meaning — equalities, orders and memberships with an endpoint side, equality of two
-  infimum-preserving maps or complete connection seeds, equality of endpoint spaces restricted
-  by a common context and its two-inclusion characterization, and logical combinations
-  (`not`, `and`, `or`, `iff`, `assuming`,
-  `all`, `exists`), which cannot add an unrelated proposition; binders over the types of the
-  endpoints' universe (`allType`: a claim about arbitrary families); and side conditions
-  in two places only: the characterizing side of an iff (`iffCondition`) and the guard of an
-  existential witness (`existsGuard`). Premises are already unrestricted (`assuming`).
-* `Statement`: a public statement carries its kernel-checked connection syntax; its meaning is
-  definitionally the original proposition, so existing mathematical proofs and reuse still work.
 -/
 
 namespace PowerLib.TMIO

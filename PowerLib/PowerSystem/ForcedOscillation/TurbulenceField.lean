@@ -44,25 +44,6 @@ B, C) and an average wind speed of 8.5 m/s"; "The active grid power of the entir
 obtained by summing all individual outputs") and §1.2 (power oscillations of individual turbines
 partially offset each other in the aggregate); IEC 61400-1 ed. 3, §6.3.1.3 (normal turbulence
 model) and the informative annex on the Kaimal spectrum and exponential coherence model.
-
-Results.
-* `ntmSigma`, `TurbulenceClass`, `TurbulenceClass.Iref`, `ntmSigma_pos`, `ntmSigma_lt_ntmSigma`,
-  `ntmSigma_strictMono`, `ntmSigma_div`, `ntmIntensity_antitone`, `ntmSigma_class_order`
-  (`σ₁(C) < σ₁(B) < σ₁(A)`), `ntmSigma_classes_8p5` (exact instance `1.916, 1.6765, 1.437 m/s`).
-* `coherence`, `decayRate`, `coherence_eq` (`Coh = e^{−a|r|κ(f)}`), `coherence_pos`,
-  `coherence_le_one`, `coherence_zero`, `coherence_lt_one`, `coherence_anti_dist`,
-  `coherence_anti_freq`, `continuous_coherence` — `0 < Coh ≤ 1`, `Coh = 1` at `r = 0`, `< 1`
-  between distinct points, decreasing in distance and in frequency.
-* `variance_sum_coherence`, `coherence_sum_bounds` — `Var(Σ X_i) = σ² Σ_ij Coh(r_ij, f)` with
-  `N ≤ Σ_ij Coh ≤ N²` (incoherent `Nσ²`, fully coherent `N²σ²`).
-* `farmBandVar`, `farmBandVar_bounds`, `farmBandVar_lt`, `farmBandVar_anti`,
-  `farmBandVar_coherent`, `tendsto_farmBandVar_spread`, `relativeFluctuation_bounds` — the farm
-  band variance between `N∫S` and `N²∫S`, equal to `N²∫S` for full coherence, strictly below it
-  for distinct turbines, nonincreasing in the distances and tending to the incoherent value `N∫S`
-  as the farm is spread out; the relative RMS in `[1/√N, 1]`.
-* `farmBandVar_kaimal` — with the Kaimal spectrum: `N bandVar ≤ farmBandVar < N² bandVar`;
-  `farmBandVar_filtered_le` — a turbine gain `|G| ≤ g` gives `∫|G|² S ≤ g² bandVar` and a farm
-  band variance `≤ N² g² bandVar`.
 -/
 
 noncomputable section

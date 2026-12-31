@@ -23,17 +23,6 @@ it fixes the product of the multipliers of a damped second-order system to `e^{�
 starting point of the two-state boundary in `PowerLib/Periodic/TwoStateBoundary.lean`. Mathlib's
 `Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean` lists `det (exp A) = exp (trace A)`
 as a TODO; `det_exp` proves it for real matrices.
-
-Results.
-* `hasDerivAt_det` — Jacobi's formula: `d/dt det Y(t) = tr(adj Y(t) · Ẏ(t))` (Leibniz expansion
-  of the determinant, `Finset.mul_prod_erase`, Cramer's rule `Matrix.cramer_eq_adjugate_mulVec`).
-* `hasDerivAt_det_transition` — `∂_t det Φ(t, s) = tr A(t) · det Φ(t, s)`.
-* `det_transition` — Liouville: `det Φ(t, s) = exp(∫ₛᵗ tr A)` for all `t, s`.
-* `det_monodromy` — for a `T`-periodic `A`: `det M_s = exp(∫₀ᵀ tr A)` for every initial time
-  `s`; `det_monodromy_of_trace` — a constant trace `tr A(t) ≡ τ` gives `det M = e^{τT}` (the
-  damped second-order case `τ = −2c` gives `e^{−2cT}`).
-* `det_exp`, `det_exp_smul` — `det e^{A} = e^{tr A}` and `det e^{tA} = e^{t tr A}` for real
-  square matrices.
 -/
 
 noncomputable section

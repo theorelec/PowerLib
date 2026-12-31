@@ -24,20 +24,6 @@ Scope.
 * The time-invariant prediction with an algebraic solution `P∞` is
   `PowerLib/Stochastic/LyapunovCovariance.lean` (`Lyapunov.covSol`, `Lyapunov.covSol_eq_ltvCov`).
 
-Source: internal notes §1.2 (continuous-time prediction between
-measurements `Ṗ = A P + P Aᵀ + Q`), §1.4 (continuous-time filter Riccati equation
-`Ṗ = A P + P Aᵀ + Q − P Cᵀ R⁻¹ C P`, gain `K = P Cᵀ R⁻¹`).
-
-Results.
-* `closedLoop_continuous` — continuity of the closed-loop matrix `A − P Cᵀ R⁻¹ C`.
-* `riccati_joseph_form` — **integral representation of the Riccati solution**: a symmetric
-  solution of `Ṗ = A P + P Aᵀ + Q − P Cᵀ R⁻¹ C P` equals
-  `Φ_K(t, t₀) P(t₀) Φ_K(t, t₀)ᵀ + ∫_{t₀}^t Φ_K(t, τ) (Q + K R Kᵀ)(τ) Φ_K(t, τ)ᵀ dτ`, where
-  `K = P Cᵀ R⁻¹` and `Φ_K` is a fundamental matrix of the closed-loop matrix `A − K C`
-  (an implicit representation: `Φ_K` depends on `P`).
-* `riccati_symm` — symmetric `P(t₀)`, `Q`, `R` ⇒ the Riccati solution stays symmetric.
-* `riccati_posSemidef` — `P(t₀) ⪰ 0`, `Q ⪰ 0`, `R ≻ 0` ⇒ `P(t) ⪰ 0` for `t ≥ t₀`.
-
 Not formalized.
 * Existence of Riccati solutions on a given interval (global existence for `R ≻ 0`, `Q ⪰ 0`).
 -/

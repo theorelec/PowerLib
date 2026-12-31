@@ -5,39 +5,17 @@ import PowerLib.Transform.Park
 /-! # State-space realization of the grid-side impedance `Z_ext`
 
 Model boundary.
-The network seen from the PCC of a grid-following converter (internal
-T-gfl-impedance §1.7): a series line branch `line : Passive.SeriesRLC` (`R_g`, `L_g`) to a stiff
+The network seen from the PCC of a grid-following converter: a series line branch
+`line : Passive.SeriesRLC` (`R_g`, `L_g`) to a stiff
 grid (voltage perturbation zero) in parallel with a shunt `shunt : Passive.ParallelRLC`
 (`G_l = 1/R_l`, `C`) at the PCC, dq frame rotating at `ω`, small-signal, continuous time. State
 order `(w_d, w_q, i_line,d, i_line,q)` (block index `Fin 2 ⊕ Fin 2`, read on `Fin 4` through
 `finSumFinEquiv` by the plant `networkModel`) with `w = −v_PCC` and `i_line` flowing from the
 grid into the PCC; input `u` = current drawn by the converter (IN-positive), output `w = −v_PCC`:
 `C w' = u − i_line − G_l w − ωC J w`, `L_g i_line' = w − R_g i_line − ωL_g J i_line`.
-The capacitor carries the dq cross term `ωC J` (`Passive.ParallelRLC.capacitor_dq`), which the note
-omits. The elements' own dq matrices are `Passive.SeriesRLC.dqImpedance` and
+The capacitor carries the dq cross term `ωC J` (`Passive.ParallelRLC.capacitor_dq`). The elements'
+own dq matrices are `Passive.SeriesRLC.dqImpedance` and
 `Passive.ParallelRLC.dqAdmittance` (`PowerLib/Passive/Dq.lean`); this module only connects them.
-
-Source: internal notes §1.7; internal notes §1.7.
-
-Results.
-* `networkModel_D`: the realization has no feedthrough (strictly proper).
-* `networkBlocks_field`: the block equations are the PCC KCL and the line KVL.
-* `shuntPlant`, `networkInterconnection`, `networkModel_eq_closedLoop`: the network is the closed
-  loop of `Grid.Interconnection` with the shunt as source (state `w`; the field of the dual series
-  element `Passive.ParallelRLC.toSeries`, input and output negated) and the line branch
-  `Passive.DqRL.dqRLPlant` as load;
-  `transfer_shuntPlant_mul_dqAdmittance`: the shunt's impedance inverts its dq admittance.
-* `Zext`, `Zext_eq`: the network-side impedance `Z_ext = (Z_line⁻¹ + Y_shunt)⁻¹`, the line's dq
-  impedance in parallel with the shunt's dq admittance, and
-  `Z_ext = Z_line (I + Y_shunt Z_line)⁻¹`; `Zext_eq_portImpedance`: it is the port impedance of
-  the interconnection.
-* `networkModel_transfer`: off the characteristic roots and with `det Y_shunt ≠ 0`,
-  `det Z_line ≠ 0`, its transfer matrix is exactly the corrected `Z_ext` (the closed loop's
-  transfer is the port impedance, `Grid.Interconnection.transfer_closedLoop`).
-* `withNetwork`: so the network is an admissible `source` of `Grid.Interconnection`, with any
-  strictly proper converter admittance realization (`D = 0`, e.g. a GFL admittance) as `load`;
-  the interconnection's source impedance is definitionally the network transfer, hence `Z_ext`
-  (`networkModel_transfer`), and its return difference is `det(I + Z_ext Y)`.
 
 These are realization identities (static evidence); the behaviour of the interconnection is
 that of the family `Grid.Interconnection.family`, not restated here.

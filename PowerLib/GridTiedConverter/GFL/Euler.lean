@@ -27,13 +27,8 @@ Model boundary.
 * Level: local exponential stability of the selected point.
 
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
-`not_eulerStep_realizationSoundUnder`),
-`PowerLib/GridTiedConverter/GFL/RatePLL.lean` (`family_isAutonomous`, `Model.field_contDiff`,
-`mem_den_locallyExponentiallyStable_of_tan_lt`);
-internal notes §1.2, §2.7.
-
-Results.
-* No static result beyond the family definitions.
+`not_eulerStep_realizationSoundUnder`), `PowerLib/GridTiedConverter/GFL/RatePLL.lean`
+(`family_isAutonomous`, `Model.field_contDiff`, `mem_den_locallyExponentiallyStable_of_tan_lt`).
 
 Family and connection conclusions.
 * `RatePLL.eulerFamily : Family RatePLL.Euler RatePLL.Requirement 2 0`: every integration read as

@@ -20,28 +20,6 @@ Scope.
   probability space.
 * The distribution-function characterization of convergence in distribution (both directions)
   is `ConvergenceCDF.lean`.
-
-Source: internal notes §1.1–§1.4 (a.s., `L^p`, in probability, in
-distribution), §1.5 (implication chain, Markov's inequality), §1.6 (three counterexamples),
-§1.7 (in probability + uniform integrability ⇒ `L^p`; subsequence criterion).
-
-Results.
-* The implications are Mathlib's, used directly: `tendstoInMeasure_of_tendsto_ae` (a.s. ⇒ in
-  probability), `tendstoInMeasure_of_tendsto_eLpNorm` (`L^p` ⇒ in probability),
-  `TendstoInMeasure.tendstoInDistribution`, `TendstoInMeasure.exists_seq_tendsto_ae` (subsequence
-  criterion), `tendsto_Lp_finite_of_tendstoInMeasure` (in probability + uniform integrability ⇒
-  `L^p`), `mul_meas_ge_le_lintegral₀` (Markov's inequality).
-* `ae_not_L1` — on `[0,1]`, `X_n = (n+1) 1_{[0, 1/(n+1))}` tends to `0` a.e. but `E|X_n| = 1`.
-* `inProbability_not_ae` — on `[0,1]^ℕ` (product of uniform laws), the indicators of the
-  independent events `A_n = {ω_n ≤ 1/(n+1)}` tend to `0` in probability but not a.s. (second
-  Borel–Cantelli, Mathlib `measure_limsup_eq_one`).
-* `inDistribution_not_inProbability` — for `X ~ N(0,1)`, the constant sequence `X` converges in
-  distribution to `−X` but not in probability.
-
-Corrections.
-* §1.2: "`L^p` convergence automatically gives `X_n, X ∈ L^p`" is false: the distance
-  `E|X_n − X|^p` can vanish while `X ∉ L^p` (the note's suggestion: `X_n = X` Cauchy).
-  `Lp_conv_not_memLp`: on `[0,1]`, `X_n = X = 1/u` has `‖X_n − X‖_p = 0` but `X ∉ L¹`.
 -/
 
 noncomputable section
@@ -231,7 +209,7 @@ def eventA (n : ℕ) : Set (ℕ → I) := {ω | ((ω n : I) : ℝ) ≤ 1 / ((n :
   rw [intervalIntegrable_inv_iff] at hii
   simp at hii
 
-/-- **Correction (§1.2)**: `X_n = X = 1/u` on `[0,1]` has `‖X_n − X‖_p = 0` for all `n` (so
+/-- **Correction**: `X_n = X = 1/u` on `[0,1]` has `‖X_n − X‖_p = 0` for all `n` (so
 `X_n → X` "in `L^p`" as a distance), yet `X ∉ L¹`. -/
 @[tmio T, powerlib_foundation] theorem Lp_conv_not_memLp (p : ℝ≥0∞) :
     (∀ n : ℕ, eLpNorm ((fun _ : ℕ => fun u : I => 1 / (u : ℝ)) n - fun u : I => 1 / (u : ℝ)) p

@@ -20,27 +20,9 @@ Scope.
   part of the data, so the identity holds also when the fast block is singular.
 
 Source: Schur determinant identity, R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed.,
-§0.8.5; its use for singularly perturbed (fast–slow) systems, P. Kokotović, H. K. Khalil and
-J. O'Reilly, *Singular Perturbation Methods in Control*, §2.1 (the reduced Jacobian
-`A₂₂ − A₂₁ A₁₁⁻¹ A₁₂`); GFM counterpart study, full-order model note (t5, "reduced Jacobian = Schur
-complement; det J = det J_ff · det J_red").
-
-Results.
-* `det_fromBlocks_of_mul_add_eq_zero`: `A H + B = 0` ⇒
-  `det [[A, B], [C, D]] = det A · det (C H + D)` (with `H = −A⁻¹ B` this is the Schur identity
-  `det A · det (D − C A⁻¹ B)`).
-* `det_eq_mul_det_submatrix_of_col`: a column `A i k = 0` (`i ≠ k`) gives
-  `det A = A k k · det A'`, `A'` the matrix on the other indices (the block triangular case).
-* `hasDerivAt_line_apply`: the entry `J i j` of a Jacobian is the derivative of the coordinate `i`
-  along the basis direction `j`.
-* `exists_blocks_of_graph`: let `Φ` be a differentiable graph over the slow coordinates
-  (`Φ s` has slow part `s`) on which the fast rows of `f` vanish; at `Φ s₀`, if `J` is the
-  Jacobian of `f`, `A` its fast–fast partial derivatives and `R` the Jacobian of the reduced field
-  `s ↦ (slow rows of f)(Φ s)`, then in block form `J = [[A, B], [C, D]]` (fast first) there is `H`
-  (the slow derivative of the graph's fast part) with `A H + B = 0` and `C H + D = R`;
-  `reducedJacobian_eq_schur`: hence `R = D − C A⁻¹ B` when `A` is invertible.
-* `det_eq_det_fast_mul_det_reduced`: under the same hypotheses `det J = det A · det R`
-  (`exists_blocks_of_graph` and `det_fromBlocks_of_mul_add_eq_zero`).
+§0.8.5; its use for singularly perturbed (fast–slow) systems, P. Kokotović, H. K. Khalil and J.
+O'Reilly, *Singular Perturbation Methods in Control*, §2.1 (the reduced Jacobian
+`A₂₂ − A₂₁ A₁₁⁻¹ A₁₂`).
 -/
 
 noncomputable section

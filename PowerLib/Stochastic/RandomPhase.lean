@@ -29,26 +29,6 @@ from other wind turbines due to the phase-shift stemming from the stochastic nat
 disturbances … more pronounced with an increasing number of turbines, leading to lower oscillation
 amplitudes relative to the active power output"), §4.1 "Aggregation of sites" (Site12 = Site02 +
 Site08: "damping powers are not correlated across wind turbine generators").
-
-Results.
-* `integral_Ico_cexp_int_mul`, `integral_cexp_uniform`, `integral_cos_add_uniform` —
-  `∫₀^{2π} e^{ikx} dx = 0` (`k ≠ 0`), so a uniform phase `U` has
-  `E e^{ikU} = 0` for every integer `k ≠ 0`; if `Y` is independent of `U` then
-  `E cos(Y + kU) = 0`.
-* `sum_cos_eq_amplitude_cos` — `Σ a_k cos(Ωt + θ_k) = |S| cos(Ωt + arg S)` with
-  `S = Σ a_k e^{iθ_k}` (real `a_k`): the aggregate is a sinusoid of amplitude `|S|`.
-* `norm_sum_phasor_le`, `norm_sum_phasor_coherent` — deterministic bound `|S| ≤ Σ |a_k|`, attained
-  when all phases are equal and all `a_k ≥ 0` (coherent worst case).
-* `integral_normSq_sum_phasor` — pairwise independent phases with centred phasors:
-  `E|Σ a_k e^{iθ_k}|² = Σ |a_k|²` (cross terms vanish); `integral_normSq_sum_uniform`: the same
-  for pairwise independent uniform phases.
-* `rms_sum_equal`, `rms_div_coherent` — equal amplitudes `a`: the RMS aggregate is `√N |a|` and its
-  ratio to the coherent sum `N |a|` is `1/√N`; `tendsto_rms_div_coherent`: the ratio tends to `0`
-  as `N → ∞`.
-* `rms_le_of_le_rating` — if each contribution satisfies `|a_k| ≤ c R_k` (a limit `c` relative to
-  the rating `R_k`), the RMS aggregate is at most `c √(Σ R_k²) ≤ c Σ R_k`, a limit relative to
-  the aggregate rating; `sqrt_sq_add_sq_lt` (two sites): `√(R₁² + R₂²) < R₁ + R₂` for positive
-  ratings, so the margin of the aggregated site is strictly larger.
 -/
 
 noncomputable section

@@ -17,28 +17,6 @@ Scope.
   (`PowerLib/Flow/Defs.lean`). No linearization is involved.
 * Excluded: time-varying or nonlinear changes of coordinates, state-dependent time scaling,
   non-autonomous or forced systems.
-
-Source: internal notes §1.2 / §1.5 (per-unit scaling of states = constant diagonal
-change of coordinates), §1.6 (time base `t̂ = ω_B t`: the per-unit-time field is `ω_B⁻¹ • f`);
-internal notes §1.3 (deviation coordinates `ξ = x − x*` about an equilibrium).
-
-Results.
-* `affineCoord T b x = T x + b` and `transportField T b f y = T f(T⁻¹ (y − b))`; the space-time
-  field is `c • transportField T b f`, inverted by the space-time map of `(c⁻¹, T⁻¹, −T⁻¹ b)`
-  (`smul_transportField_symm`, `affineCoord_symm_affineCoord`).
-* Solutions: if `φ` solves `f` on `s`, then `τ ↦ T φ(c τ) + b` solves the space-time field on
-  `(c ·)⁻¹' s` (`isIntegralCurveOn_spaceTime`).
-* Each sentence once, read back from the space-time field at `T x + b` to `f` at `x`: equilibria
-  (`isEquilibrium_spaceTime_iff`), forward completeness, Lyapunov stability, local asymptotic
-  stability, LeanForControl's global asymptotic stability, conservation (with the energy read
-  through the map), local and global exponential stability (overshoot multiplied by
-  `max 1 (‖T‖ ‖T⁻¹‖)`, rate divided by `c`) and decay (rate `c a` read as `a`): the lemmas
-  `*_of_spaceTime`. Sampled contraction of the space-time field is contraction of `f` over a
-  horizon `c k`, `k` a positive integer (`sampledContraction_spaceTime_iff`).
-* `Flow.Property.timeScale c`: the sentence read in the time `t / c` (a decay rate `a` becomes
-  `c a`). **Space-time law** `holds_spaceTime_iff`: `P.timeScale c` holds for the space-time field
-  at `T x + b` exactly when `P` holds for `f` at `x`; for `c ≠ 1` sampled contraction is excluded
-  (its integer horizon need not stay an integer).
 -/
 
 noncomputable section

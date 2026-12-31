@@ -15,16 +15,6 @@ Scope.
 
 Source: the five-class `tmio` attribute and environment audit in
 `PowerLib/TMIO/KnowledgeKind.lean`; the per-declaration knowledge classes in `Rules.md`.
-
-Results.
-* `indexSummary`, `indexListing`: counts and module-grouped listings of public connections.
-* `theoremSummary`, `theoremListing`: counts and listings of all explicitly classified authored
-  theorems. Private names are shown in their source form and marked `[private]`.
-* `#tmio_edges`: counts for all five classes; `#tmio_edges T`, `M`, `TM`, `MI`, or `IO` lists one
-  class. The output identifies the current imported environment as the scope of the query.
-* `#tmio_theorems` with the same optional class argument: all explicitly classified authored
-  theorems, including ordinary and private declarations.
-* `#tmio_check`: classification audit and public typed connection coverage check.
 -/
 
 namespace PowerLib.Knowledge

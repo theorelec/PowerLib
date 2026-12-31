@@ -35,25 +35,6 @@ uniqueness lift it to a solution of the full field on the graph of `h`; along it
 `z = (1 − P)x − ψ(P x)` (`ψ` a `C¹` cutoff of `φ`) solves `ż = A z + b` with
 `‖b‖ ≤ M ‖P x‖^q + (‖1 − P‖ + ‖P‖) δ ‖z‖`, its stable representation on `[−T, 0]` contracts in
 the weight `e^{−qηt}`, and the boundary term `K e^{−βT} ‖z(−T)‖` is `O(‖u‖^q)` because `qη < β`.
-
-Results.
-* Segment estimates (any Banach space): `eq_expFlow_add_integral_of_Icc` (variation of constants
-  on `[a, c]`), `norm_le_of_segment_stable` (`‖z(c)‖ ≤ K e^{−β(c−a)} ‖z(a)‖ + K B e^{−γc}/(β − γ)`
-  for the stable component), `norm_le_of_segment_center`, `norm_le_of_segment_centerBound`
-  (backward growth `‖w(t)‖ ≤ K ‖w(0)‖/(1 − Kc/(η − ε)) e^{−ηt}` on the centre subspace),
-  `norm_sub_cutoff_le_of_segment` (Carr's estimate on a segment, with its boundary term).
-* Tools on `ℝⁿ`: `exists_isIntegralCurveOn_Iic` (backward solutions of a globally Lipschitz
-  field), `isIntegralCurveOn_lift_of_cutoff` (solutions of the reduced cutoff field lift to
-  solutions on the graph), `invarianceDefect_eq_zero_of_invariantGraph` (a locally invariant graph
-  satisfies the invariance equation near `0` wherever it is differentiable).
-* **The theorem**: `isOrder_sub_of_invariantGraph`.
-* Consequences: `hasQuadraticPart_of_invariantGraph` (`q = 3`, `3ε < β`: the quadratic part of
-  every tangent centre manifold is the homological solution `H₀`; with
-  `HasQuadraticPart.apply_eq` every quadratic part of such an `h` agrees with `H₀` on `range P`),
-  `isOrder_sub_of_invariantGraphs` (two tangent centre manifolds, one of them `C¹`, agree to
-  order `q` for every `q ≥ 1` with `qε < β`). The end-to-end `ℓ₁` laws
-  (`unstable_of_firstLyapunov_pos`, `localAsymptoticStable_of_firstLyapunov_neg`) conclude about
-  the full field only and need no change.
 -/
 
 noncomputable section

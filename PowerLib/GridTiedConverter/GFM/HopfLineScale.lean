@@ -31,47 +31,12 @@ Model boundary.
   along the inverse inertia, is `PowerLib/GridTiedConverter/GFM/LineVSMHopfCycle.lean` (private
   evidence `Line.VSM.Model.exists_hopfCycle_of_bautinFormAngle_ne`).
 
-Source: study note internal notes (c) and its script
-`s5f_slow_manifold.py` (`D_H = ε 2E²RX²/|Z|⁴ + O(ε²)`, `ℓ₁ = ε³ L₃ + O(ε⁴)`,
-`L₃ = E²RX⁴(X² − R²)(5K² − P''²)/(K^{3/2} M^{3/2} |Z|⁸)`, from a formal `ε`-expansion of a truncated
-Liénard–Rayleigh reduction; discovery evidence only). Here the law is derived from the exact
-closed form of `PowerLib/GridTiedConverter/GFM/HopfLyapunovCurrent.lean`
-(`Line.VSM.Model.sign_firstLyapunov_crit`: `sign ℓ₁ = −sign 𝔅_δ`): the weighted homogeneity of
-`𝔅_δ` and its limit value were found with SymPy in exact arithmetic (untrusted) and are proved
-here by `ring`; the boundary dampings are localized by `Line.VSM.Model.exists_routh_sandwich`
-(`PowerLib/GridTiedConverter/GFM/Line/VSMLPF.lean`); Kuznetsov, *Elements of Applied Bifurcation
-Theory* (3rd ed.), §3.5.
-
-Results.
-* Weighted homogeneity (`d, σ, ω₀` weight 1, `κ` weight 2, `t` weight 3):
-  `Line.VSM.bautinFormQ_scale`, `Line.VSM.bautinCorr_scale` (degree 11),
-  `Line.VSM.bautinFormAngle_scale` (degree 20).
-* The scaled form: `Line.VSM.scaleBracket`, `Line.VSM.bautinFormAngle_eq_scaleBracket`
-  (`𝔅_δ(zy, r, 1, zκ, zτ) = z² 𝔅̂(z, y)`), `Line.VSM.bautinFormQ_zero_one`
-  (`𝔅_Q(0, r, 1, 0) = −2r³(r² − 1)(r² + 1)²(r² − 5)`), `Line.VSM.bautinCorr_zero_one`
-  (`𝔊(0, r, 1, 0) = 8r³(r² − 1)(r² + 1)³`), `Line.VSM.scaleBracket_zero`
-  (`𝔅̂(0, 2r(k + κ)/(1 + r²)) = −64r⁶(r² − 1)(1 + r²)³((kr − τ)² − 5k²)`),
-  `Line.VSM.continuous_scaleBracket`. On the fast line `r = R/X`, `κ = Q/M`, `k = K/M`,
-  `τ = (P_ref − rQ)/M`, `z = ε²`, `y = D/(εM)`, and `kr − τ = (c₀ − P_ref)/M`.
-* **The boundary dampings** (`Line.VSM.Model.exists_atScale_hopf`): there are `C, ε₀ > 0` such
-  that for every `ε ∈ (0, ε₀)` the Hopf boundary has a damping `D > 0`, and every boundary
-  damping has `a₁ > 0` (a pair `±iω`, `ω² = a₁/a₃`, and a stable pair) and
-  `D_line(ε)(1 − Cε²) < D < D_line(ε)(1 + Cε²)`, `D_line(ε) = ε · 2E²RX²/|Z|⁴`
-  (`Line.VSM.Model.DlineAt`): the study's `D_H = ε 2E²RX²/|Z|⁴ + O(ε²)` with relative error
-  `O(ε²)`.
-* **The leading coefficient** (`Line.VSM.Model.exists_atScale_firstLyapunov_div_cube`): for a
-  balanced physical model with `R, K > 0`, `ℓ₁/(|q₀|² ε³) → L₃ =
-  E² R X⁴ (X² − R²)(5K² − P''²)/(K^{3/2} M^{3/2} |Z|⁸)` as `ε → 0⁺`, uniformly over the Hopf
-  boundary dampings and their critical pairs — the study's `ℓ₁ = ε³ L₃ + o(ε³)` with the critical
-  vector normalised to angle component `1` (through `Line.VSM.scaleL1`, its value
-  `−r(k + κ)(r² − 1)(5k² − (kr − τ)²)/(√k k (1 + r²)³)` at `ε = 0` and its continuity;
-  the ratio `ℓ₁/|q₀|²` is the same for every critical pair, `firstLyapunov_smul`).
-* **The sign law** (`Line.VSM.Model.exists_atScale_sign_bautinFormAngle`,
-  `Line.VSM.Model.exists_atScale_sign_firstLyapunov`): if `(X² − R²)(5K² − (c₀ − P_ref)²) ≠ 0`,
-  then for every `ε ∈ (0, ε₀)`, every boundary damping and every critical pair,
-  `sign ℓ₁ = sign((X² − R²)(5K² − P''²))` — the sign of the study's `L₃`; subcritical iff
-  `(X − R)(5K² − P''²) > 0`. On the zero-current slice (`V = E`, `δ* = 0`: `K = E²X/|Z|²`,
-  `P'' = E²R/|Z|²`) the factor is `(X² − R²)(5X² − R²)`.
+Source: Here the law is derived from the exact closed form of
+`PowerLib/GridTiedConverter/GFM/HopfLyapunovCurrent.lean` (`Line.VSM.Model.sign_firstLyapunov_crit`:
+`sign ℓ₁ = −sign 𝔅_δ`): the weighted homogeneity of `𝔅_δ` and its limit value were found with SymPy
+in exact arithmetic (untrusted) and are proved here by `ring`; the boundary dampings are localized
+by `Line.VSM.Model.exists_routh_sandwich` (`PowerLib/GridTiedConverter/GFM/Line/VSMLPF.lean`);
+Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §3.5.
 
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSM.family`.

@@ -44,17 +44,8 @@ Scope.
   inline, not as a named notion: a notion binding a real variable outside the semantic layer
   is excluded by the library's single-semantics rule.
 
-Source: issue `lonaparte/powerlib-personal#4` (error-convergence discipline);
-Mathlib `Asymptotics.IsBigOWith`, `Real.rpow_logb`, `Real.rpow_le_rpow_of_exponent_ge`,
+Source: Mathlib `Asymptotics.IsBigOWith`, `Real.rpow_logb`, `Real.rpow_le_rpow_of_exponent_ge`,
 `tendsto_pow_atTop_nhds_zero_of_lt_one`, `squeeze_zero`.
-
-Results.
-* `errorBound_const_nonneg`, `errorBound_uniform_le`, `errorBound_tendsto`,
-  `errorBound_isBigOWith`, `errorBound_mono_order`, `errorBound_trans`.
-* `stopIndex`, `pow_le_of_stopIndex`, `IterRate`, `IterRate.tendsto`, `IterRate.le_of_stopIndex`,
-  `SeriesRemainder`, `SeriesRemainder.le_of_stopIndex`.
-* `pos_of_dominant`, `neg_of_dominant`.
-* `degenerateSet`, `degenerateSet_succ_eq_empty`, `exists_first_nonzero_le`.
 
 Corrections.
 None: new foundation.

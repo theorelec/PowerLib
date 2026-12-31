@@ -36,18 +36,6 @@ Source: the coupled-resonator model of inductive and magnetic-resonance power tr
 (`PowerLib/Port/PortHamiltonian.lean`, `PowerLib/PH/Composition.lean`); the quartic Routh–Hurwitz
 criterion (`PowerLib/Criteria/Routh4.lean`); the coil pair of `PowerLib/Passive/Coupled.lean`.
 
-Results.
-* `Resonator` (the coil pair with its sign conditions), `inductanceDet` (`L₁L₂ − M²`), `ph` (the
-  plant as `Port.PortHamiltonian 4 2`), `stateMatrix` (`A = (J − R) Q` written out).
-* `energy_eq` (`xᵀ Q x` at the state of the currents `i` and charges `q` is twice the magnetic
-  energy of the pair plus the capacitor energies), `charpoly_eq` (`det(sI − A)` is the monic
-  quartic with the coefficients `(L₁R₂ + L₂R₁)/D`, `(L₁S₂ + L₂S₁ + R₁R₂)/D`, `(R₁S₂ + R₂S₁)/D`,
-  `S₁S₂/D`), `hurwitzDet_eq` (its third Hurwitz determinant times `D³` is
-  `R₁R₂((L₁S₂ − L₂S₁)² + (L₁R₂ + L₂R₁)(R₁S₂ + R₂S₁)) + M²(R₁S₂ + R₂S₁)²`), `isHurwitz_iff`.
-* `splitting` (two identical lossless resonators: `jω` is a characteristic root exactly when
-  `(L + M) ω² = S` or `(L − M) ω² = S`), `impedanceMatrix_mul_transfer` (`Z(s) G(s) = I` off the
-  poles, `s ≠ 0`).
-
 Family and connection conclusions.
 * No new family: the resonator is a member of `Port.PortHamiltonian.family` through `ph`, whose
   system map reads the plant as its port system; passivity and Lyapunov stability of every physical

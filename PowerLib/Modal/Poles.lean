@@ -25,33 +25,6 @@ Scope.
   the set of eigenvalues.
 * `PowerLib/Modal/Spectral.lean` (`transfer_pole_iff`) proves the statement only for
   diagonalisable `A` with simple eigenvalues and modal PBH data; here the general case is proved.
-
-Source: internal notes §1.9 (transfer-function poles versus
-eigenvalues; minimal realizations), internal notes §2.5 (hidden modes).
-
-Results.
-* `transfer_isBoundedUnder_of_not_mem_spectrum` — off `σ(A)` every entry of `G` is bounded near
-  `μ` (any realization; `G` is continuous there).
-* `transfer_not_isBoundedUnder_of_mem_spectrum` — for a minimal realization, every `μ ∈ σ(A)` is
-  a pole. Proof: if all entries of `C (sI − A)⁻¹ B` were bounded near `μ`, so would be
-  `C q(A) (sI − A)⁻¹ B` for every polynomial `q` (`A (sI − A)⁻¹ = s (sI − A)⁻¹ − I`,
-  `Linear.mul_resolvent`). Writing the minimal polynomial as `π = (X − μ) φ`,
-  `Φ = Aⁱ φ(A) Aʲ` satisfies `Φ A = μ Φ`, hence
-  `C Φ (sI − A)⁻¹ B = C Φ B / (s − μ)`, which is bounded only if `C Aⁱ φ(A) Aʲ B = 0`.
-  Observability and controllability (transferred from the real predicates to complex vectors)
-  then give `φ(A) = 0`, contradicting `deg φ < deg π`.
-* `minimal_pole_iff` — **the pole set of `G` equals `σ(A)`** for
-  every minimal realization.
-* `minimal_pole_tendsto_iff` — strong form: `μ ∈ σ(A)` iff `‖G_ij(s)‖ → ∞` (`s → μ`, `s ≠ μ`)
-  for some entry. Each entry is meromorphic (`meromorphicAt_transfer`: analytic numerator
-  `C adj(sI − A) B` over `det(sI − A)`), so an unbounded entry tends to infinity
-  (`tendsto_norm_transfer_of_not_isBoundedUnder`, Mathlib `meromorphicOrderAt`).
-* `hiddenMode_eigenvalue_not_pole` — minimality cannot be dropped (`Linear.hiddenMode`, `A = 1`,
-  `B = C = D = 0`: eigenvalue `1`, `G ≡ 0`).
-* Supporting facts: `analyticAt_det`, `analyticAt_adjugate`, `analyticAt_characteristicMatrix`,
-  `eventually_det_characteristicMatrix_ne_zero`, `mul_resolvent_of_mul_eq`,
-  `eq_zero_of_isBigO_inv_sub`, `complexify_pow`, `complexify_mulVec_re/im`,
-  `eq_zero_of_isObservable`, `eq_zero_of_isControllable`.
 -/
 
 noncomputable section
@@ -301,8 +274,8 @@ of `G(s) = C (sI − A)⁻¹ B + D` is unbounded on every punctured neighbourhoo
     degree_divByMonic_lt _ _ hπ0 (by rw [degree_X_sub_C]; exact zero_lt_one)
   exact absurd hdeg (not_le.mpr hlt)
 
-/-- **Poles of a minimal realization are exactly the eigenvalues** (`T-small-signal-stability`
-§1.9, general case): for a controllable and observable real realization `(A, B, C, D)`, some entry
+/-- **Poles of a minimal realization are exactly the eigenvalues** (general case): for a
+controllable and observable real realization `(A, B, C, D)`, some entry
 of `G(s) = C (sI − A)⁻¹ B + D` is unbounded near `μ` iff `μ ∈ σ(A)`. -/
 @[tmio T, powerlib_foundation] theorem minimal_pole_iff {m : Plant n p} (hm : m.Minimal) (μ : ℂ) :
     (∃ i j, ¬ IsBoundedUnder (· ≤ ·) (𝓝[≠] μ) (fun s => ‖transfer m s i j‖)) ↔

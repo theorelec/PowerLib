@@ -24,36 +24,8 @@ Scope. Maps `F : ℝⁿ → ℝⁿ` on `ℝⁿ = EuclideanSpace ℝ (Fin n)`, re
 Source: the map semantics (`PowerLib/Map/Defs.lean`, `PowerLib/Map/Basic.lean`), the linearization
 of maps (`PowerLib/Map/Linearization.lean`: `globallyExponentiallyStable_of_schurStable`,
 `locallyExponentiallyStable_of_pow_norm_lt_one`), the discrete converse
-`LTI.asymptoticallyStable_iff_schurStable` (`PowerLib/LTI/Discrete.lean`) and the real and
-imaginary parts of a complex eigenpair (LeanForControl `matrixMulVec_re_smul_eigenpair`); internal
-internal notes §2.7 (the recursion `x_{k+1} = R(hA) x_k` as the discrete
-semantics).
-
-Results.
-* Linear maps: `Map.tendsto_iterate_of_localAsymptoticStable` (local asymptotic stability of a
-  continuous linear map at the origin makes every orbit converge);
-  `Map.decay_zero_of_lyapunovStable` (Lyapunov stability of a continuous linear map at the origin
-  bounds every orbit by a multiple of its initial norm: `Map.Decay` at the rate zero);
-  `Map.unstable_op_of_eigenvalue`: a complex eigenvalue `μ` of `Φ` with `1 < ‖μ‖` gives
-  `Map.Unstable (Linear.op Φ) 0`; `Map.schurStable_of_localAsymptoticStable`,
-  `Map.schurStable_of_sampledContraction`; `Map.holdsMap_op_iff_schurStable` (main):
-  `P.holdsMap T (Linear.op Φ) 0 ↔ LTI.SchurStable Φ` for every attractive sentence and sampled
-  contraction and every step length `T`.
-* Nonlinear maps, one expanding eigenvalue: `Map.bilin_eq_zero_on_genEigenspaces_of_mul`,
-  `Map.bilin_eq_zero_of_no_mul_resonance` (a bilinear form with `B(T x, T y) = c B(x, y)`
-  vanishes when no product of two eigenvalues of `T` equals `c`, the multiplicative counterpart
-  of LeanForControl's `MatrixAlgebra.bilinear_eq_zero_of_no_resonance`); `Map.steinOp`,
-  `Map.steinOp_injective`, `Map.dotProduct_mulVec_conj`,
-  `Map.exists_stein_in_interval` (for `0 ≤ b < c` a rate `a ∈ (b, c)` and a symmetric `H` with
-  `Dᵀ H D − a² H = I`), `Map.exists_stein_certificate` (a real `D` with a complex eigenvalue
-  `|μ| > 1` has `a > 1`, a symmetric `H` and `w` with `Dᵀ H D − a² H = I`, `wᵀ H w > 0`);
-  `Map.unstable_of_eigenvalue` (a map differentiable at a fixed point whose Jacobian has one
-  complex eigenvalue `|μ| > 1` is unstable; no spectral splitting);
-  `Map.unstable_of_inverse_schurStable` (a Jacobian with a Schur stable left inverse, `n > 0`).
-  `Map.unstable_op_of_eigenvalue` is the linear case.
-* Families: `Family.IsAutonomousMap.den_schurStable`: in a family of linear maps the attractive
-  sentences and sampled contraction denote the members with a Schur matrix (the discrete
-  counterpart of `Family.IsLinear.den_hurwitz`).
+`LTI.asymptoticallyStable_iff_schurStable` (`PowerLib/LTI/Discrete.lean`) and the real and imaginary
+parts of a complex eigenpair (LeanForControl `matrixMulVec_re_smul_eigenpair`).
 
 Family and connection conclusions.
 * None: generic laws of families of linear maps; the families of

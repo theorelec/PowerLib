@@ -37,41 +37,6 @@ Fields* (1983), §7.3 (Takens' normal form). The centre manifold is
 (`PowerLib/Dynamics/CenterManifoldSmooth.lean`); the
 stable flow bound is `LyapunovPerron.norm_expFlow_le_of_hurwitz`
 (`PowerLib/Dynamics/HopfDichotomy.lean`).
-
-Results.
-* `Dynamics.CenterManifold.taylor2_isLittleO`: a `C²` map has
-  `F(x) = F(0) + DF(0)x + ½D²F(0)(x, x) + o(‖x‖²)` (mean value theorem and the symmetry of
-  `D²F(0)`).
-* Quadratic normal forms (any real normed space): `Dynamics.CenterManifold.quadMap`
-  (`Φ(w) = w + H(w, w)`), `hasFDerivAt_quadMap`, **`quadMap_conj_isLittleO`**: if
-  `G(w, w) + H(w, Lw) + H(Lw, w) = L H(w, w) + N(w, w)` (the homological equation), every field
-  `g(w) = Lw + G(w, w) + o(‖w‖²)` satisfies `DΦ(w) g(w) − (LΦ(w) + N(Φ(w), Φ(w))) = o(‖w‖²)`.
-* The planar Bogdanov–Takens normal form: `planeMono`, `btJ` (`Jw = (w₁, 0)`, the map of
-  `NormalForm.BogdanovTakens.jordanBlock`), `btNF`
-  (`N(u, v) = (0, a u₀v₀ + b u₀v₁)`), `field_eq_btJ_add_btNF`, `btCoeffA`, `btCoeffB`
-  (`a = G(e₁, e₁)₁`, `b = (G(e₁, e₂) + G(e₂, e₁))₁ + 2G(e₁, e₁)₀`), `btTransform` (Kuznetsov's
-  `H`), `plane_bilin_diag`, `btTransform_homological`, **`btNormalForm_isLittleO`** (every planar
-  `g(w) = Jw + G(w, w) + o(‖w‖²)` is the truncated normal form after `Φ`).
-* `Dynamics.CenterManifold.chartField_expansion2`: for a tangent graph map (`h(u) = o(‖u‖)`) and
-  `f(x) = Q(x, x) + o(‖x‖²)`, the chart field is `πAιy + πQ(ιy, ιy) + o(‖y‖²)`.
-* The chart of a chain (`NormalForm.BogdanovTakens` namespace): `btι`, `btπ`, `btP`, `btι_apply`,
-  `btπ_apply`, `IsBTChain.btπ_btι`, `IsBTChain.isChart`, `IsBTChain.btπ_map` (`πA = Jπ`),
-  `IsBTChain.map_btι` (`Aι = ιJ`), `IsBTChain.isCommutingProjection`, `IsBTChain.btπ_comp`,
-  `IsBTChain.map_map_btP` (`A²P = 0`), `IsBTChain.q₀_ne_zero`, `IsBTChain.btP_q₀`.
-* The nilpotent flow: `expFlow_mul_eq_of_nilpotent` (`A²P = 0` ⇒ `e^{tA}P = P + tAP`),
-  `norm_expFlow_mul_le_of_nilpotent` (`‖e^{tA}P‖ ≤ (‖P‖ + ‖AP‖/ε) e^{ε|t|}` for every `ε > 0`).
-* The dichotomy: `IsBTChain.eq_zero_of_cmat`, `IsBTChain.stablePart_hurwitz`,
-  **`IsBTChain.exists_dichotomy`** (`0 < ε < β`, the centre bound `K e^{ε|t|}`, the stable bound
-  `K e^{−βt}`), instances of `IsCommutingProjection.stablePart_hurwitz` and
-  `IsCommutingProjection.exists_dichotomy` (`PowerLib/Dynamics/HopfDichotomy.lean`).
-* **The reduction**: `btQuad` (`G(u, v) = ½πB(ιu, ιv)`), `btQuad_apply`, `btCoordChange`,
-  `btCoeffA_btQuad`, `btCoeffB_btQuad` (the planar coefficients are Kuznetsov's projection
-  formulas `coeffA F 0 q₀ p₁`, `coeffB F 0 q₀ q₁ p₀ p₁`), **`IsBTChain.btNormalForm_of_tangent`**
-  (for every tangent graph map over the centre plane: `DΦ(w) πF(ιw + h(ιw)) −
-  N_{a,b}(Φ(w)) = o(‖w‖²)`), **`IsBTChain.exists_centerManifold_btNormalForm`** (a locally
-  invariant, Lipschitz, `C¹`, tangent centre manifold satisfying the invariance equation exists
-  and carries this normal form; the `C¹` manifold of
-  `Dynamics.CenterManifold.exists_centerManifold_contDiff`).
 -/
 
 noncomputable section

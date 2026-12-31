@@ -16,10 +16,6 @@ Scope.
 
 Source: M. I. Freidlin, A. D. Wentzell, *Random Perturbations of Dynamical Systems* (1984),
 Ch. 4 §2 (the quasi-potential on the boundary of a domain).
-
-Results.
-* `controlAction_mono` (the action is monotone in the horizon), `controlQuasiPotential_le_trunc`
-  (truncation of an admissible pair), `iInf_level_le_controlQuasiPotential`.
 -/
 
 noncomputable section

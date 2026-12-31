@@ -28,8 +28,8 @@ Model boundary.
 * Machine: symmetric three-phase induction machine, dq (space-vector) model in a frame
   rotating at the electrical speed `ω_e`; the rotor turns at electrical speed `ω_r`, the slip
   speed is `ω_sl = ω_e − ω_r`. Linear magnetics, constant parameters `r_r, L_s, L_r, L_m`,
-  no saturation, iron loss or skin effect. Motor convention (IN-positive stator current,
-  the project conventions §D). Amplitude-invariant transform, `np` pole pairs.
+  no saturation, iron loss or skin effect. Motor convention (IN-positive stator current).
+  Amplitude-invariant transform, `np` pole pairs.
 * Flux–current relations: `ψ_s = L_s i_s + L_m i_r`, `ψ_r = L_m i_s + L_r i_r`.
 * Rotor voltage equation (short-circuited rotor; `RotorVoltageEquation`, the winding equation
   `SpaceVector.VoltageEquation` at the slip speed): `0 = r_r i_r + dψ_r/dt + j ω_sl ψ_r`,
@@ -49,33 +49,6 @@ IFOC rotor-flux dynamics (the family):
   `ψ_rq ≠ 0` (`ifocFluxEquilibrium_q_eq_zero_iff`).
 * Excluded: stator dynamics, current-loop error, PWM, sampling, flux/torque limits, magnetic
   saturation, parameter drift during the transient, mechanical dynamics.
-
-Source: internal notes §1.1–§1.4 (and §1.3 IFOC);
-internal notes §1.2 (stator current from fluxes);
-internal notes §1.2 / §1.9 (voltage / current model).
-
-Results.
-* The windings: the stator and rotor windings are the coupled pair `Params.windings`
-  (`PowerLib/Passive/Coupled.lean`: stator `(r_s, L_s)`, rotor `(r_r, L_r)`, mutual inductance
-  `L_m`); `statorFlux`, `rotorFlux` are its flux linkages and `Params.sigma` its leakage
-  coefficient, so the flux–current algebra is that of every coupled pair: the rotor current
-  `Passive.Coupled.current₂_eq`, the voltage-model flux estimate
-  `ψ_r = (L_r/L_m)(ψ_s − σ L_s i_s)` (`Passive.Coupled.flux₂_eq_leakage`), the stator current from
-  stator and rotor flux `i_s = (ψ_s − (L_m/L_r) ψ_r)/(σ L_s)` (`Passive.Coupled.current₁_eq`, used
-  by DTC) and `Im(ψ̄_s i_s) = (L_m/L_r) Im(ψ̄_r i_s)` (`Passive.Coupled.im_conj_flux₁_mul`).
-* Domain model identities (algebra of §1.1–§1.4 of the FOC note): torque in rotor-flux form
-  (`torque_rotorFlux`), the oriented torque `T_e = (3/2) np (L_m/L_r) ψ_r i_sq`
-  (`torque_oriented`), slip relation and `T_r ψ̇_r + ψ_r = L_m i_sd` under orientation
-  (`oriented_slip_and_flux`, `oriented_steadyState`) and the corrected current model
-  (`currentModel`).
-* The rotor as an R–L branch (`Params.rotorBranch`: `r_r`, `L_r`, no capacitor): the rotor-flux
-  field is the field of its dq plant at the slip speed under the voltage `r_r L_m i_s`
-  (`fluxField_eq_inputField`, `Passive.DqRL.dqRLPlant`); the state matrix `fluxMatrix` is its dq
-  matrix `[[−r_r/L_r, ω_sl], [−ω_sl, −r_r/L_r]]`.
-* IFOC rotor-flux orientation (connection statements of `family`):
-  `ifocFlux_globallyExponentiallyStable` (any slip command, in particular the tuned and the
-  detuned IFOC slip commands) and `ifocFlux_decay`; the orientation of the detuned equilibrium is
-  the static `ifocFlux_detuned_orientation_iff`.
 
 Family and connection conclusions.
 * `family : Family Drive Requirement 2 0` reads a drive — machine parameters, constant stator
@@ -109,14 +82,6 @@ Family and connection conclusions.
   `mem_den_lyapunovStable_iff`: `r_r / L_r > 0`, or `r_r / L_r = 0` with `ω_sl L_m i_s = 0` (a
   rotation about, or rest at, the selected point; with `r_r / L_r < 0` the flux deviation grows,
   Chetaev's theorem `Dynamics.unstable_of_chetaev`).
-
-Correction (T-field-oriented-control.md §1.4).
-* The note's current model `T_r ψ̇_r + ψ_r = L_m i_s + j(ω_e − ω_r) T_r ψ_r` has the wrong sign of
-  the `j` term. From the note's own §1.1 rotor equations,
-  `T_r ψ̇_r + ψ_r = L_m i_s − j(ω_e − ω_r) T_r ψ_r` (`currentModel`,
-  `currentModel_noteSign_false`). In the stationary frame (`ω_e = 0`) this is the
-  `dψ_r/dt = (L_m/T_r) i_s − (1/T_r − jω_r) ψ_r` of the sensorless note, which is correct.
-* Pole convention: the note writes `(3/2)(p/2)` with `p` = number of poles; here `np = p/2`.
 -/
 
 noncomputable section
@@ -152,7 +117,7 @@ def rotorFlux (p : Params) (is ir : ℂ) : ℂ := p.windings.flux₂ is ir
 /-! ## Flux, current and torque algebra -/
 
 /-- Torque in rotor-flux form:
-`T_e = (3/2) np (L_m / L_r) (ψ_rd i_sq − ψ_rq i_sd)` (FOC note §1.1, `p/2 = np`). -/
+`T_e = (3/2) np (L_m / L_r) (ψ_rd i_sq − ψ_rq i_sd)` (`p/2 = np`). -/
 @[tmio M, powerlib_domain] theorem torque_rotorFlux (p : Params) (hLr : p.Lr ≠ 0) (np : ℝ)
     (is ir : ℂ) :
     torque np (statorFlux p is ir) is =
@@ -165,7 +130,7 @@ def rotorFlux (p : Params) (is ir : ℂ) : ℂ := p.windings.flux₂ is ir
   ring
 
 /-- Rotor-flux orientation (`ψ_rq = 0`, `ψ_rd = ψ_r`) linearises the torque in `i_sq`:
-`T_e = (3/2) np (L_m / L_r) ψ_r i_sq` (FOC note §1.2). -/
+`T_e = (3/2) np (L_m / L_r) ψ_r i_sq`. -/
 @[tmio M, powerlib_domain] theorem torque_oriented (p : Params) (hLr : p.Lr ≠ 0) (np : ℝ)
     (is ir : ℂ) (ψr : ℝ) (horient : rotorFlux p is ir = ψr) :
     torque np (statorFlux p is ir) is = 3 / 2 * np * (p.Lm / p.Lr) * ψr * is.im := by
@@ -181,7 +146,7 @@ the slip speed `ω_e − ω_r` with `v_r = 0`, `0 = r_r i_r + dψ_r + j(ω_e −
 def RotorVoltageEquation (p : Params) (ωe ωr : ℝ) (ir ψr dψr : ℂ) : Prop :=
   VoltageEquation p.rr (ωe - ωr) 0 ir ψr dψr
 
-/-- The complex rotor equation is exactly the pair of real equations of FOC note §1.1. -/
+/-- The complex rotor equation is exactly the pair of real equations of the induction machine. -/
 @[tmio M, powerlib_domain] theorem rotorVoltageEquation_iff (p : Params) (ωe ωr : ℝ) (ir ψr dψr : ℂ) :
     RotorVoltageEquation p ωe ωr ir ψr dψr ↔
       0 = p.rr * ir.re + dψr.re - (ωe - ωr) * ψr.im ∧
@@ -205,7 +170,7 @@ def RotorVoltageEquation (p : Params) (ωe ωr : ℝ) (ir ψr dψr : ℂ) : Prop
   field_simp
   ring
 
-/-- The note's sign `+j(ω_e − ω_r)` is inconsistent with the rotor equation whenever the
+/-- The uncorrected sign `+j(ω_e − ω_r)` is inconsistent with the rotor equation whenever the
 slip and the rotor flux are both nonzero. -/
 @[tmio M, powerlib_domain] theorem currentModel_noteSign_false (p : Params) (hrr : p.rr ≠ 0)
     (hLr : p.Lr ≠ 0) (ωe ωr : ℝ) (is ir dψr : ℂ)
@@ -226,7 +191,7 @@ slip and the rotor flux are both nonzero. -/
 
 /-- Under rotor-flux orientation maintained in time (`ψ_rq = 0`, `ψ̇_rq = 0`), the q-axis
 rotor equation gives the slip relation `ω_sl ψ_r = (L_m / T_r) i_sq` and the d-axis equation
-gives `T_r ψ̇_r + ψ_r = L_m i_sd` (FOC note §1.2). -/
+gives `T_r ψ̇_r + ψ_r = L_m i_sd`. -/
 @[tmio M, powerlib_domain] theorem oriented_slip_and_flux (p : Params) (hrr : p.rr ≠ 0)
     (hLr : p.Lr ≠ 0) (ωe ωr : ℝ) (is ir dψr : ℂ)
     (h : RotorVoltageEquation p ωe ωr ir (rotorFlux p is ir) dψr)
@@ -453,7 +418,7 @@ d-axis: `ψ_eq = (L_m i_sd*, 0)`. -/
 
 /-- Orientation of the IFOC equilibrium holds exactly when the slip command is tuned:
 `ψ_eq,q = 0 ↔ ω_sl = i_sq / (T_r i_sd)` (for `L_m ≠ 0`, `i_sd ≠ 0`). A slip command based
-on a wrong `T̂_r` therefore leaves a permanent orientation error (FOC note §1.3). -/
+on a wrong `T̂_r` therefore leaves a permanent orientation error. -/
 @[tmio M, powerlib_domain] theorem ifocFluxEquilibrium_q_eq_zero_iff (p : Params) (hrr : p.rr ≠ 0)
     (hLr : p.Lr ≠ 0) (hLm : p.Lm ≠ 0) (isd isq ωsl : ℝ) (hd : isd ≠ 0) :
     fluxEquilibrium p isd isq ωsl 1 = 0 ↔ ωsl = isq / (p.Tr * isd) := by

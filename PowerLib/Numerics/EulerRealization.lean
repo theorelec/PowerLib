@@ -28,7 +28,6 @@ near the origin (`ContDiffAt ℝ 1 (f x) 0`, the `_local` laws), which covers fi
 factor near a point with `V_dc ≠ 0`, saturations near a point with headroom and arbitrary laws
 that are `C¹` near the point; the laws for families whose fields are all `C¹` follow.
 
-
 Scope.
 * A generic template, not a model. Model layer (M): an arbitrary family `F : Family X Q n 0` of
   autonomous fields (`F.IsAutonomous f`) on `ℝⁿ = EuclideanSpace ℝ (Fin n)`, read about the
@@ -56,22 +55,7 @@ Scope.
 
 Source: `PowerLib/Numerics/LinearSchemes.lean` (`forwardEulerMatrix`,
 `forwardEuler_schurStable_iff`), `PowerLib/Dynamics/ConverseLinearization.lean`,
-`PowerLib/Map/Linearization.lean`, `PowerLib/Stack/Implementation.lean`; internal
-internal notes §1.2, §1.3, §2.7 (forward Euler and its stability region
-`|1 + hλ| < 1`).
-
-Results.
-* `exists_forwardEuler_schurStable` (the step threshold): a Hurwitz `A` has `h₀ > 0` with
-  `I + h A` Schur stable for every `h ∈ (0, h₀]` (every eigenvalue `λ` has `Re λ < 0`, so
-  `|1 + hλ|² = 1 + h (2 Re λ + h |λ|²) < 1` for small `h > 0`; finitely many eigenvalues, the roots
-  of the characteristic polynomial).
-* `exists_forwardEuler_inverse_schurStable` (the large-step threshold): a Hurwitz `A` has
-  `h₁ > 0` with `I + h A` invertible and its inverse Schur stable for every `h ≥ h₁`
-  (`|1 + hλ|² > 1` for large `h`; the inverse is the Möbius image `1 / (1 + hλ)`,
-  `Linear.schurStable_mobius_iff`).
-* `hasFDerivAt_eulerMap`: the Euler map of a field with Jacobian `J` has Jacobian `I + h J`.
-* `contDiffAt_shift`: a field `C¹` near a point `x₀`, translated so that `x₀` is the origin, is `C¹`
-  near the origin; `contDiff_shift`, its global form: a `C¹` field translated is `C¹`.
+`PowerLib/Map/Linearization.lean`, `PowerLib/Stack/Implementation.lean`.
 
 Family and connection conclusions.
 * The template `Numerics.eulerFamily F f design step : Family Y Q n 0`: every implementation read

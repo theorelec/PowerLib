@@ -7,8 +7,8 @@ import PowerLib.SpecialFunctions.Elementary
 
 Model boundary.
 * System: ONE series R–L branch (one inductor `L`, one resistor `R`, balanced, identical in
-  both phases), driven by a branch voltage `v`. Current direction IN-positive
-  (the project conventions §D1). No converter, controller, PLL, delay, PWM or saturation.
+  both phases), driven by a branch voltage `v`. Current direction IN-positive. No converter,
+  controller, PLL, delay, PWM or saturation.
 * Time: continuous. Parameters: a branch `b : Passive.SeriesRLC` with any real `R`, `L`; `ω` real
   and CONSTANT (ideal grid / frame
   frequency, `θ(t) = ω t`). The time-varying-`ω` trajectory correspondence is
@@ -19,23 +19,8 @@ Model boundary.
   case `ω = 0`.
 * `dqRLPlant` is the input-driven dq model (input `v`, output `i`); its transfer matrix is the
   inverse of the branch's dq impedance `Z_dq(s) = (R + sL) I + ωL J`
-  (`Passive.SeriesRLC.dqImpedance`, `PowerLib/Passive/Dq.lean`; `T-impedance-modeling.md` §1.7). The
+  (`Passive.SeriesRLC.dqImpedance`, `PowerLib/Passive/Dq.lean`). The
   decay rate `R/L` in the state matrix is the branch's own `Passive.SeriesRLC.decay`.
-
-Source: internal notes §1.4 (dq-frame KVL with `±ωL` cross terms)
-and internal notes §1.7 (dq impedance of an R–L grid branch).
-
-Results.
-* Rotating-frame KVL for any differentiable frame angle `θ` (`T-park-transformation.md` §1.4,
-  chain rule of `PowerLib/Transform/Park.lean`): `dqRL_field_apply`, `alphaBetaRL_of_dqRL`,
-  `alphaBetaRL_iff_dqRL` (Park maps αβ and dq trajectories one to one, no balanced-three-phase
-  premise).
-* Amplitude–phase coordinates of the dq current (`T-invariant-coordinates.md` §1.3; dq R–L filter
-  with converter voltage `V^c`, any `ω(t)`): the amplitude balance
-  `d/dt(½|I|²) = ((V − V^c)·I − R|I|²)/L` is the branch's power balance
-  `Passive.SeriesRLC.dq_power_balance` (the rotation terms do no work); `hasDerivAt_arg_current`,
-  `hasDerivAt_phase`
-  (`φ̇ = (1/(L|I|²))[(V_q I_d − V_d I_q) − (V_q^c I_d − V_d^c I_q)] − ω` for `φ = arg I`).
 
 Family and connection conclusions.
 `family : Family DqBranch Spectral.Requirement 2 2` reads a branch `(R, L, ω)` as the port
@@ -112,7 +97,7 @@ def dqRLMatrix (b : Passive.SeriesRLC) (ω : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :
 /-- dq RL branch with voltage input and current output: `ẋ = A x + L⁻¹ v`, `y = x`. -/
 def dqRLPlant (b : Passive.SeriesRLC) (ω : ℝ) : Plant 2 2 := ⟨dqRLMatrix b ω, b.L⁻¹ • 1, 1, 0⟩
 
-/-- The plant's field is the dq KVL `L i' = v − R i − ωL J i` of `T-park-transformation.md` §1.4. -/
+/-- The plant's field is the dq KVL `L i' = v − R i − ωL J i`. -/
 @[tmio M, powerlib_domain] theorem dqRLPlant_field (b : Passive.SeriesRLC) (ω : ℝ)
     (x : EuclideanSpace ℝ (Fin 2)) (v : Fin 2 → ℝ) :
     WithLp.ofLp ((dqRLPlant b ω).inputField v x) =
@@ -145,12 +130,12 @@ def dqRLPlant (b : Passive.SeriesRLC) (ω : ℝ) : Plant 2 2 := ⟨dqRLMatrix b 
     Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, ← Matrix.mul_smul, hZ]
   exact Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hs)
 
-/-! ## Rotating-frame KVL of an RL branch (`T-park-transformation.md` §1.4)
+/-! ## Rotating-frame KVL of an RL branch
 
 The KVL of a series R–L branch, IN-positive current, with branch voltage `v`, is written out in
 the statements below:
 * αβ frame: `L i̇ = v − R i`, i.e. `∀ t, HasDerivAt i (L⁻¹ • (v t - R • i t)) t`;
-* dq frame rotating at `ω(t)`: `i̇ = L⁻¹ (v − R i) − ω J i` (§1.4 boxed, the `±ωL` cross terms),
+* dq frame rotating at `ω(t)`: `i̇ = L⁻¹ (v − R i) − ω J i` (the `±ωL` cross terms),
   i.e. `∀ t, HasDerivAt i (L⁻¹ • (v t - R • i t) - ω t • (J *ᵥ i t)) t`. -/
 
 /-- Componentwise form: `i̇_d = (v_d − R i_d)/L + ω i_q`, `i̇_q = (v_q − R i_q)/L − ω i_d`. -/
@@ -184,7 +169,7 @@ direction is the Park chain rule `Transform.hasDerivAt_park_mulVec`. -/
   simp only [Matrix.mulVec_mulVec, Transform.rot_mul_park, Matrix.one_mulVec] at h'
   exact h'
 
-/-! ## Amplitude–phase coordinates of a dq current (`T-invariant-coordinates.md` §1.3) -/
+/-! ## Amplitude–phase coordinates of a dq current -/
 
 /-- Phase derivative `d/dt arg(I_d + j I_q) = (I_d İ_q − I_q İ_d)/|I|²` wherever `I` lies in
 the slit plane (`|I| ≠ 0` and not on the negative real axis; any other branch of the

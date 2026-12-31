@@ -16,34 +16,6 @@ Scope.
 Source: LeanForControl's `IsHurwitz`; Mathlib's characteristic polynomial
 (`Matrix.eval_charpoly`) and block matrices; the plants of `PowerLib/Linear/Plant.lean` and the
 stability hub of `PowerLib/Linear/Stability.lean` (`unstable_of_eigenvalue`).
-
-Results.
-* Poles: `complexify`, `characteristicMatrix`, `SpectrallyStable`,
-  `det_characteristicMatrix_eq_eval`, `spectrallyStable_reindex`,
-  `det_characteristicMatrix_eq_zero_iff_exists_eigenpair` (any finite index: a characteristic
-  root is an eigenvalue), `spectrallyStable_iff_isHurwitz` (pole stability is LeanForControl's
-  Hurwitz predicate), `isHurwitz_neg_one` (`−I` is Hurwitz), `exists_eigenvector_of_root`,
-  `unstable_of_root`; an extra real pole, `det (sI − B) = det (sI − A) (s + a)`:
-  `spectrallyStable_iff_of_extra_pole`, `exists_root_re_pos_of_extra_pole`.
-* Transfer functions: `transfer`, `transferOf` (any finite state index, as produced by block
-  constructions), `transfer_eq_transferOf`, `transferOf_eq_adjugate` (`G(s)` through the
-  adjugate), `characteristicMatrix_reindex`, `transferOf_reindex`;
-  complexification of matrix operations (`complexify_mul`, `complexify_neg`, `complexify_sub`,
-  `complexify_smul`, `complexify_zero`, `complexify_fromRows`, `complexify_fromCols`,
-  `complexify_fromBlocks`, `complexify_mul_eq_one`, `inv_conj`); complexified real vectors
-  (`star_ofReal_comp`; `ofReal_form`: `x̂ᵀ M̂ ŷ = xᵀ M y`; `star_ofReal_dot`: a real unit vector
-  is a complex unit vector); `complexify_mulVec_re`, `complexify_mulVec_im` (a real matrix
-  commutes with the real and imaginary parts of a complex vector).
-* Coordinate changes: `Plant.changeCoordinates` (`x' = T x`, `x = S x'`),
-  `characteristicMatrix_conj`, `isHurwitz_conj`, `transfer_changeCoordinates`. Behaviour under
-  linear conjugation is the transport law of `PowerLib/Dynamics/Transport.lean`, which reads every
-  behavioural sentence at the origin of a linear field in matrix coordinates (`holds_conj`) and of
-  similar plants (`Similar.holds_iff`).
-* Similarity: `Similar`, `Plant.changeCoordinates_changeCoordinates`,
-  `Plant.changeCoordinates_one`, `Similar.refl`, `Similar.symm`, `Similar.trans`,
-  `Similar.transfer_eq`, `Similar.isHurwitz_iff`, and the equivalence of plants
-  `Plant.similarity`.
-* Hidden modes: `hiddenMode`, `quietMode`, `transfer_not_determines_stability`.
 -/
 
 noncomputable section

@@ -32,31 +32,6 @@ Prony's method"), Fig. 3-7; R. de Prony (1795); J. F. Hauer, C. J. Demeure, L. L
 "Initial results in Prony analysis of power system response signals", IEEE Trans. Power Syst.
 5 (1990).
 
-Results.
-* `expSum`, `pronyPoly`, `pronyPoly_monic`, `natDegree_pronyPoly`, `eval_pronyPoly_mode` — the
-  exponential sum, the monic Prony polynomial of degree `p`, vanishing at every mode.
-* `linearPrediction`, `linearPrediction_recurrence` — `Σ_{j≤p} q_j x[k + j] = 0` for every `k`,
-  i.e. `x[k + p] = −Σ_{j<p} q_j x[k + j]` with the coefficients `q_j` of the Prony polynomial.
-* `hankel`, `hankel_expSum` (`H = Vᵀ diag(c) V`), `det_hankel_expSum`
-  (`det H = (det V)² ∏ c_i`), `det_hankel_expSum_ne_zero`.
-* `hankelSystem_iff` — the Hankel system `Σ_{j<p} a_j x[k + j] = −x[k + p]` (`k < p`) holds
-  exactly for `a_j = q_j`: the coefficients are uniquely determined by `x[0..2p − 1]`.
-* `monicOfCoeffs`, `monicOfCoeffs_eq_pronyPoly`, `roots_pronyPoly`, `prony_modes` — the monic
-  polynomial `X^p + Σ_{j<p} a_j X^j` of any solution is the Prony polynomial, whose roots are
-  exactly the modes (with multiplicity one each).
-* `amplitudes_unique` — given the modes, the amplitudes are the unique solution of the
-  Vandermonde system `Σ_i c_i z_i^k = x[k]`, `k < p`.
-* `prony_identifiable` — two such sums of `p` terms agreeing on `2p` samples have the same Prony
-  polynomial, hence the same modes; with the same modes their amplitudes coincide.
-* `oscSample`, `oscMode`, `oscAmp`, `oscillation_samples`, `oscillation_mode_norm`,
-  `oscillation_mode_arg`, `oscillation_phasor`, `oscillation_phasor_amplitude`,
-  `oscillation_modes_distinct`, `prony_oscillation` — the samples `oscSample` of (3-6) are
-  `c z^k + c̄ z̄^k` with the mode `z = oscMode = e^{(a + jω)Δt}` and the amplitude
-  `c = oscAmp = e^{−a t₀} P_a e^{jφ_p}/(2j)`;
-  `|z| = e^{aΔt}` and `arg z = ωΔt` for `−π < ωΔt ≤ π`; the phasor (3-7) is
-  `P_a e^{jφ_p} = 2j e^{a t₀} c` and `P_a = 2 e^{a t₀} |c|`; the two modes are distinct iff
-  `sin(ωΔt) ≠ 0`; hence four samples determine the mode and the phasor exactly.
-
 Correction (§3.3). The amplitude that Prony's method returns for the mode
 `z = e^{(a + jω)Δt}` is `c = e^{−a t₀} P_a e^{jφ_p}/(2j)`, not the phasor `P_a∠φ_p` itself: the
 phasor is `2j e^{a t₀} c` (`oscillation_phasor`), a real factor `2 e^{a t₀}` and a quarter-turn

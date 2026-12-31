@@ -34,35 +34,6 @@ covariance under state coordinates, its generated block matrices
 theory (`PowerLib/Linear/Transfer.lean`, `PowerLib/Linear/Realization.lean`); certification
 (`TMIO.certify`) and product spaces (`TMIO.realize_sum`) of `PowerLib/TMIO/Relation.lean`.
 
-Results.
-* The interconnection: `Interconnection` (`source`, `load`, `load_strictly_proper`),
-  `sourceImpedance`, `loadAdmittance`, `returnDifference` (`det (1 + Z Y)`), `ImpedanceStable`
-  (no zero of the return difference in the closed right half plane), `closedLoopBlocks`,
-  `inputBlocks`, `outputBlocks`, `closedLoopA`, `closedLoop`, `portImpedance`.
-* The closed loop: `closedLoop_A`, `characteristicMatrix_closedLoop`,
-  `det_characteristicMatrix_closedLoop` (the characteristic polynomial factors through the return
-  difference), `det_ne_zero_of_rhp`, `det_characteristicMatrix_closedLoopA`,
-  `det_closedLoop_ne_zero`, `transfer_closedLoop` (the transfer function is the port impedance),
-  `isHurwitz_closedLoop_iff` (with internally stable components, pole stability exactly when the
-  impedance criterion holds), `isHurwitz_closedLoop_of_impedanceStable`.
-* Coordinate changes: `reindex_mul`, `blockCoordinates`, `blockCoordinates_mul`,
-  `blockCoordinates_one`, `changeCoordinates`, `closedLoopBlocks_changeCoordinates`,
-  `inputBlocks_changeCoordinates`, `outputBlocks_changeCoordinates`,
-  `closedLoop_changeCoordinates`, `similar_closedLoop_changeCoordinates` (the component
-  immittances are unchanged: `Linear.transfer_changeCoordinates`). A coordinate change is the
-  rebasing at unit port bases (`Transform.Rebase.changeCoordinates_eq`), so the invariance of the
-  port impedance, of the impedance criterion and of pole stability are the rebase laws there
-  (`Transform.Rebase.impedanceStable_rebase_iff`, `Transform.Rebase.den_rebase`).
-* Minimal realizations of the port impedance: `eventually_regular`, `similar_closedLoop_iff`,
-  `exists_minimal_realization_portImpedance`.
-* Port data: `portData`, `impedanceStable_of_portData`, `MinimalComponents`, `Observable`,
-  `exists_changeCoordinates_of_portData`, `similar_closedLoop_of_portData`; the hidden-mode
-  example `testLoad`, `hiddenLoop`, `quietLoop`, `portData_hidden_quiet`, `testLoad_isHurwitz`,
-  `quietLoop_stable`, `hiddenLoop_unstable`, `hiddenLoop_not_minimalComponents`.
-* Static loops: `staticSource`, `firstOrderLoad`, `staticLoop`, `staticLoop_entry`,
-  `staticLoop_isHurwitz_iff` (stable exactly when `1 + d c > 0`).
-* Static evidence on the family: `family_isLinear`, `componentsStable`.
-
 Family and connection conclusions.
 * `Grid.Interconnection.family : Family (Interconnection n₁ n₂ p) Requirement (n₁ + n₂) p`:
   the closed loop as the port system of the complete system. Requirements: `sourceStable`,

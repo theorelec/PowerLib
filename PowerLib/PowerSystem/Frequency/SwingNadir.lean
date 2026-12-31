@@ -5,8 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 /-! # Frequency nadir of the swing + governor model (exact closed form)
 
 The exact time and value of the frequency nadir of the underdamped swing + governor model after a
-load step, without Laplace inversion; the nadir magnitude, which the note leaves to "Kundur
-§11.1.6", is derived here.
+load step, without Laplace inversion; the nadir magnitude is derived here.
 
 Model boundary.
 * Exactly the plant of `Frequency.SwingGovernor` (`SwingGovernor.plant`; state `(Δω, ΔP_m)`,
@@ -15,31 +14,9 @@ Model boundary.
 * Parameters: `0 < M`, `0 < T_g`, `0 ≤ D`, `0 < K_R + D`, a load *increase* `0 < ΔP_L`, and the
   underdamped case `ζ_n < 1`. The conclusions are trajectory-level (every trajectory of the
   model with `x(0) = 0`).
-* Notation (`σ = ζ_n ω_n`, `ω_d = ω_n √(1 − ζ_n²)`, the §1.7 `ω_n`, `ζ_n`):
+* Notation (`σ = ζ_n ω_n`, `ω_d = ω_n √(1 − ζ_n²)`, `ζ_n`):
   `nadirTime = atan2(ω_d, σ − 1/T_g)/ω_d`, with `atan2(y, x) := Complex.arg (x + j y)`;
   `nadirValue = −ΔP_L/(K_R + D) · [1 + √(1 − 2σT_g + ω_n²T_g²) · e^{−σ t_nadir}]`.
-
-Source: internal notes §1.7 (boxed `t_nadir` with atan2 and the
-step response `Δω(t) = −ΔP_L/(K_R + D)[1 − e^{−σt}(cos ω_d t − α sin ω_d t)]`).
-
-Results.
-* `decayRate_eq`, `decayRate_nonneg`, `dampedFreq_pos`, `dampingRatio_pos`,
-  `decayRate_sq_add_dampedFreq_sq`, `trace_A`, `det_A` (domain): in the underdamped case the
-  state matrix has the eigenvalues `−σ ± j ω_d` (`tr A = −2σ`, `det A = σ² + ω_d²`).
-* `rest_deviation` (domain): from rest the deviation of `Δω` from the quasi-steady state starts
-  at `ΔP_L/(K_R + D)`; its slope there is the field at rest, `−ΔP_L/M` (`field_zero`).
-* `dampedRespPhase_eq`, `nadirTime_eq_dampedRespCrit`, `nadirValue_eq` (domain): for a load
-  increase the phase point of that damped response (`LTI.dampedRespPhase`) is
-  `ΔP_L/(M ω_d) · (σ − 1/T_g + j ω_d)`, so `nadirTime` is its first critical time
-  (`LTI.dampedRespCrit`) and `nadirValue` its value there (`LTI.trajectory_nadir_osc2`).
-* `nadirValue_lt` (domain): the nadir lies strictly below the quasi-steady state
-  `−ΔP_L/(K_R + D)` (overshoot is unavoidable in the underdamped case).
-* `freq_nadir` (implementation evidence, private): `0 < t_nadir`; `Δω` is strictly decreasing on
-  `[0, t_nadir]`; `Δω(t_nadir)` is the minimum of `Δω` over all `t ≥ 0`; and it equals
-  `nadirValue`.
-* `nadir_successive` (implementation evidence, private): at `t_nadir + kπ/ω_d` the derivative
-  vanishes again and the deviation from the quasi-steady state is multiplied by
-  `(−e^{−σπ/ω_d})^k`.
 
 Family and connection conclusions.
 * This module adds no family: the model is the swing + governor family of
@@ -217,7 +194,7 @@ point. -/
 /-! ## Implementation evidence (private, trajectory level) -/
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.7 frequency nadir: from rest under a load increase, the frequency deviation of every forward
+Frequency nadir: from rest under a load increase, the frequency deviation of every forward
 solution is strictly decreasing up to the nadir time `t_nadir > 0`, attains there its minimum
 over all `t ≥ 0`, and that minimum is the closed-form `nadirValue` (the generic first extremum
 `LTI.trajectory_nadir_osc2`). -/

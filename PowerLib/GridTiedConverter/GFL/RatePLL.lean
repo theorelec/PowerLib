@@ -13,8 +13,7 @@ import PowerLib.GridTiedConverter.PLL.Linear
 
 /-! # Rate-coupled two-state GFL PLL (form-C-lite, frozen `i_d`)
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Model boundary.
 Single grid-following converter on an infinite bus of amplitude `V`
@@ -33,48 +32,9 @@ the PLL frame, continuous time.
 * Equilibria: `x = 0`, `V sin θ = −X_g i_d`.  Results are at the equilibrium (linearization)
   level: local exponential stability / instability of the full nonlinear two-state field.
 
-Source: internal notes (推论二 `tan θ_H`, 推论四 ζ 比),
-`.../archive/internal notes` (`X_g` 精确消去, `tan θ_H = ω_s ζ₀/(π f_{n0})`),
-internal notes (N1 冻结阈 `ε_frozen`);
-model `GFLRate` in `.../archive/simulation/src/gfl_gfm_contrast_sim/models.py`. The source writes
-the frozen current OUT-positive, `I_d = −i_d` (a convention override declared by the source):
-that form is `literatureField`, and `field_eq_literatureField` reads it by the substitution
-`I_d = −i_d` (conventions §D8).
-
-Results.
-* `field_eq_literatureField` (§D8 boundary translation): the field at `i_d` is the OUT-positive
-  source field at `I_d = −i_d`.
-* `field_eq_srfField`: with `i_d = 0` the field is the SRF-PLL field `PLL.srfField V k_p k_i 0`
-  (`D₀ = 1`).
-* `field_equilibrium_eq_zero_iff`: `(θ, 0)` is an equilibrium iff `V sin θ = −X_g i_d`, for every
-  `D₀`.
-* `jacobian_eq`: the Jacobian at an equilibrium is
-  `(1/D₀) [[−k_p V cos θ, k_i], [−V cos θ, k_i V sin θ / ω_s]]` (derived with `fderiv`; at an
-  equilibrium `−L_g i_d = V sin θ / ω_s`).
-* `mem_den_locallyExponentiallyStable_of_tan_lt` / `mem_den_unstable_of_tan_gt` (connection
-  memberships, below): for `V, k_p, k_i, ω_s > 0`,
-  `D₀ > 0`, `cos θ > 0`: `tan θ < ω_s k_p / k_i` ⇒ locally exponentially stable,
-  `tan θ > ω_s k_p / k_i` ⇒ unstable.  `det J = k_i V cos θ / D₀ > 0` always holds and `tr J` is
-  a positive multiple of `tan θ − ω_s k_p / k_i` (`trace_jac_eq_mul_tan_sub`), so
-  `tan θ_H = ω_s k_p / k_i` is the stability boundary; on it `tr J = 0`
-  (`trace_jac_eq_zero_of_tan_eq`) and the Jacobian has the purely imaginary pair `± j √det J`
-  (`imaginary_pair_at_boundary`; a Hopf *candidate* — no transversality or Lyapunov-coefficient
-  claim is made).
-* `zeta_ratio`: the damping ratio (`Criteria.dampingRatio`) of the rate-coupled Jacobian over the
-  quasi-static one `zetaQS` (`PLL.zeta` at the slope `V cos θ`, closed form
-  `(k_p/2) √(V cos θ / k_i)`) equals `(1 − r)/√D₀`, `r = tan θ / (ω_s k_p / k_i)`.
-* `jacobian_indep_Xg`: at a fixed equilibrium angle the Jacobian does not depend on `X_g`
-  (`−L_g i_d = V sin θ / ω_s` there).
-* `omega_kp_div_ki_of_pllGains`: with the source tuning rule `k_p = 2ζ₀ω_{n0}/V`,
-  `k_i = ω_{n0}²/V`, `ω_{n0} = 2π f_{n0}`, one gets `ω_s k_p / k_i = ω_s ζ₀ / (π f_{n0})`.
-* Frozen-coefficient threshold (`frozen_hurwitz_forall_iff`): with the grid amplitude
-  modulated as `V(t) = V_g + ε cos(ω_p t)`, `ε ≥ 0`, `ω_p ≠ 0`, `L_g i_d ≤ 0` (exporting), the
-  *frozen* Jacobian at the fixed angle `θ_{e0}` is Hurwitz for every `t` iff
-  `ε < ε_frozen = V_g + k_i L_g i_d / (k_p cos θ_{e0})` (the source's
-  `V_g − k_i L_g I_d / (k_p cos θ_{e0})`).  This is a statement about a
-  family of constant matrices only: frozen-time Hurwitz stability does **not** imply
-  stability of the linear time-varying (periodic) system, and the source note exhibits
-  resonance below `ε_frozen`.
+Source: The source writes the frozen current OUT-positive, `I_d = −i_d` (a convention override
+declared by the source): that form is `literatureField`, and `field_eq_literatureField` reads it by
+the substitution `I_d = −i_d`.
 
 Family and connection conclusions.
 A complete system (`Model`) is a parameter set with a
@@ -334,9 +294,9 @@ for a positive prefactor the sign of `tr J` is the side of the boundary angle. -
   push_cast
   ring
 
-/-! ## The OUT-positive form of the source (conventions §D8) -/
+/-! ## The OUT-positive form of the source -/
 
-/-- The OUT-positive form of the source model `GFLRate` (the project conventions §D8): the frozen
+/-- The OUT-positive form of the source model `GFLRate`: the frozen
 current `p.Id` read as `I_d`, flowing converter → grid; `h = −V sin θ + X_g I_d`,
 `D₀ = 1 − k_p L_g I_d`, `θ̇ = (k_p h + k_i x)/D₀`, `ẋ = h + L_g θ̇ I_d`. A static definition only:
 the family reads `field`. -/
@@ -347,7 +307,7 @@ def literatureField : Dynamics.State 2 → Dynamics.State 2 :=
         p.Lg * ((p.kp * (-p.V * Real.sin (y 0) + p.Xg * p.Id) + p.ki * y 1) /
           (1 - p.kp * p.Lg * p.Id)) * p.Id]
 
-/-- §D8 boundary translation: the IN-positive field at the current `i_d` is the OUT-positive
+/-- Boundary translation: the IN-positive field at the current `i_d` is the OUT-positive
 source field at `I_d = −i_d`. -/
 @[tmio M, powerlib_domain] theorem field_eq_literatureField :
     field p = literatureField { p with Id := -p.Id } := by

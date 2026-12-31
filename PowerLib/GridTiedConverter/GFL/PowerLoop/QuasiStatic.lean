@@ -13,8 +13,7 @@ import PowerLib.SpecialFunctions.Sinusoid
 
 /-! # Quasi-static three-state GFL: PLL + active-power dispatch loop
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Model boundary.
 Single grid-following converter on an infinite bus of amplitude `V`
@@ -31,36 +30,9 @@ algebraic (quasi-static) network, continuous time.
 * Ideal current loop, no line dynamics, no line resistance, no dc link, no PWM, delay or
   limiter.  Results are at the equilibrium (linearization) level.
 
-Source: internal notes (差别二 `P_SN = 3V_g²/(4X_g)`, 折叠角 45°;
-推论二 准静态无 Hopf); the source's Python model class GFLQuasiStatic in `.../archive/simulation/
-src/gfl_gfm_contrast_sim/models.py` (with `I_q = 0`). The source writes the model OUT-positive
-(`I_d = −i_d`, converter → grid) with export-positive power and reference
-(`P_exp = −P`, `P_ref,exp = −P_ref`); that form is `literatureField`, read through the current
-reversal by `field_eq_transport_literatureField` (conventions §D8).
-
-Results.
-* `IsEq.of_field_eq_zero`: every zero of the field meets the equilibrium conditions `IsEq`
-  (`k_P ≠ 0`); `field_point_eq_zero` is the converse at `(θ, 0, i_d)`.
-* `equilibrium_exists_iff`: an equilibrium exists iff `|P_ref| ≤ 3V²/(4X_g)`; the absorbed power
-  curve is `P(θ) = −(3V²/(4X_g)) sin 2θ` (`power_of_isEq`), so the exported power `−P` is
-  maximal exactly at the fold angle `θ = π/4` on the branch `|θ| < π/2` (`power_eq_PSN_iff`).
-* `field_eq_transport_literatureField` (§D8 boundary translation): the field is the OUT-positive
-  source field transported by the reversal `diag(1, 1, −1)` of the current coordinate, with the
-  reference reversed.
-* Characteristic polynomial of the Jacobian (derived with `fderiv`):
-  `s³ + a₂ s² + a₁ s + a₀`, `a₂ = (V cos θ/2)(3k_P + 2k_p)`,
-  `a₁ = (V/2)(3V k_P k_p cos 2θ + 2k_i cos θ)`, `a₀ = (3/2)V² k_P k_i cos 2θ`, and
-  `a₂a₁ − a₀ =`
-  `(V²/4)[(9V k_P² k_p + 6V k_P k_p²) cos θ cos 2θ + 4k_i k_p cos² θ + 6k_P k_i sin² θ]`;
-  signs: `a₂ > 0` for `V cos θ > 0` (`a2_pos`), `a₀` has the sign of `cos 2θ` (`a0_pos_iff`,
-  `a0_neg_iff`), and `a₀ < a₂a₁` for `cos 2θ ≥ 0` (`a2_mul_a1_sub_a0_pos`).
-* "No-Hopf theorem" (exact form): for all positive gains, `cos θ > 0`:
-  `cos 2θ > 0` (i.e. `|θ| < 45°`) ⇒ locally exponentially stable;
-  `cos 2θ < 0` (`45° < |θ| < 90°`) ⇒ a positive real eigenvalue, unstable;
-  and the Jacobian never has a nonzero purely imaginary eigenvalue (`no_imaginary_eigenvalue`),
-  so the equilibrium branch cannot lose stability through a Hopf pair.  Only this three-state
-  model is covered; the generalisations claimed in the source (PI outer loop, resistance,
-  normalised PLL) are not formalized.
+Source: The source writes the model OUT-positive (`I_d = −i_d`, converter → grid) with
+export-positive power and reference (`P_exp = −P`, `P_ref,exp = −P_ref`); that form is
+`literatureField`, read through the current reversal by `field_eq_transport_literatureField`.
 
 Family and connection conclusions.
 A complete system (`Model`) is a parameter set with a
@@ -206,9 +178,9 @@ def PSN : ℝ := 3 * p.V ^ 2 / (4 * p.Xg)
   have := hasFDerivAt_coordField p ![θ, x, Id]
   exact (Dynamics.hasFDerivAt_lift (by simpa using this)).fderiv
 
-/-! ## The OUT-positive form of the source (conventions §D8) -/
+/-! ## The OUT-positive form of the source -/
 
-/-- The OUT-positive form of the source model `GFLQuasiStatic` (the project conventions §D8): state
+/-- The OUT-positive form of the source model `GFLQuasiStatic`: state
 `(θ, x, I_d)` with the current `I_d = −i_d` flowing converter → grid and `p.Pref` read as the
 exported power reference; `v_q = −V sin θ + X_g I_d`, `P_exp = (3/2) V cos θ I_d`,
 `İ_d = k_P (P_ref,exp − P_exp)`. A static definition only: the family reads `field`. -/
@@ -216,7 +188,7 @@ def literatureField : Dynamics.State 3 → Dynamics.State 3 :=
   Dynamics.lift fun y => ![p.kp * (-p.V * Real.sin (y 0) + p.Xg * y 2) + p.ki * y 1,
     -p.V * Real.sin (y 0) + p.Xg * y 2, p.kP * (p.Pref - 3 / 2 * (p.V * Real.cos (y 0)) * y 2)]
 
-/-- §D8 boundary translation: the IN-positive field is the OUT-positive source field transported
+/-- Boundary translation: the IN-positive field is the OUT-positive source field transported
 by the reversal `diag(1, 1, −1)` of the current coordinate (`i_d = −I_d`), with the power reference
 reversed (`P_ref = −P_ref,exp`); the dispatch law keeps its form since both sides of
 `İ_d = k_P(P_ref − P)` change sign. -/

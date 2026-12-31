@@ -48,22 +48,6 @@ Corrections.
   equation can still have a solution (numerically, inside a Mathieu tongue with multiplier
   `μ ≈ −1.053`), but it is not positive semidefinite and is not a covariance; the convergence
   `tendsto_stroboscopic_moment` needs `ρ(M) < 1`.
-
-Results.
-* `stroboNoise` (`ξ_k`), `wienerIntegral_kernel`, `stroboNoise_eq` (closed form),
-  `stroboscopic_step` — **exact sampling** `x((k + 1)T) = M x(kT) + ξ_k`.
-* `stroboCov` (`Q`), `stroboNoise_apply`, `measurable_stroboNoise`, `memLp_stroboNoise`,
-  `integral_mul_stroboNoise` (orthogonal to anything uncorrelated with the noise),
-  `integral_stroboNoise` (centred), `integral_stroboNoise_mul_self` (`E[ξ_k ξ_kᵀ] = Q`),
-  `integral_stroboNoise_mul_of_ne` (`E[ξ_k ξ_mᵀ] = 0`, `k ≠ m`).
-* `crossMoment` (`E[x yᵀ]`), `crossMoment_add_left`, `crossMoment_add_right`,
-  `crossMoment_mulVec_left`, `crossMoment_mulVec_right`; `memLp_chain`,
-  `crossMoment_chain_innov`, `crossMoment_chain_succ` (`P_{k+1} = M P_k Mᵀ + Q`),
-  `crossMoment_chain_lag` (`E[x_{k+j} x_kᵀ] = Mʲ P_k`), `crossMoment_chain_eq_steinIter`,
-  `tendsto_crossMoment_chain` (`P_k → Σ` for `ρ(M) < 1`), `crossMoment_chain_stationary`.
-* `memLp_stroboscopic`, `stroboscopic_moment_succ`, `stroboscopic_moment_lag`,
-  `tendsto_stroboscopic_moment` — the same for the sampled SDE, with `M = Φ(T, 0)` and
-  `Q = stroboCov`.
 -/
 
 noncomputable section

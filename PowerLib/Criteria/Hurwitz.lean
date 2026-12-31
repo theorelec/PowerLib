@@ -17,40 +17,9 @@ Scope.
   model family is defined; the instability corollaries hold for an arbitrary caller-supplied
   `C¹` field whose Jacobian at an equilibrium is `A`.
 
-Source: the standard necessary condition of Stodola and the factorization of real polynomials
-into real linear and quadratic factors (shared criteria interface for the internal
-formalization; stability from the real parts of the eigenvalues,
-internal notes §1.6).
-
-Results.
-* Polynomials (any degree): Stodola's necessary condition, every coefficient up to the degree is
-  positive when every root has negative real part (`coeff_pos_of_roots_re_neg`), and nonnegative
-  when every root has nonpositive real part (`coeff_nonneg_of_roots_re_nonpos`); its witness form,
-  a negative coefficient gives a root with positive real part (`exists_root_re_pos_of_coeff_neg`);
-  a negative constant coefficient gives a positive real root (`exists_pos_root_of_coeff_zero_neg`)
-  and an odd degree a real root (`exists_root_of_odd_natDegree`). All follow from one
-  factorization step: a complex root `z` of `p` splits off `X - z` (real `z`) or
-  `X² - 2 Re z X + |z|²` (non-real `z`) with a monic real cofactor.
-* Matrices (any dimension): `det (s • 1 - A) = aeval s A.charpoly`
-  (`det_characteristicMatrix_eq_aeval`, any finite index); the interface
-  `IsHurwitz A ↔ ∀ s, q s = 0 → s.re < 0` for every `q` with the zeros of the characteristic
-  determinant (`isHurwitz_iff_of_det_characteristicMatrix`; for a polynomial equal to `A.charpoly`,
-  `isHurwitz_iff_of_charpoly`); Stodola for a Hurwitz matrix (`charpoly_coeff_pos_of_isHurwitz`).
-* Witnesses (any dimension): `0 < tr A` gives a characteristic root with positive real part
-  (`exists_root_re_pos_of_trace_pos`, eigenpair form
-  `exists_eigenpair_re_pos_of_trace_pos`; `tr A = -coeff (n - 1)`), and `(-1)ⁿ det A < 0` a positive
-  real eigenvalue (real eigenvector: `exists_pos_real_eigenvector_of_det`; complex eigenvector:
-  `exists_pos_real_eigenvalue_of_det`; characteristic-root form: `exists_root_re_pos_of_det`;
-  `det A = (-1)ⁿ coeff 0`; for `n = 2` the sign condition is `det A < 0`, for `n = 3` `det A > 0`).
-* Instability by linearization (any dimension): at an equilibrium of a `C¹` field with Jacobian
-  `A`, `0 < tr A` (`unstable_of_jacobian_trace_pos`) or `(-1)ⁿ det A < 0`
-  (`unstable_of_jacobian_det`) gives instability (LeanForControl's
-  `unstable_of_exists_complex_eigenvalue_re_pos`).
-* No characteristic root to the right of the spectrum: if every eigenvalue has real part below
-  `Re s`, `s` is not a characteristic root (`det_characteristicMatrix_ne_zero_of_re_lt`); for a
-  Hurwitz matrix every `s` with `0 ≤ Re s` (`det_characteristicMatrix_ne_zero_of_isHurwitz`), and
-  every real `r ≥ 0` in the real determinant (`det_smul_sub_ne_zero_of_isHurwitz`); in
-  particular a Hurwitz matrix is invertible (`isUnit_det_of_isHurwitz`).
+Source: the standard necessary condition of Stodola and the factorization of real polynomials into
+real linear and quadratic factors (shared criteria interface for the internal formalization;
+stability from the real parts of the eigenvalues).
 
 Family and connection conclusions.
 * None: static algebra of polynomials and matrices. Model families publish their conclusions as

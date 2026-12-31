@@ -31,17 +31,6 @@ transfer (Wang, Covic and Stielau, *IEEE Trans. Ind. Electron.* 51 (2004) 148–
 splitting and the critical coupling of two resonant coils (Hui, Zhong and Lee, *IEEE Trans. Power
 Electron.* 29 (2014) 4500–4511); the input impedance of `PowerLib/Passive/Coupled.lean`; the
 imaginary part of `a/(x + y j)` of `PowerLib/SpecialFunctions/ComplexRectangular.lean`.
-
-Results.
-* `inputImpedance_im` (every coupled pair: `Im Z_in(jω) = X₁ − (ωM)² X₂/((R₂ + R_L)² + X₂²)`).
-* `reactanceNumerator` (`N`), `inputImpedance_im_mul` (`Im Z_in · ω³((R₂ + R_L)² + X₂²) = N` for the
-  tuned pair), `inputImpedance_im_pos_iff`, `inputImpedance_im_eq_zero_iff` (at a positive
-  frequency the input reactance has the sign of `N`).
-* `reactanceNumerator_normalized` (`N(u ω₀) = ω₀⁶ L₁ L₂² (u² − 1)((1 − c) u⁴ − (2 − x) u² + 1)`),
-  `exists_root_iff` (the quadratic `(1 − c) w² − (2 − x) w + 1`, `0 < c < 1`, has a positive root
-  `w ≠ 1` iff `x < 2` and `x − x²/4 ≤ c`), `exists_split_iff` (the tuned link has a
-  zero-phase-angle frequency `ω ≠ ω₀` iff `x < 2` and `x − x²/4 ≤ c`).
-* `hasDerivAt_reactanceNumerator` (the slope `2ω₀³((R₂ + R_L)² L₁ − ω₀² M² L₂)` of `N` at `ω₀`).
 -/
 
 noncomputable section

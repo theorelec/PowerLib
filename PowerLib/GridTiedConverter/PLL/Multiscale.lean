@@ -7,7 +7,7 @@ import PowerLib.SpecialFunctions.Sinusoid
 /-! # SRF-PLL time-scale algebra: slow manifold, reduced slow equation, eigenvalues
 
 Algebraic and linear-system facts about the reduction of the SRF-PLL in
-T-gfl-multiscale-modeling §1.5; no claim about the accuracy of the reduction itself — the
+No claim about the accuracy of the reduction itself — the
 Tikhonov/Fenichel error estimates are not formalized.
 
 Model boundary.
@@ -18,27 +18,6 @@ Model boundary.
 * `ReducedSlow.family`: the reduced slow equation as the autonomous linear one-state field
   `ẏ = −(b/a) y`, `y = ξ − ξ*` (origin = reduced equilibrium); parameters `(a, b)` real.
 
-Source: internal notes §1.5, §1.7, §1.8;
-internal notes §1.2 (overdamped limit).
-
-Results.
-* Slow manifold (quasi-steady state of the `θ` equation with `ξ` frozen): on the domain
-  `|Δω + b ξ| < a` the branch `θ*(ξ) = arcsin((Δω + b ξ)/a)` solves `Δω − a sin θ + b ξ = 0`
-  (`slowAngle_spec`), lies in `(−π/2, π/2)` (`abs_slowAngle_lt`), and has normal Jacobian
-  `∂_θ(Δω − a sin θ + bξ) = −a cos θ* < 0` (`slowAngle_normal_neg`).
-* Reduced slow equation `ξ̇ = −sin θ*(ξ)`: on that domain it equals the linear field
-  `−(Δω + b ξ)/a = −(b/a)(ξ − ξ*)`, `ξ* = −Δω/b`; the equilibrium `ξ*` is inside the domain;
-  the shifted 1-state linear model `ẏ = −(b/a) y` is globally exponentially stable iff
-  `b/a > 0` (`ReducedSlow.mem_den_iff`, every attractive sentence).
-* Eigenvalues of the in-phase linearization `λ² + aλ + b = 0` and the overdamping parameter
-  `ε_od = b/a² = 1/(4ζ²)` (the reciprocal of `four_mul_zeta_sq`; `ζ = a/(2√b)`, the `zeta` of
-  `Linear.lean`). The root
-  facts are generic quadratics in `Criteria` (`PowerLib/Criteria/Hurwitz2.lean`):
-  real roots iff `ε_od ≤ 1/4` (`ζ ≥ 1`); then `λ± = −(a/2)(1 ∓ √(1 − 4ε_od))`,
-  `λ₊/λ₋ = 4ε_od/(1 + √(1 − 4ε_od))² ∈ [ε_od, 4ε_od]`, `λ₋ ∈ [−a, −a/2]`,
-  `λ₊ ∈ [−2b/a, −b/a]` (`Criteria.eigen_real_iff`, `eigen_roots`, `eigen_ratio`,
-  `eigen_ratio_ge`, `eigen_ratio_le`, `eigen_fast_bounds`, `eigen_slow_bounds`).
-
 Family and connection conclusions.
 `ReducedSlow.family` reads a pair `(a, b)` as the autonomous
 one-state field `ẏ = −(b/a) y` (`y = ξ − ξ*`, origin = reduced equilibrium). Its requirements are
@@ -47,12 +26,6 @@ static (`b/a > 0` or `b/a < 0`). Connection conclusions: soundness of every tran
 (`exact_hurwitz`), the membership equivalence for these sentences (`mem_den_iff`, global
 exponential stability included) and exact passivity (`family_isAutonomous.exact_passive`). The slow
 manifold and eigenvalue results are static.
-
-Correction (§1.5): the reduced equation `ξ̇ = −(Δω + V K_i ξ)/(V K_p)` is stated without its
-domain; it is valid only where the slow manifold exists, `|Δω + b ξ| < a` (on `|·| = a` the
-manifold folds, `cos θ* = 0`, and normal hyperbolicity is lost). Also `ε_od = |λ₊/λ₋|` is not
-exactly `b/a²`: the exact ratio is `4ε/(1 + √(1 − 4ε))²`, which lies between `ε` and `4ε`
-and is `ε + O(ε²)`.
 -/
 
 noncomputable section

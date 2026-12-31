@@ -21,14 +21,6 @@ Source: elementary algebra; `|z₁ z̄₂|² = ‖z₁‖²‖z₂‖² = Re(z�
 optimizer `(u, v, r) = reactiveArg` the attaining pair has `‖z₁‖ = √u/|p|`, `‖z₂‖ = √v/|q|` and the
 prescribed product `z₁ z̄₂ = r/(2pq) + j s/(2pq)`, which exists because
 `(r² + s²)/(4p²q²) = uv/(p²q²)` (`z₁` real, `z₂ = conj(z₁ z̄₂)/z₁`, or `z₁ = 0` when `u = 0`).
-
-Results.
-* `sq_im_mul_conj_le_reactiveMax`: `‖z₁‖ ≤ a`, `‖z₂‖ ≤ b` and `‖p z₁ + q z₂‖ ≤ k` give
-  `4p²q² Im(z₁ z̄₂)² ≤ reactiveMax (p²a²) (q²b²) (k²)`.
-* `exists_im_mul_conj_eq`: for `p, q ≠ 0`, `a, b, k ≥ 0` and either square root `s` of
-  `reactiveMax (p²a²) (q²b²) (k²)`, some pair meeting the three bounds has `2pq Im(z₁ z̄₂) = s`.
-* `isGreatest_im_mul_conj`: for `p, q ≠ 0` and `a, b, k ≥ 0`, the greatest value of `Im(z₁ z̄₂)`
-  over the pairs meeting the three bounds is `√reactiveMax (p²a²) (q²b²) (k²) / (2|pq|)`.
 -/
 
 noncomputable section

@@ -32,33 +32,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 ("sixth-order Butterworth bandpass filter"); the standard low-pass to band-pass transform and
 bilinear transform with pre-warping (Oppenheim–Schafer, *Discrete-Time Signal Processing*, §7.1).
 
-Results.
-* Band-pass realization: `bpRoot_re_neg` (every root of `s² − pBs + c`, `Re p < 0`, `B, c > 0`,
-  lies in the open left half plane), `bpTF`, `bpTF_eq` (`H(s) = bwTF n 1 ((s² + ω₀²)/(sB))`,
-  `s ≠ 0`), `bpTF_den_re_neg` (stability: every root of the denominator has `Re s < 0`),
-  `normSq_bpTF` (`|H(jω)|² = bpSq`, the magnitude of the wave-1 module), `normSq_bpTF_edges`
-  (`−3 dB` at `ω_l`, `ω_u`).
-* Phase and group delay: `phase`
-  (`φ(ω) = −Σ_k arg(jω − p_k)`), `groupDelay` (`τ(ω) = Σ_k (−Re p_k)/|jω − p_k|²`),
-  `allPole_jω_eq` (`H(jω) = |H(jω)| e^{jφ(ω)}`: `φ` is a phase of `H(jω)`), `hasDerivAt_phase`
-  (`φ' = −τ`), `groupDelay_pos`, `phase_strictAnti` (left-half-plane poles; the prototype
-  `bwTF n ω_c` is the instance `p = bwPole n ω_c`, `bwPole_re_neg`).
-* Bilinear transform: `tustin`, `tustin_stabTrap`, `stabTrap_tustin`, `tustin_eq_iff` (the two
-  maps are inverse), `norm_lt_one_of_tustin_re_neg`, `norm_lt_one_of_prod_tustin` (a stable
-  all-pole filter discretizes to poles inside the unit circle; the imaginary axis goes to the
-  unit circle: `Numerics.stabTrap_norm_eq_one_iff` at `z = sT`), `tustin_exp`
-  (`e^{jθ} ↦ j(2/T) tan(θ/2)`),
-  `exp_ne_neg_one` (`e^{jθ} ≠ −1` for `cos(θ/2) ≠ 0`), `stabTrap_jω`
-  (`jω ↦ e^{j 2 arctan(ωT/2)}`), `two_mul_arctan_half_lt` (warping compresses:
-  `2 arctan(x/2) < x` for `x > 0`).
-* Digital band-pass: `dbpTF`, `dbpTF_den_norm_lt_one` (stable), `normSq_dbpTF`
-  (`|H_d(e^{jθ})|² = bpSq` at `ω = (2/T) tan(θ/2)`), `normSq_dbpTF_prewarp` (pre-warped edges
-  `ω_{l,u} = (2/T) tan(θ_{l,u}/2)` give `−3 dB` exactly at `θ_l`, `θ_u`),
-  `dbpTF_edges_unwarped` (without pre-warping the digital `−3 dB` points of the edges
-  `ω_{l,u}` are at `θ = 2 arctan(ω_{l,u} T/2) < ω_{l,u} T`), `report_band_digital` (the report's
-  `0.1–2 Hz` band at `10 Hz`: pre-warped edges exact; the unwarped `2 Hz` edge moves to
-  `(10/π) arctan(π/5) Hz < 2 Hz`).
-
 Sharpening (phase). The principal argument of `H(jω)` agrees with
 `φ(ω) = −Σ_k arg(jω − s_k)` only modulo `2π` (each term lies in `(−π/2, π/2)`, so `φ` ranges over
 `(−nπ/2, nπ/2)`); `φ` is the continuous phase of `H(jω)` (`allPole_jω_eq`), and it is this phase

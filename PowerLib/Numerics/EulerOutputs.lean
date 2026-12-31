@@ -29,20 +29,11 @@ Scope.
   `Numerics.eulerPortFamily`. The instances are in
   `PowerLib/GridTiedConverter/GFM/Discrete/StepAwareEuler.lean`.
 
-Source: `PowerLib/Numerics/EulerPorts.lean` (`eulerSystem`,
-`not_passive_eulerSystem_plant_iff`), `PowerLib/Numerics/PeriodicInput.lean`
-(`Map.System.not_passive_of_periodic_input`, `Map.System.not_passive_of_geometric_input`),
-`PowerLib/Linear/Certificate.lean` (`Linear.quadraticEnergy`); an internal GFM study note t9
-(internal notes, (b): step-aware outputs give conditions on the
-step; script `s3_step_aware_output.py`); Brogliato, Lozano, Maschke and Egeland, *Dissipative
-Systems Analysis and Control* (2007), §3 (positive real discrete-time transfer functions).
-
-Results.
-* `eulerOutputSystem M h ν` (explicit Euler, output at the fraction `ν` of the step),
-  `eulerOutputSystem_passiveWith_of` (a storage certificate),
-  `eulerOutputSystem_not_passive_of_phasor` (a plant phasor at `s = (e^{iθ} − 1)/h` with negative
-  mean supplied power), `eulerOutputSystem_not_passive_of_geometric` (a real plant phasor at
-  `σ = (r − 1)/h`, `|r| ≥ 1`, with negative supplied power).
+Source: `PowerLib/Numerics/EulerPorts.lean` (`eulerSystem`, `not_passive_eulerSystem_plant_iff`),
+`PowerLib/Numerics/PeriodicInput.lean` (`Map.System.not_passive_of_periodic_input`,
+`Map.System.not_passive_of_geometric_input`), `PowerLib/Linear/Certificate.lean`
+(`Linear.quadraticEnergy`); Brogliato, Lozano, Maschke and Egeland, *Dissipative Systems Analysis
+and Control* (2007), §3 (positive real discrete-time transfer functions).
 
 Family and connection conclusions.
 * The template `eulerOutputPortFamily F plant design step ν : Family Y Q n p` (requirements and

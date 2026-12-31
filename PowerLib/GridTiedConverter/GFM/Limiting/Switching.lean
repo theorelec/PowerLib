@@ -10,11 +10,11 @@ Model boundary.
   `δ' = ω`, `M ω' = P_ref − P_e(δ) − D ω`. Continuous time, export-positive power as in
   `PowerLib/GridTiedConverter/GFM/Limiting/Saturation.lean`.
 * Lossless line of reactance `X`; the current the voltage source would draw is
-  `I = (E e^{jδ} − V)/(jX)`, `|I|² = (E² + V² − 2EV cos δ)/X²`. A circular limiter (internal
-  T-current-limiting §1.1) with magnitude `I_max` switches by the state: the converter is
+  `I = (E e^{jδ} − V)/(jX)`, `|I|² = (E² + V² − 2EV cos δ)/X²`. A circular limiter with magnitude
+  `I_max` switches by the state: the converter is
   unsaturated where `E² + V² − 2EV cos δ ≤ X² I_max²` (`demand δ ≤ capacity`) and exports
   `P_max sin δ`, `P_max = EV/X`; it is saturated elsewhere and injects `I_max` at the angle `φ`
-  relative to its reference, exporting `P_sat cos(δ − φ)`, `P_sat = V I_max` (§1.3). The mode is
+  relative to its reference, exporting `P_sat cos(δ − φ)`, `P_sat = V I_max`. The mode is
   a function of `δ` (state-dependent switching without hysteresis); the switched law
   `switchedPe` is in general discontinuous on the switching angles `demand δ = capacity`.
 * On the switching surface the switched field is extended by Filippov's convex hull: a solution
@@ -27,29 +27,8 @@ Model boundary.
 * The switched converter is a swing model with the arbitrary law `switchedPe`
   (`Synchronous.GeneralSwing`, `toGeneral`), read about a selected point `(δ*, 0)`.
 
-Source: internal notes §1.1, §1.3, §1.6 (exit angle), §1.9 (switched
-system stability framework, Filippov solutions); internal notes §1.10; A. F. Filippov,
-*Differential Equations with Discontinuous Righthand Sides* (Kluwer, 1988), §2.4.
-
-Results.
-* `demand_lt_capacity_iff` (static): the strictly unsaturated angles are `cos δ > c_exit`,
-  `c_exit = (E² + V² − X² I_max²)/(2EV)` (the exit angle of §1.6 with `R_t = 0`).
-* Local readings at points off the switching surface: near a strictly unsaturated (saturated)
-  angle the switched field is the unsaturated (saturated) swing field, so the local sentences are
-  those of that mode (`Dynamics.holds_congr_nhds`).
-* The switching surface carries no sliding motion (Filippov,
-  `PowerLib/Dynamics/FilippovSliding.lean`): both modes have the normal component `ω` on a
-  switching line (`inner_satField_eq`), so Filippov's segment has a velocity tangent to the line
-  exactly at `ω = 0` (`exists_tangent_mem_segment_iff`); the equivalent control is undefined and
-  the surface is crossed everywhere else. The zero velocity is a Filippov velocity at `(δ_s, 0)`
-  exactly when `P_ref` lies between the saturated and the unsaturated powers at `δ_s`
-  (`zero_mem_segment_iff`, `M ≠ 0`): these pseudo-equilibria are the only motions on the surface.
-  Trajectory level (private implementation evidence, Rules §3a): every Filippov solution lying on
-  a switching line on an open time set is such a rest point (`surface_solution_eq`), and each
-  pseudo-equilibrium is a constant Filippov solution (`surface_solution_const`); stability on the
-  surface is therefore vacuous. `latchUp` has the pseudo-equilibria `(±π/3, 0)` on its switching
-  angles (`latchUp_pseudoEquilibrium`), between its stable operating point and its latched
-  state.
+Source: A. F. Filippov, *Differential Equations with Discontinuous Righthand Sides* (Kluwer, 1988),
+§2.4.
 
 Family and connection conclusions.
 * No family of its own: a switched converter is read as the swing model with an arbitrary law
@@ -70,7 +49,7 @@ Family and connection conclusions.
   (`latchUp_mem_den_locallyExponentiallyStable`) and `δ = π` locked in saturation
   (`latchUp_saturated_mem_den_locallyExponentiallyStable`): solutions near `δ = π` never return to
   the normal mode, so no switched stability argument can give convergence to the operating point
-  from every state (T-current-limiting §1.3: "the system can be locked on the saturated curve").
+  from every state.
 -/
 
 noncomputable section

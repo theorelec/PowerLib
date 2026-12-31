@@ -20,31 +20,9 @@ Scope.
   integral on `[0, 2π] × ℝ` (the angle read on one period); the Langer factor is an eigenvalue
   computation of the linearized drift.
 
-Source: internal notes §1.1 (`L* p = −∇·(μ p) + ½ ∂ᵢ∂ⱼ[(ΣΣᵀ)ᵢⱼ p]`),
-§1.4 (Gibbs form); H. A. Kramers, Physica 7 (1940) 284 (Klein–Kramers equation, escape over a
-barrier); J. S. Langer, Ann. Phys. 54 (1969) 258 (the saddle eigenvalue prefactor
-`λ₊/ω_b = √(1 + ζ²) − ζ`); Hänggi, Talkner, Borkovec, Rev. Mod. Phys. 62 (1990) 251, §IV.
-
-Results.
-* `kkOp_gibbs`: `L* e^{−H/T} = e^{−H/T} [(D − a(q)/(2T))(1/M − p²/(M²T)) +
-  (b/2)(V'(q)²/T² − V''(q)/T)]` (`M, T ≠ 0`).
-* `kkOp_gibbs_eq_zero_iff`: with momentum noise only (`b = 0`), `e^{−H/T}` solves the stationary
-  equation at every `(q, p)` iff `a ≡ 2 D T` (fluctuation–dissipation with temperature `T`);
-  `kkOp_gibbs_not_stationary`: with position noise only (`a ≡ 0`) and `D ≠ 0`, at no position
-  does `e^{−H/T}` solve it for all momenta, whatever `T`.
-* `gibbs_washboard_periodic_iff`: on the tilted washboard `V = −c q − A cos(q − α)` the Gibbs
-  function is `2π`-periodic in `q` (a function on the circle) iff `c = 0`;
-  `integrable_gibbs_circle`, `integral_gibbs_circle`: for `c = 0`, `M T > 0`, it is integrable on
-  `(0, 2π] × ℝ`, with partition function `Z = 2π I₀(A/T) √(2π M T)`
-  (`SpecialFunctions.integral_cexp_cos`, Mathlib `integral_gaussian`).
-* `kkJacobian`, `kkJacobian_mulVec`, `kkLambda_div`: at a saddle of `V` (`V'' = −κ`, `κ > 0`) the
-  linearized drift `!![0, 1/M; κ, −D/M]` has the unstable eigenvalue
-  `λ₊ = −D/(2M) + √(D²/(4M²) + κ/M)` with eigenvector `(1, M λ₊)`, and
-  `λ₊/ω_b = √(1 + ζ²) − ζ` with `ω_b = √(κ/M)`, `ζ = D/(2√(M κ))` (Langer's momentum-damping
-  factor, `≤ 1` for `D ≥ 0`, `kkLambda_div_le_one`).
-* With momentum diffusion `2 D T` the system satisfies generalized detailed balance under the
-  momentum flip with the Gibbs density: `Stochastic.DetailedBalance.kk_genDetailedBalance`
-  (`PowerLib/Stochastic/DetailedBalance.lean`).
+Source: H. A. Kramers, Physica 7 (1940) 284 (Klein–Kramers equation, escape over a barrier); J. S.
+Langer, Ann. Phys. 54 (1969) 258 (the saddle eigenvalue prefactor `λ₊/ω_b = √(1 + ζ²) − ζ`); Hänggi,
+Talkner, Borkovec, Rev. Mod. Phys. 62 (1990) 251, §IV.
 -/
 
 noncomputable section

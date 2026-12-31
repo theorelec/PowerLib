@@ -19,33 +19,6 @@ Scope.
   `thetaDown`).
 * Static calculus of one scalar potential: no dynamics, noise model or model family.
 
-Source: internal notes
-§5, §7 (basin depth = potential barrier), `sn-critical-scaling.md` §4 (exponents `g ∝ δ^{1/2}`,
-`ΔH ∝ δ^{3/2}`; the note obtains them from a numerical log–log fit and a normal-form argument).
-
-Results.
-* `hasDerivAt_washboard`, `hasDerivAt_washboard_deriv` : `V' = −(c − A sin(θ + φ))`,
-  `V'' = A cos(θ + φ)`; `not_bddBelow_of_le_tilt`, `washboard_not_bddBelow` : a potential below a
-  tilted line, in particular a tilted washboard (`c ≠ 0`), is unbounded below.
-* `potential_sub_eq_neg_integral` : `V(θ₂) − V(θ₁) = −∫_{θ₁}^{θ₂} (c − A sin(t + φ)) dt`.
-* `zero_mem_Ioo_iff` : `θ_s` is the only zero strictly between the two saddles.
-* `barrierUp_eq` : `V(θ_u⁺) − V(θ_s) = 2√(A² − c²) − 2c·arccos(c/A)`;
-  `barrierDown_eq` : `V(θ_u⁻) − V(θ_s) = 2√(A² − c²) + 2c·arccos(−c/A)`;
-  `barrierDown_sub_barrierUp` : their difference is the tilt per period `2πc`.
-* `min_barrier_eq` : the lower of the two barriers is
-  `ΔV = 2√(A² − c²) − 2|c|·arccos(|c|/A)` (this closed form is the *minimum* over the two
-  neighbouring saddles).
-* `barrierUp_pos`, `barrierDown_pos` : both barriers are positive; `barrier_at_zero` : both are
-  `2A` without tilt; `barrier_tendsto_fold` : as `c → A⁻` the barrier above vanishes and the one
-  below tends to `2πA`.
-* `washboard_curvatures`, `washboard_prefactor` : `V''(θ_s) = √(A² − c²)`,
-  `V''(θ_u⁺) = −√(A² − c²)`, `√(V''(θ_s) |V''(θ_u⁺)|) = √(A² − c²)` (the Kramers prefactor).
-* Fold asymptotics, with `u = arccos(|c|/A)`: `ΔV = A (2 sin u − 2u cos u)`,
-  `(2/3)u³ − u⁵/15 ≤ 2 sin u − 2u cos u ≤ (2/3)u³` (`washboard_bounds`); the restoring slope at the
-  stable point is `g = √(A² − c²)` with `g² = δ (2A − δ)`, `δ = A − |c|` (`slope_sq_eq`); and
-  `(u²/2)(1 − u²/24)² ≤ δ/A ≤ u²/2` (`foldDistance_bounds`). Hence `g ∝ δ^{1/2}` and
-  `ΔV ∝ δ^{3/2}` near the fold, with explicit two-sided bounds.
-
 Potential shapes: for `φ = 0`, `A = V₀`, `c = V₀α` this is the washboard of
 `PowerLib/Potential/Wells.lean` (`barrierUp` is its `ΔV₊`); the overdamped motion in it is the
 Adler equation (`PowerLib/PhasePlane/Adler.lean`, `c = B`); the exponent `3/2` near the fold is

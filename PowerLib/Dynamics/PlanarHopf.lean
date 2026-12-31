@@ -31,29 +31,6 @@ Vector Fields* (1983), §3.4 (Theorem 3.4.2 and the computation of `a`, `d`); Ku
 Marsden–McCracken, *The Hopf Bifurcation and Its Applications* (1976), §3. The polynomial
 identity of the unfolded Lyapunov function was derived with SymPy (untrusted) and is checked by
 the kernel (`field_simp`, `linear_combination`).
-
-Results.
-* `lie_identity_unfold`: along `ẋ = −ωy + μ(ax + by) + F₂ + F₃ + D₀`,
-  `ẏ = ωx + μ(cx + dy) + G₂ + G₃ + D₁`, the polynomial `V + μW` (`V` of `PlanarFocus`,
-  `W = ((d − a)/ω) xy − ((b + c)/ω) y²`) has
-  `V̇ = μ(a + d)(x² + y²) + ω l₁ (x² + y²)²` plus products of weight at least five plus `D`
-  against the gradient.
-* `hopfV` (`V + μW`), `fderiv_hopfV`, `hopfV_axis`; `field_apply_zero`, `field_apply_one`
-  (the family in coordinates); `paramTrace` (`tr M`), `m00`, `m01`, `m10`, `m11`.
-* `nhdsW`, `isLittleO_angNum` (`u₀g₁ − u₁g₀ − ω‖u‖² = o(‖u‖²)`), `isLittleO_radNum`
-  (`u₀g₀ + u₁g₁ = o(‖u‖²)`), `isLittleO_lie` (`V̇ − μ tr M ‖u‖² − ω l₁ ‖u‖⁴ = o(‖u‖⁴)`),
-  `exists_bound_of_isLittleO`.
-* `exists_strictMonoOn_quartic`, `inner_sign`, `outer_sign`, `band_lo`, `band_hi`,
-  `band_lo_sq`, `band_hi_sq`: elementary inequalities of the annulus argument.
-* `exists_periodicOrbit`: for every small `μ` with `μ tr M l₁ < 0` a nonconstant periodic orbit
-  of `g μ`, period at most `4π/ω`, with `ν/8 ≤ ‖γ‖² ≤ 8ν`, `ν = −μ tr M/(ω l₁)` (the annulus
-  `ν/8 ≤ ‖u‖² ≤ 8ν`, `PlanarReturn.exists_periodicOrbit_of_annulus`, with `σ = −l₁`).
-* `lie_sub_eq` (the identity behind `isLittleO_lie`), `isBigO_poly3_mixed`, `isLittleO_lie_full`
-  (`V̇ − μ tr M ‖u‖² − ω l₁ ‖u‖⁴ = o(|μ| ‖u‖² + ‖u‖⁴)` on a full neighbourhood),
-  `isLittleO_hopfV_sub` (`V + μW = ‖u‖²(1 + o(1))`).
-* `periodic_amplitude`: for every `η > 0` and small `μ`, every periodic orbit in a small disc
-  avoiding `0` has `μ tr M l₁ < 0` and `(1 − η) ν ≤ ‖γ(t)‖² ≤ (1 + η) ν` (at the maximum and the
-  minimum of `V` along the orbit `V̇ = 0`, which outside the annulus `(1 ± a) ν` is excluded).
 -/
 
 noncomputable section

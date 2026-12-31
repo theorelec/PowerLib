@@ -33,19 +33,6 @@ Corrections and sharpenings.
   `HopfPhase.rad_jac_cycle`). For a normal form with `κ ≠ 0` the radial
   perturbation drives the phase (`2κR²`), so the phase is not a Brownian motion independent of the
   amplitude; independence of `p` and `φ` in (3-28) uses `κ = 0`.
-
-Results.
-* `norm_field_le` — `‖f(z)‖ ≤ (|μ| + |ω₀|)‖z‖ + (|l₁| + |κ|)‖z‖³`; `inner_field_add_le` — for
-  `l₁ < 0`, `⟪y, f(y + e)⟫ ≤ K‖y‖² + K'` for `‖e‖ ≤ m` (dissipativity under bounded noise).
-* `existsUnique_noisyHopf` — for `l₁ < 0`, existence and uniqueness of the solution on `[0, T]`
-  for every continuous noise path (no blow-up).
-* `noisyHopf_expansion` — the noise-free solution `x₀`, the variational solution `ζ`, and the
-  uniform expansion `x_σ = x₀ + σζ + O(σ²)` on `[0, T]` for `|σ| ≤ σ₀`.
-* `jac_cycle` — along the cycle, the Jacobian `Hopf.jac` (`Hopf.fderiv_field`) is
-  `f'(x₀(t)) = rot(Ωt) [[−2μ, 0], [2κR², 0]] rot(−Ωt) + Ω J` (the frame rotation
-  `rot = Transform.rot`); `corotating_jac_cycle` — the co-rotating variational matrix is the
-  constant `[[−2μ, 0], [2κR², 0]]` (for (3-26), radius `√γ` and frequency `ω_h` from
-  `Hopf.tr110_limitCycle`, rate `Hopf.tr110_radialRate`: `diag(−2γ, 0)`).
 -/
 
 noncomputable section

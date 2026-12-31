@@ -37,24 +37,6 @@ The generic laws are `PowerLib/Dynamics/CenterReductionBautin.lean` (through
 python-flint and SymPy over `ℚ(s, w)` (untrusted, discovery evidence only) and every identity is
 checked by the kernel.
 
-Results.
-* The manifold: `h1L`, `h2L`, `aL2` … `aL4`, `w1`, `w2`, `manifoldH`, `manifold`;
-  `manifold_data` (`C¹`, `φ(0) = 0`, `Dφ(0) = 0`, `P φ = 0`; `Degenerate.polyGraph_data`).
-* The model in the chart: the laws of the family at `w = 3` (`bautinSurf_fderiv_apply`,
-  `bautinSurfFnl_apply`, `critι_bautinSurfQ` of
-  `PowerLib/GridTiedConverter/GFM/HopfBautinSurface.lean`) with the data atom `KA`
-  (`KA_eq_surf`); `critπ_bautin`, `ker_decomp`, `chartField_eq`.
-* The quintic jet of the chart field: `f1_sub_low`, `f2_sub_low`, `f3_sub_low` (the generic
-  truncation laws `Dynamics.cos_sub_cosLow_isBigO` … `Dynamics.sin_mul_sub_sinMulLow_isBigO` read on
-  the pieces of the manifold), `G0_sub_jet`, `G1_sub_jet`.
-* **The invariance defect is `O(‖u‖⁵)`**: `defect_eq`, `dcomp2_isBigO`, `dcomp3_isBigO`,
-  `isOrder_defect`.
-* `jet_l1_eq_zero` (`l₁(J) = 0` at the zeros of `bautinSurfNum s 3`).
-* Steps: `x0_eq`, `chartPt_apply`, `G_eq`, `pE_*_eq`, `lowF1`, `low1_eq` … `low3_eq`, `jetF_eq`,
-  `jetG_eq`, `jet_tail_bounds`, `main2_eq`, `main3_eq`,
-  `main2_eq_high`, `main3_eq_high`, `critπ_w1`, `critπ_w2`, `DETV_ne`, `critπ_manifoldH`,
-  `hasFDerivAt_manifoldH`.
-
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSM.family`.
 * **`Line.VSM.bautinSurf_three_upper_mem_den_locallyAsymptoticallyStable`**:

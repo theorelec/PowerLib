@@ -32,46 +32,6 @@ certificate, split under the heartbeat limit: the eigenvector, resolvent and red
 Sanity check (untrusted, outside the proof): the closed form reproduces the exact witnesses of
 `HopfLineLPF.lean`, `ℓ₁ = −14341/14450` and `ℓ₁ = 795686360348046533/264278927960175000`.
 
-Results.
-* `Line.VSMLPF.sliceBautin`, `Line.VSMLPF.sliceBautinCoeff`: the Bautin form of the slice,
-  `𝔅(d, σ, w, ω) = Σ_k d^k 𝔅_k(σ, w, ω)`, a polynomial of degree 23 with 336 terms, even in `w`;
-  `Line.VSMLPF.slicePairRe`, `slicePairIm`, `sliceShiftRe`, `sliceShiftIm`: `Q_c ⟨p̃, q⟩` and
-  `Q_c χ(2iω)` with `c`, `g` eliminated (`χ(s) = s (s + d)(s + c)((s + σ)² + w²) + c g w`).
-* The slice pattern: `Line.VSMLPF.sliceVecQ`, `Line.VSMLPF.sliceVecP`,
-  `Line.VSMLPF.slicePairing`, `Line.VSMLPF.sliceScale`; the critical pair of a slice model
-  `Line.VSMLPF.Model.sliceQ`, `Line.VSMLPF.Model.sliceP`
-  (`Line.VSMLPF.Model.isCriticalPair_slice`).
-* **`Line.VSMLPF.Model.firstLyapunov_slice`** (closed form): at a Hopf point `ω` of a physical
-  slice model,
-  `ℓ₁ = −9 ω⁷ (ω² + d²) ((σ² + w² − ω²)² + 4σ²ω²) 𝔅 / ((Re² Ĉ + Im² Ĉ)(Re² χ̂ + Im² χ̂))`.
-* **`Line.VSMLPF.Model.sign_firstLyapunov_slice`** (sign law): for every critical pair,
-  `sign ℓ₁ = −sign 𝔅(D/M, R/L, ω₀, ω)`.
-* `Line.VSMLPF.Model.sliceOmega`: the Hopf frequency read from the coefficients,
-  `ω = √(a₀ Δ₂/Δ₃)` (`Line.VSMLPF.Model.hopfAt_sliceOmega`: a boundary point `Δ₄ = 0`,
-  `Δ₂, Δ₃ > 0` of the quintic Routh region is a Hopf point at this `ω`);
-  `Line.VSMLPF.Model.SliceDegenerate`: the degenerate balanced slice models (`Δ₃ = 0` of the
-  quintic, or `Δ₄ = 0`, `Δ₂, Δ₃ > 0` and `𝔅` vanishing at `sliceOmega`).
-* The `ω` row of the critical pair (the only row the damping derivative of the Jacobian reads):
-  `Line.VSMLPF.sliceTransversality` `𝔗(d, σ, w, ω)` (degree 6, 17 terms,
-  `d Re Ĉ − ω Im Ĉ = 2 ω² w 𝔗`); `Line.VSMLPF.Model.re_sliceP_one_mul_sliceQ_one`:
-  `Re(conj p₁ q₁) = 2 w² ω⁴ ((σ² + w² − ω²)² + 4σ²ω²) 𝔗 / (Re² Ĉ + Im² Ĉ)`;
-  `Line.VSMLPF.Model.sign_re_sliceP_one_mul_sliceQ_one`: its sign is `sign 𝔗`.
-* The `δ` row (read by the inverse-inertia derivative of the Jacobian):
-  `Line.VSMLPF.sliceInertia` `𝔍(d, σ, w, ω)` (13 terms, `ω Re Ĉ + d Im Ĉ = ω w 𝔍`);
-  `Line.VSMLPF.Model.re_sliceP_one_mul_sliceQ_zero`:
-  `Re(conj p₁ q₀) = −w² ω² ((σ² + w² − ω²)² + 4σ²ω²) 𝔍 / (Re² Ĉ + Im² Ĉ)`;
-  `Line.VSMLPF.Model.sign_re_sliceP_one_mul_sliceQ_zero`: its sign is `−sign 𝔍`.
-* The two forms never vanish together: `Line.VSMLPF.sliceTransversality_sq_add_sliceInertia_sq`
-  (`ω² w² (4ω² 𝔗² + 𝔍²) = (d² + ω²)(Re² Ĉ + Im² Ĉ)`, an identity for all values) and
-  `Line.VSMLPF.Model.sliceInertia_ne_zero_of_sliceTransversality_eq_zero` (`𝔗 = 0 ⇒ 𝔍 ≠ 0` at a
-  slice Hopf point, `Re Ĉ > 0`). The transversality coefficients along the damping and the
-  inverse inertia and the Hopf cycles are in
-  `PowerLib/GridTiedConverter/GFM/LineVSMLPFHopfCycle.lean`.
-* Off the slice: the first Lyapunov coefficient at every angle and load, in closed form, with its
-  sign law (`Line.VSMLPF.Model.firstLyapunov_crit`, `Line.VSMLPF.Model.sign_firstLyapunov_crit`),
-  is `PowerLib/GridTiedConverter/GFM/HopfLineLPFAngle.lean` (rotated and scaled current frame, in
-  which both Hopf relations are linear).
-
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSMLPF.family`.
 * **`Line.VSMLPF.mem_den_locallyAsymptoticallyStable_of_sliceBautin_pos`** (supercritical) and

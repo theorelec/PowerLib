@@ -3,7 +3,7 @@ import PowerLib.Upstream.Mathlib
 
 /-! # Euler–Maruyama and Milstein steps: additive noise and the commutative-noise condition
 
-With additive noise the Milstein step coincides with the Euler–Maruyama step, and the note's
+With additive noise the Milstein step coincides with the Euler–Maruyama step, and the uncorrected
 commutative-noise condition is not sufficient.
 
 Model boundary.
@@ -13,26 +13,6 @@ Model boundary.
   Fréchet derivative of the diffusion in `x`. For several noise channels the iterated Itô
   integrals `I^{k₁k₂}` (including Lévy areas) are arbitrary given numbers.
 * No probability, no convergence order and no implementation API is formalized.
-
-Source: internal notes §1.1–§1.2, §2.2–§2.3.
-
-Results.
-* `milsteinStep_eq_emStep` — scalar noise, state-independent diffusion ⇒ the Milstein step
-  equals the Euler–Maruyama step for every sample; `milstein_trajectory_eq_em` lifts this to
-  whole trajectories driven by the same samples.
-* `milsteinMultiStep_eq_emMultiStep` — several additive channels ⇒ equality for every choice of
-  iterated integrals (no Lévy-area sampling needed).
-* `noteCommutative_not_sufficient` — correction to the commutative-noise condition (see
-  Corrections).
-
-Corrections.
-* The note writes the commutative-noise condition as
-  `Σ_k Σ_{ik} ∂_{x_j} Σ_{lk} = Σ_k Σ_{lk} ∂_{x_j} Σ_{ik}`. The correct (Kloeden–Platen)
-  condition is `L^{k₁} σ_{i k₂} = L^{k₂} σ_{i k₁}` with `L^{k} = Σ_l Σ_{lk} ∂_{x_l}`, i.e.
-  `Σ_l Σ_{l k₁} ∂_{x_l} Σ_{i k₂} = Σ_l Σ_{l k₂} ∂_{x_l} Σ_{i k₁}`. For the scalar state with
-  diffusion row `σ(x) = (1, x)` the note's condition holds trivially while the correct one
-  fails (`noteCommutative_not_sufficient`), so the note's test would wrongly accept a
-  non-commutative noise.
 -/
 
 noncomputable section
@@ -102,7 +82,7 @@ def diffusionPartial (S : (Fin n → ℝ) → Matrix (Fin n) (Fin m) ℝ) (x : F
     (i : Fin n) (k : Fin m) (j : Fin n) : ℝ :=
   fderiv ℝ (fun y => S y i k) x (Pi.single j 1)
 
-/-- The commutative-noise condition as written in the source note. -/
+/-- The uncorrected commutative-noise condition. -/
 def NoteCommutative (S : (Fin n → ℝ) → Matrix (Fin n) (Fin m) ℝ) : Prop :=
   ∀ x i l j, ∑ k, S x i k * diffusionPartial S x l k j =
     ∑ k, S x l k * diffusionPartial S x i k j
@@ -115,8 +95,8 @@ def Commutative (S : (Fin n → ℝ) → Matrix (Fin n) (Fin m) ℝ) : Prop :=
 /-- Scalar state, two channels, diffusion row `(1, x)`. -/
 def exampleDiffusion (x : Fin 1 → ℝ) : Matrix (Fin 1) (Fin 2) ℝ := !![1, x 0]
 
-/-- The note's condition holds for `σ = (1, x)` but the correct commutativity condition
-fails: the note's test is not sufficient. -/
+/-- The uncorrected condition holds for `σ = (1, x)` but the correct commutativity condition
+fails: that test is not sufficient. -/
 @[tmio T, powerlib_foundation] theorem noteCommutative_not_sufficient :
     NoteCommutative exampleDiffusion ∧ ¬ Commutative exampleDiffusion := by
   constructor

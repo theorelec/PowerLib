@@ -35,28 +35,13 @@ Scope.
   model, as `Numerics.eulerPortFamily`. The instances are in
   `PowerLib/GridTiedConverter/GFM/Discrete/LinearPort.lean`.
 
-Source: `PowerLib/Numerics/EulerPorts.lean` (`midpointStep`, `midpointSystem`,
-`midpointStep_sub`, `midpointSystem_passiveWith`, `midpointPortFamily`),
-`PowerLib/Numerics/PeriodicInput.lean` (`Map.System.not_passive_of_periodic_input`),
-`PowerLib/Port/Linear.lean` (KYP certificates), `PowerLib/Stack/Implementation.lean`
-(`Implementation.ofDesign`); Brogliato, Lozano, Maschke and Egeland, *Dissipative Systems Analysis
-and Control* (2007), §3 (KYP lemma, positive real transfer functions, the bilinear transform);
-Hairer, Lubich and Wanner, *Geometric Numerical Integration* (2006), §VI (the implicit midpoint
-rule); internal notes §2.7.
-
-Results.
-* Midpoint: `midpointStep_eq_of_sub` (with `I − (h/2) A` invertible the midpoint step is the only
-  solution of its relation), `midpointSystem_not_passive_of_phasor` (a plant phasor at `w` with
-  `h w (1 + cos θ) = 2 sin θ` and negative mean supplied power refutes passivity of the midpoint
-  discretization at step `h`).
-* Backward Euler: `backwardEulerStep` (`x⁺` from `(I − h A) x⁺ = x + h B u`),
-  `backwardEulerSystem` (output `C x⁺ + D u`, step length `h`), `backwardEulerStep_sub`,
-  `backwardEulerStep_eq_of_sub` (the step solves, and with `I − h A` invertible is the only
-  solution of, `x⁺ − x = h (A x⁺ + B u)`), `backwardEulerSystem_passiveWith_of` (a storage matrix
-  with `Bᵀ P = C` and the step-dependent dissipation inequality certifies passivity),
-  `backwardEulerSystem_passiveWith` (a KYP certificate does, at every step `h ≥ 0`),
-  `backwardEulerSystem_not_passive_of_phasor` (a plant phasor at `s` with `h s = 1 − e^{−iθ}` and
-  negative mean supplied power refutes passivity).
+Source: `PowerLib/Numerics/EulerPorts.lean` (`midpointStep`, `midpointSystem`, `midpointStep_sub`,
+`midpointSystem_passiveWith`, `midpointPortFamily`), `PowerLib/Numerics/PeriodicInput.lean`
+(`Map.System.not_passive_of_periodic_input`), `PowerLib/Port/Linear.lean` (KYP certificates),
+`PowerLib/Stack/Implementation.lean` (`Implementation.ofDesign`); Brogliato, Lozano, Maschke and
+Egeland, *Dissipative Systems Analysis and Control* (2007), §3 (KYP lemma, positive real transfer
+functions, the bilinear transform); Hairer, Lubich and Wanner, *Geometric Numerical Integration*
+(2006), §VI (the implicit midpoint rule).
 
 Family and connection conclusions.
 * The realization `midpointPorts F plant design step` of the midpoint family

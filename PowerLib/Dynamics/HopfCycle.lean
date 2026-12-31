@@ -35,43 +35,6 @@ Theory* (1981), §1.5 (dependence on parameters) and §2.4 (small bounded soluti
 centre manifold); Kuznetsov, *Elements of Applied
 Bifurcation Theory* (3rd ed.), §3.4 (Theorem 3.3) and §5.4; Guckenheimer–Holmes,
 *Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields* (1983), §3.4.
-
-Results.
-* The augmented state (`Dynamics.xpart`, `mpart`, `xin`, `emu`, `xin_add_smul`, `ext_iff_parts`,
-  `norm_xin`, `norm_xpart_le`, `norm_emu` of `PowerLib/Dynamics/Coordinates.lean`): `projM`,
-  `augField`, `augL`, `augP`, `augι`, `augπ`, `norm_xin_add_smul_le`.
-* `expFlow_augL` (the flow of `(x, μ) ↦ (Ax, 0)` is `(x, μ) ↦ (e^{tA}x, μ)`),
-  `exists_dichotomy_aug`, `isCommutingProjection_aug`, `isChart_aug`: the parameter axis joins
-  the centre, the dichotomy of `A` carries over.
-* `fderiv_augField_zero` (`D(augField F)(0) = augL (D_x F(0, 0))` when `F(0, μ) ≡ 0`),
-  `fderiv_augField_apply`, `fderiv_fderiv_augField_emu`, `fderiv_fderiv_augField_xin_emu`
-  (the mixed second derivative is `B`), `taylor_restrict` (on `(x, 0)` the quadratic and cubic
-  Taylor terms are those of `F(·, 0)`), `eq_zero_of_isBigO_quad_cubic` (uniqueness of
-  homogeneous parts), `jet_congr`, `l1_congr` (`l₁` depends only on the cubic polynomial).
-* `sliceField`, `sliceM`, `sliceQ`, `sliceC` (`CenterManifold.chartQ`, `chartC` in the chart
-  `xin`, `xpart`), `unfoldRem_slice_eq`, `isLittleO_unfoldRem_slice`,
-  `exists_lipschitzOnWith_slice`: a field on `(u, μ) ∈ ℝ³` with a cubic expansion gives the
-  planar family of `PowerLib/Dynamics/PlanarHopf.lean`, uniformly in `μ`.
-* `xpart_emu_emu_eq_zero`, `isLittleO_unfoldRem_slice_full`: if moreover the slices are linearly
-  approximated near `0` (`‖g(μ, u) − R u − μ M u‖ ≤ ε|μ|‖u‖ + C_q‖u‖²`), the slice remainder is
-  `o(|μ| ‖u‖ + ‖u‖³)` on a full neighbourhood of `0` (no restriction `|μ| ≤ K‖u‖²`).
-* `chartField_aug_eq` (`G(y) = π Φ(ι y + h(ι y))`), `norm_taylor_le_of_lipschitzOn`
-  (second-order Taylor bound from a Lipschitz derivative), `slice_sub_eq`, `slice_linear_bound`:
-  for a graph map with strict derivative `0` at `0` containing the equilibria `(0, μ)`, the
-  slices of the reduced field satisfy that linear approximation (`Φ` analytic at `0`).
-* `sliceM_chartQ` (with `CenterManifold.chartQ`, `chartC`, the reduced data in chart coordinates,
-  `PowerLib/Dynamics/CenterReductionHopf.lean`: the `μu` term of the reduced field is
-  `critπ p ∘ B ∘ critι q`), `l1_slice_eq` (its `l₁` is Kuznetsov's `l₁` of `F(·, 0)`).
-* `reducedSlice_bounded`, `exists_reducedSlice`: the parameter-dependent centre manifold (the
-  `C¹` centre manifold of the augmented field containing its small bounded solutions,
-  `CenterManifold.exists_centerManifold_bounded`): the reduced field on `(u, μ)` keeps `μ`
-  constant, its slices have the unfolded expansion with `M = critπ p ∘ B ∘ critι q` and `l₁` of
-  `F(·, 0)` (along `|μ| ≤ K‖u‖²`, and with remainder `o(|μ| ‖u‖ + ‖u‖³)` on a full
-  neighbourhood), are Lipschitz on a fixed disc; small reduced solutions lift to solutions of the
-  augmented field with the same parameter and critical coordinates, and every whole-line solution
-  of the augmented field in a small ball is such a lift (`Λ(π z(t)) = z(t)`).
-* `exists_hopfCycle`: for every small `μ` with `μ τ l₁ < 0`, a nonconstant periodic orbit of
-  `F(·, μ)`, period at most `4π/ω`, with `ν/8 ≤ ‖critπ p x(t)‖² ≤ 8ν`, `ν = −μτ/(ω l₁)`.
 -/
 
 noncomputable section

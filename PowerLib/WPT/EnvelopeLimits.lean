@@ -50,13 +50,6 @@ Source: the four relaxations `ReactiveLimits.isGreatest_power₁`, `ReactiveLimi
 realization of `PowerLib/WPT/Gyrator.lean`; Helly's theorem (E. Helly, 1923) in the drop-one form
 of `PowerLib/SpecialFunctions/Helly.lean`; the convexity of the rotated second-order cone
 `{t + c² ≤ m αβ, α, β ≥ 0}`, from `(t + cc')² ≤ (t + c²)(t + c'²)` and AM–GM.
-
-Results.
-* `envelopeLimit` (definition): the smallest of `limit₁`, `limit₂`, `bridgeLimit₁`, `bridgeLimit₂`.
-* `power_sq_le_envelope`: every operating point within both bridges and both flux limits has
-  `P² ≤ envelopeLimit`.
-* `isGreatest_power_envelope`: the exact largest power under both bridges and both flux limits is
-  `√envelopeLimit`.
 -/
 
 noncomputable section

@@ -11,26 +11,6 @@ symmetric (reciprocity) and circulant (cyclic phase symmetry, e.g. a fully trans
 `a, b, c` in this order; the modal transformation is the power-invariant Clarke matrix
 `clarkePI = parkMatrix 0` of `PowerLib/Transform/Park.lean` (rows `α, β, 0`; orthogonal by
 `parkMatrix_mul_transpose`). Frequency-domain algebra only.
-
-Source: internal notes §1.7, §1.7.1 ("三相对称线（`L', C'` 循环对称）：
-Karrenbauer / Clarke 变换是频率无关常数阵——直接 αβ0 三模独立").
-
-Results.
-* `modeMatrix N x w = x I + w 𝟙𝟙ᵀ` (equal self and mutual terms, any `N`): the common mode `𝟙`
-  has eigenvalue `x + N w` (`modeMatrix_mulVec_one`), every zero-sum vector eigenvalue `x`
-  (`modeMatrix_mulVec_of_sum_eq_zero`), and `det(sI − M) = (s − x)^{N−1}(s − x − N w)`
-  (`det_smul_one_sub_modeMatrix`).
-* `circulant_symm_iff`: a 3 × 3 circulant matrix is symmetric iff it is `symCirc a b =
-  circulant ![a, b, b]` (self term `a`, mutual term `b`); `symCirc_eq_modeMatrix`:
-  `symCirc a b = modeMatrix 3 (a − b) b`.
-* `clarkePI_diagonalizes`: `T · symCirc a b · Tᵀ = diag(a − b, a − b, a + 2b)` (aerial modes
-  `α, β` and ground mode `0`), over any field containing `ℝ` (here `ℂ`, so that
-  `Z = R' + sL'` and `Y = G' + sC'` at a fixed complex frequency are covered).
-* `modal_ZY`: for such `Z`, `Y`, the product `ZY` is diagonalised by the same constant `T`, with
-  modal squared propagation constants `(z_s − z_m)(y_s − y_m)` (twice) and
-  `(z_s + 2z_m)(y_s + 2y_m)`. `ZY = YZ` is Mathlib's `Matrix.circulant_mul_comm` (`symCirc` is
-  circulant); hence the voltage (`V'' = ZY V`) and current (`I'' = YZ I`) modal equations
-  coincide and the three modes are independent single-conductor lines.
 -/
 
 noncomputable section

@@ -44,26 +44,11 @@ about the realized design models and reuses the model-layer theorems; it becomes
 about the platform (`Stack.truth`) only through realization soundness, which needs the
 implementation constraint `fastLag` and so, on the record side, the delay check `LagCheck`.
 
+Convention: active power export-positive (GFM family exception).
 
-Convention: active power export-positive (GFM family exception, the project conventions §D9).
-
-Source: `PowerLib/GridTiedConverter/GFM/VSMLPF.lean` (the model layer) and its internal notes
-(internal notes
-§15–§16), read only; the delay is the standard first-order Padé / ZOH equivalent of the
-computation and PWM delay, the `[0/1]` Padé approximant `e^{−sτ} ≈ 1/(1 + sτ)`; the four-layer
-reading is that of `PowerLib/Stack/Basic.lean`.
-
-Results.
-* Static: `contDiff_rigField`, `hasFDerivAt_rigField` (the platform Jacobian `Rig.jacobian` at the
-  operating point; with `K = K₀ cos δ*` its characteristic polynomial is
-  `s⁴ + a₃ s³ + a₂ s² + a₁ s + a₀`, `a₃ = D/M + ω_c + 1/τ`, `a₂ = D ω_c/M + (D/M + ω_c)/τ`,
-  `a₁ = D ω_c/(M τ)`, `a₀ = ω_c K/(M τ)`, and `(τ M)³ (a₃ a₂ a₁ − a₁² − a₃² a₀) = Rig.H`,
-  `H = c (M + τ b)(b + τ c) − τ M c² − ω_c K (M + τ b)²`, `b = M ω_c + D`, `c = D ω_c`),
-  `rigField_point_eq_zero_iff` (the operating point is an equilibrium of the platform iff the design
-  angle is balanced).
-* Algebra behind the connection conclusions (private): `H/ω_c = M e + τ b (e − K M) +
-  τ² b (D² ω_c − K M ω_c − K D)` with `e = D b − K M` (the design is fast-filter iff `e > 0`), so
-  `H > 0` forces `e > 0`, `e < 0 < K` forces `H < 0`, and `fastLag` forces `H > 0`.
+Source: the delay is the standard first-order Padé / ZOH equivalent of the computation and PWM
+delay, the `[0/1]` Padé approximant `e^{−sτ} ≈ 1/(1 + sτ)`; the four-layer reading is that of
+`PowerLib/Stack/Basic.lean`.
 
 Family and connection conclusions.
 * `VSMLPF.rigFamily : Family Rig RigRequirement 4 0`. Requirements: the lifted design

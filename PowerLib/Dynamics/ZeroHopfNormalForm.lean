@@ -43,27 +43,6 @@ Theorem 4.3 (Chetaev). The quadratic change of coordinates and its conjugation l
 `Dynamics.CenterManifold.quadMap`, `quadMap_conj_isLittleO`
 (`PowerLib/Dynamics/CenterReductionBT.lean`); the Chetaev law is
 `Dynamics.unstable_of_chetaev_lipschitzOn` (`PowerLib/Dynamics/Instability.lean`).
-
-Results.
-* Monomials and the diagonal: `spaceMono`, `spaceMono_apply`, `space_bilin_diag`.
-* The linear part and the normal form: `zhL`, `zhL_apply`, `zhNF` (`N(w, w) =
-  (a w₀² + b(w₁² + w₂²), w₀(c w₁ − d w₂), w₀(d w₁ + c w₂))`), `zhNF_apply`; the coefficients of
-  a bilinear map `zhCoeffA`, `zhCoeffB`, `zhCoeffC`, `zhCoeffD`.
-* **`zhTransform_homological`**: `H = zhTransform G ω` solves
-  `G(w, w) + H(w, Lw) + H(Lw, w) = L H(w, w) + N(w, w)` with `N = zhNF a b c d` of `G`;
-  **`zhNormalForm_isLittleO`**: every `g(w) = Lw + G(w, w) + o(‖w‖²)` is carried by
-  `Φ = quadMap (zhTransform G ω)` to `Ly + N(y, y)` up to `o(‖w‖²)`.
-* **`unstable_of_quadMap_chetaev`** (any dimension): if
-  `DΦ(w) g(w) − (LΦ(w) + N(Φ(w), Φ(w))) = o(‖w‖²)` for `Φ = quadMap H`, and a `C¹` function
-  `W` with `W(0) = 0`, positive arbitrarily close to `0`, satisfies
-  `DW(v)(Lv + N(v, v)) ≥ γ ‖v‖^{m+2}` and `‖DW(v)‖ ≤ C ‖v‖^m` where it is positive near `0`,
-  then `0` is unstable for `g` (Chetaev with `W ∘ Φ`; seeds through the local inverse of `Φ`).
-* The cut-off `minSq t = (min t 0)²`: `contDiff_minSq` (the reflection of
-  `Dynamics.contDiff_one_sq_max_zero`).
-* **`unstable_of_zhCoeff_mul_pos`** (`ab > 0`), **`unstable_of_zhCoeff_sub_pos`**
-  (`a(a − c) > 0`), **`unstable_of_zhCoeff_zero`** (`a = 0`, `bc > 0`), and
-  **`unstable_of_zeroHopfDecided`**: `ZeroHopfDecided (zhCoeffA G) (zhCoeffB G) (zhCoeffC G)`
-  gives `Unstable g 0`.
 -/
 
 noncomputable section

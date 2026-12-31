@@ -16,25 +16,8 @@ Scope.
   (`partitionSum`, `gibbsVec`). `klSum` is the discrete relative entropy of
   `PowerLib/Information/Finite.lean`. The Metropolis–Hastings chain is a stochastic matrix on `ι`.
 
-Source: internal notes §1.12 (information gain
-`KL(p(θ|D) ‖ p(θ)) = E_{θ|D}[log p(D|θ)] − log p(D)`), §1.14 (a) Metropolis–Hastings acceptance
-`α = min{1, p(θ*|D) q(θ|θ*) / (p(θ|D) q(θ*|θ))}`, chain invariant measure = posterior;
-(b) variational inference: `ELBO(q) = E_q[log p(θ, D)] − E_q[log q]`, `ELBO ≤ log p(D)`,
-gap `= KL(q ‖ p(θ|D))`.
-
-Results.
-* `finEvidence_eq`, `finPost_eq` — `Z = Σ π L`, `post = π L / Z`; the information gain
-  `KL(post ‖ π) = Σ post log L − log Z` (§1.12) is `Information.klSum_gibbsVec` at `g = log L`.
-* `elbo_add_kl` — `log Z = ELBO(q) + KL(q ‖ post)` for every `q` with `Σ q = 1` (the Gibbs
-  decomposition `Information.klSum_eq_klSum_gibbsVec_add_sub` at `g = log L`);
-  `elbo_le_log_evidence`, `elbo_eq_log_evidence_iff`: `ELBO ≤ log Z` with equality iff
-  `q = post` (§1.14 (b)).
-* `invariant_of_detailedBalance` — detailed balance `π_i P_ij = π_j P_ji` of a stochastic matrix
-  implies invariance `Σ_i π_i P_ij = π_j`; `mh_detailedBalance`, `mh_stochastic`,
-  `mh_invariant`: the Metropolis–Hastings matrix built from any stochastic proposal satisfies
-  detailed balance w.r.t. a positive target, hence leaves it invariant (§1.14 (a)).
-* For general Markov kernels the same implication is Mathlib's
-  `ProbabilityTheory.Kernel.IsReversible.invariant`, used directly.
+Source: (b) variational inference: `ELBO(q) = E_q[log p(θ, D)] − E_q[log q]`, `ELBO ≤ log p(D)`, gap
+`= KL(q ‖ p(θ|D))`.
 -/
 
 noncomputable section
@@ -50,7 +33,7 @@ abbrev finEvidence (p₀ L : ι → ℝ) : ℝ := partitionSum p₀ fun i => log
 
 /-- Posterior `π L / Z` for positive likelihoods: the Gibbs vector of the prior with log-tilt
 `log L` (`Information.gibbsVec`); positivity, normalization and the information gain
-`KL(post ‖ π) = E_post[log L] − log Z` (§1.12) are `gibbsVec_pos`, `sum_gibbsVec`,
+`KL(post ‖ π) = E_post[log L] − log Z` are `gibbsVec_pos`, `sum_gibbsVec`,
 `klSum_gibbsVec`. -/
 abbrev finPost (p₀ L : ι → ℝ) : ι → ℝ := gibbsVec p₀ fun i => log (L i)
 
@@ -67,7 +50,7 @@ variable {p₀ L : ι → ℝ}
 /-- Evidence lower bound `ELBO(q) = Σ q log(π L) − Σ q log q`. -/
 def elbo (p₀ L q : ι → ℝ) : ℝ := ∑ i, q i * log (p₀ i * L i) - ∑ i, q i * log (q i)
 
-/-- **ELBO decomposition (§1.14 (b))**: `log Z = ELBO(q) + KL(q ‖ post)` for every probability
+/-- **ELBO decomposition**: `log Z = ELBO(q) + KL(q ‖ post)` for every probability
 vector `q` (`0 log 0 = 0`). -/
 @[tmio T, powerlib_foundation] theorem elbo_add_kl [Nonempty ι] (hp₀ : ∀ i, 0 < p₀ i)
     (hL : ∀ i, 0 < L i) {q : ι → ℝ} (hq1 : ∑ i, q i = 1) :
@@ -102,7 +85,7 @@ vector `q` (`0 log 0 = 0`). -/
   have := elbo_add_kl hp₀ hL hq1
   constructor <;> intro h <;> linarith
 
-/-! ## Metropolis–Hastings (§1.14 (a)) -/
+/-! ## Metropolis–Hastings -/
 
 /-- Detailed balance `π_i P_ij = π_j P_ji`. -/
 def DetailedBalance (p₀ : ι → ℝ) (P : ι → ι → ℝ) : Prop := ∀ i j, p₀ i * P i j = p₀ j * P j i

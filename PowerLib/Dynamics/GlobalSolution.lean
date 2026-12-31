@@ -13,15 +13,7 @@ Scope.
 
 Source: LeanForControl's `exists_isIntegralCurveOn_Ici` (forward solutions on `[τ, ∞)`), applied
 forward and to the time-reversed field `s ↦ −f(−s, ·)`; Hale, *Ordinary Differential Equations*,
-§I.3 (global existence under a global Lipschitz bound). Moved here from
-non-public work (`exists_global_solution`, initial time `0`)
-and `PowerLib/PowerSystem/Synchronous/SubharmonicOrbit.lean` (private `exists_solution_from`,
-initial time `τ`), wave-14 brief H5m, item 1.
-
-Results.
-* `exists_global_solution` — a continuous field, Lipschitz in the state uniformly in time, has,
-  from every initial time `τ` and state `x₀`, a solution `x` on `ℝ` with `x τ = x₀` and
-  `ẋ(t) = f(t, x(t))` for every `t ∈ ℝ`.
+§I.3 (global existence under a global Lipschitz bound).
 
 Corrections.
 None.

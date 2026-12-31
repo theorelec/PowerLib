@@ -36,15 +36,6 @@ Model boundary.
 Source: the polar form of a phasor and the peak `√2 ‖ψ‖` of its waveform
 (`PowerLib/SpecialFunctions/PhasorPeak.lean`); the flux linkages of `PowerLib/Passive/Coupled.lean`;
 the exact power limit `ReactiveLimits.isGreatest_power₁`.
-
-Results.
-* `flux_within_iff`: for `ω ≠ 0` and `Ψ_sat ≥ 0`, a flux-linkage phasor `ψ` has
-  `|ψ(t)| ≤ Ψ_sat` at every instant iff `normSq ψ ≤ (Ψ_sat/√2)²`.
-* `current_eq_linear`: a winding with `h(ψ) = ψ/L` on `|ψ| ≤ Ψ_sat` and `√2 ‖ψ‖ ≤ Ψ_sat` carries
-  the current waveform of the phasor `ψ/L` at every instant (the linear model is exact).
-* `isGreatest_power_saturation`: the exact largest power of the lossless resonant link with bridge
-  radii `ρ₁, ρ₂` and the instantaneous primary saturation specification `|ψ₁(t)| ≤ Ψ_sat` at
-  every instant is `√(limit₁ w ω ρ₁ ρ₂ (Ψ_sat/√2))`.
 -/
 
 noncomputable section

@@ -21,41 +21,13 @@ Model boundary.
   the pointwise criteria and `det (jωI − A)` nonzero at every `ω`). No time-domain claim.
 * Excluded: everything excluded there (limits, PLL, PWM, active-power filter, inner cascade).
 
-Source: positive realness along the axis, internal notes §1.10; the pointwise
-criteria `VSMQ.positiveRealAt_transfer_iff`, `VSMQ.positiveRealAt_transfer_iff_of_nq_eq_zero`,
-`VSMQ.positiveRealAt_transfer_pcc_iff`, `VSMQ.positiveRealAt_transfer_pcc_iff_of_nq_eq_zero` of
+Source: the pointwise criteria `VSMQ.positiveRealAt_transfer_iff`,
+`VSMQ.positiveRealAt_transfer_iff_of_nq_eq_zero`, `VSMQ.positiveRealAt_transfer_pcc_iff`,
+`VSMQ.positiveRealAt_transfer_pcc_iff_of_nq_eq_zero` of
 `PowerLib/GridTiedConverter/GFM/Port/DroopAdmittance.lean`; the sign laws
 `PH.forall_nonneg_quadratic_iff`, `PH.forall_nonneg_iff_halfLineNonneg` of
-`PowerLib/PH/PositiveRealAxis.lean`; the coefficients by exact computer algebra (sympy, checked
-here by `ring`).
-
-Results.
-* Source-measured, constant EMF (`n_q = 0`, `ω_q ≠ 0`): passive at every `jω` iff `R ≥ 0`,
-  `E⁴ ≤ 4 R² Q_c²` (DC) and either `2 M Q_c + D² ≥ 0` or `R² D² (4 M Q_c + D²) + M² E⁴ ≤ 0`
-  (`forall_positiveRealAt_transfer_iff_of_nq_eq_zero`): `|M (jω)² + D jω − Q_c|²` is the
-  quadratic `M² x² + (2 M Q_c + D²) x + Q_c²`, minimal at `x = 0` unless `2 M Q_c + D² < 0`.
-* Source-measured, general droop, every parameter value (`M, L ≠ 0`):
-  `4 R² |det W(jω)|² − hermDefect(jω)` is the cubic `srcAxis` in `x` (`srcAxis_eval`; leading
-  coefficient `4 R² M²`); passive at every `jω` iff `R ≥ 0` and `PH.HalfLineNonneg srcAxis`
-  (`forall_positiveRealAt_transfer_iff`): for `R > 0` the cubic condition (`d ≥ 0`, the DC value,
-  and `b, c ≥ 0` or `disc ≤ 0` with `d > 0` or `c > 0`), for the lossless line `R = 0` the
-  quadratic condition with `b = −E'² (n_q ω_q M)²`.
-* PCC-measured, constant EMF (`n_q = 0`), `ω = 0` included: passive at every `jω` iff `R ≥ 0`
-  and the two quadratics `h₁(x) = M² R x² + b₁ x + E² P_p` (`b₁ = pccHerm1Lin`) and
-  `4 R h₁(x) − E² ((R i_a − X i_b + v_a)² + L² i_a² x)` are nonnegative on `x ≥ 0`, each in the
-  closed form `c ≥ 0 ∧ (b ≥ 0 ∨ b² ≤ 4ac)`
-  (`forall_positiveRealAt_transfer_pcc_iff_of_nq_eq_zero`).
-* PCC-measured, general droop, `ω = 0` included, every parameter value: the trace is the
-  quadratic `M² R x² + (h₀₁ + h₁₁) x + (h₀₀ + h₁₀)` and the determinant the cubic `pccAxis`
-  (`pccAxis_eval`, from the pointwise `positiveRealAt_transfer_pcc_iff`); passive at every
-  `jω` iff `R ≥ 0` with the quadratic condition on the trace and `PH.HalfLineNonneg pccAxis`
-  (`forall_positiveRealAt_transfer_pcc_iff`; a negative leading coefficient
-  `M² (4R (R + n_q ω_q L i_b) − L² n_q² ω_q² i_a²)` fails for large `ω`, a zero one drops the
-  degree).
-* Hypotheses: `M, L ≠ 0` and no pole on the axis only (plus `ω_q ≠ 0` for the source-measured
-  `n_q = 0` statement); for the PCC-measured law no pole at `s = 0` forces `E' ≠ 0` and
-  `ω_q ≠ 0` (`det_pccA`). Coefficient sizes, from `x⁰` up, expanded in the source-frame data:
-  source cubic 10/15/6/1 terms; PCC trace 8/7/1, PCC determinant 17/47/25/3 terms.
+`PowerLib/PH/PositiveRealAxis.lean`; the coefficients by exact computer algebra (sympy, checked here
+by `ring`).
 
 Family and connection conclusions.
 * None: frequency-wise static facts about the realizations (static evidence).

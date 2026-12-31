@@ -10,15 +10,14 @@ import PowerLib.TMIO.ClaimElab
 
 /-! # Reduced 2-state GFL-PLL model: equilibria, stability, port-Hamiltonian form, code frame
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
+Port current IN-positive; active power absorbed-positive.
 
-
-Domain module of the `vsc-stochastic-stability` project: equilibria, local stability, the
-port-Hamiltonian form, and the conjugacy with the project's code frame.
+Domain module: equilibria, local stability, the port-Hamiltonian form, and the conjugacy with
+the code frame.
 
 Model boundary.
 * State `y : State 2`, coordinates in this order: `y 0 = θ_e` (PLL angle error,
-  `θ_e = θ̂_g − θ_g`, `decisions.md` §D1.1), `y 1 = η` (PLL integrator state).
+  `θ_e = θ̂_g − θ_g`), `y 1 = η` (PLL integrator state).
 * Field (`reducedField`, defined in `PowerLib/GridTiedConverter/GFL/LCLine/FullModel.lean` as the
   slow rows of the 10-state field on its quasi-steady set): `θ̇_e = K_p h(θ_e) + K_i η`,
   `η̇ = h(θ_e)`, with `h(θ) = c₀ − A sin(θ + φ)` the exact closed form of
@@ -32,39 +31,8 @@ Model boundary.
   exponential stability / instability, Jacobian at a fold) and at the level of the energy
   balance along solutions.
 * Direction: currents and references IN-positive, as in `Reduction.lean`; the state `(θ_e, η)`
-  and `h` (a voltage) are the same in the OUT-positive source frame (`decisions.md` §D1.6),
+  and `h` (a voltage) are the same in the OUT-positive source frame,
   whose references are `i*_out = −i*`.
-
-Source: internal notes
-§2–§4; `equilibria-and-bifurcation.md` §1, §3; `decisions.md` §D1.1–§D1.4;
-code reference `simulation/src/.../models.py` (the source's Python functions vcqc_exact,
-dynamics_v1).
-
-Results.
-* `reducedField_eq_zero_iff` : equilibria are exactly `(θ*, 0)` with `h(θ*) = 0` (`K_i ≠ 0`).
-* `reduced_mem_den_locallyExponentiallyStable` / `reduced_mem_den_unstable` (`K_p, K_i > 0`):
-  `h′(θ*) = −A cos(θ* + φ) < 0` ⇒ locally exponentially stable; `> 0` ⇒ unstable;
-  `reduced_jacobian_nilpotent` : `h′(θ*) = 0` ⇒ the Jacobian is the nonzero nilpotent
-  `[[0, K_i], [0, 0]]` (`PLL.piPLLJacobian_zero_ne_zero`, `PLL.piPLLJacobian_zero_sq`). All by
-  instantiating `PowerLib/GridTiedConverter/PLL/PIPLL.lean`.
-* `pHModel` : the pH model of the PI-PLL (`PLL.gflPHModel`, `PowerLib/GridTiedConverter/PLL/
-  PIPLLPH.lean`) with detector `h` and potential `V(θ) = −c₀θ − A cos(θ + φ)` (`V′ = −h`; the
-  tilted washboard `Potential.Barrier.washboard c₀ A φ`):
-  constant `J = [[0, 1], [−1, 0]]`, `R = diag(K_p, 0)`, port matrix `(−1, 0)ᵀ` (input `δω_g`),
-  non-quadratic Hamiltonian `H = V(θ) + ½ K_i η²`; its input field is
-  `piPLLField h K_p K_i δω_g` (`PLL.gflPH_field`) and its zero-input field is `reducedField`
-  (`pHModel_zeroInputField`). Its energy rate is `Ḣ = h δω_g − K_p h²` (`PLL.piPLL_energy_rate`),
-  in particular `Ḣ = −K_p h(θ)² ≤ 0` along `reducedField` (the zero-input dissipation
-  `PH.NonlinearModel.zeroInput_lie_nonpos` of the pH model, read through
-  `pHModel_zeroInputField`).
-  `H` is not bounded below when `c₀ ≠ 0` (tilted washboard), so it is not a nonnegative storage
-  and no passivity claim follows from it. Related port-Hamiltonian constructions of the PI-PLL:
-  `PowerLib/GridTiedConverter/PLL/PH.lean` (SRF detector) and
-  `PowerLib/GridTiedConverter/PLL/PIPLLPH.lean` (general detector `h`).
-* `codeField_eq_transport` (`decisions.md` §D1.4): the project code frame
-  (`θ̇ = −K_p h_c(θ) − K_i η`, `η̇ = h_c(θ)`, with `h_c` built by the code's own formulas,
-  `hCode_eq : h_c(θ) = h(−θ)`) is the text-frame field transported by the reflection
-  `(θ, η) ↦ (−θ, η)`; every sentence transfers (`codeFamily_den`).
 
 Family and connection conclusions.
 No new family for the text frame: the reduced model with a
@@ -76,20 +44,13 @@ connection (`reduced_mem_den_locallyExponentiallyStable`, `reduced_mem_den_unsta
 the negation of Lyapunov stability). The code frame has its own family `codeFamily` on `CodeModel`
 (parameters and a selected code angle), read through `codeField` about the selected point, with the
 PI-PLL requirement language pulled back along `CodeModel.toText` (`θ_text* = −θ_code*`). The
-corrected §D1.4 conjugacy is the connection equality `codeFamily_den`: every denotation of the code
+corrected conjugacy is the connection equality `codeFamily_den`: every denotation of the code
 family is the preimage of the PI-PLL denotation, for every sentence (all nine flow sentences, by the
 affine transport law, and passivity); hence `codeFamily_chain_le_semantics`. Static
 evidence on the model, not connection conclusions: the equilibrium set (`reducedField_eq_zero_iff`),
 the fold Jacobian (`reduced_jacobian_nilpotent`) and the pH form (`pHModel_zeroInputField`, whose
 energy rate and decrease along solution segments are the generic laws of the pH model). No
 passivity claim is made for the port `δω_g` (`H` is unbounded below for `c₀ ≠ 0`).
-
-Correction (`decisions.md` §D1.4): the translation table says the code frame has "the same
-`θ_e`, opposite `η`". With the code's own Park convention (`i^c = R(−θ) i`), the code angle is the
-negative of the text angle: `h_code(θ) = h_text(−θ)` (`hCode_eq`), and the conjugacy is
-`(θ, η) ↦ (−θ, η)`. The map of the table, `(θ, η) ↦ (θ, −η)`, conjugates the two fields iff `h` is
-odd (`tableMap_conj_iff`), i.e. iff `c₀ = 0 ∧ A sin φ = 0` (`h_odd_iff`) — not at a generic
-operating point.
 -/
 
 noncomputable section
@@ -189,12 +150,12 @@ def pHModel (hwC : p.wC ≠ 0) (hΔ : p.Δ ≠ 0) (hKp : 0 ≤ p.Kp) : PH.Nonlin
     (hKp : 0 ≤ p.Kp) : (p.pHModel hwC hΔ hKp).zeroInputField = p.reducedField := by
   rw [pHModel, gflPH_zeroInputField, mul_zero, reducedField_eq]
 
-/-! ### The code frame (`decisions.md` §D1.4) -/
+/-! ### The code frame -/
 
 /-- The code's PLL input `v_cqc = sin θ v_cd + cos θ v_cq` on its own algebraic chain
-(`models.py::vcqc_exact`; line solved with the corrected system, as `_ig_at_thetae` does), with
+(line solved with the corrected system), with
 the code-frame converter currents `i_d = cos θ i_d* + sin θ i_q*`, `i_q = −sin θ i_d* + cos θ i_q*`
-(`models.py`, here with the IN-positive references: `Transform.parkD θ i*`, `Transform.parkQ θ i*`),
+(here with the IN-positive references: `Transform.parkD θ i*`, `Transform.parkQ θ i*`),
 written with the IN-positive capacitor formula `v_c = ((i_gq − i_q), (i_d − i_gd))/(ω_g C_f)`. -/
 def hCode (θ : ℝ) : ℝ :=
   sin θ * ((p.solQ (parkD θ p.idRef p.iqRef) (parkQ θ p.idRef p.iqRef) p.Vg 0 -
@@ -211,7 +172,7 @@ def hCode (θ : ℝ) : ℝ :=
     sin_neg, cos_neg]
   ring
 
-/-- The code-frame field (`models.py::dynamics_v1`): `θ̇ = −K_p h_c(θ) − K_i η`, `η̇ = h_c(θ)`. -/
+/-- The code-frame field: `θ̇ = −K_p h_c(θ) − K_i η`, `η̇ = h_c(θ)`. -/
 def codeField (y : State 2) : State 2 :=
   WithLp.toLp 2 ![-p.Kp * p.hCode (y 0) - p.Ki * y 1, p.hCode (y 0)]
 
@@ -234,7 +195,7 @@ variable (p : Params)
   simp [codeField, reducedField_apply, hCode_eq]
   ring
 
-/-- `decisions.md` §D1.4, corrected: the code-frame field is the text-frame reduced field
+/-- The code-frame field is the text-frame reduced field
 transported by the reflection `(θ, η) ↦ (−θ, η)`. -/
 @[tmio M, powerlib_domain] theorem codeField_eq_transport :
     p.codeField = Dynamics.transportField reflect 0 p.reducedField :=
@@ -244,7 +205,7 @@ end Params
 
 /-! ### The code-frame family -/
 
-/-- The reduced model in the project-code frame, read about a selected code angle `θ_c*`: the
+/-- The reduced model in the code frame, read about a selected code angle `θ_c*`: the
 selected point is `(θ_c*, 0)` in code coordinates. -/
 structure CodeModel where
   /-- The parameters. -/
@@ -269,7 +230,7 @@ def codeFamily : Family CodeModel PLL.PIPLL.Requirement 2 0 :=
 @[tmio M, powerlib_domain] theorem codeFamily_isAutonomous : codeFamily.IsAutonomous CodeModel.field :=
   fun _ => rfl
 
-/-- `decisions.md` §D1.4, corrected, on the semantics connections: every denotation of the
+/-- The semantics connections: every denotation of the
 code-frame family is the preimage of the PI-PLL denotation under `θ_text* = −θ_code*`, for every
 sentence (the code field is the text field transported by the reflection,
 `Spectral.mem_den_flow_iff_of_transport`; passivity and envelopes by

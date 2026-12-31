@@ -14,21 +14,6 @@ Scope.
   (`PowerLib/Upstream/LeanForControl.lean` imports `LeanForControl.LinearSystems.Solutions.CtsLTV`).
   The upstream norm on matrices is the `L∞`-operator norm (`Matrix.Norms.Operator`), used here
   only to supply its segment bounds.
-
-Source: internal notes §1.2, §1.4 (as in
-`PowerLib/Estimation/KalmanLTV.lean`).
-
-Results. The fundamental-matrix hypothesis is the generic law `Dynamics.stm_hasDerivAt`
-(`PowerLib/Dynamics/VariationOfConstants.lean`: `∂_t Φ(t, s) = A(t) Φ(t, s)` at every `t ∈ ℝ`)
-with `Φ(s, s) = I` (upstream `stateTransitionMatrix_self`). With it the variation-of-constants
-laws of `PowerLib/LinearAlgebra/LyapunovODE.lean` (`ltvCov_self`, `hasDerivAt_ltvCov`,
-`ltvCov_unique`) give the LTV prediction covariance
-`P(t) = Φ(t, t₀) P₀ Φ(t, t₀)ᵀ + ∫_{t₀}^t Φ(t, τ) Q(τ) Φ(t, τ)ᵀ dτ` as the unique solution of
-`Ṗ = A(t) P + P A(t)ᵀ + Q(t)`, `P(t₀) = P₀`, for continuous `A(t)`, `Q(t)`.
-* `riccati_joseph_form_stateTransition` — a symmetric Riccati solution equals its closed-loop
-  (Joseph) integral representation with `Φ_K` the state-transition matrix of `A − P Cᵀ R⁻¹ C`.
-* `riccati_posSemidef_of_continuous` — `Q ⪰ 0`, `R ≻ 0`, `P(t₀) ⪰ 0` ⇒ the Riccati solution is
-  `⪰ 0` for `t ≥ t₀` (no fundamental-matrix hypothesis left).
 -/
 
 noncomputable section

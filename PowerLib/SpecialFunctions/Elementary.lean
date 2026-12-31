@@ -19,34 +19,11 @@ Source: elementary analysis, used by the swing-equation damping estimates
 (`PowerLib/PowerSystem/Synchronous/DampedEAC.lean`), the PLL–DC boundary analysis
 (`PowerLib/GridTiedConverter/GFL/DCLink/PLLDC/Boundary.lean`), the sensorless drive averaging
 (`PowerLib/Drives/Sensorless.lean`), the Thévenin modulation map
-(`PowerLib/Grid/ModulationTransfer.lean`), the SFR nadir-time
-correction (`PowerLib/PowerSystem/Frequency/SFR.lean`), the single-tone pump bookkeeping
-(non-public work, `PowerLib/NormalForm/MultiplicativeDrive.lean`), the
-series-link impedances `R ± jX` of `PowerLib/GridTiedConverter/GFM/` and the GFL response
-asymptotics (`PowerLib/GridTiedConverter/GFL/Parametric/AngleModulation.lean`).
-
-Results.
-* Exponential: `exp_neg_lt_quadratic` (`e^{−u} < 1 − u + u²/2` for `u > 0`, by strict
-  monotonicity of `1 − x + x²/2 − e^{−x}` on `[0, ∞)`), `exp_neg_le_quadratic` (`≤` for `u ≥ 0`).
-* Trigonometric: `one_sub_cos_le_sin_sq` (`1 − cos θ ≤ sin² θ` where `cos θ ≥ 0`),
-  `cos_nonneg_of_abs_lt_one`, `eq_zero_of_cos_eq_one` (`cos θ = 1`, `|θ| < 1` force `θ = 0`),
-  `sin_ne_zero_of_cos` (`cos θ = 0` forces `sin θ ≠ 0`);
-  `integral_cos_sq_period` (over one period `T`, `∫₀ᵀ cos²(ω t + φ) dt = T/2`: the mean square of
-  a sinusoid is half its squared amplitude) and its instance `carrier_mean_sin_sq` (the mean of
-  `A sin²(ω t)` over one period `2π/ω` is `A/2`).
-* Absolute values and signs: `mul_sign_eq_abs` (`x · sign x = |x|`), `abs_mul_pow_le`
-  (`|w^i ξ^j| ≤ m^(i+j)` when `|w|, |ξ| ≤ m`), `sq_max_abs_le` (`max(|w|, |ξ|)² ≤ w² + ξ²`).
-* Complex exponential: `ofReal_mul_cos_eq_exp` (a real tone `a cos θ = (a/2)(e^{jθ} + e^{−jθ})`),
-  `normSq_affine_exp` (`|a e^{jδ} + b|² = a² + b² + 2ab cos δ`),
-  `im_logDeriv_affine_exp`
-  (`Im(a j e^{jδ}/(a e^{jδ} + b)) = (a² + ab cos δ)/(a² + b² + 2ab cos δ)`);
-  `norm_affine_exp`, `hasDerivAt_norm_affine_exp` (`d|a e^{jδ} + b|/dδ = −ab sin δ/|a e^{jδ} + b|`),
-  `contDiffAt_norm_affine_exp` (smooth where nonzero).
-* Off the real axis: `add_mul_I_ne_zero`, `sub_mul_I_ne_zero` (`x ± j y ≠ 0` for `y ≠ 0`);
-  `tendsto_const_mul_inv_ofReal` (`c/s → 0` in `ℂ` as `s → ∞`), `isBigO_of_tendsto_mul` (`f = O(h)`
-  from a finite limit of `f g` with `‖g⁻¹‖ = |h|`).
-* Complex argument: `arg_eq_arctan` (`arg z = arctan (Im z / Re z)` for `Re z > 0`),
-  `hasDerivAt_arg` (`d arg z/dt = Im(ż/z)` in the slit plane).
+(`PowerLib/Grid/ModulationTransfer.lean`), the SFR nadir-time correction
+(`PowerLib/PowerSystem/Frequency/SFR.lean`), the single-tone pump bookkeeping
+(`PowerLib/NormalForm/MultiplicativeDrive.lean`), the series-link impedances `R ± jX` of
+`PowerLib/GridTiedConverter/GFM/` and the GFL response asymptotics
+(`PowerLib/GridTiedConverter/GFL/Parametric/AngleModulation.lean`).
 -/
 
 noncomputable section

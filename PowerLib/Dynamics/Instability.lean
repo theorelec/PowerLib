@@ -16,51 +16,9 @@ Scope.
 * Every statement is a generic implication about an arbitrary field and function, a foundation
   result.
 
-Source: Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.3 (Chetaev) and Theorem 4.1, stated for
-`C¹` fields on a domain; Hahn, *Stability of Motion*, Chetaev's method (exponential form, from
-LeanForControl); needed by internal notes §1.4.
-
-Results.
-* Chetaev for Lipschitz fields: `exists_lipschitzWith_eqOn` (a field Lipschitz on a set agrees
-  there with a globally Lipschitz field: Mathlib's coordinatewise McShane extension
-  `LipschitzOnWith.extend_pi`), `unstable_of_chetaev_lipschitzWith` (Chetaev's instability
-  theorem in its classical, non-exponential form for a globally Lipschitz field, solutions from
-  LeanForControl's Picard–Lindelöf through `Flow.forwardComplete_of_lipschitzWith`) and
-  `unstable_of_chetaev_lipschitzOn` (a field Lipschitz on a neighbourhood of the point); they
-  serve degenerate points where LeanForControl's exponential criterion does not apply.
-* Classical forms for `C¹` fields: `unstable_of_chetaev` (a `C¹` field is Lipschitz near the
-  point, `ContDiffAt.exists_lipschitzOnWith`); `unstable_of_lie_nonpos_of_lie_pos` (its variant
-  on the sublevel set of a dissipated energy below the level of the point: fold points of
-  dissipative mechanical systems); `not_localAsymptoticStable_of_lie_nonpos` (a function that
-  does not increase along the field near the point and takes values below its value at the point
-  arbitrarily close to it rules out local asymptotic stability: conserved energies, fold points
-  with a monotone coordinate);
-  `not_localAsymptoticStable_of_equilibria` (accumulating equilibria rule it out) and
-  `not_localAsymptoticStable_of_line` (a half-line of equilibria through the point). The compact
-  exit step is `false_of_lie_pos_on_compact` (`PowerLib/Dynamics/Lyapunov.lean`).
-* LeanForControl's exponential Chetaev criterion is used directly
-  (`NonlinearInstability.unstable_of_exponential_chetaev`: `2 α V ≤ V̇` near the base point, with
-  `|V| ≤ C ‖x − x_eq‖²` and positive values of `V` accumulating at the base point).
-* Fields that are `C¹` only on an open set `U` containing the point (typically power-balance fields
-  with a `1/V_dc` factor, smooth on `V_dc > 0` only):
-  `not_localAsymptoticStable_of_lie_nonpos_local`, `unstable_of_chetaev_local`,
-  `unstable_of_lie_nonpos_of_lie_pos_local`, and two Chetaev templates on coordinates:
-  `unstable_of_conserved_drive_local` (a conserved coordinate `x_i` drives `ẋ_j = g(x_i)`,
-  `W = (x_j − x*_j) g(x_i)`) and `unstable_of_repelling_coord_local` (`(x_i − x*_i) ẋ_i > 0`,
-  `W = (x_i − x*_i)²`). The field is replaced near the point by a globally
-  `C¹` field (`exists_contDiff_ball`, a smooth bump) and the conclusions are transported back with
-  the locality lemmas of `PowerLib/Dynamics/Locality.lean`.
-* Hypotheses on a punctured neighbourhood (`∀ᶠ x in 𝓝[≠] x_eq`), as delivered by normal-form
-  computations at a Hopf point or a saddle-node: `unstable_of_eventually_chetaev`,
-  `not_localAsymptoticStable_of_eventually_lie_nonpos`, `unstable_of_eventually_lie_neg` (`Ė < 0`
-  on a punctured neighbourhood of an equilibrium and `E < E(x*)` arbitrarily close to it: the
-  saddle-node criterion).
-* `not_localAsymptoticStable_of_linear_lie_nonpos`: a nonzero linear functional `ℓ` with
-  `ℓ (f x) ≤ 0` near the point (a monotone linear coordinate: folds, lost restoring terms, lines
-  of slow drift) rules out local asymptotic stability; no seed is needed.
-* `not_globallyAsymptoticallyStable_of_equilibrium_ne`: a field with an equilibrium `y ≠ x` has
-  no globally asymptotically stable point `x` (the constant solution at `y` does not converge to
-  `x`); with `2π`-periodic fields this rules out global attraction of any selected point.
+Source: Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.3 (Chetaev) and Theorem 4.1, stated for `C¹`
+fields on a domain; Hahn, *Stability of Motion*, Chetaev's method (exponential form, from
+LeanForControl).
 
 The Lyapunov (stability) counterparts are in `PowerLib/Dynamics/Lyapunov.lean`.
 -/

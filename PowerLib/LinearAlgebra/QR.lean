@@ -11,16 +11,6 @@ Scope.
 * General numerical linear algebra: real square invertible matrices indexed by `Fin k` (the
   full-rank square case; the rectangular least-squares case is not formalized); spectral (`ℓ²`
   operator) norms; exact arithmetic.
-
-Source: internal notes §1.3 (`A = QR`, `Q` orthogonal, `R` upper
-triangular; "QR 反向稳定且不放大 κ（`κ(R) = κ(A)`）").
-
-Results.
-* `qr_exists` — `A = QR` with `Q ∈ O(k)` and `R` upper triangular with positive diagonal. The
-  construction is the Cholesky factorization `AᵀA = RᵀR` (`PowerLib/LinearAlgebra/Cholesky.lean`),
-  `Q = AR⁻¹` — the matrix form of Gram–Schmidt orthonormalization of the columns of `A`.
-* `norm_R_eq`, `cond_R_eq` — for any factorization `A = QR` with orthogonal `Q`,
-  `‖R‖ = ‖A‖`, `‖R⁻¹‖ = ‖A⁻¹‖`, hence `κ(R) = κ(A)`.
 -/
 
 noncomputable section

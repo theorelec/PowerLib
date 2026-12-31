@@ -48,18 +48,6 @@ Source: the `4/π` law of `PowerLib/SpecialFunctions/Fundamental.lean` (`fundame
 in Steigerwald, *IEEE Trans. Power Electron.* 3 (1988) 174–182); the power limit
 `CurrentLimits.power_le`, `CurrentLimits.exists_power_eq` and the power balance
 `CurrentLimits.power_balance` (`PowerLib/WPT/CurrentLimits.lean`).
-
-Results.
-* `bridgeRadius` (`2√2 V_dc/π`, the largest RMS fundamental voltage of a full bridge on `V_dc`).
-* `rms_le_bridgeRadius` (a signal bounded by `V_dc` on a period has RMS fundamental
-  `√(a² + b²)/√2 ≤ bridgeRadius V_dc`), `rms_squareWave` (the square wave of level `V_dc ≥ 0`
-  attains it), `isGreatest_rms` (`bridgeRadius V_dc` is the greatest RMS fundamental of such
-  signals).
-* `isGreatest_power` (lossless resonant link with `‖V_k‖ ≤ bridgeRadius V_dc,k`, `V_dc,k ≥ 0`: the
-  exact largest power is `8 V_dc1 V_dc2/(π²|ωM|)`).
-* `dcCurrent_le` (with `V_dc2 > 0` and `V_dc2 i_dc2 = −Re(V₂ Ī₂)`:
-  `i_dc2 ≤ 8 V_dc1/(π²|ωM|)`, independent of `V_dc2`), `isGreatest_dcCurrent` (for `V_dc1 ≥ 0`,
-  `V_dc2 > 0` the bound is the exact largest secondary DC current).
 -/
 
 noncomputable section

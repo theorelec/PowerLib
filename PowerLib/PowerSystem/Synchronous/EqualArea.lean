@@ -15,22 +15,6 @@ Model boundary.
   in rad/s), `M δ̈ + D δ̇ = P_m − (k₁ + k₂ sin(δ − k₃))`, constant `P_m`, generator OUT-positive
   (Kundur) convention, continuous time, no AVR / governor / PLL / limiter.
 
-Source: internal notes §1.3–§1.6, §1.8.
-
-Results (all domain, Rules §3: static model identities and trajectory calculus).
-* Closed-form integrals of the power-angle curve (`integral_Pe`, `potential_eq_integral`); the
-  accelerating and decelerating areas are readings of the potential, `A_acc(δ₀, x) = −U_{δ₀}(x)`
-  and `A_dec(x, δ_max) = U_x(δ_max)` (`Aacc`, `Adec`), with the change of reference angle
-  `Adec_eq_potential_sub`.
-* `g(δ_cc) = A_acc − A_dec` (`eacG`): derivative `g′ = P_e^post − P_e^f` (`hasDerivAt_eacG`) and
-  uniqueness/existence of the critical clearing angle (`eacG_root_unique`, `exists_eacG_root`).
-* The sign of `P_e − P_m` between the equilibria (`Pm_lt_Pe_of_mem`, `Pe_lt_Pm_of_mem`,
-  `deltaS_lt_deltaU`, `deltaU_sub_two_pi_lt_deltaS`) and the bound of the potential on the well
-  (`potential_le_max`).
-* Trajectory calculus of the swing field: coordinate derivatives along an integral curve
-  (`coord_hasDerivAt`, `coord_continuousOn`) and the constant solution at an equilibrium
-  (`isIntegralCurveOn_const`), used by the trajectory-level criteria.
-
 Family and connection conclusions.
 * None: the equal-area criterion, the critical clearing time and the three-stage (switched) fault
   sequence are trajectory-level results outside the sentence language of the swing family
@@ -39,20 +23,6 @@ Family and connection conclusions.
   clearing time, and the clearing-time bound are private implementation evidence in
   `PowerLib/PowerSystem/Synchronous/FaultSequence.lean`, next to the switched-model results that are
   proved from them (a private theorem cannot be used across modules).
-
-Corrections.
-* T-transient-stability §1.5 states `g′(δ_cc) = 2(P_m − P_e^f(δ_cc))`; the derivative of
-  `g = A_acc − A_dec` is `g′ = (P_m − P_e^f) + (P_e^post − P_m) = P_e^post − P_e^f`
-  (`hasDerivAt_eacG`).  Uniqueness holds where `P_e^f < P_e^post`, not merely where `P_e^f < P_m`.
-* §1.5 calls `A_acc = A_dec` (with `δ_max = δ_u`) a criterion but only derives it from energy
-  conservation along one trajectory; the formal version (private `firstSwing_iff`,
-  `FaultSequence.lean`) shows the boundary case `½ M ω_c² = ∫_{δ_c}^{δ_u}(P_e − P_m)` belongs to
-  the "does not cross" side.
-* §1.6 bounds `t_cc` with `max_{[δ₀, δ_cc]} P_e^f`; the formal bound (private
-  `time_in_window_le`) controls the time the trajectory spends inside `[δ₀, δ_cc]`.
-* §1.8 writes `A_dec^{D>0} = A_dec^{D=0} − ∫ D Δω² > A_dec^{D=0}`, which is self-contradictory
-  (subtracting a positive quantity cannot increase it); see
-  `PowerLib/PowerSystem/Synchronous/DampedEAC.lean`.
 -/
 
 noncomputable section

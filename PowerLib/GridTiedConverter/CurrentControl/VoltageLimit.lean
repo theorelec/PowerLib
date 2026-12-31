@@ -17,7 +17,7 @@ Model boundary.
   radius of the largest circle in the voltage hexagon (`PowerLib/Drives/Modulation.lean`). The
   limit is hardware, not a designed limiter, so it belongs to I.
 * State order `(i, ξ) ∈ ℝ² = EuclideanSpace ℝ (Fin 2)` as in the design: `i` the branch current,
-  IN-positive (the project conventions §D1), in the PLL-aligned dq frame; `ξ = ∫ (i* − i) dt`.
+  IN-positive, in the PLL-aligned dq frame; `ξ = ∫ (i* − i) dt`.
 * Platform field (`limitedField`): `L di/dt = −R i + sat_{V_max}(Kp (i* − i) + Ki ξ)`,
   `dξ/dt = i* − i`, with `sat_V(u) = max (−V) (min u V)` (`SpecialFunctions.clampSym`) and the
   applied voltage `applied`. Continuous time, autonomous: the reference `i*` is a parameter of the
@@ -31,42 +31,18 @@ Model boundary.
   operating point.
 * Single-axis idealization of the limit: the other axis carries no voltage, so the applied vector
   is `sat(u) e^{jθ}` in the stationary frame (`applied_synthesizable`); the joint dq limit
-  `v_d² + v_q² ≤ V_max²` (T-field-oriented-control §1.7) and its priority rules between the axes
+  `v_d² + v_q² ≤ V_max²` and its priority rules between the axes
   are excluded.
 * Excluded (as in the design): PLL dynamics, the other axis, feedforward dynamics, computation
   and PWM delay (`PowerLib/GridTiedConverter/CurrentControl/LoopDelay.lean`, the delay tools), PWM
   switching and ripple, anti-windup, DC-link dynamics (`V_dc` constant).
 
-Source: internal notes §1.5 (decoupled PI current loop), §1.7
-(`V_max = V_dc/√3`, saturation of the current-loop PI and anti-windup),
-internal notes §1.8 (SVPWM linear range); powerlib
-`PowerLib/Drives/Modulation.lean` (`linearRange_projection_le`, `svpwm_linearRange`,
-`maxCircle_radius_le`: the tool module of the constraint),
+Source: powerlib `PowerLib/Drives/Modulation.lean` (`linearRange_projection_le`,
+`svpwm_linearRange`, `maxCircle_radius_le`: the tool module of the constraint),
 `PowerLib/GridTiedConverter/CurrentControl/PILoop.lean` (the design family),
 `PowerLib/Dynamics/Locality.lean` (local sentences depend only on the field near the point),
 `PowerLib/Dynamics/PiecewiseAffine.lean` (a field decided near the point by one affine piece),
 `PowerLib/Stack/Implementation.lean` (realization soundness, completeness, exactness). Read only.
-
-Results.
-* Modulation (static): `abs_applied_le`, `applied_synthesizable` — every voltage the platform
-  applies, at every frame angle, is produced by the inverter
-  (`Drives.Modulation.clampSym_synthesizable`); `V_max` is the largest synthesizable circle
-  (`Drives.Modulation.circle_synthesizable_iff` at `V_dc`).
-* Saturation (static): the symmetric clamp of `PowerLib/SpecialFunctions/Clamp.lean`
-  (`clampSym_of_abs_le`, `abs_clampSym_le`, `clampSym_eventually_eq`: constant near every command
-  beyond the limit, `clampSym_ne_of_lt_abs`); `limitedField_eq_of_abs_le` (the platform field
-  is the design field wherever the command is in range); `control_point`, `abs_control_point_le`;
-  `contDiffAt_field` (with headroom the platform field is `C¹` near the operating point; used by
-  its explicit Euler integration, `PowerLib/GridTiedConverter/CurrentControl/Euler.lean`).
-* Implementation evidence (private). With headroom the command at the operating point is in
-  range, so near the point the platform field is the unsaturated design field
-  (`field_eventuallyEq_design`), the design's linear zero-input field when `Ki ≠ 0`
-  (`field_eventuallyEq_linear`). With overload the saturation is constant near the point and the
-  point is not an equilibrium (the proof of `mem_den_unstable_of_overload`). No platform is
-  globally exponentially stable (the proof of `not_mem_den_globallyExponentiallyStable`): from
-  `(0, ξ₀)` the current stays below a bound `B` on `[0, T]` independent of `ξ₀` (Grönwall: the
-  applied voltage is bounded), so the integrator moves by at most `B T`, while an exponential
-  estimate halves `‖x‖` by a time `T` fixed by its constants; a large `ξ₀` contradicts both.
 
 Family and connection conclusions.
 * I: `family : Family LimitedPI LimitRequirement 2 0`. Requirements: the lifted design
@@ -111,8 +87,8 @@ Family and connection conclusions.
   design at `i* = 0`, `V_dc = 1`); `realizationCompleteUnder_globallyExponentiallyStable` holds
   vacuously.
 
-Complement (T-field-oriented-control §1.7, "当 |v_s*| 饱和后，PI 积分饱和需 anti-windup"): the
-note treats integrator windup as a performance issue. Here, without anti-windup, the voltage limit
+Complement: integrator windup is
+often treated as a performance issue. Here, without anti-windup, the voltage limit
 removes global exponential stability for every gain and every headroom, while every local
 sentence of the design is inherited exactly once the operating voltage has headroom and the
 integrator holds the operating point (`Ki ≠ 0`).

@@ -29,48 +29,7 @@ Scope.
   behavioural notion is defined.
 
 Source: generic `Family` laws shared by the converter and machine families (audit of the library,
-internal notes §1 for the local sentences, converse linearization
-`PowerLib/Dynamics/ConverseLinearization.lean`).
-
-Results.
-* Denotations: `den_flow_subset_of_imp` (a flow implication valid for every vector field and map
-  is an inclusion of denotations, for every family), and its instances
-  `den_locallyExponentiallyStable_subset_las`, `den_las_subset_lyapunovStable`,
-  `den_locallyExponentiallyStable_subset_lyapunovStable`,
-  `den_globallyExponentiallyStable_subset_gas`, `den_globallyExponentiallyStable_subset_les`,
-  `den_globallyExponentiallyStable_subset_contractive`; `mem_den_flow_iff_shift` (an autonomous
-  family written in coordinates about selected points `pt x` reads its flow sentences on the
-  original fields at those points, through `Flow.Property.holds_shift_iff`).
-* The table: `table Rl Rs Rg Ru Rc Rp Rd Re` (Lyapunov stability to `Rl`, the local attractive
-  sentences to `Rs`, the global ones and sampled contraction to `Rg`, instability to `Ru`,
-  conservation to `Rc`, passivity to `Rp`, decay at the rate `a` to `Rd a`, the envelope sentences
-  to `Re`). `chain_le_semantics_of_table` proves every translation sound from one obligation per
-  set. Requirement spaces: `mem_realize_singleton`, `realize_univ_subset_of_eq_empty` (the whole,
-  inconsistent, language realizes into every set).
-* The local table `localTable Rl Rs Ru Rp` (`table` with the global sentences, decay rates,
-  conservation and the envelope sentences sent to the whole language).
-  `chain_le_semantics_of_localTable` proves every translation sound from the inconsistency of the
-  whole language and the three obligations (`Rl` gives Lyapunov stability, `Rs` local exponential
-  stability, `Ru` instability) plus passivity on `Rp`; `chain_le_semantics_of_localTable_same` is
-  the common case `Rl = Rs`, `Rp = ∅` with every member passive; `chain_le_semantics_of_jacobian`
-  discharges it from the linearization (`C¹` fields with an equilibrium at the point, a Hurwitz
-  Jacobian on `Rs`, a characteristic root in the open right half plane on `Ru`; the inconsistency
-  of the whole language follows). (the sentence kinds and the local table).
-* Exactness: `exactUnder_iff_forall` (within a context, by membership), `exactUnder_les_of_jacobian`
-  and `exactUnder_les_of_jacobian_local` (converse linearization within a context: soundness of the
-  translated requirements plus the converse algebra, an equilibrium with a Hurwitz Jacobian meets
-  them), `exactUnder_les_of_jacobian_on` (the same away from degenerate members that are known not
-  to be locally exponentially stable), `exact_of_exactUnder_empty`.
-* Inconsistency: `realize_univ_eq_empty_of_forall`, `realize_univ_eq_empty_of` (two mutually
-  exclusive requirements).
-* Witnesses against exactness: `not_exact_of_witness`, `not_exactUnder_of_witness` (a member of
-  the denotation that misses a translated requirement), `mem_den_unstable_of_ne_zero` and
-  `mem_den_unstable_of_ne_zero_local` (off-equilibrium points),
-  `not_mem_den_lyapunovStable_of_unstable`, `not_exact_of_les_witness` and
-  `not_exactUnder_of_les_witness` (a locally exponentially stable member refutes the Lyapunov and
-  local asymptotic translations); `realize_ne_den_of_indistinguishable` (two members meeting the
-  same requirements, one satisfying a sentence and the other not: no set of requirements
-  generates its denotation).
+converse linearization `PowerLib/Dynamics/ConverseLinearization.lean`).
 
 Family and connection conclusions.
 * The local stability implication is a generic foundation connection between denotations.

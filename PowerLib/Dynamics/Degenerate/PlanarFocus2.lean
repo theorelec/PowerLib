@@ -36,32 +36,6 @@ Chetaev). The coefficients of the corrections `V₅`, `V₆` (the inverses of th
 on quintic and sextic forms) were computed with SymPy (untrusted) and are checked by the kernel
 (`field_simp; ring`); SymPy also checked on random rational jets with `l₁ = 0` that `l₂` is the
 `Re c₂/ω` of a Poincaré normal-form computation (discovery evidence only).
-
-Results.
-* The jet: `Jet5` (extends `Jet` by the quartic and quintic coefficients), `Jet5.F`, `Jet5.G` (the
-  nonlinear parts of the two coordinates of the field, orders two to five).
-* The Lyapunov polynomial `Jet5.W = x² + y² + V₃ + V₄ + V₅ + V₆` (`V₃`, `V₄` those of
-  `PlanarFocus`; `V₅` solves the quintic homological equation, `V₆` the sextic one up to its
-  kernel `(x² + y²)³`, normalised by a vanishing `y⁶` coefficient): the residuals `R₅`, `R₆`
-  (`Jet5.r50` … `Jet5.r06`), the corrections (`Jet5.e50` … `Jet5.e05`, `Jet5.f60` … `Jet5.f15`),
-  the obstruction `Jet5.k6` and **the second Lyapunov coefficient** `Jet5.l2 = 2 k₆/ω`.
-  The homological equations order by order: `Jet.deg3`, `Jet.deg4` (the obstruction
-  `ω l₁ (x² + y²)²`, `PowerLib/Dynamics/Degenerate/PlanarFocus.lean`), `Jet5.deg5_residual`,
-  `Jet5.deg5_solve`, `Jet5.deg6_residual`, `Jet5.deg6_solve`; together `Jet5.lie_identity`
-  (along the quintic truncation `V̇ = ω l₁ (x² + y²)² + k₆ (x² + y²)³` plus ten products of
-  degree at least seven).
-* `lyap5` (`W` in the coordinates of `L`), `lyap5_sub_isBigO`, `lie5_sub_isLittleO`
-  (`V̇ − ω l₁ r⁴ − k₆ r⁶ = o(‖u‖⁶)` along `g`, `r² = x² + y²`).
-* Laws: `localAsymptoticStable_of_l2_neg` (`l₁ = 0`, `l₂ < 0`), `unstable_of_l2_pos` (`l₁ = 0`,
-  `l₂ > 0`; Chetaev for fields Lipschitz near the point), the instances `m = 3`, `c = k₆` of the
-  generic weak-focus laws `localAsymptoticStable_of_lie_sub_isLittleO`,
-  `unstable_of_lie_sub_isLittleO` (`PowerLib/Dynamics/Degenerate/PlanarFocus.lean`).
-* Agreement with Kuznetsov's formula: `Jet5.g20` … `Jet5.g32` (the complex Taylor coefficients
-  `g_{kl}` in the coordinate `z = ⟨critVec, (x, y)⟩`, `PlanarFocus.critVec`), `Jet5.l2Kuz`
-  (Kuznetsov's formula for `l₂(0)`), `Jet5.l2_sub_l2Kuz_one` (at `ω = 1` the two differ by an
-  explicit multiple of `l₁`), the time rescaling `τ = ωt` (`Jet5.nrm`, the jet divided by `ω`;
-  `Jet5.l1_nrm`, `Jet5.l2_nrm`, `Jet5.l2Kuz_nrm`: the three coefficients are invariant) and
-  `Jet5.l2_eq_l2Kuz` (equal at every weak focus of the first order, any `ω ≠ 0`).
 -/
 
 noncomputable section

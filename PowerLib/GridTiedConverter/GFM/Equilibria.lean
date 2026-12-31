@@ -27,35 +27,8 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFM/QVDroop.lean`), line dynamics, inner voltage and current loops,
   current limiting, PLL, delay, PWM.
 
-Source: study note GFM equilibrium counting (topic t6 (a): count per window, classification,
-fold Jacobian; checked numerically there, derived here); the power-angle curve of the lossy line
-from `S̄ = Ē Ī*` as in `PowerLib/PowerSystem/Synchronous/Instances.lean`.
-
-Results.
-* `Reduced.zerosIco_eq`: the equilibrium angles in a window are the zeros of the sinusoid
-  `(P_m − k₁) − k₂ sin(δ − k₃)` (`SpecialFunctions.sinusoidZeros`); `Reduced.equilibria_window`
-  and `Reduced.ncard_equilibria_window`: the equilibria `(δ*, 0)` in the window are their images
-  and as many (`PhasePlane.Conservative.equilibria_window`,
-  `PhasePlane.Conservative.ncard_equilibria_window`, through
-  `Synchronous.SwingParams.field_eq_conservative`).
-* `Reduced.stableRoot_eq`, `Reduced.saddleRoot_eq`: the two window zeros are the library's
-  branches `δ_s`, `δ_u` (`SwingParams.deltaS`, `SwingParams.deltaU`) reduced into the window.
-* The count per window: `Reduced.two_equilibria_per_period` (`|P_m − k₁| < k₂`: exactly two,
-  `(δ_s, 0)` and `(δ_u, 0)`), `Reduced.fold_equilibrium_per_period` (`|P_m − k₁| = k₂`: exactly
-  one, the double zero `δ_s = δ_u`), `Reduced.no_equilibrium_per_period` (`|P_m − k₁| > k₂`:
-  none).
-* The three-state fold: `VSMLPF.K_eq_zero_of_fold` (`|P₀| = K₀` gives `K = K₀ cos δ₀ = 0`),
-  `VSMLPF.fold_characteristic_polynomial` (`M det(sI − J) = s (M s + D)(s + ω_c)` at a fold angle:
-  eigenvalues `0`, `−D/M`, `−ω_c`), `VSMLPF.jacobian_not_isNilpotent` (no Jacobian of the model is
-  nilpotent when `D/M + ω_c ≠ 0`: the trace is `−D/M − ω_c`) and `VSMLPF.fold_jacobian` (the
-  fold Jacobian is singular and not nilpotent in the physical range).
-* Cited, not restated (already in the library): the two-state classification
-  `SwingParams.eigenvalues_real_iff` (a node iff `D² ≥ 4 M K`, `K = k₂ cos(δ* − k₃)`),
-  `Swing.deltaS_mem_den_locallyExponentiallyStable` (`δ_s`, `D > 0`) and
-  `Swing.deltaU_mem_den_unstable` (`δ_u`, a saddle); the two-state fold Jacobian is not nilpotent
-  for `D/M ≠ 0` (`GFL.Noise.classA_not_nilpotent`); the three-state boundary
-  `VSMLPF.locallyExponentiallyStable_iff` (`K < D ω_c + D²/M`) and saddle
-  `VSMLPF.unstable_atAntiLoading`.
+Source: the power-angle curve of the lossy line from `S̄ = Ē Ī*` as in
+`PowerLib/PowerSystem/Synchronous/Instances.lean`.
 
 Family and connection conclusions.
 No new family and no connection conclusion: the equilibrium sets, their counts, the window

@@ -43,21 +43,11 @@ Scope.
   decided here.
 * Generic mathematics; no model family.
 
-Source: the open item of `PowerLib/Periodic/FloquetFamily.lean` ("multipliers on the unit circle
-are not decided by the two requirements") and of the wave-10 report (exactness of the instability
-translation); the characterization of power-bounded matrices `LTI.exists_norm_pow_le_iff_real`
+Source: the characterization of power-bounded matrices `LTI.exists_norm_pow_le_iff_real`
 (`PowerLib/LTI/PowerBounded.lean`; Horn and Johnson, *Matrix Analysis*, §5.6); Floquet theory
-(`Periodic.transition_add_nat_mul_period`, Yakubovich–Starzhinskii, *Linear Differential
-Equations with Periodic Coefficients*, Ch. II: a periodic linear system is Lyapunov stable iff
-its multipliers lie in the closed unit disk and those on the circle have simple elementary
-divisors).
-
-Results.
-* `LTI.PowerBoundedSpectrum`, `LTI.exists_norm_pow_le_iff_powerBoundedSpectrum`,
-  `LTI.powerBoundedSpectrum_of_schurStable`, `LTI.not_powerBoundedSpectrum_iff`.
-* `Map.lyapunovStable_op_iff` (bounded powers), `Map.lyapunovStable_op_iff_powerBoundedSpectrum`,
-  `Map.unstable_op_iff`.
-* `Periodic.transition_bounded_iff`, `Periodic.transition_unbounded_of_defective`.
+(`Periodic.transition_add_nat_mul_period`, Yakubovich–Starzhinskii, *Linear Differential Equations
+with Periodic Coefficients*, Ch. II: a periodic linear system is Lyapunov stable iff its multipliers
+lie in the closed unit disk and those on the circle have simple elementary divisors).
 
 Family and connection conclusions.
 * `Periodic.floquet_den_lyapunovStable`, `Periodic.floquet_den_unstable`: the denotations of

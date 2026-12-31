@@ -17,29 +17,6 @@ Source: E. J. Routh, *A Treatise on the Stability of a Given State of Motion* (1
 F. R. Gantmacher, *The Theory of Matrices*, vol. 2, Ch. XV §§6–7; the reduction step is
 `PowerLib/Criteria/RouthHurwitz.lean` (shared criteria interface for the internal formalization).
 
-Results.
-* Coefficients of the Routh step: `coeff_comp_neg_X`, `coeff_altPart` (the coefficients of parity
-  `n − 1`), `coeff_routhStep_zero`, `coeff_routhStep_succ`; for `deg p = n + 1` and
-  `a_n ≠ 0`, `natDegree_routhStep` (`= n`) and `leadingCoeff_routhStep` (`= a_n`).
-* The table over a field `K`: `coeffList p = [a_n, …, a_0]`; `routhListStep` (one row of the
-  table, `bⱼ = a_{j+1} − (a₀/a₁)·[j odd]·a_{j+2}` in list positions); `routhColumn m l`, the first
-  column `[l₀, (routhListStep l)₀, …]` (`m + 1` entries); `coeffList_routhStep`: the coefficient
-  list of `routhStep p` is `routhListStep (coeffList p)`.
-* **Criterion** (`hurwitz_iff_routhColumn`): for `p : ℝ[X]` with `a_n > 0`, every complex root has
-  negative real part iff every entry of `routhColumn n (coeffList p)` is positive.
-* Lists as polynomials: `ofList [a_n, …, a_0] = ∑ aᵢ X^{n−i}` (`coeff_ofList`,
-  `natDegree_ofList`, `leadingCoeff_ofList`, `coeffList_ofList`); `hurwitz_ofList_iff`.
-* Rational data: `routhListStep_map`, `routhColumn_map` (the table commutes with field
-  homomorphisms) and `hurwitz_ofList_rat_iff`: for a rational list the criterion is the rational
-  table, a decidable statement.
-* Matrices: `spectrallyStable_iff_routhColumn` (any finite index: spectral stability iff the
-  table of `A.charpoly` is positive; for `Fin n` read `IsHurwitz` through
-  `Linear.spectrallyStable_iff_isHurwitz`, and through any coefficient list whose polynomial
-  evaluates to the characteristic determinant compose `isHurwitz_iff_of_det_characteristicMatrix`
-  with `hurwitz_ofList_iff`).
-* Checks: `routhColumn_example_stable` (`s³ + 2 s² + 3 s + 1`, the table `[1, 2, 5/2, 1]`),
-  `routhColumn_example_unstable` (`s³ + s² + s + 2`).
-
 Family and connection conclusions.
 * None: static algebra. Model families read the criterion through their characteristic
   polynomials.

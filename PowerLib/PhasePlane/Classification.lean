@@ -10,18 +10,6 @@ Scope.
 * Static algebra of one real `2 × 2` matrix; no model family. The semantic stability
   consequences are the `Criteria` theorems (`locallyExponentiallyStable_of_jacobian_fin_two`,
   `unstable_of_jacobian_*`).
-
-Source: internal notes §1.6 (eigenvalue-based classification of
-singular points); internal notes (2×2 eigenvalues real ⇔ `tr² − 4 det ≥ 0`, already
-`Criteria.eigenvalues_real_iff_discriminant_nonneg`).
-
-Results.
-* `saddle_roots`: `det < 0` ⇒ two real roots of opposite signs.
-* `node_roots`: `det > 0`, `Δ ≥ 0` ⇒ all roots real, with the sign of `tr`
-  (stable node for `tr < 0`, unstable node for `tr > 0`).
-* `focus_roots`: `Δ < 0` ⇒ all roots nonreal with real part `tr/2`
-  (stable focus `tr < 0`, unstable focus `tr > 0`).
-* `center_roots`: `tr = 0`, `det > 0` ⇒ the roots are `±j√det` (purely imaginary).
 -/
 
 noncomputable section

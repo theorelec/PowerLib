@@ -3,8 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Gershgorin
 
 /-! # Eigenvalues of `c(I + εS) + O(ε²)`: perturbation, reflection and bounded powers
 
-Generic matrix lemmas, used for the multiplier groups of non-public work and
-non-public work. A block
+Generic matrix lemmas for the multiplier groups of a monodromy matrix. A block
 `b = c(I + εS) + O(ε²)` (`|c| = 1`) of a monodromy matrix restricted to one group of equal
 unperturbed multipliers `c` has, for each eigenvalue `ν` of the first-order average `S`, an
 eigenvalue `c(1 + εx)` with `x → ν`. If `b` preserves a nondegenerate form and `S` has simple,
@@ -15,30 +14,11 @@ Scope.
   (`Matrix.Norms.Operator`). `ε → 0⁺` along `𝓝[>] 0`, with `c`, `S`, `K` fixed.
 * `pow_bounded_of_simple` needs `|W|` distinct eigenvalues of `S` (all simple), each with
   `Re ν = 0`; repeated eigenvalues of `S` are not covered.
-* Generic linear algebra (moved here from non-public work);
+* Generic linear algebra;
   no model family.
 
-Source: "网络振子参数共振的通用形式表述" (network_paper_general_form, 2026-12-05), §5
-(`lem:krein`, `prop:krein`: Krein signs, the reflection `μ ↦ 1/μ̄` of a symplectic monodromy) and
-§3 (`prop:slow`: the slow flow as the first-order average); used for the multiplier groups of
-Chikmagalur & Bamieh, arXiv:2406.11117v1, §III (Theorem 1, eqs. (14), (30)) and Appendix A.
-
-Results.
-* `exists_sep`: a positive lower bound for the distinct values of a finite family.
-* `exists_eig_near`: some eigenvalue `z₁` of a square matrix `A` of size `k ≥ 1` has
-  `|z − z₁|ᵏ ≤ |det(z − A)|` (moved here from non-public work).
-* `exists_eig_near_root`: eigenvalues of `c(I + εS) + O(ε²)` near `c(1 + εν)`, `ν ∈ σ(S)`
-  (`exists_eig_near`; the elementary case `E = cI` of
-  `LinearAlgebra.Semisimple.semisimple_first_order_count`, which also counts them).
-* `inv_conj_eig_of_form`: `bᴴ g b = g`, `det g ≠ 0`: `μ ∈ σ(b)` gives `μ ≠ 0`, `1/μ̄ ∈ σ(b)`.
-* `eig_basis`: `|W|` distinct eigenvalues are all of them, and on the unit circle give bounded
-  powers.
-* `pow_bounded_of_simple`: simple imaginary eigenvalues of `S` and a preserved nondegenerate form
-  give bounded powers of `b` for all small `ε`.
-* `det_diagonal_add_ne_zero`: a diagonal matrix with `|d_w| ≥ m` plus entries `≤ e`,
-  `|W| e < m`, is invertible.
-* `resolvent_bound_of_compact`: a uniform bound `‖w‖ ≤ B‖(ν − S)w‖` on a compact set free of
-  eigenvalues (`SpectralCount.exists_resolvent_bound` in vector form).
+Source: used for the multiplier groups of Chikmagalur & Bamieh, arXiv:2406.11117v1, §III (Theorem 1,
+eqs. (14), (30)) and Appendix A.
 
 Corrections.
 None: generic lemmas; they make no claim of the source.

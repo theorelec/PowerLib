@@ -22,21 +22,9 @@ Model boundary.
 * Excluded: as in `DVOCNetwork`; states with a zero unit voltage (outside the chart).
 
 Source: M. Colombino, D. Groß, J.-S. Brouillon, F. Dörfler, *IEEE Trans. Autom. Control* 64 (2019)
-4496–4511 (arXiv:1710.00694), Theorem 4 (stability of the target set) in its linearized form;
-the grounded relative coordinates of `PowerLib/PowerSystem/Network/Swing/Basic.lean` for the
-rotational symmetry; internal notes §1.5.
-
-Results.
-* `field_chart` (the reading), `polarField_zero_iff` (the selected state is an equilibrium of the
-  reduced field exactly when the profile is a relative equilibrium, `Synchronous`:
-  `η(K_k − K^θ_k) = jω` for a common `ω`), `synchronous_of_balanced`, `polarField_contDiff`,
-  `hasFDerivAt_polarField` and `fderiv_polarField` (the Jacobian `jacobian`, the matrix of
-  `jacCLM`: rows `Im(dLog_{i+1} − dLog₀)` and `Re dLog_k`, `dLog_k = ηΛ_k − αρ_k`,
-  `Λ_k = ∑ⱼ w_{jk}(s_j/s_k)((ρ_j − ρ_k) + j(δ̃_j − δ̃_k))`).
-* `isHurwitz_jacobian_of_dissipative`: with `η, α > 0` and a coupling dissipative at any rate
-  `μ > 0` off the profile (`DVOC.Dissipative`) the reduced Jacobian is Hurwitz — a strict Lyapunov
-  form `(Re z)² + c‖u‖²` of the complex image (`xi_jacobian`). Locally the amplitude feedback only
-  helps: the `α/η` term of (29), needed for the global result, is not needed for local stability.
+4496–4511 (arXiv:1710.00694), Theorem 4 (stability of the target set) in its linearized form; the
+grounded relative coordinates of `PowerLib/PowerSystem/Network/Swing/Basic.lean` for the rotational
+symmetry.
 
 Family and connection conclusions.
 * `family : Family (Model n) Spectral.Requirement (n + (n + 1)) 0` (`Spectral.localFamily`) reads

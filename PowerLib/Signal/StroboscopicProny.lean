@@ -36,37 +36,6 @@ analysis of power system response signals", IEEE Trans. Power Syst. 5 (1990); IE
 R. E. Kalman, "Effective construction of linear state-variable models from input/output
 functions" (1966) (Hankel matrix = observability × controllability); Kalman's rank conditions
 (LeanForControl `LinearSystems.IsObservable`, `LinearSystems.IsControllable`).
-
-Results.
-* `powerOutput`, `obsRows`, `krylovCols` — `y_k = c Mᵏ x₀`, the rows `c Mᵏ` and the columns
-  `Mʲ x₀`.
-* `prediction_of_aeval`, `charpoly_prediction` — a polynomial `q` with `q(M) x₀ = 0` annihilates the
-  record, `Σ_j q_j y_{k+j} = 0`; in particular the characteristic polynomial does (Cayley–Hamilton):
-  the record is a linear recurrence whose characteristic roots are eigenvalues of `M`.
-* `hankel_powerOutput` — `H_p(y) = O_p K_p` for every order `p`.
-* `isObservable_iff_det_obsRows`, `isControllable_iff_det_krylovCols`,
-  `det_hankel_ne_zero_iff` — the order-`n` Hankel matrix is nonsingular exactly when `(M, c)` is
-  observable and `(M, x₀)` controllable; `isObservable_map_iff`, `isControllable_map_iff` — both
-  conditions are unchanged by a field embedding (a real pair and its complexification).
-* `monicOfCoeffs_coeff`, `hankelSystem_iff_charpoly`, `prony_charpoly` — then the Hankel system
-  has the unique solution `a_j = χ_M.coeff j`, the Prony polynomial is the characteristic
-  polynomial `χ_M`, and its roots are exactly the eigenvalues of `M` (with algebraic
-  multiplicity).
-* `expSum_annihilator` — every mode of an exponential sum (distinct modes, nonzero amplitudes)
-  obeying an `N`-step recurrence `Σ_j P_j s_{k+Nj} = 0` satisfies `P(zᴺ) = 0`.
-* `modalAmp`, `powerOutput_modal`, `charpoly_modal` — for `M = V diag(μ) W`, `W V = 1`: the record
-  is `Σ_i (c V)_i (W x₀)_i μ_iᵏ` and `χ_M = ∏_i (X − μ_i)`.
-* `expSum_restrict`, `prony_modal` — terms of zero amplitude drop out of an exponential sum; if
-  `e` enumerates the modes with nonzero amplitude (excited and observed) and their eigenvalues
-  are distinct, the order-`p` Prony polynomial is `∏_j (X − μ_{e j})`, its roots are these
-  eigenvalues, and it divides `χ_M`.
-* `powerOutput_modal_update`, `invisible_modes` — a mode with zero amplitude is invisible: changing
-  its eigenvalue does not change the record; explicit two-state counterexamples (an unexcited and
-  an unobserved mode, either eigenvalue arbitrary, singular order-2 Hankel matrix).
-* `aliasMode`, `aliasAmp`, `aliasMode_pow`, `aliasMode_injective`, `expSum_alias`, `prony_alias`
-  — a record with `s_{k+N} = r^N s_k` (`r ≠ 0`) is `Σ_{j<N} b_j (r ωʲ)ᵏ` with the discrete Fourier
-  amplitudes `b_j = (1/N) Σ_{m<N} s_m (r ωʲ)^{−m}`; the `N` modes are distinct and all satisfy
-  `νᴺ = rᴺ`, so the Prony polynomial of the excited ones divides `Xᴺ − rᴺ`.
 -/
 
 noncomputable section

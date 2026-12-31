@@ -26,28 +26,6 @@ Scope.
   `PowerLib/Estimation/CramerRao.lean`; the block (nuisance) inequality is in
   `PowerLib/Estimation/FisherAlgebra.lean`.
 
-Source: internal notes §1.1 (`Cov(θ̂) ⪰ 𝓘⁻¹` for unbiased estimators of
-a finite-dimensional parameter, Fisher matrix `𝓘_ij = E[∂_iℓ ∂_jℓ]`), §1.5 (vector parameters
-with nuisance components); internal notes §2.
-
-Results.
-* `crb_fin` — finite sample space: if `E_θ'[T] = ψ(θ')` near `θ` and `𝓘(θ) ≻ 0`, then
-  `Cov_θ(T) − J 𝓘(θ)⁻¹ Jᵀ ⪰ 0` (`crb_density` for the counting measure, where every
-  regularity premise holds: sums commute with derivatives).
-* `crb_fin_unbiased` — unbiased near `θ` ⇒ `Cov_θ(T) − 𝓘(θ)⁻¹ ⪰ 0`.
-* `gramMatrix_posSemidef` — general probability space: the second-moment matrix of
-  square-integrable variables is `⪰ 0`; the covariance `covMatrix` (centred statistic) and the
-  Fisher matrix `fisherMatrix` (score) are Gram matrices.
-* `crb_of_regular` — the covariance-inequality form. With the regularity conditions taken as
-  explicit premises in integrated form, `E[S_i] = 0` and `E[T_j S_i] = J_ji`, a positive
-  definite `𝓘 = E[S Sᵀ]` gives `Cov(T) ⪰ J 𝓘⁻¹ Jᵀ`.
-* `crb_density` — densities `p_θ` with respect to any measure `μ`. The regularity premise is the
-  differentiation of `θ' ↦ ∫ p_θ' dμ` and `θ' ↦ ∫ p_θ' T_j dμ` under the integral sign, stated
-  explicitly as `HasFDerivAt` hypotheses with derivatives `∫ ∂_θ p_θ dμ` and `∫ T_j ∂_θ p_θ dμ`
-  (together with integrability of those derivatives and square integrability of `T` and the
-  score under `P_θ = p_θ μ`); the conclusion is `Cov_θ(T) ⪰ J 𝓘(θ)⁻¹ Jᵀ`.
-  `integral_densityLaw`: integrals under `P_θ` are `μ`-integrals weighted by `p_θ`.
-
 Proof (one argument, `crb_of_regular`). The joint Gram matrix of `(T − E T, S)` is the positive
 semidefinite block matrix `[[Cov, J], [Jᵀ, 𝓘]]`; Mathlib's Schur-complement criterion
 `Matrix.PosDef.fromBlocks₂₂` gives `Cov − J 𝓘⁻¹ Jᵀ ⪰ 0`. For a density family (`crb_density`,

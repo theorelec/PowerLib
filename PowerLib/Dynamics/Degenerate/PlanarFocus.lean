@@ -33,49 +33,6 @@ normalisation `⟨q, q⟩ = 1`); Kuznetsov, *Elements of Applied Bifurcation The
 4.1 and 4.3 (local Lyapunov theorem, Chetaev). The coefficients of the cubic and quartic parts of
 the Lyapunov polynomial were computed with SymPy (untrusted) and are checked by the kernel
 (`field_simp; ring`).
-
-Results.
-* The instability law reads Chetaev's theorem for fields Lipschitz near the point,
-  `Dynamics.unstable_of_chetaev_lipschitzOn` (`PowerLib/Dynamics/Instability.lean`):
-  LeanForControl's exponential criterion needs `V̇ ≥ 2αV`, which fails at a weak focus
-  (`V̇ = O(V²)`).
-* Rotation coordinates of `L`: `frameX u = u₀`, `frameY L ω u = −(L u)₀/ω`, the dual vectors
-  `frameVec0 L = L e₁/(L e₁)₀`, `frameVec1 L ω = −(ω/(L e₁)₀) e₁`; `frame_decomp`
-  (`u = x P₀ + y P₁`), `frameX_L`, `frameY_L` (`L` acts as `(x, y) ↦ (−ωy, ωx)`), `norm_sq_le`
-  (`‖u‖² ≤ M (x² + y²)`); the map `rotR k` (`(y₀, y₁) ↦ (y₁, −k y₀)`), `rotR_apply`,
-  `rotR_rotR` (`rotR k² = −k`), `frameY_rotR` (its second rotation coordinate `−y₁/ω`).
-* The planar jet: `Jet` (the fourteen quadratic and cubic Taylor coefficients of a field in
-  rotation coordinates), `Jet.l1` (the planar formula
-  `l₁ = (ω(3a₃₀ + a₁₂ + b₂₁ + 3b₀₃) + a₁₁(a₂₀ + a₀₂) − b₁₁(b₂₀ + b₀₂) − 2a₂₀b₂₀ + 2a₀₂b₀₂)/(4ω²)`),
-  `jet L Q C ω` (the jet of `u ↦ Q(u, u) + C(u, u, u)` in the rotation coordinates of `L`) and
-  `l1 L Q C ω`; `frameX_cubic`, `frameY_cubic` (the expansion in rotation coordinates).
-* The Lyapunov polynomial `Jet.V = x² + y² + V₃ + V₄` (`V₃`, `V₄` solve the homological equations
-  of the cubic and quartic orders, with the normalisation `d₀₄ = 0`): the homological equations
-  `Jet.deg3` (`L V₃ + 2(x F₂ + y G₂) = 0`) and `Jet.deg4` (the residual of order four is
-  `ω l₁ (x² + y²)²`), together `Jet.lie_identity` (along the cubic truncation
-  `V̇ = ω l₁ (x² + y²)²` plus products of degree at least five), `isBigO_poly3_frame` (a
-  polynomial in the rotation coordinates whose terms have weight at least `k` is `O(‖u‖^k)`),
-  `lyap` (`V` in the coordinates of `L`), `lyap_sub_isBigO`, `lie_sub_isLittleO`
-  (`V̇ − ω l₁ (x² + y²)² = o(‖u‖⁴)` along `g`).
-* The generic weak-focus laws: `localAsymptoticStable_of_lie_sub_isLittleO`,
-  `unstable_of_lie_sub_isLittleO` (a `C¹` function `V = x² + y² + O(‖u‖³)` in the rotation
-  coordinates with `V̇ = c (x² + y²)^m + o(‖u‖^{2m})` along `g`: `c < 0` gives local asymptotic
-  stability, `c > 0` instability for `g` Lipschitz near `0`); the orders three (here) and five
-  (`PowerLib/Dynamics/Degenerate/PlanarFocus2.lean`) are their instances.
-* Laws: `localAsymptoticStable_of_l1_neg` (`l₁ < 0`), `unstable_of_l1_pos` (`l₁ > 0`), the
-  instances `m = 2`, `c = ω l₁`.
-* Agreement with Kuznetsov's projection formula `NormalForm.Hopf.lyap1`: `lyap1_rot` (in rotation
-  coordinates, with `q = p = ((1 + i)/2, (1 − i)/2)` = `critVec` and the Jacobian `ω J` =
-  `rotC ω`, `lyap1 = Jet.l1`), `firstLyapunov_rot` (the same for a field given by its
-  derivatives); `frameT`, `frameS` (the rotation coordinates as a linear map and its inverse),
-  `critQ`, `critP` (the critical pair of `L`), `firstLyapunov_eq_l1` (a field with `Dg(0) = L`,
-  `D²g(0)(u, w) = Q(u, w) + Q(w, u)` and `D³g(0)` the sum of `C` over the six orders of its
-  arguments has `NormalForm.LyapunovCoefficient.firstLyapunov g 0 ω critQ critP = l1 L Q C ω`),
-  `isCriticalPair_crit`, `crit_spans` (the critical eigenspaces are lines, so the sign does not
-  depend on the critical pair), and the laws in Kuznetsov's form for every critical pair:
-  `localAsymptoticStable_of_expansion_firstLyapunov_neg`,
-  `unstable_of_expansion_firstLyapunov_pos`. `sq_eq_neg_of_trace_det`: a planar matrix with
-  trace `0` and determinant `ω²` satisfies the hypothesis on `L`.
 -/
 
 noncomputable section

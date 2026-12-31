@@ -46,30 +46,16 @@ Model boundary.
   `PowerLib/GridTiedConverter/GFM/Discrete/StepAwareEuler.lean`), the nonlinear discrete gradient,
   step-size control, delays, PWM, inner loops, PLL, line dynamics.
 
-Source: an internal GFM study note t9 (internal notes, (b) and (c):
-2-state storage `diag(K, M)`; 3-state passive iff `K ≤ D ω_c` with the storage above, from the
-real part `Re(1/G(jw)) = D − ω_c K/(w² + ω_c²)`; explicit Euler never passive; implicit midpoint
-passive with the continuous storage; backward Euler passive iff `h ≥ (2/ω_c)(1 − D ω_c/K)` in
-the band `D ω_c < K < D ω_c + D²/M`, script `s4_passive_schemes_linear.py` (5));
-`PowerLib/Numerics/EulerPorts.lean` (`Numerics.eulerPortFamily_not_mem_den_passive_linear`,
+Source: `PowerLib/Numerics/EulerPorts.lean` (`Numerics.eulerPortFamily_not_mem_den_passive_linear`,
 `Numerics.midpointPortFamily_mem_den_passive`), `PowerLib/Numerics/ImplicitPorts.lean`
 (`Numerics.midpointSystem_not_passive_of_phasor`, `Numerics.backwardEulerSystem_passiveWith_of`,
 `Numerics.backwardEulerSystem_not_passive_of_phasor`,
 `Numerics.backwardEulerPortFamily_mem_den_passive`), `PowerLib/Numerics/PeriodicInput.lean`
 (`Numerics.exists_periodic_frequency`), `PowerLib/Linear/Family.lean`
 (`Family.IsLinear.mem_den_passive`), `PowerLib/Port/Linear.lean` (KYP certificates); Willems,
-"Dissipative dynamical systems", Arch. Rational Mech. Anal. 45 (1972) (storage functions,
-periodic inputs); Brogliato, Lozano, Maschke and Egeland, *Dissipative Systems Analysis and
-Control* (2007), §3 (KYP lemma, positive real transfer functions, the bilinear transform).
-
-Results.
-* `SwingPort.Model.K`, `SwingPort.Model.plant`; `SwingPort.hasFDerivAt_zeroInput` (the plant's
-  `A` is the Jacobian of the centred zero-input field at the origin),
-  `SwingPort.system_field_eq`, `SwingPort.system_output_eq` (input matrix `B`, output `C z`).
-* `FilterPort.system` (the VSM + filter loop with the set-point port), `FilterPort.plant`;
-  `FilterPort.hasFDerivAt_zeroInput`, `FilterPort.system_field_eq`,
-  `FilterPort.system_output_eq`; `FilterPort.plant_phasor_complex` (the plant's phasor at a
-  complex frequency `s`, output phasor `Δω = 1`).
+"Dissipative dynamical systems", Arch. Rational Mech. Anal. 45 (1972) (storage functions, periodic
+inputs); Brogliato, Lozano, Maschke and Egeland, *Dissipative Systems Analysis and Control* (2007),
+§3 (KYP lemma, positive real transfer functions, the bilinear transform).
 
 Family and connection conclusions.
 * `SwingPort.linearFamily`: every model read as the port system of its plant; requirements

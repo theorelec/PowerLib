@@ -35,22 +35,6 @@ noise-driven state-space model of IEEE PES TR-110 "Forced Oscillations in Power 
 §2.1, eq. (2-1), with a periodically varying state matrix; ENTSO-E/WindEurope Technical Group on
 Forced Oscillations Report (2026) on ambient (noise-driven) records.
 
-Results.
-* `exists_entry_decay`, `exists_decay` — Floquet entry and Frobenius bounds
-  `≤ K e^{−β(t − s)}`; `norm_le_of_abs_entry_le`. Shift invariance `Φ(t + T, s + T) = Φ(t, s)` is
-  `Periodic.transition_add_period_of_periodic`.
-* `pullbackCov` with `norm_pullbackCov_le` (`‖P̄‖ ≤ K² q/(2β)`), `pullbackCov_eq_ltvCov`,
-  `hasDerivAt_pullbackCov` (`Ṗ̄ = A P̄ + P̄ Aᵀ + Q`).
-* `norm_ltvCov_sub_pullbackCov_le` — `ltvCov(P₀)(t) − P̄(t) = Φ(t, t₀)(P₀ − P̄(t₀))Φ(t, t₀)ᵀ`,
-  norm `≤ K² e^{−2β(t − t₀)} ‖P₀ − P̄(t₀)‖`.
-* `eq_pullbackCov_of_bounded`, `eq_pullbackCov_of_periodic` — uniqueness among bounded and among
-  periodic solutions.
-* `pullbackCov_add_period`, `pullbackCov_posSemidef`, `pullbackCov_strobe` (Stein equation),
-  `autoCov_add_period` (`R(t + T + τ, t + T) = R(t + τ, t)`), `pullbackCov_const` (LTI).
-* `periodicCov_solution`, `periodicCov`, `periodicCov_attracts` — the Floquet case: `T`-periodic,
-  continuous, unique periodic solution (any continuous periodic intensity), positive semidefinite
-  (for `Q ⪰ 0`), exponential attraction of every solution.
-
 Corrections.
 * "The covariance `P(t)` of the solution is `T`-periodic": only the pullback (periodic-regime)
   covariance is; the covariance of a solution started at a finite time is `ltvCov`, which

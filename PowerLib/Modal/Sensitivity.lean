@@ -22,14 +22,6 @@ Scope.
   such a branch **exists** (implicit function theorem), so the formulas hold unconditionally for
   `C¹` matrix families.
 
-Source: internal notes (eigenvector sensitivity, simple
-eigenvalue premise), internal notes §1.9 and
-internal notes §1.8 (`dλ/dα = ψᵀ (∂A/∂α) v`); scalar root branches:
-internal notes
-§17.
-
-Results.
-
 Along a given branch (a global branch `∀ α` enters through `Filter.Eventually.of_forall`):
 * `eigen_branch_deriv_of_eventually` — `A' vᵢ + A v' = λ' vᵢ + λᵢ v'`.
 * `dotProduct_deriv_eq_zero_of_eventually` — a normalisation `wᵀ v(α) ≡ c` gives `wᵀ v' = 0`.

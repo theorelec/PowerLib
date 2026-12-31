@@ -18,12 +18,6 @@ Scope.
 Source: the Möbius (Vincent–Collins–Akritas) transform of real-root isolation, Collins–Akritas,
 *Polynomial real root isolation using Descartes' rule of signs* (SYMSAC 1976); the zero-variation
 case needs no rule of signs, only the positivity of a polynomial with nonnegative coefficients.
-
-Results.
-* `zmob` (the transform), `zeval_zmob`, `zeval_zmob_list` (its value), `zPos` (positive constant
-  term, nonnegative coefficients), `zeval_nonneg_of_all`, `zeval_pos_of_zPos`.
-* **`zeval_pos_of_zmob_Ico`**, **`zeval_pos_of_zmob_Ici`**, **`zeval_pos_of_zmob_Ioc`**: a
-  certified transform gives positivity on `[A/C, B/C)`, `[A/C, ∞)` and `(0, B/C]`.
 -/
 
 namespace PowerLib.Dynamics.PolyCertificate

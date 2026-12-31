@@ -38,17 +38,6 @@ Source: the flow semantics (`PowerLib/Flow/Defs.lean`; Mathlib's `IsIntegralCurv
 solutions under an input) and the map semantics (`PowerLib/Map/Defs.lean`); dissipativity with
 respect to the supply rate `u ⬝ y`; finite-time stability over a horizon with given bounds
 (Dorato 1961; Amato, Ariola and Dorato 2001) and its stochastic form (Kushner 1966).
-
-Results.
-* `Port.System` (field and conjugate output), `System.supply`, `System.IsTrajectoryOn` (solutions
-  under an input signal), `System.zeroInput`, `System.PassiveWith`, `System.Passive`,
-  `System.autonomous`; the envelope notions `System.reach`, `System.Exceeds` (a reached state
-  outside the safe set), `System.Solvable`, `System.squareAt`.
-* `Envelope.Sample`, `Envelope.Property` (`safe T ε`, `meanSquare T c`).
-* `Behaviour` (`continuous`, `discrete`, `disturbed`), `Behaviour.exceedance`, `Sentence`
-  (`flow P`, `passive`, `envelope E`) and `Sentence.Holds`.
-* `Stochastic.Wiener.IsBrownianType` (noise of Brownian type with covariance `Q`, a hypothesis on
-  a driving noise process).
 -/
 
 noncomputable section

@@ -26,43 +26,9 @@ Model boundary.
 * Excluded as in `GFM.Noise.FilterEmbedding`; the grid-frequency and voltage channels (their
   diffusion acts on the angle and the filtered power, where the energy below is arbitrary).
 
-Source: GFM counterpart study, note t2-noise items 6 and 7 (three-state model: no
-constant-structure port-Hamiltonian form, broken equipartition, escape rate without a closed form;
-derived and checked symbolically and by Monte-Carlo, scratch notes outside the repository);
-internal notes §1.1, §1.4 (stationary Fokker–Planck operator, Gibbs form);
-Hänggi, Talkner, Borkovec, Rev. Mod. Phys. 62 (1990) 251, §IV–§V (Langer's prefactor needs the
-Gibbs density at the barrier; non-equilibrium escape); the two-state counterpart
+Source: Hänggi, Talkner, Borkovec, Rev. Mod. Phys. 62 (1990) 251, §IV–§V (Langer's prefactor needs
+the Gibbs density at the barrier; non-equilibrium escape); the two-state counterpart
 `PowerLib/GridTiedConverter/GFM/Noise/Escape.lean`.
-
-Results.
-* `Params3.fpOp_maxwellian`: for `ρ = exp(−(M ω²/2 + W(δ, P_f))/T)` (`Params3.maxwellian`, `W`
-  differentiable in `δ` and in `P_f` at the point), `L*ρ = ρ [D/M + ω_c + ω ∂_δW/T +
-  (P_ref − P_f − D ω) ω/T + ω_c (P(δ) − P_f) ∂_{P_f}W/T + (σ_P²/(2M²))(M² ω²/T² − M/T)]`.
-* `Params3.maxwellian_not_stationary`: at every angle, on the filter's slow set
-  `P_f = P(δ)`, the Gibbs function of an energy `M ω²/2 + W(δ, P_f)` does not solve the
-  stationary equation for all `ω`, whatever `W`, `T ≠ 0` and `σ_P`: the `ω²` coefficient forces
-  fluctuation–dissipation `σ_P² = 2 D T`, which compensates the momentum damping `D/M` and leaves
-  the filter contraction `ω_c > 0` uncompensated. In particular the two-state Gibbs density
-  (`GFM.Noise.Params.gibbs_stationary_iff`) extended by any dependence on `P_f` is not stationary;
-  at linear order this is the broken equipartition `GFM.Noise.VSM3.cov3Pref_omega_ne` of the
-  unique Lyapunov solution `GFM.Noise.VSM3.cov3Pref` (the linear Gaussian approximation).
-* Escape rate: "no closed form" is not a proposition; its exact replacements are in
-  `PowerLib/GridTiedConverter/GFM/Noise/FilterReversibility.lean`. Langer's (Eyring–Kramers) rate
-  presupposes generalized detailed balance, which the two-state model satisfies under
-  fluctuation–dissipation (`GFM.Noise.Params.genDetailedBalance_gibbs`, prefactor
-  `GFM.Noise.Params.langer_factor`); for the three-state model no positive differentiable density
-  satisfies detailed balance or generalized detailed balance under the momentum flip, for any
-  noise channel (`GFM.Noise.Params3.not_detailedBalance`,
-  `GFM.Noise.Params3.not_genDetailedBalance_momentumFlip`), and its saddle eigenvalue lies
-  strictly below the two-state one (`GFM.Noise.Params3.saddle_eigenvalue`). The law of the exit
-  time is not formalized (only the upper bound for its mean,
-  `GFM.Noise.Params3.limsup_log_exitTime_le`, and the lower bound from the filter well,
-  `GFM.Noise.Params3.le_liminf_log_exitTime_filterWell`); its Freidlin–Wentzell exponent (the
-  quasi-potential at the saddle) is bounded below in
-  `PowerLib/GridTiedConverter/GFM/Noise/FilterQuasiPotential.lean`
-  (`GFM.Noise.Params3.setPointQP_rest_ge`: the two-state value with `D` replaced by
-  `D − A/ω_c`) and tends to the two-state value as `ω_c → ∞`
-  (`GFM.Noise.Params.tendsto_setPointQP`).
 -/
 
 noncomputable section

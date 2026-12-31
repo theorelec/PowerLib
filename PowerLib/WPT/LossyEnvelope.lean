@@ -79,26 +79,6 @@ S. Boyd and L. Vandenberghe, *Convex Optimization*, 2004, §5.3.2); the bidisk m
 Hermitian form `SpecialFunctions.boxQuadMax` and the convex lift
 `SpecialFunctions.bidiskLift` (`PowerLib/SpecialFunctions/BoxQuadratic.lean`), i.e. the semidefinite
 lifting of a quadratically constrained program in two complex variables, exact here.
-
-Results.
-* `fluxForm₁`, `fluxForm₂` (the squared fluxes `‖ψ_k‖²` as affine functions of `(U, W, z)`),
-  `lagrangeCoeff₁`, `lagrangeCoeff₂`, `lagrangeCross` (the coefficients `a`, `b`, `c` of the
-  Lagrangian as a Hermitian form of `(V₁, V₂)`), `dualBound` (the dual function
-  `μ₁Ψ₁² + μ₂Ψ₂² − νQ_min + boxQuadMax a b ‖c‖ ρ₁ ρ₂`), `outputEnvelope` (its least value over
-  `μ₁, μ₂, ν ≥ 0`), `fluxEnvelope` (the least value of `dualBound` over `μ₁, μ₂ ≥ 0` at `ν = 0`).
-* `reactive₁_eq` (`Im(V₁ Ī₁) = ωM Re(V₁ V̄₂)/Δ`), `normSq_flux₁_eq`, `normSq_flux₂_eq`
-  (`‖ψ_k‖² = fluxForm_k(‖V₁‖², ‖V₂‖², V₁ V̄₂)`), `lagrangian_eq` (the Lagrangian equals
-  `a‖V₁‖² + b‖V₂‖² + 2 Re(c V₁ V̄₂)` plus the constant terms), all on the resonant link.
-* `outputPower_le_dualBound` (weak duality: every admissible operating point has
-  `−Re(V₂ Ī₂) ≤ dualBound μ₁ μ₂ ν` for all `μ₁, μ₂, ν ≥ 0`), `convexOn_dualBound` (`dualBound` is
-  convex in `(μ₁, μ₂, ν)`), `dualBound_zero` (`dualBound 0 0 0 = LossyLimits.outputLimit`).
-* `exists_isGreatest_outputPower` (with one admissible operating point, the largest output power
-  is attained), `isGreatest_outputEnvelope`, `isLeast_outputEnvelope` (strong duality under
-  Slater's condition: `outputEnvelope` is the greatest output power of the admissible operating
-  points and the least value of `dualBound` over `μ₁, μ₂, ν ≥ 0`).
-* Without the margin: `isGreatest_fluxEnvelope`, `isLeast_fluxEnvelope` (for `Ψ₁, Ψ₂ ≠ 0` and
-  `ρ_k ≥ 0`, `fluxEnvelope` is the greatest output power under both bridges and both flux bounds
-  and the least value of `dualBound μ₁ μ₂ 0` over `μ₁, μ₂ ≥ 0`).
 -/
 
 noncomputable section

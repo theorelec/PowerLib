@@ -54,20 +54,6 @@ leakage inductances; the case `a = 1` is `Passive.Coupled.impedanceMatrix_eq_tee
 law of `PowerLib/WPT/Gyrator.lean`, the reachable currents of `PowerLib/WPT/CurrentLimits.lean`;
 the complex form of `reactiveMax` (`PowerLib/SpecialFunctions/ComplexProduct.lean`), the Helly
 reduction and the triple values of `PowerLib/SpecialFunctions/TripleEnvelope.lean`.
-
-Results.
-* T model: `magnetizingInductance`, `leakageInductance₁`, `leakageInductance₂`,
-  `magnetizingCurrent`, `coreFlux` (definitions); `coreFlux_eq_mul` (`ψ_m = L_m I_m`, `a ≠ 0`),
-  `flux₁_eq_core` (`ψ₁ = L_l1 I₁ + ψ_m`), `flux₂_eq_core` (`ψ₂ = L_l2 I₂ + ψ_m/a`, `a ≠ 0`).
-* `isGreatest_power_of_cross`: for any condition `C` on the currents kept by conjugation, if `m`
-  is the largest cross term `Im(I₁Ī₂)` over the bridge bidisk under `C`, then `|ωM| m` is the
-  largest power under both bridges and `C`.
-* Core flux and both bridges: `coreLimit` (definition), `power_sq_le_coreLimit` (`P² ≤ coreLimit`),
-  `isGreatest_power_core` (the largest power is `√coreLimit`).
-* Both bridges, core flux and both winding fluxes: `constraintCoeff₁`, `constraintCoeff₂`,
-  `constraintRadius` (the five bounds `‖p_iI₁ + q_iI₂‖ ≤ r_i`), `constraintTriples` (the ten
-  triples), `coreEnvelope` (`|ωM|` times the smallest `tripleMax` of the triples)
-  (definitions); `isGreatest_power_coreEnvelope` (the largest power is `coreEnvelope`).
 -/
 
 noncomputable section

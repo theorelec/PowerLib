@@ -37,25 +37,6 @@ Source: the describing function of saturation (J.-J. E. Slotine and W. Li, *Appl
 Control*, Prentice Hall 1991, ch. 5; A. Gelb and W. E. Vander Velde, *Multiple-Input Describing
 Functions and Nonlinear System Design*, McGraw-Hill 1968, ch. 2); Mathlib `integral_sin_sq`,
 `Real.cos_arcsin`, `Real.hasDerivAt_arcsin`, `intervalIntegral.integral_comp_mul_deriv`.
-
-Results.
-* The clamp (its continuity `continuous_clampSym` is in `PowerLib/SpecialFunctions/Clamp.lean`):
-  `clampSym_neg` (odd for `δ ≥ 0`); `clampSym_mono` (nondecreasing); `clampSym_sub_le_sub`
-  (`clampSym r y − clampSym r x ≤ y − x` for `x ≤ y`).
-* `saturationDF r = (2/π)(arcsin r + r√(1 − r²))`: the describing function `n`.
-* `saturationDF_of_one_le` (`n(r) = 1` for `r ≥ 1`), `saturationDF_zero`, `saturationDF_one`,
-  `continuous_saturationDF`, `hasDerivAt_saturationDF` (derivative `(4/π)√(1 − r²)` on
-  `(−1, 1)`), `saturationDF_strictMonoOn` (strictly increasing on `[−1, 1]`),
-  `saturationDF_monotone` (nondecreasing on `ℝ`), `saturationDF_nonneg` (`0 ≤ n(r)` for `r ≥ 0`),
-  `saturationDF_le_one` (`n(r) ≤ 1`), `saturationDF_lt_one` (`n(r) < 1` for `r < 1`),
-  `saturationDF_eq_one_iff` (`n(r) = 1 ↔ 1 ≤ r`).
-* `cosCoeff_comp_sin`: `cosCoeff (t ↦ g(sin(ωt))) T = 0` for continuous `g` and every `T`;
-  `sinCoeff_comp_sin`: `sinCoeff (t ↦ g(sin(ωt))) T = (1/π) ∫₀^{2π} g(sin θ) sin θ dθ` for
-  `T ≠ 0`.
-* `integral_clampSym_mul_sin`: `∫₀^{2π} clamp_δ(A sin θ) sin θ dθ = π A n(δ/A)` for `δ ≥ 0`,
-  `A > 0`; `cosCoeff_clampSym_sin`: the clamped sinusoid has `cosCoeff = 0`;
-  `sinCoeff_clampSym_sin`: its `sinCoeff` is `A n(δ/A)` for `T ≠ 0`, `δ ≥ 0`, `A > 0`.
-* `phasorWave_sub_eq_sin`: for `ω ≠ 0`, `phasorWave z ω (t − (arg z + π/2)/ω) = √2‖z‖ sin(ωt)`.
 -/
 
 noncomputable section

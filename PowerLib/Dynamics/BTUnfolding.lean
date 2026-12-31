@@ -33,30 +33,6 @@ Guckenheimer and Holmes, *Nonlinear Oscillations, Dynamical Systems, and Bifurca
 Fields* (Springer, 1983), §4.5 (the Melnikov function `∫ f₀ ∧ g` of a perturbed planar Hamiltonian
 system) and §7.3 (the Bogdanov–Takens homoclinic curve). The closed forms were derived and checked
 with SymPy (exact rational arithmetic; untrusted) and are proved here.
-
-Results.
-* Regularity: `Dynamics.det_toEuclideanCLM` (the determinant of the linear map of a matrix),
-  `Dynamics.bijective_of_det_ne_zero` (a linear map with `det ≠ 0` is bijective).
-* Rescaling: `NormalForm.BogdanovTakens.field_rescale` (the normal form at
-  `y = (ε²(u − γ)/a, ε³v/a)` is `diag(ε³/a, ε⁴/a)` times the rescaled field, `a ≠ 0`) and
-  `NormalForm.BogdanovTakens.hasDerivAt_rescale` (a trajectory `w(τ)` of the rescaled field gives
-  the trajectory `y(t) = (ε²(w₀(εt) − γ)/a, ε³ w₁(εt)/a)` of the normal form). The saddle `(1, 0)`
-  is an equilibrium of every member (`rescaledField_saddle`).
-* The homoclinic orbit at `ε = 0` (`homoclinic`, `u₀ = 3θ² − 2 = 1 − 3 sech²(τ/√2)`,
-  `v₀ = 3√2 θ(1 − θ²) = u₀'`, `θ = tanh(τ/√2)`, `homoclinicPhase`): it solves the truncated rescaled
-  field (`hasDerivAt_homoclinic`), tends to the saddle `(1, 0)` as `τ → ±∞`
-  (`tendsto_homoclinic_atBot`, `tendsto_homoclinic_atTop`) and passes through the turning point
-  `(−2, 0)` (`homoclinic_zero`); together `exists_homoclinic`. It lies on the saddle level of the
-  energy `H = v²/2 + u − u³/3` (`energy_homoclinic`).
-* The energy rate along the rescaled field is `dH/dτ = ε c (u − γ) v²`
-  (`fderiv_energy_rescaledField`), and its integral along the unperturbed orbit is `ε M(γ)`
-  (`integral_energy_rate`), `M(γ) = ∫ c (u₀ − γ) v₀² dτ` (`melnikov`).
-* Melnikov integrals (improper, over `ℝ`): `∫ v₀² = 24√2/5` (`integral_homoclinicV_sq`),
-  `∫ u₀ v₀² = −24√2/7` (`integral_homoclinicU_mul_homoclinicV_sq`); hence
-  `M(γ) = −(24√2/5) c (γ + 5/7)` (`melnikov_eq`), with the simple zero `γ = −5/7` for `c ≠ 0`
-  (`melnikov_eq_zero_iff`, `hasDerivAt_melnikov`: `M' = −(24√2/5) c`).
-* The homoclinic curve to leading order (`homoclinicCurve`): at the zero of `M` the rescaling gives
-  `β₁ = −(6/25) β₂²/a` with `β₂ < 0` — Kuznetsov's curve `P` for `a = 1`, independent of `b`.
 -/
 
 noncomputable section

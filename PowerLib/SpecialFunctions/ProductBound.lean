@@ -20,16 +20,6 @@ Scope.
 Source: elementary constrained optimization — AM–GM on the ellipse,
 `2 p q a b ≤ p² a² + q² b²`, and monotonicity of `x ↦ x (K − p² x)` below its vertex
 `x = K/(2p²)`, whose increment is `(X − x)(K − p² (X + x))`; no paper.
-
-Results.
-* `productFeasible p q K A B`: the feasible set
-  `{(a, b) | 0 ≤ a ≤ A, 0 ≤ b ≤ B, p² a² + q² b² ≤ K}`.
-* `productMax p q K A B`: the piecewise maximum of `a · b` over it (definition).
-* `mul_le_productMax`: for `p, q > 0`, every feasible `(a, b)` has `a · b ≤ productMax p q K A B`.
-* `exists_mul_eq_productMax`: for `p, q > 0`, `K, A, B ≥ 0`, some feasible point attains
-  `productMax p q K A B`.
-* `isGreatest_productMax`: for `p, q > 0`, `K, A, B ≥ 0`, `productMax p q K A B` is the greatest
-  element of the image of the feasible set under `(a, b) ↦ a · b`.
 -/
 
 noncomputable section

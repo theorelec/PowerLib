@@ -11,36 +11,6 @@ Scope.
 * Calculus and multilinear-algebra facts about a vector field `F(x, u)` on `W = E × ℝ` with a
   scalar drive parameter `u` (state `x ∈ E`, any real normed space). No engineering model is
   fixed here and no model family is defined.
-
-Source: internal notes §1.1–1.5;
-internal notes §1, §3, §4 (discriminants, `u²`
-counterexample, extended coordinates, `I_dc` oracle), internal notes §3 (`a*₍₂₎ = 2√(α/c_x)`).
-
-Results.
-* Global discriminant (B) (`affine_in_drive_iff`): on a convex open domain `Ω`, with `F`
-  differentiable and its drive derivative `∂_u F` differentiable,
-  `F(x, u) = f₀(x) + u b` on `Ω` iff the derivative of `∂_u F` vanishes on `Ω`, i.e. all second
-  partial derivatives with a `u` index (`f_xu`, `f_uu`) vanish identically.
-* Discriminant (A) does not imply (B) (`quadratic_drive_counterexample`): `F = f₀(x) + u b + u² d`
-  (`d ≠ 0`) has `∂_x ∂_u F = 0` but is not affine in `u`.
-* Jet version at an operating point (`apply_const_of_driveFree`): if the `k`-th derivative
-  tensor vanishes whenever one argument is a pure drive direction `(0, s)`, then
-  `D^kF[δ, …, δ] = D^kF[(δx, 0), …, (δx, 0)]` for every `δ = (δx, δu)`: the Taylor terms of order
-  `k ≥ 2` see only the state. An affine drive channel (`F = f₀(x) + u b`, `f₀` of class `C^k`)
-  has drive-free tensors of every order `k ≥ 2` (`iteratedFDeriv_affine_driveFree`).
-* Extended coordinates (`cx_extended_eq_additive`): in the four-term cross-saturation formula
-  `c_x = ⟨ψ, D³[ṽ, χ̃, χ̃'] ⟩ + ⟨ψ, D²[χ̃, g₋]⟩ + ⟨ψ, D²[χ̃', g₊]⟩ + ⟨ψ, D²[ṽ, d₀]⟩`
-  (`g₊ = R₊ D²[ṽ, χ̃']`, `g₋ = R₋ D²[ṽ, χ̃]`, `d₀ = −A⁻¹ D²[χ̃, χ̃']`, all resolvents on the
-  state space, results re-embedded with zero drive component), drive-free tensors make the drive
-  components of `χ̃ = (χ, 1)`, `χ̃' = (χ', 1)` irrelevant: the extended (multiplicative) value
-  equals the additive one (`(χ, 0)`), exactly. This is the bit-exact oracle of an affine
-  channel such as the dc-source current `I_dc`.
-* Amplitude conventions: `u = a cos ωt = û e^{jωt} + û* e^{−jωt}` with `û = a/2`, `|û|² = a²/4`
-  (`tone_coefficient`, from `SpecialFunctions.ofReal_mul_cos_eq_exp`); the mean square over a
-  period is `a²/2` (`tone_meanSquare`, from `SpecialFunctions.integral_cos_sq_period`); the erosion
-  `α_eff = α − c_x a²/4` vanishes at the leading-order threshold `a*₍₂₎ = 2√(α/c_x)`
-  (`erosion_threshold`); tone-wise erosion `c_x a²/4` is one half of `c_x` times the spectral
-  mass `a²/2` (`multitone_erosion`).
 -/
 
 noncomputable section

@@ -21,29 +21,15 @@ Model boundary.
 * Branches: series `L_k > 0`, `r_k ≥ 0`; state is the branch flux `φ_k = L_k i_k`;
   `H = Σ φ_k² / (2 L_k)`. Lumped, linear, continuous time, single phase or one axis of a
   stationary frame (no dq rotation terms), no switching, no controller.
-* `rlNetwork` (note §1.6.bis): input = node potentials `v_node : ν → ℝ`, output =
+* `rlNetwork`: input = node potentials `v_node : ν → ℝ`, output =
   node current injections `i_node = 𝓑 i_br`; `J = 0`, `R = diag r`, `B = 𝓑ᵀ`.
   KVL: `φ̇_k = v(tail k) − v(head k) − r_k i_k`; port power `v_nodeᵀ i_node`.
-* `rlcNetwork` (note §1.6.ter, node capacitors): state `(φ, q)` on `β ⊕ ν` with
+* `rlcNetwork` (node capacitors): state `(φ, q)` on `β ⊕ ν` with
   `q_i = C_i v_i`, `C_i > 0`, plus a shunt conductance `G_i ≥ 0` from node `i` to ground
-  (constant-impedance load, which enters `R`, cf. T-power-system-ph §1.7); input = current
+  (constant-impedance load, which enters `R`); input = current
   injected into each node by an external source, output = node voltage.
   `J = [[0, 𝓑ᵀ], [−𝓑, 0]]`, `R = diag(r, G)`, `B = [0; I]`.
 * Nothing is claimed about a particular grid.
-
-Source: internal notes §1.6.bis (RL network pH form and energy check),
-§1.6.ter (node capacitors, transformers, constant-impedance loads).
-
-Results (static evidence on the models).
-* `rlNetwork_field_signedIncidence` (KVL around each branch, from
-  `Network.signedIncidence_transpose_mulVec`; KCL is `Network.signedIncidence_mulVec`),
-  `rlNetwork_power_balance` — `Ḣ = i_nodeᵀ v_node − Σ r_k i_k²`; `rlcNetwork_field_branch`,
-  `rlcNetwork_field_node`, `rlcNetwork_power_balance` —
-  `Ḣ = Σ u_j v_j − Σ r_k i_k² − Σ G_j v_j²`.
-* Branch rescaling (transformer form): rescaling branch states by nonzero factors `c_k`
-  maps the network `(L, r, 𝓑)` to `(c² L, c² r, 𝓑 · diag c)`, with the same node port
-  behaviour and the same energy (`rlNetwork_scale_field`, `rlNetwork_scale_output`,
-  `rlNetwork_scale_energy`, `rlNetwork_scale_similar_data`).
 
 Family and connection conclusions.
 * The networks are diagonal port-Hamiltonian data (`DiagonalPH`, `PowerLib/PH/Composition.lean`);
@@ -63,13 +49,6 @@ Family and connection conclusions.
 * The pointwise KVL/KCL fields, outputs, energies and power balances are static evidence on the
   model; the trajectory transport `rlNetwork_scale_trajectory` is private implementation
   evidence.
-
-Correction (note §1.6.ter "变压器").
-* The note states that an ideal `n_T : 1` transformer is equivalent to `L_k → L_k / n_T²`
-  together with scaling the incidence column by `1/n_T`, and that the pH structure is
-  unchanged. The structure is indeed unchanged (the model is stated for any `𝓑`), but the
-  equivalence of the scaled model also requires the branch resistance to scale the same way,
-  `r_k → r_k / n_T²`; this is the `c_k = 1 / n_T` case of `rlNetwork_scale_*`.
 -/
 
 noncomputable section
@@ -139,7 +118,7 @@ Static evidence on the model, not a connection conclusion. -/
   ring
 
 omit [DecidableEq ν] in
-/-- Energy check of note §1.6.bis: `Ḣ = i_nodeᵀ v_node − Σ r_k i_k²`.
+/-- Energy check: `Ḣ = i_nodeᵀ v_node − Σ r_k i_k²`.
 Static evidence on the model, not a connection conclusion. -/
 @[tmio M, powerlib_domain] theorem rlNetwork_power_balance (p : RLBranchParams β)
     (𝓑 : Matrix ν β ℝ) (φ : β → ℝ) (v : ν → ℝ) :
@@ -318,7 +297,7 @@ abbrev NodeParams.C {ν : Type*} (q : NodeParams ν) : ν → ℝ := fun i => (q
 /-- The node conductances. -/
 abbrev NodeParams.G {ν : Type*} (q : NodeParams ν) : ν → ℝ := fun i => (q.node i).G
 
-/-- RL network with node capacitors (note §1.6.ter) on the state `β ⊕ ν = (φ, q)`.
+/-- RL network with node capacitors on the state `β ⊕ ν = (φ, q)`.
 `J = [[0, 𝓑ᵀ], [−𝓑, 0]]`, `R = diag(r, G)`, `w = (1/L, 1/C)`, inputs are node current
 injections, `B = [0; I]`. -/
 def rlcNetwork (p : RLBranchParams β) (q : NodeParams ν) (𝓑 : Matrix ν β ℝ) :

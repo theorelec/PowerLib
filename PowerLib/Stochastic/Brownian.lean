@@ -21,28 +21,6 @@ Scope.
   (`indepFun_shift`, the weak Markov property) and `condExp_indep_eq`.
 * GBM is treated as the explicit functional `X₀ exp((μ − σ²/2)t + σW_t)` of `W`; that it solves
   the SDE `dX = μX dt + σX dW` is **not** claimed (Itô calculus).
-
-Source: internal notes §1.2 (Wiener process: `W₀ = 0`, independent
-Gaussian increments `W_t − W_s ~ N(0, t − s)`, `Cov(W_s, W_t) = min(s, t)`), §1.9 (geometric
-Brownian motion `X_t = X₀ exp((μ − σ²/2)t + σW_t)`);
-internal notes §1.2 (`W_t` and `W_t² − t` are martingales), §1.6.2
-(`exp(θW_t − θ²t/2)` is a martingale); internal notes §1.6 item 2 (Brownian
-motion: the future increment is independent of the past).
-
-Results.
-* The basic laws are used from Mathlib directly: `IsPreBrownianReal.hasLaw_eval` (`W_t ~ N(0, t)`),
-  `integral_eval`, `covariance_eval` (`Cov(W_s, W_t) = min(s, t)`), `hasIndepIncrements`,
-  `hasLaw_sub`, `indepFun_shift` (the weak Markov property) and `IsBrownianReal.smul` (scaling).
-* `incr` — the increment of `B` over the `i`-th step of a time sequence (shared by the
-  quadratic-variation and SLLN modules).
-* `condExp_increment`, `condExp_increment_zero` — increments are independent of the past:
-  `E[f(W_t − W_s) | 𝓕_s] = E f(W_t − W_s)` a.s., in particular `E[W_t − W_s | 𝓕_s] = 0`.
-* `martingale_brownian`, `martingale_brownian_sq`, `martingale_brownian_exp` — `W_t`,
-  `W_t² − t` and `exp(θ W_t − θ² t/2)` are martingales for the natural filtration.
-* `gbm_mean`, `gbm_second_moment`, `gbm_variance`, `gbm_log_second_moment` — for
-  `gbm` `X_t = x₀ exp((μ − σ²/2) t + σ W_t)`: `E X_t = x₀ e^{μ t}`,
-  `E X_t² = x₀² e^{(2μ + σ²) t}`, `Var X_t = x₀² e^{2μt} (e^{σ² t} − 1)`, and the second-moment
-  Lyapunov exponent `Λ(2) = 2μ + σ²` (from `integral_exp_brownian`, `E[e^{c W_t}] = e^{c² t/2}`).
 -/
 
 noncomputable section
@@ -129,7 +107,7 @@ omit [IsProbabilityMeasure P] in
 
 /-! ## Martingales of Brownian motion (no Itô integral needed) -/
 
-/-- **`W` is a martingale** for its natural filtration (T-martingales §1.2). -/
+/-- **`W` is a martingale** for its natural filtration. -/
 @[tmio T, powerlib_foundation] theorem martingale_brownian (hB : IsPreBrownianReal B P)
     (hm : ∀ t, StronglyMeasurable (B t)) : Martingale B (Filtration.natural B hm) P := by
   refine ⟨Filtration.stronglyAdapted_natural hm, fun s t hst => ?_⟩
@@ -143,7 +121,7 @@ omit [IsProbabilityMeasure P] in
   simp only [Pi.add_apply] at hω ⊢
   rw [hω, zero_add]
 
-/-- **`W_t² − t` is a martingale** for the natural filtration (T-martingales §1.2). -/
+/-- **`W_t² − t` is a martingale** for the natural filtration. -/
 @[tmio T, powerlib_foundation] theorem martingale_brownian_sq (hB : IsPreBrownianReal B P)
     (hm : ∀ t, StronglyMeasurable (B t)) :
     Martingale (fun t ω => B t ω ^ 2 - t) (Filtration.natural B hm) P := by
@@ -199,7 +177,7 @@ omit [IsProbabilityMeasure P] in
   rw [hω1, hω2, hDm]
   ring
 
-/-- **Exponential martingale** `exp(θ W_t − θ² t/2)` (T-martingales §1.6.2). -/
+/-- **Exponential martingale** `exp(θ W_t − θ² t/2)`. -/
 @[tmio T, powerlib_foundation] theorem martingale_brownian_exp (hB : IsPreBrownianReal B P)
     (hm : ∀ t, StronglyMeasurable (B t)) (θ : ℝ) :
     Martingale (fun t ω => exp (θ * B t ω - θ ^ 2 * t / 2)) (Filtration.natural B hm) P := by
@@ -242,7 +220,7 @@ omit [IsProbabilityMeasure P] in
   congr 1
   ring
 
-/-! ## Geometric Brownian motion as an explicit functional of `W` (§1.9) -/
+/-! ## Geometric Brownian motion as an explicit functional of `W` -/
 
 /-- `X_t = x₀ exp((μ − σ²/2) t + σ W_t)`. -/
 def gbm (x₀ μ σ : ℝ) (B : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=

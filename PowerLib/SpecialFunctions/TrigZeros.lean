@@ -18,36 +18,10 @@ first-order counterpart.
 Scope.
 * A foundation module: it states nothing about any power system and defines no model family. It
   is used for counting equilibria of reduced PLL models whose phase-detector characteristic is a
-  trigonometric polynomial of order two (`T-gfl-dynamics` §1.8–§1.9, `T-gfl-ph` §1.5,
-  `T-pll-dynamics` §1.13).
+  trigonometric polynomial of order two.
 
-Source: internal notes §1.8–§1.9 and §1.14 (counts 2 or 4 per period),
-internal notes §1.5, internal notes §1.13(a). The notes state the counts
-("2 or 4", "two stable and two saddles") without proof; this module proves the general bound
-(at most 4) and the parity (even when all zeros are simple).
-
-Results.
-* `trigPoly2_eval_cexp`: with `z = e^{jθ}`, `z² · h(θ) = P(z)` for the degree-≤-4 complex
-  polynomial `P = trigPoly2Poly …` (the substitution `z = e^{jθ}`).
-* `finite_ncard_le_natDegree_of_isRoot_cexp`: angles in one window `[a, a + 2π)` at which a nonzero
-  complex polynomial `P` vanishes at `e^{jθ}` are finitely many, at most `deg P`.
-* `trigPoly2_zeroSet_finite`, `trigPoly2_ncard_zeroSet_le_four`: if the five coefficients are not
-  all zero, then in every period window `[a, a + 2π)` the zero set (`zerosIco`,
-  `PowerLib/SpecialFunctions/Sinusoid.lean`) is finite and has at most four
-  elements (distinct `θ` in a window give distinct `z` on the unit circle, all roots of `P ≠ 0`).
-* `trigPoly1_ncard_zeroSet_le_two`: a first-order trigonometric polynomial
-  `c₀ + c₁ cos θ + s₁ sin θ`, not identically zero, has at most two zeros in every window
-  `[a, a + 2π)` (`trigPoly1Poly`, a degree-≤-2 polynomial with `Q(e^{jθ}) = e^{jθ} h(θ)`,
-  `trigPoly1_eval_cexp`).
-* `ncard_zeros_Ico_eq_of_periodic`: for a `T`-periodic function the number of zeros in a window
-  `[a, a + T)` does not depend on `a`. `even_ncard_zeroSet_of_simple`: a general parity lemma — a
-  continuous `T`-periodic function whose zeros in each window are finitely many and all simple
-  (nonzero derivative) has an even number of zeros in every window `[a, a + T)` (sign changes
-  around the circle).
-* `trigPoly2_even_ncard_zeroSet`, `trigPoly2_ncard_zeroSet_mem`: if every zero of `h` is simple,
-  the number of zeros in a period is even, hence `0`, `2` or `4`.
-* `deriv_mul_neg_of_consecutive_simple_zeros`: at two consecutive simple zeros of a continuous
-  function the derivatives have opposite signs (alternation of `h' < 0` / `h' > 0`).
+Source: this module proves the general bound (at most 4) and the parity (even when all zeros are
+simple).
 
 Scope notes. The module does not prove that 4 zeros actually occur for the GFL form-B
 characteristic (see `PowerLib/GridTiedConverter/GFL/LCLine/FormB.lean`: for the exact quasi-steady

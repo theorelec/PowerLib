@@ -33,46 +33,12 @@ Scope.
   written out in each statement. Every statement holds for arbitrary matrices (model independent):
   foundation results.
 
-Source: internal notes §1.4–§1.6 (ZOH, one-sample computation delay, the
-delay bound on the bandwidth of a digital current loop), internal notes §2.7
-(the discrete recursion as the sampled semantics); `PowerLib/Dynamics/VariationOfConstants.lean`
-(`zoh_exact`, the one-period ZOH step on a Banach space with two-sided derivatives),
-`PowerLib/LTI/Discrete.lean` (Schur stability, contractive powers), `PowerLib/Periodic/LTI.lean`
-(eigenvalues of `e^{TA}`), `PowerLib/GridTiedConverter/CurrentControl/DigitalPI.lean` and
+Source: `PowerLib/Dynamics/VariationOfConstants.lean` (`zoh_exact`, the one-period ZOH step on a
+Banach space with two-sided derivatives), `PowerLib/LTI/Discrete.lean` (Schur stability, contractive
+powers), `PowerLib/Periodic/LTI.lean` (eigenvalues of `e^{TA}`),
+`PowerLib/GridTiedConverter/CurrentControl/DigitalPI.lean` and
 `PowerLib/GridTiedConverter/CurrentControl/LoopDelay.lean` (continuous delay models of the same
 loop).
-
-Results.
-* `spectralRadius_exp_lt_one_of_isHurwitz`: a Hurwitz `A` has `ρ(e^{TA}) < 1` for `T > 0`
-  (through the positive scaling `Linear.isHurwitz_smul_iff` and the LeanForControl
-  spectral-mapping lemma `spectralRadius_exp_complexification_lt_one`);
-  `isHurwitz_iff_schurStable_exp`: for `T > 0`, `A` is Hurwitz iff `e^{TA}` is Schur stable
-  (forward by `spectralRadius_exp_lt_one_of_isHurwitz`, backward through
-  `e^{TA} v = e^{μT} v`, `Periodic.monodromy_const_mulVec_eigen`).
-* `zohGamma`, `hasDerivAt_exp_smul_mul`, `mul_zohGamma_add`: `Γ(T) = ∫₀ᵀ e^{sA} B ds` and
-  `A Γ(s) + B = e^{sA} B`; `zohGamma_zero`: `Γ(T) = T B` for `A = 0`.
-* `zoh_solution`, `zoh_step`: on an interval where the input is held at `u`, every solution is
-  `x(t) = e^{(t−a)A} x(a) + Γ(t−a) u`; in particular `x(a + T) = Φ x(a) + Γ u`, `Φ = e^{TA}` (the
-  matrix form of `Dynamics.zoh_exact`, for integral curves on the closed interval).
-* `sampledLoopMatrix`, `sampledLoop_sample`: the lifted matrix
-  `M = [[Φ + Γ D_c, Γ C_c], [B_c, A_c]]` propagates the sampled state,
-  `(x(kT), ξ_k) = M^k (x(0), ξ_0)`.
-* `sampledLoop_exponentialDecay`: if `M` has spectral radius `< 1` there are `C, a > 0` with
-  `‖x(t)‖ ≤ C e^{−at} (‖x(0)‖ + ‖ξ_0‖)` for every `t ≥ 0`, between samples included (uniform bounds
-  of `e^{sA}` and `Γ(s)` on `[0, T]`); `sampledLoop_controller_exponentialDecay`: likewise
-  `‖ξ_k‖ ≤ C e^{−akT} (‖x(0)‖ + ‖ξ_0‖)`.
-* `sampledLoop_exists_trajectory`: every initial state starts a sampled-data trajectory (explicit
-  piecewise construction). `spectralRadius_lt_one_of_sampledLoop`: if every trajectory has
-  `x(kT) → 0` and `ξ_k → 0`, then `M` has spectral radius `< 1` (Gelfand bound on a contractive
-  power). `sampledLoop_exponentialDecay_iff`: uniform exponential decay of every sampled-data
-  trajectory holds exactly when `M` has spectral radius `< 1`; the lifted matrix is an exact
-  implementation-level criterion, not an approximation.
-* `delayedLoopMatrix`, `delayedLoop_exponentialDecay`: the same decay with a one-sample
-  computation delay, `‖x(t)‖ ≤ C e^{−at} (‖x(0)‖ + ‖ξ_0‖ + ‖u_0‖)`.
-* Static evidence, `schurStable_integratorDelay_iff`: `[[1, b], [−k, 0]]` is Schur stable iff
-  `0 < k b < 1`. It is the lifted matrix, on `(x(kT), u_k)`, of the integrator `ẋ = u/L` (exact
-  ZOH: `Φ = 1`, `Γ = T/L`, `zohGamma_zero`) under a proportional gain applied with a one-sample
-  delay; with `b = Tₛ/L`, `k = K_p = ω_b L` the condition is `0 < ω_b Tₛ < 1`.
 
 Comparison of delay models (the IMC-tuned digital PI current loop, `K_p = ω_b L`, `K_i = ω_b R`,
 one-sample computation delay, ZOH; total delay `τ = 1.5 Tₛ`). As `R Tₛ/L → 0` the current mode

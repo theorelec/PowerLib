@@ -11,50 +11,6 @@ The three-state model of `PowerLib/GridTiedConverter/GFM/VSMLPF.lean` (state `(�
 export-positive active power, continuous time), with the grid-angle or `P_ref` modulation `u` as
 input.
 
-Source: internal notes §15 ("摆动二阶约化", "混合张量"); internal notes §2.4,
-§1.3 (GFM model); GFM channels: internal notes (GFM `P_ref` 通道 `A_u = 0`).
-
-Results.
-* The synchronizing coefficient `K = ∂P/∂δ = K₀ cos δ₀` (`= E V_g cos δ₀ / X_g`) is the slope of
-  the power-angle curve at the loading angle: `Synchronous.SwingParams.hasDerivAt_Pe` of the
-  second-order swing reduction `swingReduced M D P₀ K₀` (`GFM.swingReduced`) at `δ₀`; with
-  `K₀ = E V_g / X_g` equilibria exist iff `|P₀| ≤ E V_g / X_g` (`VSMLPF.exists_equilibrium_iff`).
-* `texact_denominator_expansion`: the exact identity
-  `[(s + ω_c)(M s² + D s) + ω_c K] / (M (s + ω_c)) = s² + 2α_red s + K/M + R(s)`,
-  `2α_red = D/M − K/(M ω_c)`, `R(s) = K s² / (M ω_c (s + ω_c))` (the first-order filter
-  expansion behind the reduced swing layer).
-* `reduced_root_re`: a non-real root of `s² + 2α s + ω₀²` has real part `−α`.
-* `twoAlphaRed_pos_iff`: `2α_red > 0 ⇔ r_c < 2ζ_sw` (`r_c = ω₀/ω_c`, `ζ_sw = D/(2√(MK))`);
-  `twoAlphaRed_eq_zero_iff`: the zero of `α_red` is `ω_c = K/D`, which differs from the exact
-  Routh–Hurwitz boundary `ω_c = K/D − D/M` by `D/M`.
-* `iteratedDeriv_jacobian_u`: `f_xuu = ∂²J/∂u² |_{u=0} = −(A₀)_{P_f δ} e_{P_f} e_δᵀ`.
-* `boundary_eigenpairs`: on the Routh boundary both `±j ω_H` are eigenvalues of `A₀`.
-* GFM channels (no separate model): a `P_ref` deviation `u` is the parameter map `P₀ ↦ P₀ + u` of
-  `VSMLPF`, which leaves the Jacobian `VSMLPF.jacobian δ` unchanged (it does not contain `P₀`), so
-  `A_u = ∂_u ∂_z f = 0`; a grid-angle deviation `u` is `VSMLPF.fieldU u`, with Jacobian `J(δ − u)`
-  (`VSMLPF.fderiv_fieldU`), whose `u`-derivative at `0` is `A₁ = ω_c P₀ e_{P_f} e_δᵀ`
-  (`VSMLPF.hasDerivAt_jacobian_u`, entrywise `hasDerivAt_jacobian_entry`), nonzero exactly at a
-  loaded operating point `P₀ ≠ 0` (`VSMLPF.A1_ne_zero_iff`).
-* Hurwitz region of the Jacobian at an angle (`M, D, ω_c > 0`): `J(δ)` is Hurwitz iff
-  `0 < K₀ cos δ < D ω_c + D²/M` (`VSMLPF.isHurwitz_jacobian_iff`, the cubic Routh criterion;
-  `VSMLPF.fastBound = D ω_c + D²/M`).
-* Frozen-coefficient thresholds (the counterpart of the GFL `GFL.RatePLL.frozen_hurwitz_forall_iff`,
-  a statement about families of constant matrices: frozen-time Hurwitz stability does not imply
-  stability of the periodic linear time-varying system). Grid-amplitude channel
-  `K₀(t) = K₀ + ε cos(ω_p t)` at a fixed angle with `cos δ > 0` (`VSMLPF.withK0`): Hurwitz at every
-  instant iff `ε < min(K₀, (D ω_c + D²/M)/cos δ − K₀)` (`VSMLPF.frozen_hurwitz_forall_iff`,
-  `VSMLPF.epsFrozen`: the fold side and the light-load Hopf side). `P_ref` channel
-  `P₀ + ε cos(ω_p t)` (`VSMLPF.withP0`, the GFM pump channel with `A_u = 0`) at the frozen loading
-  angle `arcsin(P/K₀)`: Hurwitz iff `P² < K₀²` and `K₀² − (D ω_c + D²/M)² < P²`
-  (`VSMLPF.frozenLoading_isHurwitz_iff`), at every instant iff `ε < K₀ − |P₀|` when
-  `K₀ < D ω_c + D²/M` and `ε < min(K₀ − |P₀|, |P₀| − √(K₀² − (D ω_c + D²/M)²))` otherwise
-  (`VSMLPF.frozen_pref_hurwitz_forall_iff`, `VSMLPF.prefFrozen`). Grid-angle channel
-  `u(t) = ε cos(ω_p t)` (the input of `VSMLPF.fieldU`, Jacobian `J(δ − u)`) at an angle `|δ| < π/2`,
-  `K₀ > 0`: Hurwitz at every instant iff `ε < π/2 − |δ|` when `K₀ < D ω_c + D²/M`, and
-  `ε < min(π/2 − |δ|, |δ| − arccos((D ω_c + D²/M)/K₀))` otherwise
-  (`VSMLPF.frozen_angle_hurwitz_forall_iff`, `VSMLPF.angleFrozen`: the frozen angles
-  `[δ − ε, δ + ε]` must avoid the fold angles `±π/2` and, at light load, the Hopf band
-  `|θ| ≤ arccos((D ω_c + D²/M)/K₀)`).
 Family and connection conclusions.
 None.  The stability conclusions of the model are the connection statements of `VSMLPF.family`
 (`PowerLib/GridTiedConverter/GFM/VSMLPF.lean`).

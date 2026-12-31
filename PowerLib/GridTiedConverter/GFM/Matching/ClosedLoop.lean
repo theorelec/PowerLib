@@ -18,7 +18,7 @@ Model boundary.
   with resistance `R`, AC shunt capacitor `C` with conductance `G`; balanced three phases with the
   zero-sequence (`γ`) subsystem omitted (it is a decoupled, asymptotically stable linear system,
   Remark "Zero sequence" of the source). Continuous time. No current or modulation limits
-  (`|μ| ≤ 1` is not used), no PLL, no inner current loops, no outer loops of the source's §4,
+  (`|μ| ≤ 1` is not used), no PLL, no inner current loops, no outer loops,
   no multi-converter network.
 * Controller: matching `θ' = η v_dc` with constant modulation amplitude `μ`; DC-side P-control
   `i_dc = i_dc,ref − K_p (v_dc − v_dc,ref)`. Load: constant shunt admittance `G_l I + B_l J` in
@@ -44,37 +44,7 @@ Model boundary.
   K_p, η > 0`, `μ ∈ [0, 1]`). The selected point `x* = (v*, i_d*, i_q*, v_d*, v_q*)` is part of the
   model; its being an equilibrium is a static requirement.
 
-Source: internal notes §1.0–§1.2; internal notes §1.6;
-internal notes; equations from arXiv:1706.09495v3 as listed above.
-
-Provenance. The equations are taken from C. Arghir, T. Jouini, F. Dörfler, "Grid-forming control
-for power converters based on matching of synchronous machines", *Automatica* 95 (2018) 273–282,
-arXiv:1706.09495v3 (source read): the averaged converter model (§2.2), the matching modulation
-`m_αβ = μ (−sin θ, cos θ)`, `θ' = η v_dc` (§3), the `dq` model in the frame of `θ` (§3.1), the
-theorem "Strict passivity in dq-frame" and its storage `V₁ = C_dc ṽ_dc²/2 + L ‖ĩ_dq‖²/2 +
-C ‖ṽ_dq‖²/2`, the DC-side P-control `i_dc = i_dc,ref − K_p (v_dc − v_dc,ref)` and the load of
-Assumption 1, `i_l = (G_l I + B_l J) v_αβ + s_l`, `s_l' = ω J s_l`, `ω = η v_dc` (§3.2), and the
-corollary "Closed-loop stability with DC-side P-control":
-`C²‖v_dq*‖²/(4(G+G_l)) + L²‖i_dq*‖²/(4R) < (G_dc+K_p)/η²` ⇒ the steady state `x*` is unique and
-globally asymptotically stable "for stationary loads `s_l,dq = s*`". The internal notes
-(internal notes §1.0–§1.2, internal notes §1.6,
-internal notes) contain only the matching law, the swing analogy and a
-stability *condition*; none of the equations below comes from the notes.
-
-Results.
-Reduction (static domain results; Rules §5):
-* `R_θᵀ` is the Park rotation `Transform.park θ`, read through its rows `Transform.parkD`,
-  `Transform.parkQ` (and `R_θ` through `Transform.iparkD`, `iparkQ`); the rotating-frame chain
-  rule `(R_θᵀ z)' = R_θᵀ z' − θ' J R_θᵀ z` is `Transform.hasDerivWithinAt_parkD_parkQ`.
-* `field_reduce` (static): the reduced field at `reduce X = (v_dc, R_θᵀ i_αβ, R_θᵀ v_αβ)`, with
-  load `s_dq = R_θᵀ s_αβ`, equals the stationary field `F = abField X` transformed by that chain
-  rule; `abField_load_stationary` (static): `R_θᵀ s_αβ` has zero rotating-frame derivative under
-  `F`. `abField_smooth` (static): the stationary field is `C¹` (used by its explicit Euler
-  integration, `PowerLib/GridTiedConverter/GFM/Matching/Euler.lean`). `field_reduce`,
-  `abField_load_stationary` and the chain rule together give the private trajectory statement
-  `reduce_isTrajectoryOn` (implementation evidence: every stationary-frame solution segment is
-  mapped by `reduce` to a solution segment of the reduced model with the constant load `s_dq` it
-  starts with).
+Source: equations from arXiv:1706.09495v3 as listed above.
 
 Family and connection conclusions.
 * `family : Family Model Requirement 5 3`: a model is read as the port system of its reduced field
@@ -130,18 +100,7 @@ Family and connection conclusions.
   `abField_eq_zero` (every stationary-frame equilibrium has `η v_dc = 0`),
   `abField_add_two_pi`, `dissipation_eq`, `energy_lie`.
 
-Corrections (to the internal notes).
-* T-dc-voltage-gfm §1.2 (headed "Arghir-Jouini-Dörfler 2018 Automatica") and T-gfm-control §1.6
-  quote the "global stability condition" `(G_dc + K_p)/η² > L_s²μ²v*²/(4R_s‖Z_s‖²)` as
-  [[@arghir2020matching]] Theorem 3. The closed-loop condition of the 2018 Automatica paper is
-  different: `C²‖v_dq*‖²/(4(G+G_l)) + L²‖i_dq*‖²/(4R) < (G_dc+K_p)/η²`, depending on the
-  steady-state currents and voltages (formalized here). The quoted `L_s, R_s, Z_s` condition is
-  the one of the appendix of the TPEL paper (Arghir–Dörfler 2020; author version "Direct angle
-  control and energy-shaping techniques for grid-connected converters", ETH Research
-  Collection), for a different closed loop (stiff grid behind `R_s + jω₀L_s`, steady-state
-  feedforward and synchronizing torque `−η∇S`); its conclusion there is LaSalle convergence to the
-  set `{ũ_dc = 0, ∇S = 0, ĩ_dq = 0}`, which contains the saddle points `θ_dq = π`, not global
-  stability of the operating point (see `PowerLib.GridTiedConverter.GFM.Matching.StiffGrid`).
+Corrections.
 * "Global" stability of matching control holds only in the `θ`-free reduced coordinates
   (`full_not_mem_den_globallyAsymptoticallyStable`, `full_mem_den_unstable`,
   `full_not_mem_den_locallyExponentiallyStable`; for the

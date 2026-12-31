@@ -4,7 +4,7 @@ import PowerLib.Attributes
 /-! # Variation of constants for linear time-varying systems (LeanForControl wrappers)
 
 The variation-of-constants formula for continuous-time LTV systems, by direct reuse of upstream
-theorems (Rules §15–§16), and exact zero-order-hold sampling of a constant-input linear system.
+theorems, and exact zero-order-hold sampling of a constant-input linear system.
 
 Scope.
 * Continuous time, finite state index `X`, input index `U`, real coefficients:
@@ -16,30 +16,7 @@ Scope.
 * Generic mathematical support (no `Family`, no definitions); the statements are about arbitrary
   continuous coefficient maps, so they are public foundation.
 
-Source: internal notes use the linear
-solution formula for the slow and boundary-layer subsystems; the formula itself is Hespanha,
-Ch. 5, Thm. 5.2, as formalized upstream.
-
-Results (each upstream item invokes the upstream theorems; no upstream proof is copied). That the
-forced response solves the state equation and starts at `x₀` is upstream and used directly
-(`LinearSystems.ContinuousLinearSystem.isTrajectory_forcedResponse` at the system `(A, B, 0, 0)`,
-`LinearSystems.variationOfConstants_self`).
-* `eq_forcedResponse_of_isIntegralCurveOn`: every solution on the segment between `t₀` and `t₁`
-  (a Mathlib integral curve, one-sided at the endpoints) with `x(t₀) = x₀` equals the forced
-  response there (upstream `IsIntegralCurveOn.isIntegralSolution`,
-  `LinearSystems.isIntegralSolution_forcedResponse`, `LinearSystems.continuousOn_forcedResponse`
-  and the uniqueness theorem `LinearSystems.variationOfConstants_unique`).
-* `eq_variationOfConstants_of_hasDerivAt`: the variation-of-constants formula for every global
-  solution, written out with `Φ`.
-* `stm_hasDerivAt`: `∂_t Φ(t, s) = A(t) Φ(t, s)` at every `t ∈ ℝ` (a fundamental matrix on all of
-  `ℝ`; upstream `LinearSystems.hasDerivAt_stateTransitionMatrix` holds on open segments `(s, t₁)`,
-  the anchor is moved with `stateTransitionMatrix_comp`, `stateTransitionMatrix_comp_of_mem`,
-  `stateTransitionMatrix_inv`); with `Φ(s, s) = I` (upstream `stateTransitionMatrix_self`) it
-  discharges the fundamental-matrix hypotheses of `PowerLib/LinearAlgebra/LyapunovODE.lean`.
-* `zoh_exact` (proved directly, not an upstream wrapper): exact zero-order-hold sampling of
-  `ẋ = A x + c` with constant `c` on a Banach space over one period,
-  `x(T) = e^{TA} x(0) + ∫₀ᵀ e^{σA} c dσ` (operator exponential; used by the predictive
-  machine-control note internal notes §1.1).
+Source: the formula itself is Hespanha, Ch. 5, Thm. 5.2, as formalized upstream.
 
 The only additional step is the compactness bound `‖A s‖ ≤ M` on the segment (operator `L∞`
 norm, `Matrix.Norms.Operator`, the norm of the upstream track) required by the upstream

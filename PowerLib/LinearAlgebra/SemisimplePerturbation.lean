@@ -42,17 +42,6 @@ subspaces as graphs, `Z ↦ G(Z W Δ (V + Z) − Δ(V + Z))`); the Weinstein–A
 `SpectralCount.rootsIn_charpoly_ball_eq`, `SpectralCount.rootsIn_charpoly_smul_add`,
 `SpectralCount.eventually_spectrum_near`.
 
-Results.
-* `charpoly_eq_mul_of_invariant` — `W U = I`, `F U = U B` ⇒ `charpoly B ∣ charpoly F`.
-* `isUnit_bordered`, `reducedResolvent`, `reduced_props`, `resolvent_semisimple`,
-  `rootsIn_ball_semisimple`.
-* `exists_invariant`, `semisimple_reduction`.
-* `simple_eigenvalue_perturbation`, `simple_eigenvalue_first_order`; `norm_dot_mulVec_le`
-  (`|l M r| ≤ (Σᵢ|lᵢ|) ‖M‖ ‖r‖`). The derivative of a simple eigenvalue of a differentiable
-  family: `PowerLib/LinearAlgebra/SimpleEigenvalueDerivative.lean`.
-* `semisimple_first_order`, `semisimple_order_one`, `semisimple_first_order_count`,
-  `semisimple_first_order_location`.
-
 Corrections.
 None: new generic infrastructure.
 

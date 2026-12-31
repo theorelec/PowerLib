@@ -25,19 +25,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 Appendix C ("normal turbulence contributes to short time oscillations in the frequency band of
 0.1 Hz to 2 Hz above the allowed limits") and §5.1 ("even normal turbulence levels can lead to
 exceedances of default limits").
-
-Results.
-* `Phi` — standard normal distribution function. The scaling `N(0, v) = (√v ·)_* N(0, 1)` and the
-  symmetry `N(0, v) = (−·)_* N(0, v)` are reused from `QV.hasLaw_sqrt_mul_gaussian`,
-  `QV.hasLaw_neg_gaussian` (`PowerLib/Stochastic/QuadVariation.lean`).
-* `gaussianReal_real_Ioi`, `gaussianReal_real_Iio_neg` — `P(X > a) = P(X < −a) = 1 − Φ(a/√v)`.
-* `prob_abs_gt` — `P(|X| > a) = 2(1 − Φ(a/√v))`; `prob_abs_gt_pos` — it is `> 0` for every
-  threshold `a ≥ 0`: a centred Gaussian signal exceeds every limit with positive probability.
-* `lintegral_occupation` — for a process with one-time law `μ`, the expected Lebesgue time in
-  `[0, T]` spent in a measurable set `B` is `T μ(B)` (Tonelli).
-* `expected_exceedance_time`, `expected_exceedance_time_pos` — for a process with one-time law
-  `N(0, v)`, `E Leb{t ∈ [0, T] : |X_t| > a} = 2T(1 − Φ(a/√v))`, which is `> 0` for `T > 0`:
-  the expected fraction of time above the threshold equals the exceedance probability.
 -/
 
 noncomputable section

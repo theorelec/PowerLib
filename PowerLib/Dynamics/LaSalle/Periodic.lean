@@ -31,36 +31,6 @@ Source: Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.4 (LaSalle) applied on t
 appendix); interface for `PowerLib.GridTiedConverter.GFM.Matching.LaSalle` and
 `PowerLib.GridTiedConverter.GFM.Matching.ClosedLoop`.
 
-Results. (The calculus of curves in `State n` it uses — `fderiv_apply_eq_of_hasDerivAt_line`,
-`hasDerivWithinAt_euclidean_of_coord`, `tendsto_euclidean_of_coord`, `norm_le_sum_abs` — is in
-`PowerLib/Dynamics/Coordinates.lean`; the scalar Grönwall and drift bounds —
-`HasDerivWithinAt.eq_zero_of_eqOn_Icc`, `le_exp_mul_of_hasDerivWithinAt`, `abs_le_of_sq_le_exp`,
-`abs_sub_le_of_abs_deriv_le_exp`, `exists_tendsto_of_abs_deriv_le_exp` — are in
-`PowerLib/Dynamics/Calculus.lean`.)
-* `isIntegralCurveOn_comp_of_fderiv`: if `DP x (f x) = g (P x)` for every `x`, then `P` maps
-  integral curves of `f` to integral curves of `g` (semiconjugacy).
-* `isPositivelyInvariant_levelSet`: the level sets of a first integral (`ḣ = 0` everywhere) are
-  positively invariant; `IsPositivelyInvariant.sep_sublevel`: a sublevel set of `V` inside a
-  positively invariant set `Z` on which `V̇ ≤ 0` is positively invariant.
-* `lasalle_levelSet`: LaSalle's principle (the `C¹` version
-  `lasalle_invariance_principle_of_contDiff`, no global Lipschitz hypothesis) on the compact set
-  `{h = c₀, V ≤ c}`, where `V̇ ≤ 0` is required only on the level set `{h = c₀}`.
-  `exists_isIntegralCurveOn_of_isCompact`: a forward solution on `[0, ∞)` from every point of a
-  compact positively invariant set of a `C¹` field.
-* `tendsto_zero_of_tendsto_nhdsSet`: convergence to a set `M` gives convergence to `0` of every
-  continuous function vanishing on `M`.
-* `abs_le_of_abs_le_pi_div_two` (`|x| ≤ (π/2) |sin x|` for `|x| ≤ π/2`) and
-  `exists_int_tendsto_of_tendsto_sin`: a continuous angle whose sine tends to `0` converges to a
-  single multiple `j π` (no drift between the zeros of `sin`).
-* `exists_cos_sin`, `exists_angle_lift`: a point of the unit circle has an angle; a solution
-  `(c, s)` of `c' = −s w`, `s' = c w` on `[0, ∞)` is `(cos θ, sin θ)` for `θ = θ₀ + ∫ w`
-  (lifting a cylinder solution back to the angle).
-* `infDist_le_of_reduction`, `infDist_le_of_reduction'`: if a reduction `red` maps the solutions
-  of `F` that start in `L` to solutions of a globally exponentially stable field `f` (and keeps them
-  in `L`), and the distance to a set `O` is comparable with `‖red X − x*‖` on `L`, then every
-  solution of `F` starting in `L` approaches `O` exponentially (stationary-frame attraction of a
-  steady-state orbit from global exponential stability in rotating coordinates).
-
 Searched and not found (Rules §15): Mathlib and LeanForControl have no LaSalle principle on an
 invariant manifold or modulo a period, no ω-limit result for non-compact sublevel sets, no angle
 lift for ODE solutions on the circle, and no set-attraction transfer through a reduction.

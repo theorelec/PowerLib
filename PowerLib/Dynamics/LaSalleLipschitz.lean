@@ -21,22 +21,8 @@ Scope.
   keeps the set-wise form of the upstream principle, with the Lie derivative `V̇`.
 
 Source: Khalil, *Nonlinear Systems*, 3rd ed., Lemma 4.1, Theorem 4.4 and Corollary 4.2 (LaSalle,
-Barbashin–Krasovskii); LeanForControl `Stability/LaSalle.lean` (the ω-limit set
-`omegaLimitTraj` and its positive invariance `isPositivelyInvariant_omegaLimitTraj` for Lipschitz
-fields); internal notes §1.4.
-
-Results.
-* `lieDeriv_eq_zero_of_isPositivelyInvariant`: on a positively invariant set of a Lipschitz field
-  where a `C¹` function `h` vanishes, its derivative along the field vanishes too (the step that
-  discharges a LaSalle condition one function at a time; `Dynamics.fderiv_apply_eq_zero_of_const`,
-  `PowerLib/Dynamics/BoundedConvergence.lean`, along the forward solution).
-* `lieDeriv_eq_zero_on_omegaLimitTraj_of_lipschitz`: `V̇ = 0` on the ω-limit set of a forward
-  solution starting in a compact positively invariant set where `V̇ ≤ 0`.
-* `lasalle_invariance_principle_of_lipschitz`: LaSalle's principle for a Lipschitz field.
-* `globallyAsymptoticallyStable_of_lasalle_lipschitz`: a positive definite radially unbounded
-  `C¹` function with `V̇ ≤ 0` whose set `{V̇ = 0}` has no positively invariant subset other than
-  the equilibrium (or the empty set) makes the equilibrium of a Lipschitz field globally
-  asymptotically stable (`Flow.GloballyAsymptoticallyStable`).
+Barbashin–Krasovskii); LeanForControl `Stability/LaSalle.lean` (the ω-limit set `omegaLimitTraj` and
+its positive invariance `isPositivelyInvariant_omegaLimitTraj` for Lipschitz fields).
 -/
 
 noncomputable section

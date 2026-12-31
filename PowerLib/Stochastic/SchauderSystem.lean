@@ -27,19 +27,6 @@ S. E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed. (1991) §2.3 (L
 construction, Schauder functions, `Σ S_{n,k}(s) S_{n,k}(t) = min(s, t)`), the existence of the
 Wiener process assumed by the ambient-noise setting of IEEE PES TR-110 "Forced Oscillations in
 Power Systems" (2023) §2.1.
-
-Results.
-* `ramp`, `tent`, `schauder`, `kernel` — the unit ramp, the tent, the Schauder functions and
-  the level-`N` kernel.
-* `ramp_mul_ramp_two` — the one-cell refinement identity.
-* `kernel_succ`, `sum_schauder_mul` — `K_{N+1} = K_N + Σ_k S_{N,k} ⊗ S_{N,k}`, hence
-  `Σ_{n<N} Σ_k S_{n,k}(u) S_{n,k}(v) = K_N(u, v) − r(u) r(v)`.
-* `abs_kernel_sub_min_le`, `tendsto_sum_schauder_mul` — `|K_N − min(r u, r v)| ≤ 2^{−N}`, so the
-  Schauder covariance series converges to `min(r u, r v) − r(u) r(v)` (the Brownian bridge).
-* `continuous_schauder`, `sum_tent_le`, `abs_sum_mul_schauder_le` — continuity, and the level
-  bound `|Σ_k a_k S_{n,k}(u)| ≤ 2^{−n/2} A/2` for `|a_k| ≤ A` (disjoint supports).
-* `mul_min_div_sub` — the time change `t ↦ t/(1 + t)` with the factor `1 + t` turns the bridge
-  covariance into `min(s, t)` on `[0, ∞)`.
 -/
 
 noncomputable section

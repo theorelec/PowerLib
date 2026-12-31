@@ -14,13 +14,6 @@ Scope.
 
 Source: LeanForControl's `affineLinearVectorField` (`LinearSystems`); Mathlib's
 `Matrix.toEuclideanCLM`.
-
-Results.
-* `Plant` (`A`, `B`, `C`, `D`), the matrix action `op` on Euclidean state space (`affine_apply`,
-  `op_mul_apply`, `op_cancel`).
-* `Plant.inputField` (the field under a constant input); `Plant.inputField_eq` (with an
-  equilibrium `e` it is the affine linear field of `A` centred at `e`);
-  `Plant.inputField_lipschitzWith` (it is globally Lipschitz with constant `‖A‖`).
 -/
 
 noncomputable section

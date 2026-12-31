@@ -32,32 +32,6 @@ Source: Carr, *Applications of Centre Manifold Theory* (1981), §2.4, Theorem 2 
 Pliss, "A reduction principle in the theory of stability of motion" (1964); Kelley (1967);
 Vanderbauwhede, "Centre manifolds, normal forms and elementary bifurcations" (1989), §2;
 Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.), §5.1 (Theorem 5.2), §5.4.
-
-Results.
-* Tools: `IsChart.isIntegralCurveOn_π_of_mem`, `IsChart.isIntegralCurveOn_π` (on the graph and
-  in the ball, `π` of a cutoff solution is a chart-field solution),
-  `IsChart.norm_le_of_mem_graph` (`‖x‖ ≤ (1 + L)‖ι‖‖π x‖` on the graph),
-  `norm_graphDist_le` (`‖(1 − P)x − h(P x)‖ ≤ (‖1 − P‖ + L‖P‖)‖x‖`),
-  `forall_norm_lt_of_lyapunovStable_chartField` (graph solutions starting small stay small).
-* (1) Attraction with asymptotic phase: `exists_phase_of_cutoff` — solutions of
-  `ẋ = A x + f(x)` staying in a small ball for `t ≥ t₀` have a solution `ψ` on the centre
-  manifold, in the ball of radius `ρ`, with `‖φ(t) − ψ(t)‖ ≤ C e^{−γ(t−t₀)} ‖(1 − P)φ(t₀) −
-  h(P φ(t₀))‖`.
-* (2) Stability transfer: `lyapunovStable_of_chartField`, `localAsymptoticStable_of_chartField`.
-* Carr's Theorem 2 for any tangent locally invariant graph: `lyapunovStable_of_invariantGraph`,
-  `localAsymptoticStable_of_invariantGraph`, `exists_phase_of_invariantGraph` (the asymptotic
-  phase on that graph), with `forall_mem_graph_of_lyapunovStable_chartField` (solutions on the
-  graph starting small stay small and on the graph). The proof does not pass through the ODE of
-  the deviation `z = (1 − P)x − h(P x)`: the Lyapunov–Perron contraction of
-  `exists_phase_of_isIntegralCurveOn` towards a Lipschitz cutoff of `h`, followed by local
-  invariance, gives the phase directly.
-* The theorem: `exists_centerManifold_stable` — under the dichotomy with `qε < β`, a centre
-  manifold with local invariance, Carr's approximation property of order `q`, the asymptotic
-  phase (1), and the transfers (2) for every chart of `range P`.
-* (3) `localAsymptoticStable_of_dichotomy_reduced_l1_neg` (planar `l₁ < 0` of the reduced linear,
-  quadratic and cubic parts) and `localAsymptoticStable_of_firstLyapunov_neg` (Kuznetsov's
-  projection formula, `ℓ₁ < 0`): local asymptotic stability of the full field in any dimension,
-  the counterparts of `unstable_of_dichotomy_reduced_l1_pos`, `unstable_of_firstLyapunov_pos`.
 -/
 
 noncomputable section

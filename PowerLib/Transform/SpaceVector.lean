@@ -18,35 +18,12 @@ Conventions (shared by every `Drives` module unless a module states otherwise):
   peak `X` maps to a vector of modulus `X`; three-phase power is `(3/2) Re(v · conj i)`.
 * A frame rotating by the electrical angle `θ` sees `x_dq = e^{-jθ} x_αβ`; `x = x_d + j x_q`.
 * Motor (IN-positive) convention: `v = r i + dψ/dt + jωψ` in a frame rotating at `ω`
-  (`VoltageEquation`; the project conventions §D` default). The synchronous-machine module is the
+  (`VoltageEquation`; the library default). The synchronous-machine module is the
   only exception.
 * `np` is the number of **pole pairs** (mechanical speed `Ω_m = ω / np`).
 
-Source: internal notes §1.2–§1.3 (torque expression, inverter
-voltage vectors), internal notes §1.1 / §1.9 (complex-vector form).
-
 (the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
-
-Results.
-* `a`, `1 + a + a² = 0`, the components of `clarke`, and its common-mode invariance.
-* `clarke_eq_toComplex`: `clarke x_a x_b x_c` is the complex form of the Clarke matrix
-  `Transform.clarke` applied to `(x_a, x_b, x_c)` (`PowerLib/Transform/Park.lean`); there a balanced
-  set of peak `X` maps to `X e^{j(θ+φ)}` (`Transform.clarke_mulVec_balanced`) and the inverse is
-  `Transform.clarkeInv` (`Transform.clarke_mul_clarkeInv`).
-* The eight two-level inverter switching states give the six active vectors
-  `(2/3) V_dc e^{j(k-1)π/3}` and two zero vectors (DTC / FCS-MPC voltage set).
-* Rotation invariance of `Im(conj ψ · i)`.
-* The winding voltage equation `VoltageEquation` (`v = r i + ψ̇ + jωψ`) and its components
-  (`voltageEquation_iff`), read by the machine models (`InductionMachine.RotorVoltageEquation`,
-  `PMSM.VoltageEquation`, `CascadeControl.complexVector_iff` in `PowerLib/Drives/`).
-* Power balance along `VoltageEquation`, `Re(v conj i) = r|i|² + Re(ψ̇ conj i) + ω Im(conj ψ i)`
-  (`power_balance`), and the torque coefficient: `T_e = (3/2) np Im(conj ψ · i)` is the unique
-  coefficient for which `T_e · Ω_m` equals the speed-voltage power.
-
-Correction (T-direct-torque-control.md §1.2): the note defines `p` as the number of pole
-pairs but writes `T_e = (3/2)(p/2) Im{i ψ*}`. With pole pairs the coefficient is `(3/2) p`;
-`(3/2)(p/2)` is correct only if `p` counts poles. See `torque_coefficient_unique`.
 -/
 
 noncomputable section
@@ -243,8 +220,7 @@ where `Ω_m = ω / np` is the mechanical speed. -/
 
 /-- The torque coefficient is forced by the power balance: if `c · Im(conj ψ · i) · Ω_m`
 equals the speed-voltage power for some operating point with nonzero speed and torque
-current, then `c = (3/2) np`. In particular `(3/2)(np/2)` (the note's coefficient with `p`
-read as pole pairs) is wrong. -/
+current, then `c = (3/2) np`. In particular `(3/2)(np/2)` is wrong. -/
 @[tmio M, powerlib_domain] theorem torque_coefficient_unique (np ω c : ℝ) (hnp : np ≠ 0)
     (ψ i : ℂ) (hω : ω ≠ 0) (hx : (conj ψ * i).im ≠ 0)
     (h : c * (conj ψ * i).im * (ω / np) = 3 / 2 * ω * (conj ψ * i).im) :

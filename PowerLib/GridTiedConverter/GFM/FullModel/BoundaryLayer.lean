@@ -26,89 +26,12 @@ for symbolic gains and its Bilharz determinants) is in
 `PowerLib/GridTiedConverter/GFM/FullModel/BoundaryLayerRouth.lean`. Excluded: everything excluded
 by the full-order model.
 
-Source: GFM counterpart study, full-order model note (t5: "fast block Hurwitz only numerically";
-"UNPROVED: stability of δ+ in full model"); the cascaded control of S. D'Arco, J. A. Suul and
-O. B. Fosso, Electr. Power Syst. Res. 122 (2015) 180–197 (inner current loop faster than the
-voltage loop); Kokotović–Khalil–O'Reilly, *Singular Perturbation Methods in Control* (1986),
-Ch. 2 (linear two-time-scale stability); the real form of a complex matrix
-(`PowerLib/SingularPerturbation/Realification.lean`). The witness was found by solving the
-characteristic equation (affine in `K_pv, K_iv`) at the target root `1 + 3j` and is certified
-here exactly.
-
-Results.
-* `Params.fastBlock_eq_realify`, `Params.angleScale`, `Params.angleScale_mul`,
-  `Params.fastMatrix_eq_conj`: the fast matrix at the angle `δ` is the one at `0` conjugated by
-  `diag(1, 1, 1, e^{jδ}, e^{jδ})`;
-  `Params.spectrallyStable_fastBlock_iff`: spectral stability of the fast block does not depend on
-  the angle.
-* Positive gains do not suffice: `blWitness` (ideal design with resistive damping: `ω₀ = 1`,
-  `L_f = C_f = 1`, `L_g = R_f = R_g = 1/10`, `K_pc = 1`, `K_ic = 2`, `K_pv = 28/15`, `K_iv = 24`)
-  has the fast-matrix eigenvalue `1 + 3j` (`blWitness_fastMatrix_mulVec`, eigenvector
-  `blWitnessVec`), so `blWitness_not_spectrallyStable`: its fast block is not spectrally stable
-  at any angle, and `not_forall_spectrallyStable_fastBlock`: "all gains positive (with full
-  decoupling, feed-forward and resistive damping) ⇒ fast block Hurwitz" is false.
-* The current-loop / voltage-level split `loopSplit` of the five fast phasors:
-  `Params.currentMatrix` (`(i, ξ)` at rest of the voltage level),
-  `Params.currentGain` (the quasi-steady current loop `i = i*`, `ξ = R_f i*/K_ic`) and
-  `Params.voltageMatrix` (the voltage level with an ideal current loop, the Schur complement):
-  `Params.fastMatrix_toBlocks₁₁` (the current-loop block), `Params.fastMatrix_blocks` (the
-  quasi-steady gain and the Schur complement). Exactly: `Params.spectrallyStable_currentMatrix_iff`,
-  the current loop is stable iff `(K_pc + R_f)/L_f > 0` and `K_ic/L_f > 0`;
-  `Params.spectrallyStable_voltageMatrix_iff` (`k_ff = 1`, `Z_v = 0`, any `k_dv`), the voltage
-  level is stable iff `K_pv/C_f, K_iv/C_f, R_g/L_g > 0` (the decoupling gain only rotates the
-  voltage PI loop: `Criteria.complexQuadratic_realConst_roots_re_neg_iff`);
-  `Params.spectrallyStable_voltageMatrix_of_kff_le_one` (`k_ff ≤ 1`, `Z_v = 0`, any `k_dv`): the
-  voltage level is stable for positive `C_f, L_g, R_g, K_pv, K_iv` (the real part of the scalar
-  eigenvalue equation `s + (K_pv − (k_dv − 1) jω₀C_f)/C_f + κ/(s + Z_g/L_g) + (K_iv/C_f)/s = 0`,
-  `κ = (1 − k_ff)/(C_f L_g) ≥ 0`, is positive on `Re s ≥ 0`). Beyond it positive gains do not
-  suffice: `kffWitness` (`k_ff = 2`, eigenvalue `1 + j`, `kffWitness_voltageMatrix_mulVec`,
-  `not_forall_spectrallyStable_voltageMatrix_of_kff`) and `rvWitness` (virtual resistance
-  `R_v = 1`, eigenvalue `1 + 3j`, `rvWitness_voltageMatrix_mulVec`,
-  `not_forall_spectrallyStable_voltageMatrix_of_virtualResistance`), whose boundary layers are
-  unstable for every fast current loop (`kffWitness_eventually_not_spectrallyStable`,
-  `rvWitness_eventually_not_spectrallyStable`).
-* **The voltage level, exactly, for every `k_ff`, `k_dv`, `Z_v`** (`C_f, L_g ≠ 0`):
-  `Params.det_voltageMatrix`, its characteristic polynomial is the complex cubic
-  `s³ + a₂ s² + a₁ s + a₀ = (s + Z_g/L_g)(s² + α_v s + K_iv/C_f) +
-  ((1 − k_ff + K_pv Z_v) s + K_iv Z_v)/(C_f L_g)` (`Params.voltageA2`, `Params.voltageA1`,
-  `Params.voltageA0`; real and imaginary parts in the parameters: `Params.voltageA_parts`);
-  `Params.spectrallyStable_voltageMatrix_iff_cubic`, and
-  `Params.spectrallyStable_voltageMatrix_iff_routh`: the voltage level is stable iff
-  `Re a₂ > 0`, `Re a₂ (Re a₁ Re a₂ + Im a₁ Im a₂ − Re a₀) > (Im a₁)²` and
-  `Criteria.complexCubicDet a₂ a₁ a₀ > 0` (Routh–Hurwitz for the complex cubic,
-  `Criteria.complexCubic_roots_re_neg_iff`); such a level has `K_iv ≠ 0`, `Z_t ≠ 0`
-  (`Params.kiv_ne_zero_and_zt_ne_zero_of_spectrallyStable`).
-* `Params.currentScaled_imp` (the nominal-frequency quantities do not change),
-  `Params.xiScale`, `Params.xiScale_mul`, `Params.fastMatrix_currentScaled`: the fast matrix of
-  `currentScaled μ` is similar to the fast matrix with its current-loop rows multiplied by `μ⁻¹`
-  (`SingularPerturbation.phasorScale`), hence
-  `Params.spectrallyStable_fastBlock_currentScaled_iff`.
-* **Sufficient condition** `Params.exists_muStar_spectrallyStable_fastBlock`: with a stable current
-  loop and a stable voltage level (from the gains and the three voltage-level inequalities, any
-  `k_ff`, `Z_v`: `Params.exists_muStar_spectrallyStable_fastBlock_of_routh`; in particular with
-  `k_ff ≤ 1`, `Z_v = 0`, all gains positive and `R_g > 0`:
-  `Params.exists_muStar_spectrallyStable_fastBlock_of_gains`), there is `μ* > 0` such
-  that the fast block of `currentScaled μ` is spectrally stable for every `μ ∈ (0, μ*)` and every
-  angle (`SingularPerturbation.exists_epsStar_spectrallyStable_realify`);
-  `Params.spectrallyStable_fastBlock_currentScaled_of_lt`: explicitly for every
-  `μ ∈ (0, Params.muStar P₀ P₂)` (Kokotović's bound for Lyapunov matrices `P₀` of the voltage level
-  and `P₂` of the current loop).
-* **Necessity for a fast current loop**:
-  `Params.eventually_not_spectrallyStable_fastBlock_of_current` and
-  `Params.eventually_not_spectrallyStable_fastBlock_of_voltage` (an eigenvalue with positive real
-  part of the current loop, resp. of the voltage level, makes the boundary layer of
-  `currentScaled μ` unstable for every small `μ > 0`;
-  `PowerLib/SingularPerturbation/Converse.lean`), with
-  `Params.isUnit_det_fastMatrix`; the eigenvalues from the gains
-  `Params.exists_currentMatrix_eigen_re_pos`, `Params.exists_voltageMatrix_eigen_re_pos` (through
-  `Params.voltageMatrix_mulVec_line`, `Params.voltageMatrix_eigen_of_root`); and
-  `Params.eventually_not_spectrallyStable_fastBlock_of_gains`: with `k_ff = 1`, `Z_v = 0`, a
-  strictly violated block condition makes the boundary layer unstable for every small `μ`. So for
-  a fast current loop the boundary layer is decided by the block conditions, up to boundary cases.
-  Closed-form `μ*`: `PowerLib/GridTiedConverter/GFM/FullModel/ExplicitScales.lean`.
-* At the witness with a ten times faster current loop the boundary layer is stable
-  (`blWitness_currentScaled_spectrallyStable`, read from the symbolic decision in
-  `PowerLib/GridTiedConverter/GFM/FullModel/BoundaryLayerRouth.lean`).
+Source: the cascaded control of S. D'Arco, J. A. Suul and O. B. Fosso, Electr. Power Syst. Res. 122
+(2015) 180–197 (inner current loop faster than the voltage loop); Kokotović–Khalil–O'Reilly,
+*Singular Perturbation Methods in Control* (1986), Ch. 2 (linear two-time-scale stability); the real
+form of a complex matrix (`PowerLib/SingularPerturbation/Realification.lean`). The witness was found
+by solving the characteristic equation (affine in `K_pv, K_iv`) at the target root `1 + 3j` and is
+certified here exactly.
 
 Family and connection conclusions.
 * `Model.currentScaled`: the full model at the parameters `currentScaled μ`, same point.

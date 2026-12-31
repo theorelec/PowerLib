@@ -20,9 +20,6 @@ Scope.
 Source: the energy method for the pendulum (Khalil, *Nonlinear Systems*, 3rd ed., §4.1);
 `PowerLib/PhasePlane/Pendulum.lean` treats the planar pendulum with the potential `ω₀²(1 − cos θ)`.
 
-Results.
-* `pendulumEnergy_pos`: `1 − cos (y i) + w > 0` at every `y ≠ c` with `|y i| < 2π`.
-
 Family and connection conclusions.
 * None: the module states the inequality once for arbitrary dimensions; model modules use it to
   discharge the positivity of a Lyapunov function inside their connection proofs.

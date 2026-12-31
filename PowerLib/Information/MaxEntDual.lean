@@ -19,18 +19,6 @@ Scope.
 * Hypotheses: `Z(λ) < ∞` and `Z(λ + s u) < ∞` for `s` near `0` (interior of the natural
   parameter domain along `u`). Directional (Gateaux) derivatives are used instead of a Fréchet
   gradient on `ι → ℝ`; for the smooth function at hand they carry the same information.
-
-Source: internal notes §1.1 (dual `D(λ) = log Z(λ) + λ · F`,
-`Z(λ) = ∫ exp(−∑ λ_k f_k) dm`; `∂_k D = F_k − E_{p_λ}[f_k]`;
-`∂_k ∂_l D = Cov_{p_λ}(f_k, f_l) ⪰ 0`, so the dual is convex).
-
-Results.
-* `deriv_dualVec_line` — the directional derivative `⟨∇D(λ), u⟩ = u · F − E_{p_λ}[g_u]`, and
-  `deriv_dualVec_line_eq_sum`: `= ∑ u_k (F_k − E_{p_λ}[f_k])` (gradient formula).
-* `iteratedDeriv_two_dualVec_line` — the second directional derivative
-  `uᵀ ∇²D(λ) u = Var_{p_λ}[g_u]`, `iteratedDeriv_two_dualVec_line_eq_sum`:
-  `= ∑_{k,l} u_k u_l Cov(f_k, f_l)` (Hessian = covariance matrix), and
-  `iteratedDeriv_two_dualVec_line_nonneg` (convexity).
 -/
 
 noncomputable section

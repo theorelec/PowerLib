@@ -38,38 +38,6 @@ Source: the pathwise (integration-by-parts) Wiener integral of a deterministic i
 needed for the additive-noise SDEs of IEEE PES TR-110 "Forced Oscillations in Power Systems"
 (2023) §3.6.1, eq. (3-33) (`x_ou = σ ∫₀ᵗ e^{−γ(t−s)} dB_s`, "evaluating the Itô integral"), and
 the ambient input of §2.1, eqs. (2-12), (2-14).
-
-Results.
-* `wienerIntegral` — the pathwise integral; `wienerIntegral_zero_time`; linearity in the path
-  (`wienerIntegral_add_path`, `wienerIntegral_smul_path`) and in the integrand
-  (`wienerIntegral_add_integrand`, `wienerIntegral_smul_integrand`); `wienerIntegral_const`
-  (`∫₀ᵗ v dw = (w(t) − w(0)) v`); `wienerIntegral_add_const` (only the increments of the path
-  matter); `wienerIntegral_eq_incr` (`∫₀ᵗ g dw = ŵ(t) g(t) − ∫₀ᵗ ŵ g'`, `ŵ = w − w(0)`);
-  `wienerIntegral_congr` (only the path on `[0, t]` matters); `wienerIntegral_map` (continuous
-  linear maps commute with the integral); `continuous_wienerIntegral` (continuity in time).
-* `wienerIntegral_eq_integral` — **consistency**: for a `C¹` path, `∫₀ᵗ g dw = ∫₀ᵗ w'(s) g(s) ds`.
-* `wienerIntegral_stopped` — for `C¹` `p` and `c ≥ 0`,
-  `∫₀ᵗ g d(p(min(·, c))) = ∫₀^{min(t, c)} p'(s) g(s) ds` (the deterministic kernel computation
-  behind the isometry).
-* `measurable_wienerIntegral` — measurability in the sample; `memLp_wienerIntegral` — the
-  integral of a process with bounded second moments is square integrable;
-  `integral_mul_wienerIntegral` — **the expectation commutes with the integral**,
-  `E[Y ∫₀ᵗ g dW] = ∫₀ᵗ g dφ` with the deterministic path `φ(u) = E[Y W(u)]` (Fubini);
-  `integral_wienerIntegral` — mean zero for centred noise.
-* Laws of noise of Brownian type (`IsBrownianType`, `PowerLib/Port/Defs.lean`):
-  `IsBrownianType.sqMoment_le` (second moments bounded on `(0, t]`),
-  `IsBrownianType.memLp_wienerIntegral`, `IsBrownianType.integral_wienerIntegral`,
-  `IsBrownianType.integral_mul_wienerIntegral` (the three moment laws above for its components),
-  `IsBrownianType.component` (a component of standard noise as one-channel noise),
-  `IsBrownianType.shift` (the increments `W(a + ·) − W(a)` after `a ≥ 0` are of Brownian type
-  with the same covariance; second moments of increments: `integral_incr_mul_incr`).
-* `integral_wienerIntegral_mul` — **Wiener isometry**
-  `E[∫₀ᵗ f dW_k ∫₀ˢ g dW_l] = Q_kl ∫₀^{min(t, s)} f g`; `covariance_wienerIntegral` — the same
-  for the covariance.
-* `isBrownianType_brownian` — pairwise independent pre-Brownian motions are of Brownian type
-  with `Q = 1` (`E[B_k(u) B_l(v)] = δ_kl min(u, v)`); `isBrownianType_brownian_of_iIndepFun` —
-  the same for mutually independent paths; `covariance_wienerIntegral_brownian` — the
-  isometry for Brownian motion, `Cov(∫₀ᵗ f dB_k, ∫₀ˢ g dB_l) = δ_kl ∫₀^{min(t, s)} f g`.
 -/
 
 noncomputable section

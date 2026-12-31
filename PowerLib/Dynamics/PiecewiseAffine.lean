@@ -23,14 +23,6 @@ converse linearization (`Dynamics.isEquilibrium_of_lyapunovStable`,
 `PowerLib/Linear/Family.lean`); used by the PI current loop under the inverter's voltage limit
 (`PowerLib/GridTiedConverter/CurrentControl/VoltageLimit.lean`).
 
-Results.
-* `holds_congr_nhds`: the local sentences at a point depend only on the field near the point.
-* `holds_inputField_iff`: an attractive sentence of a constant-input plant field holds at `e`
-  exactly when `e` is an equilibrium and the state matrix is Hurwitz.
-* `holds_iff_of_eventuallyEq_inputField`: a field equal near the origin to a constant-input plant
-  field translated to `e` is locally asymptotically (exponentially) stable at the origin exactly
-  when `e` is an equilibrium of the plant field and the state matrix is Hurwitz.
-
 Family and connection conclusions.
 * None: foundation only; `CurrentControl.LimitedPI` derives the exactness of its local
   asymptotic and local exponential translations within headroom from it.

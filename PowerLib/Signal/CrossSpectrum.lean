@@ -34,37 +34,6 @@ Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.5, eqs
 "Distinguishing between natural and forced oscillations using a cross-spectrum index", IEEE PES
 GM 2017.
 
-Results.
-* `wdft`, `wdft_add`, `wdft_const_mul` — the windowed single-bin DFT
-  `Σ_{k<N} w[k] y[k₀ + k] e^{−jΩ(k₀+k)}` of an arbitrary window `w` and its linearity.
-* `dft`, `dft_add`, `dft_const_mul`, `dft_onBin` — the scaled single-bin DFT (3-20) is `wdft` with
-  the rectangular window `w ≡ 1/N`, linear, and an on-bin sinusoid `Re(a e^{jΩk})` has `Y = a/2`
-  on every window (geometric sum of the image term).
-* `crossDiff`, `crossDiff_geom`, `crossDiff_const`, `crossTerms`, `crossDiff_add`,
-  `crossDiff_add_const`, `crossDiff_mul` — `S(C, Cρ, Cρ²) = 0` for `|ρ| = 1`, so `S(c, c, c) = 0`;
-  `S` of a sum is the sum of the two `S` plus the cross terms `P̄₁Q₂ + Q̄₁P₂ − P̄₂Q₃ − Q̄₂P₃`, so
-  adding a window-independent `c` gives `S(n) + c̄(n₂ − n₃) + c(n̄₁ − n̄₂)`; scaling the DFTs by
-  `κ` scales `S` by `|κ|²`.
-* `wcsd` — the windowed cross-spectrum difference of an arbitrary window.
-* `crossSpectrumDiff` ((3-21): `wcsd` with the rectangular window), `crossSpectrumDiff_onBin`,
-  `crossSpectrumDiff_onBin_add`,
-  `crossSpectrumDiff_rankOne` — (3-21) vanishes for every deterministic on-bin sinusoid; for an
-  on-bin sinusoid plus a signal `e` it is `S(e)` plus the explicit cross terms with `c = a/2`;
-  `Y_g = κ Y_r` on all windows gives `S_g = |κ|² S_r`.
-* `index`, `index_eq_one_iff`, `index_smul`, `index_rankOne`, `one_sub_index_le` — (3-22)
-  (its range `[0, 1]` is `CrossSpectrumStatistics.index_le_one`, the uniform-measure instance of
-  `CrossSpectrumStatistics.momentIndex_le_one`) equals `1` exactly when `(S_g,s)` is a nonzero
-  multiple of `(S_r,s)` (`norm_inner_eq_norm_iff`), so for rank-one channels; and
-  `1 − C(x, κx + e) ≤ ‖e‖² / ‖κx + e‖²`.
-* `sum_exp_root`, `sum_norm_sq_dft` — orthogonality of the `K`-th roots of unity; discrete
-  Parseval `Σ_{k<N} |Σ_{n<N} x_n e^{−2πikn/N}|² = N Σ_{n<N} |x_n|²`.
-* `modal_conv`, `dft_twiceRe`, `residue`, `residue_eq_mul`, `dft_rankOne_of_modal` — the modal
-  convolution `Σ_m 2 Re(β z^{k−m}) q[m]` of one mode with real noise is `2 Re(β s[k])` with the
-  common random sinusoid `s[k] = Σ_m z^{k−m} q[m]`; the channel residue `β_r = (c_r u)(v b)` has
-  only the factor `c_r u` depending on the channel; the DFT of `2 Re(β s)` is
-  `β Y(s) + β̄ Y(s̄)`, so when the image term `Y(s̄)` vanishes the channels are rank one,
-  `Y_g = (β_g/β_r) Y_r` — the algebraic reason for `C ≈ 1` in the natural case.
-
 Corrections.
 * The scaled DFT and (3-21) were separate definitions next to the windowed ones of
   `PowerLib/Signal/Window.lean` (bridges `Window.dft_eq_wdft`, `Window.crossSpectrumDiff_eq_wcsd`);

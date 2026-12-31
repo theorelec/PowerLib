@@ -17,24 +17,6 @@ Model boundary.
   filter); along `i₀ + i₁` with `i' ≈ i₀'` the terms of second order in `d/dt ÷ ω_b` are identified
   (`pccPower_expand`) and excluded.
 
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §4.4, (16):
-`Ω_m τ_net = (μ/X)[x_up tan δ₀ + 2r_f + (2E/V) r_g/cos δ₀]`, `x_up = x_f` for PCC measurement,
-and (17) `D_ss^full ≈ D_ss^qs (1 + ω_c τ_net)`.
-
-Results.
-* `re_current0_conj_current1` (`Re(i₀ ī₁)`), `re_dcurrent0_conj_current0` (`Re(i₀' ī₀)`).
-* `pccPower_expand` — quasi-static part + `pccFirst` + second-order terms.
-* `pccFirst_eq` — `pccFirst = −K_d δ̇`,
-  `K_d = E[2E r_g X² + 2V cos δ r_f X² + V sin δ (x_f r² + x_f X² − 2 r_f r X)]/(ω_b |Z|⁴)`.
-* `pccPower_static` — the quasi-static PCC power is `Grid.MeasurementPoint.measuredPower` with
-  `Z_u = Z_f`, `Z_d = Z_g` at `ω = 1`; its closed form
-  `P₀(δ) = [E V (X sin δ + (r_f − r_g) cos δ) + r_g E² − r_f V²]/|Z|²` and its slope
-  `K = dP₀/dδ = E V (X cos δ − (r_f − r_g) sin δ)/|Z|²` are `measuredPower_eq` and
-  `hasDerivAt_measuredPower` there.
-* `pccLagRatio_eq` (closed form of `ω_b X τ`), `pccLagRatio_lossless` (`ω_b X τ = x_f tan δ`).
-* `hasDerivAt_pccLagRatio` — `d(ω_b X τ)/dt = 2a_f + (2E/V) a_g/cos δ + (x_f/X) tan² δ (a_f − a_g)`.
-
 Corrections.
 * To first order in the resistances,
   `Ω τ = (μ/X)[x_f tan δ₀ + 2r_f + (2E/V) r_g/cos δ₀ + (x_f/X) tan² δ₀ (r_f − r_g)]`:

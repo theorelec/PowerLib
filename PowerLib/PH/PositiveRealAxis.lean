@@ -19,20 +19,7 @@ Scope.
 
 Source: Descartes' rule of signs and the discriminant of the cubic (B. L. van der Waerden,
 *Algebra*, vol. 1, §64; the critical values `(G ∓ 2 (b² − 3ac)^{3/2})/(27 a²)`,
-`G = 2b³ − 9abc + 27a²d`, with `27 a² Δ = 4 (b² − 3ac)³ − G²`); positive realness along the
-axis, internal notes §1.10.
-
-Results.
-* `forall_sq_iff`: a property of `ω²` at every real `ω` is the property on `x ≥ 0`.
-* `forall_nonneg_quadratic_iff`: `a x² + b x + c ≥ 0` on `x ≥ 0` iff `a ≥ 0`, `c ≥ 0` and
-  (`b ≥ 0` or `b² ≤ 4ac`).
-* `forall_nonneg_cubic_iff`: for `a > 0`, `a x³ + b x² + c x + d ≥ 0` on `x ≥ 0` iff `d ≥ 0` and
-  either `b, c ≥ 0` (no sign change) or the discriminant `Δ ≤ 0` with `d > 0` or `c > 0`. Proof:
-  a negative value at some `x₀ > 0` with `d > 0` gives three real roots (intermediate values on
-  both sides), hence `Δ = a⁴ ∏ (rᵢ − rⱼ)² > 0`; conversely `Δ > 0` with `b < 0` or `c < 0` makes
-  the cubic negative at its local minimum `x₊ = (−b + √(b² − 3ac))/(3a) > 0`.
-* `HalfLineNonneg`, `forall_nonneg_iff_halfLineNonneg`: every leading coefficient at once
-  (`a < 0` fails for large `x`, `a = 0` drops to the quadratic law).
+`G = 2b³ − 9abc + 27a²d`, with `27 a² Δ = 4 (b² − 3ac)³ − G²`).
 
 Family and connection conclusions.
 * None: real-algebraic static facts (public foundation).

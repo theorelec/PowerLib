@@ -41,40 +41,8 @@ Model boundary.
 * Level: fields, Jacobians, equilibria, the quasi-steady set and the static reduction. No
   dynamical approximation (Tikhonov, averaging) is asserted here.
 
-Source: study note internal notes (Layer 0, Layer 1) and internal notes (a);
-the R–L line in dq, `L i' = v − R i − ω L J i` (`PowerLib/Passive/Dq.lean`); the phasor line power
-`S̄ = Ē Ī*` (`PowerLib/Grid/PowerFlow.lean`, `Grid.lineP`).
-
-Results.
-* Electrical power `Network.power`, `Network.reactive` (`Network.power_eq`,
-  `Network.reactive_eq`); the line rates `Network.rateD`, `Network.rateQ`; their derivatives in any
-  state dimension (`Network.hasFDerivAt_power`, `Network.hasFDerivAt_rateD`,
-  `Network.hasFDerivAt_rateQ`: `∂P_e/∂δ = −Q_e`).
-* Quasi-steady current `Network.is δ = (E e^{jδ} − V)/(R + jX)` (`Network.is_re`,
-  `Network.is_im`) and its angle rate `i_s'(δ) = j E e^{jδ}/Z` in components (`Network.isRateD`,
-  `Network.isRateQ`; `Network.hasDerivAt_is_re`, `Network.hasDerivAt_is_im`); the line is at rest
-  iff `i = i_s(δ)` (`Network.rate_eq_zero_iff`).
-* Quasi-steady power and reactive power `Network.qssPower`, `Network.qssReactive`: the line power
-  of `PowerLib/Grid/PowerFlow.lean` (`Network.qssPower_eq_lineP`, `Network.qssReactive_eq_lineQ`),
-  the one-harmonic form `P(δ) = c₀ + A sin(δ − α)`, `c₀ = E² R/|Z|²`, `A = E V/|Z|`,
-  `α = arg(X + jR)` (`Network.qssPower_eq_polar`), synchronizing coefficient
-  `K(δ) = A cos(δ − α) = P'(δ)` (`Network.hasDerivAt_qssPower`) and
-  `K(δ) + Q(δ) = κ = E² X/|Z|²` (`Network.syncCoeff_add_qssReactive`); the lossless values
-  `c₀ = 0`, `A = E V/X`, `α = 0` (`Network.c0_of_lossless`, `Network.A_of_lossless`,
-  `Network.α_of_lossless`).
-* For each law: the field and its smoothness, the Jacobian by `fderiv` (`VSM.hasFDerivAt_field`,
-  `VSMLPF.hasFDerivAt_field`, `PSC.hasFDerivAt_field`), the equilibria (`ω = 0`, `P_f = P_ref`,
-  `i = i_s(δ*)`, `P(δ*) = P_ref`: `VSM.field_eq_zero_iff`, `VSMLPF.field_eq_zero_iff`,
-  `PSC.field_eq_zero_iff`) and their existence `|P_ref − c₀| ≤ A`
-  (`VSM.exists_equilibrium_iff`).
-* Quasi-static reduction (Layer 1): the reduced field is *defined* as the slow rows evaluated on
-  the quasi-steady set; it is the swing equation `SwingParams ⟨M, D, P_ref, c₀, A, α⟩`
-  (`VSM.reducedField_eq_swing`), the lossless VSM + power filter `GFM.VSMLPF ⟨M, D, ω_c, P_ref,
-  E V/X⟩` (`VSMLPF.reducedField_eq_vsmlpf`, `R = 0`) and the PSC law
-  `GFM.PSC ⟨K_p, P_ref − c₀, A⟩` in the angle `δ − α` (`PSC.reducedRhs_eq_shift`; lossless:
-  `PSC.reducedField_eq_psc`). Selected-angle models `VSM.Model`, `VSMLPF.Model`, `PSC.Model`
-  with their operating points `(δ*, 0, i_s(δ*))`, `(δ*, 0, P_ref, i_s(δ*))`, `(δ*, i_s(δ*))`
-  (`VSM.Model.field_point_eq_zero_iff` and its analogues).
+Source: the R–L line in dq, `L i' = v − R i − ω L J i` (`PowerLib/Passive/Dq.lean`); the phasor line
+power `S̄ = Ē Ī*` (`PowerLib/Grid/PowerFlow.lean`, `Grid.lineP`).
 
 Family and connection conclusions.
 The module defines no family and states no behaviour: every result is static evidence on the

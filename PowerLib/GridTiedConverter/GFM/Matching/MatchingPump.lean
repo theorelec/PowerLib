@@ -24,37 +24,6 @@ Model boundary.
   DC source slow against the mode (the limits `tendsto_dcSource`, `tendsto_filter` and
   `springSensitivity_mode` below).
 
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §3 (matching core: `C λ² + k_dc λ/(1 + τλ) + ω_b K ω_f/(λ + ω_f) = 0`,
-`Ω_m² ≈ ω_b K (1 + κ_dc)/C`, `κ_dc = k_dc/(τ ω_b K)`), Table 6 (matching row:
-`c_κ = (4 + 3κ_dc)/(3(1 + κ_dc))`, `z⁽¹⁾_{θ_c} = −1/(3(1 + κ_dc))`, `|S_m| ∈ [1, 4/3]`).
-
-Results.
-* `hasFDerivAt_field`, `hasDerivAt_field_input` — the Jacobian (`jacobian K`) and the input
-  vector `(−1, 0, 0, 0)` of the grid frequency.
-* `Dm`, `charPoly` — `C τ det(sI − A₀) = D_m(s) = (1 + τs)(s + ω_f)(C s² + G s) + k_dc s (s + ω_f) +
-  ω_b K ω_f (1 + τ s)`; `charEq_iff` — for `(1 + τs)(s + ω_f) ≠ 0`, `s` is a root iff
-  `C s² + G s + k_dc s/(1 + τs) + ω_b K ω_f/(s + ω_f) = 0` (the source's equation, with `G`).
-* `tendsto_dcSource`, `tendsto_filter` — `k_s τ s/(1 + τ s) → k_s` as `τ → ∞` (`k_dc = k_s τ`,
-  `s ≠ 0`) and `ω_f/(s + ω_f) → 1` as `ω_f → ∞`: in these limits the equation becomes
-  `C s² + G s + k_s + ω_b K = 0`, the spring swing.
-* `spring_frequency` — `(k_s/ω_b + K)/(C/ω_b) = ω_b K (1 + κ)/C` with `κ = k_s/(ω_b K)`.
-* `springForced_eq`, `springForced_mode` — the spring swing's forced response
-  `z_{θ_c}(s) = K/(M s² + k_s + K)`, equal to `−1/(3(1 + κ))` at `s = 2jΩ`, `Ω² = (k_s + K)/M`,
-  `κ = k_s/K`; `springSensitivity_mode` — `S = 1 − z_{θ_c} = (4 + 3κ)/(3(1 + κ))`.
-* `springSensitivity_bounds` — `1 < c_κ ≤ 4/3` for `κ ≥ 0`, and `c_κ` is strictly decreasing
-  (`springSensitivity_strictAntiOn`).
-* The damping budget (14) as first-order derivatives at the spring-swing point (`C s² + k_s + W`,
-  `W = ω_b K`, roots `±jΩ`, `Ω² = (k_s + W)/C`, `κ = k_s/W`), from a differentiable root branch of
-  `P + p Q` (`Modal.exists_root_branch_affine`), with the decay rate `σ = −Re λ` of the branch:
-  `damping_dcSource` — along `ε₁ = 1/τ` (with
-  `k_dc = k_s τ`) the root branch has `dλ/dε₁ = −k_s/(2CΩ²)`, so `dσ/dε₁ = κ/(2(1 + κ))`;
-  `damping_filter` — along `ε₂ = 1/ω_f`, `dλ/dε₂ = W/(2C)`, so `dσ/dε₂ = −Ω²/(2(1 + κ))`;
-  `damping_conductance` — along `G`, `dλ/dG = −1/(2C)`, so `dσ/dG = 1/(2C)`. All three
-  derivatives are real: the mode frequency `Ω_m² = ω_b K (1 + κ)/C` holds to first order. These are
-  the first three terms of (14), `(1 + κ)σ/Ω ≈ κ/(2Ωτ) − Ω/(2ω_f) + (1 + κ)G/(2CΩ)`; the network
-  resistance term is outside this model.
-
 Family and connection conclusions.
 None: static evidence on the matching core (Jacobian, characteristic equation, limits, kinematic
 factor of the spring-swing reading).

@@ -19,35 +19,9 @@ Scope.
   * `guardPotential α l₁ r = α r²/2 - l₁ r⁴/4`, the potential with `ṙ = -U'(r)`: the well is at
     `r = 0`, the barrier top at `guardRadius α l₁ = √(α/l₁)`.
   * `barrierHeight α l₁ = α²/(4 l₁)` and the asymptotic prefactor `guardPrefactor`.
-* The amplitude coordinate and the factor conventions are those of the source notes; the
+* The amplitude coordinate and the factor conventions are fixed here; the
   relation between this scalar normal form and any concrete converter model is not formalized
   here.
-
-Source: internal notes §1.2, §1.3, §1.5;
-internal notes §3–§4 (the same `ΔU = α²/(4 l₁)`,
-proved once here); internal notes
-("κ 领头阶与潜伏对数律": `d ṙ/dr |_{r_c} = +2α`); internal notes §1.6 (lifetime
-sensitivity).
-
-Results.
-* `U = −Potential.doubleWell α l₁` by definition (`PowerLib/Potential/DoubleWell.lean`), so
-  `U'(r_c) = 0` is `Potential.doubleWell_critical_iff` (`guardDrift` is the derivative of the
-  double well).
-* `hasDerivAt_guardPotential`, `guardPotential_barrier` (from `Potential.doubleWell_barrier`),
-  `deriv2_guardPotential_guardRadius`, `deriv3_guardPotential_guardRadius_ne_zero`,
-  `guardPotential_scaled` — `ṙ = -U'(r)`,
-  `ΔU = U(r_c) - U(0) = α²/(4 l₁)`, `U''(r_c) = -2α`, `U'''(r) = -6 l₁ r` (so `U'''(r_c) ≠ 0`,
-  the endpoint hypothesis of the endpoint Laplace expansion), and
-  `U(u r_c) - U(r_c) = -ΔU (u² - 1)²`, which equals `-9 ΔU` at `u = 2`.
-* `deriv_guardDrift_guardRadius` — the unstable Floquet exponent of the truncated normal form at
-  the cycle radius: `d(ṙ)/dr |_{r_c} = +2α`, independent of `l₁` (the leading-order `κ = 2α`).
-* `guardPrefactor_eq`, `log_prefactor_mul_exp` — `ln T = X + ln P` with
-  `P = (√π/2) √(D̃ l₁)/α² = √π/(4 α √X)` for `X = ΔU/D̃`.
-* `lifetime_ratio` — lifetime sensitivity: for `T(α) = c α⁻² e^{α²/(4 l D)}` and
-  `X = α²/(4 l D)`, `T(α(1+ε))/T(α) = e^{X[(1+ε)²−1]}/(1+ε)²`; at `X = 10`, `ε = 0.1` it lies
-  in `(6.74, 6.76)`, versus `8.16 < e^{2.1} < 8.17` for the exponential factor alone
-  (`lifetime_ratio_num_gt`, `lifetime_ratio_num_lt`, `lifetime_exp_factor_num_gt`,
-  `exp_tenth_gt`, `exp_tenth_lt`, `exp_two_point_one_gt`, `exp_two_point_one_lt`).
 -/
 
 noncomputable section
@@ -180,7 +154,7 @@ endpoint in the sense of the endpoint Laplace expansion. -/
 
 /-! ## Lifetime sensitivity of `T(α) = c α⁻² e^{α²/(4 l D)}` -/
 
-/-- **Lifetime ratio (§1.6)**: for `T(α) = c α⁻² e^{α²/(4 l D)}` and `X = α²/(4 l D)`,
+/-- **Lifetime ratio**: for `T(α) = c α⁻² e^{α²/(4 l D)}` and `X = α²/(4 l D)`,
 `T(α(1+ε))/T(α) = e^{X[(1+ε)²−1]}/(1+ε)²`. -/
 @[tmio T, powerlib_foundation] theorem lifetime_ratio {c α l D ε : ℝ} (hc : c ≠ 0) (hα : α ≠ 0)
     (hε : 1 + ε ≠ 0) :
@@ -230,8 +204,7 @@ endpoint in the sense of the endpoint Laplace expansion. -/
   rw [e]
   nlinarith [mul_pos p0 p0, mul_lt_mul'' u0 u0 (by positivity) (by positivity)]
 
-/-- **Numeric check (§1.6)**: at `X = 10`, `ε = 0.1` the ratio `e^{10·0.21}/1.21` exceeds `6.74`
-(the note's closed form `6.75`). -/
+/-- **Numeric check**: at `X = 10`, `ε = 0.1` the ratio `e^{10·0.21}/1.21` exceeds `6.74`. -/
 @[tmio T, powerlib_foundation] theorem lifetime_ratio_num_gt :
     6.74 < exp ((10 : ℝ) * ((1 + 0.1) ^ 2 - 1)) / (1 + 0.1) ^ 2 := by
   have e : (10 : ℝ) * ((1 + 0.1) ^ 2 - 1) = 2.1 := by norm_num
@@ -239,8 +212,8 @@ endpoint in the sense of the endpoint Laplace expansion. -/
   have l := exp_two_point_one_gt
   rw [lt_div_iff₀ (by norm_num)]; nlinarith
 
-/-- **Numeric check (§1.6)**: at `X = 10`, `ε = 0.1` the ratio `e^{10·0.21}/1.21` is below `6.76`
-(the note's closed form `6.75`). -/
+/-- **Numeric check**: at `X = 10`, `ε = 0.1` the ratio `e^{10·0.21}/1.21` is below `6.76`.
+-/
 @[tmio T, powerlib_foundation] theorem lifetime_ratio_num_lt :
     exp ((10 : ℝ) * ((1 + 0.1) ^ 2 - 1)) / (1 + 0.1) ^ 2 < 6.76 := by
   have e : (10 : ℝ) * ((1 + 0.1) ^ 2 - 1) = 2.1 := by norm_num
@@ -248,7 +221,7 @@ endpoint in the sense of the endpoint Laplace expansion. -/
   have u := exp_two_point_one_lt
   rw [div_lt_iff₀ (by norm_num)]; nlinarith
 
-/-- **Numeric check (§1.6)**: at `X = 10`, `ε = 0.1` the exponential factor `e^{10·0.21}` alone
+/-- **Numeric check**: at `X = 10`, `ε = 0.1` the exponential factor `e^{10·0.21}` alone
 exceeds `8.16`. -/
 @[tmio T, powerlib_foundation] theorem lifetime_exp_factor_num_gt :
     8.16 < exp ((10 : ℝ) * ((1 + 0.1) ^ 2 - 1)) := by

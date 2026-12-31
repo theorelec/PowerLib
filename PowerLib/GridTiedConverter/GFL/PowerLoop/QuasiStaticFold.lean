@@ -6,8 +6,7 @@ import PowerLib.Dynamics.Degenerate.WeakFocus
 
 /-! # Quasi-static three-state GFL: the fold of the Routh–Hurwitz region
 
-Port current IN-positive (the project conventions §D1); active power absorbed-positive (§D3).
-
+Port current IN-positive; active power absorbed-positive.
 
 Model boundary.
 The model of `PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStatic.lean`, unchanged: a single
@@ -20,28 +19,6 @@ and absorbed reference `P_ref`. SRF-PLL `θ̇ = k_p v_q + k_i x`, `ẋ = v_q`,
 no line dynamics, resistance, dc link, PWM, delay or limiter. All statements are local, about the
 full nonlinear field translated to the selected point `(θ*, 0, i_d*)`
 (`QuasiStatic.Model.field`).
-
-Source: internal notes (差别二 `P_SN = 3V²/(4X_g)`, 折叠角 45°; 推论二 准静态无
-Hopf); the source's Python model class GFLQuasiStatic in
-`.../archive/simulation/src/gfl_gfm_contrast_sim/models.py`.
-
-Results.
-The fold (static). At a balanced point write `A = V cos θ*`, `B = V sin θ* = −X_g i_d*`,
-`κ = (3/2) k_P`, `ι' = −X_g (i_d − i_d*)` (the source's `X_g (I_d − I_d*)` with `I_d = −i_d`;
-the generic parameter `Xg` of the fold function is `−X_g`). On the fold `cos 2θ* = 0`
-(`B² = A²`, the transmission limit `P_ref = ±P_SN`) the Jacobian
-`[[−k_pA, k_i, k_p], [−A, 0, 1], [κA², 0, −κA]]` (coordinates `(φ, x, ι')`) has the left null
-vector `(0, κA, 1)`: `u = κA x + ι'` has
-`u̇ = κ[(1 − cos φ)(2AB + Aι') + Bι' sin φ]`, whose quadratic part `κBφ(Aφ + ι')` does not vanish
-on the right null vector `(1, 0, A)` — a saddle-node. The fold function
-`foldU = −(B/A) u + S(φ, x, ι')` with the explicit quadratic form `S` (SymPy solution of the
-singular Lyapunov equation, `fold_quad_identity`:
-`2(Sz)·(Jz) − κAφ(Aφ + ι') = −(κA²φ² + 2k_i(k_p + κ)x² + κι'²)`) has
-`U̇ = −(κA²φ² + 2k_i(k_p + κ)x² + κι'²) + O(s³)`, negative on a punctured neighbourhood for
-`k_p, k_i, k_P > 0`, while `U = −t B² − t² B² < 0` along `(φ, x, ι') = t(B, 0, AB)`.
-`foldU` is the three-variable polynomial `Dynamics.Degenerate.poly3` of the term list `foldTerms`;
-its derivative and smoothness (`hasFDerivAt_foldU`, `contDiff_foldU`) are those of `poly3`
-(`Dynamics.Degenerate.hasFDerivAt_poly3`, `contDiff_poly3`).
 
 Family and connection conclusions.
 * `mem_den_unstable_of_fold`: positive gains, balanced point, `V cos θ* > 0`, `cos 2θ* = 0` ⇒
@@ -58,11 +35,6 @@ Family and connection conclusions.
   Outside positive gains the local asymptotic translation is not exact
   (`QuasiStatic.not_exact_locallyAsymptoticallyStable`,
   `PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStaticFoldHopf.lean`).
-
-Correction: the source attributes a Bogdanov–Takens (double-zero, "BT 型退化") degeneracy to the
-quasi-static boundary, following its form-B reference; in this three-state model with positive
-gains the fold has a simple zero eigenvalue (`a₀ = 0`, `a₁ = V k_i cos θ* > 0`, `a₂ > 0`): it is a
-saddle-node, and it is unstable.
 -/
 
 noncomputable section

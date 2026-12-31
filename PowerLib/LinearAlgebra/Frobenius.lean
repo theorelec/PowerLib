@@ -14,14 +14,6 @@ Source: Mathlib's Frobenius matrix norm (`Mathlib.Analysis.Matrix.Normed`); the 
 does not derive this structure from the scoped norm, and the LeanForControl module
 `LinearSystems.Stability.Continuous.LyapunovEquation` supplies it as a local instance in the
 same way.
-
-Results.
-* `frobeniusENormedAddMonoid`: the `ENormedAddMonoid` structure of the Frobenius
-  `NormedAddCommGroup`. It is not a global instance, since the Frobenius norm is itself scoped:
-  a module enables it with `open scoped Matrix.Norms.Frobenius` and
-  `attribute [local instance] PowerLib.LinearAlgebra.frobeniusENormedAddMonoid`
-  (`Stochastic/LyapunovCovariance`, `Estimation/KalmanPredict`, `Estimation/KalmanLTV`,
-  `PowerSystem/Frequency/StochasticCOI`).
 -/
 
 noncomputable section

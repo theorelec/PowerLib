@@ -20,15 +20,8 @@ Scope.
   complexification `A.map (algebraMap ℝ ℂ)`. Definitions only; no model family.
 
 Source: the Jordan decomposition (Horn and Johnson, *Matrix Analysis*, §3.1–3.3: the index of an
-eigenvalue as its multiplicity in the minimal polynomial); audit item `U12 F10` of this library
-(the semisimplicity condition and the index were written out inline in each statement). Read by
-`PowerLib/LTI/PowerBounded.lean`, `PowerLib/Map/ExactRate.lean`,
-`PowerLib/LinearAlgebra/ResolventGrowth.lean` and the boundary-rate and multiplier files of
-`PowerLib/Periodic` and non-public work.
-
-Results.
-* `eigIndex` — the index of an eigenvalue (multiplicity in the minimal polynomial).
-* `SemisimpleAt` — `(A − μ)² v = 0 → (A − μ) v = 0` for every `v`.
+eigenvalue as its multiplicity in the minimal polynomial); audit item `U12 F10` of this library (the
+semisimplicity condition and the index were written out inline in each statement).
 
 Corrections.
 None.

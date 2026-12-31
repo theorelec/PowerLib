@@ -62,27 +62,6 @@ Anosov foliations", Ergodic Theory Dynam. Systems 19 (1999) (stable foliations n
 Lipschitz); the open item of `PowerLib/Map/CenterReduction.lean` (Scope: "`r` Lyapunov stable
 (not asymptotically) ⇒ `G` Lyapunov stable" needs the asymptotic phase).
 
-Results.
-* Maps: `phaseApprox` (`φ_N(p) = r^{−N}((F^N p)₁)`), `asymptoticPhase` (`φ`, their limit).
-* The inverse of the reduced map: `reducedMap_invFun`, `invFun_reducedMap`,
-  `le_norm_iterate_invFun_sub` (`(a − ε)^N ‖r^{−N} z − r^{−N} z'‖ ≤ ‖z − z'‖`),
-  `le_norm_iterate_reducedMap_sub` (`(a − ε)^k ‖x − x'‖ ≤ ‖rᵏ x − rᵏ x'‖`),
-  `continuous_invFun_reducedMap`.
-* Convergence: `norm_phaseApprox_succ_sub_le` (the increments, `ε (b + 2ε)^N ‖p₂ − h p₁‖ /
-  (a − ε)^{N+1}`), `tendsto_phaseApprox`, `norm_phaseApprox_sub_le` (the tail,
-  `ε ‖p₂ − h p₁‖ μ^N/(a − b − 3ε)`), `norm_sub_asymptoticPhase_le` (`‖p₁ − φ(p)‖ ≤
-  ε ‖p₂ − h p₁‖/(a − b − 3ε)`).
-* Properties: `asymptoticPhase_splitMap` (`φ(F p) = r(φ(p))`), `asymptoticPhase_iterate`,
-  `asymptoticPhase_graph` (`φ(x, h x) = x`, so `φ(0) = 0` when `h 0 = 0`),
-  `norm_asymptoticPhase_le`, `eq_asymptoticPhase` (uniqueness), `continuous_asymptoticPhase`.
-* **The theorem** `norm_iterate_sub_asymptoticPhase_le`:
-  `‖Fᵏ p − Fᵏ(φ p, h(φ p))‖ ≤ (1 + ε/(a − b − 3ε)) (b + 2ε)ᵏ ‖p₂ − h(p₁)‖`, with its centre part
-  `norm_iterate_fst_sub_asymptoticPhase_le`; the local form `exists_local_asymptoticPhase`.
-* **Reduction principle, completed**: `lyapunovStable_of_reduced` (`r` Lyapunov stable ⇒ `G`
-  Lyapunov stable), `lyapunovStable_iff` (`G` Lyapunov stable ⇔ `r` Lyapunov stable; negated,
-  `G` unstable ⇔ `r` unstable), with `lyapunovStable_reduced` and `unstable_of_reduced` of
-  `PowerLib/Map/CenterReduction.lean` as the other directions.
-
 Corrections.
 None: an extension (the asymptotic phase, and the transfer of Lyapunov stability and instability
 in both directions, which `PowerLib/Map/CenterReduction.lean` left open).

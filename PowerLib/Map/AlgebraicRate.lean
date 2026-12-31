@@ -46,16 +46,6 @@ Bifurcation Theory* (3rd ed.), §9.5); Bernoulli's inequality. Used for the two-
 `StrongResonanceBoundary.r14Example_fast_ray`) and `‖Fᵏ y‖ ≳ k^{−1/4}` off a sector around the
 fast ray (`pow_iterate_lower`).
 
-Results.
-* `pow_mul_one_add_le_of_step`, `le_pow_mul_one_add_of_step` — one step.
-* **`pow_iterate_upper`**, **`pow_iterate_lower`** — along a sequence.
-* **`rate_of_lyapunov_pow`**, **`norm_rate_of_lyapunov_pow`**, `norm_lower_rate_of_step` — along
-  the orbits of a map.
-* `tendsto_threshold_of_lower_rate` — the threshold of a lower rate is not uniform in the start.
-* `lower_of_bound`, `eventually_two_mul_norm_sub_lt`, `lower_of_shadow`, `rate_of_shadow` —
-  eventual rates of sequences: from a uniform bound `Z ≤ B u_k (1 + B k Z)`, and along a
-  geometric shadowing `‖u_k − v_k‖ ≤ c ϑᵏ` (any seminormed group).
-
 Corrections.
 None: an extension (two-sided algebraic rates from a Lyapunov function).
 

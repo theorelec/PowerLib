@@ -13,19 +13,6 @@ Scope.
 Source: elementary analysis; used by the d-axis-priority current limiter
 (`PowerLib/GridTiedConverter/GFM/Limiting/DAxisPriority.lean`) and the PI current loop under the
 inverter's modulation voltage limit (`PowerLib/GridTiedConverter/CurrentControl/VoltageLimit.lean`).
-
-Results.
-* `clampSym_of_abs_le`: a value in range passes unchanged.
-* `abs_clampSym_le`: the clamped value is bounded by the limit, `|clampSym r x| ≤ |r|` (squared:
-  `sq_le_sq.mpr`).
-* `clampSym_nonneg`, `clampSym_nonpos`: with `r ≥ 0` the sign is kept.
-* `clampSym_eventually_eq`: beyond the limit the clamp is constant near the value.
-* `abs_clampSym_sub_le`, `lipschitzWith_clampSym`, `continuous_clampSym`: the clamp is
-  `1`-Lipschitz, hence continuous (the coordinate clamp of `ℂ`,
-  non-public work, the cut-off oscillator of
-  non-public work, the coordinatewise clamp
-  `Periodic.clampVec` and the describing function of saturation read it).
-* `clampSym_ne_of_lt_abs`: with `r ≥ 0`, a value beyond the limit is changed.
 -/
 
 noncomputable section

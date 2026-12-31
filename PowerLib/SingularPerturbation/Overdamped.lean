@@ -9,30 +9,11 @@ flow, and the corrected multiscale rescaling.
 Model boundary.
 * Scalar Newton form `m θ̈ + γ θ̇ + V'(θ) = F(t)` with constant `m, γ`; potential `V`
   differentiable (`C²` where stated); deterministic trajectories for the energy identity.
-* The density statement of §1.2/§1.7 is not restated here: the Smoluchowski Fokker–Planck flux
+* The density statement/ is not restated here: the Smoluchowski Fokker–Planck flux
   `J = −(V'/γ) p − (D/γ) p'` is `Stochastic.FP.flux1 (−V'/γ) (2D/γ) p`, and the Boltzmann density
   `p = e^{−V/D}/Z` (`Stochastic.FP.gibbs`) makes it vanish identically
   (`Stochastic.FP.gibbs_flux`, mobility `1/γ`); under the integrability premise `∫ e^{−V/D} < ∞`
-  (which the note leaves implicit) it is a probability density (`Stochastic.FP.gibbs_normalized`).
-
-Source: internal notes §1.2 (Smoluchowski equation, Boltzmann
-stationary density `p ∝ exp(−V/D)`), §1.3 (multiscale rescaling), §1.5 (energy dissipation),
-§1.7 (stationary Fokker–Planck check).
-
-Results.
-* `energy_balance` — along every trajectory, `d/dt [½ m θ̇² + V(θ)] = −γ θ̇² + F θ̇`.
-* `gradientFlow_locallyExponentiallyStable` — an application of
-  `hurwitz_linearization_locally_exponentially_stable`: the overdamped flow
-  `θ̇ = −V'(θ)/γ` (`V ∈ C²`, `γ > 0`) is locally exponentially stable at every critical point
-  with `V''(θ*) > 0`.
-* `rescaled_equation`, `note_rescaling_false` — the exact rescaled equation and the
-  counterexample to the note's rescaling (see Corrections).
-
-Corrections.
-* §1.3: with `κ = V''_max > 0`, `τ_V = γ/κ`, `ϑ(s) = θ(τ_V s)`, the exact rescaled equation is
-  `ε² ϑ'' + ϑ' + V'(ϑ)/κ = F(τ_V s)/κ` with `ε² = mκ/γ²` (`rescaled_equation`); the note's
-  `ε = √(m/(γ² τ_V))` and `ε² ϑ'' + ε ϑ' + V'(ϑ) = F` are wrong: for `m = κ = 1`, `γ = 2`,
-  `V' = F = 0` the solution `θ = e^{−2t}` violates the note's equation (`note_rescaling_false`).
+ it is a probability density (`Stochastic.FP.gibbs_normalized`).
 -/
 
 noncomputable section
@@ -123,7 +104,7 @@ def gradField (V : ℝ → ℝ) (γ : ℝ) (y : Dynamics.State 1) : Dynamics.Sta
   · have := ((hω (τV * s)).comp s ((hasDerivAt_id' s).const_mul τV)).const_mul τV
     exact this.congr_deriv (by ring)
 
-/-- The note's rescaled equation `ε² ϑ'' + ε ϑ' + V'(ϑ) = F` with `ε² = m/(γ² τ_V)` fails:
+/-- The uncorrected rescaled equation `ε² ϑ'' + ε ϑ' + V'(ϑ) = F` with `ε² = m/(γ² τ_V)` fails:
 `m = κ = 1`, `γ = 2` (`τ_V = 2`, `ε² = 1/8`), `V' = F = 0`, `θ(t) = e^{−2t}` solves the original
 equation, but `ϑ(s) = e^{−4s}` gives `ε² ϑ''(0) + ε ϑ'(0) = 2 − √2 ≠ 0`. -/
 @[tmio T, powerlib_foundation] theorem note_rescaling_false :

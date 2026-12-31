@@ -31,35 +31,8 @@ Model boundary.
 
 Source: the coupled-inductor circuit model (symmetric inductance matrix, coupling coefficient
 `k = M / √(L₁ L₂)`, leakage coefficient `σ = 1 − k²`, T equivalent and reflected impedance) of
-standard circuit theory; the flux–current algebra of the induction machine (internal
-internal notes §1.1–§1.4, internal notes §1.2,
-internal notes §1.2), here for every coupled pair; the two-port algebra
-of `PowerLib/Grid/TwoPort.lean`.
-
-Results.
-* `Coupled` (`primary`, `secondary`, `M`), `flux₁`, `flux₂` (on complex currents: phasors or
-  space vectors), `magneticEnergy` (`L₁ i₁²/2 + M i₁ i₂ + L₂ i₂²/2`), `leakage`
-  (`σ = 1 − M²/(L₁ L₂)`), `coupling` (`k = M/√(L₁ L₂)`), `impedanceMatrix`, `inputImpedance`, the
-  T arms `teePrimary`, `teeSecondary`, `teeShunt`, `swap` (the windings exchanged).
-* Exchanging the windings: `swap_primary`, `swap_secondary`, `swap_M`, `swap_swap`, `flux₁_swap`,
-  `flux₂_swap` (`ψ₁` of `w.swap` at `(i₂, i₁)` is `ψ₂` of `w`), `flux₁_conj`, `flux₂_conj` (the
-  flux of conjugate currents is the conjugate flux).
-* Coupling: `coupling_sq` (`k² = M²/(L₁ L₂)`), `leakage_eq` (`σ = 1 − k²`), `abs_coupling_lt_one`
-  (`|k| < 1` for a pair with `M² < L₁ L₂`).
-* Energy: `two_mul_magneticEnergy` (`2 L₁ W = (L₁ i₁ + M i₂)² + (L₁ L₂ − M²) i₂²`),
-  `magneticEnergy_pos_iff` (the stored energy is positive at every nonzero current pair **iff**
-  `L₁ > 0` and `M² < L₁ L₂`), `hasDerivAt_magneticEnergy` (the stored energy changes at the
-  power `e₁ i₁ + e₂ i₂` delivered by the inductive voltages).
-* Flux–current algebra: `current₂_eq` (`i₂ = (ψ₂ − M i₁)/L₂`), `current₁_eq`
-  (`i₁ = (ψ₁ − (M/L₂) ψ₂)/(σ L₁)`), `flux₂_eq_leakage` (`ψ₂ = (L₂/M)(ψ₁ − σ L₁ i₁)`),
-  `im_conj_flux₁_mul` (`Im(ψ̄₁ i₁) = (M/L₂) Im(ψ̄₂ i₁)`), `normSq_flux₁`, `normSq_flux₂`
-  (`|ψ₁|² = L₁²|i₁|² + M²|i₂|² + 2L₁M Re(i₁ ī₂)` and its secondary counterpart: in-phase
-  currents add their flux, opposite currents cancel it).
-* Frequency domain: `impedanceMatrix_eq_tee` (the pair is the T network of the arms
-  `(R₁, L₁ − M, S₁)`, `(R₂, L₂ − M, S₂)` and the shunt inductor `M`), `inputImpedance_jω` (with
-  port 2 terminated by `Z_L`, `Z_in(jω) = Z₁(jω) + (ωM)²/(Z₂(jω) + Z_L)`: the reflected
-  impedance; the port relations themselves are `Grid.TwoPort.terminated_current`,
-  `Grid.TwoPort.terminated_input`).
+standard circuit theory; the flux–current algebra of the induction machine, here for every coupled
+pair; the two-port algebra of `PowerLib/Grid/TwoPort.lean`.
 -/
 
 noncomputable section

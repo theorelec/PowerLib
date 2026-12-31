@@ -24,56 +24,6 @@ Source: Khalil, *Nonlinear Systems* (3rd ed.), Theorem 4.1 (local Lyapunov theor
 Lyapunov coefficient, homological equations) for the construction. The coefficients of
 `hopfW3`, `hopfW4`, `hopfH2` were computed with SymPy (untrusted) and are checked by the kernel
 (`field_simp; ring`).
-
-Results.
-* The strict Lyapunov theorem on a punctured ball that the weak-focus criterion below applies is
-  `Dynamics.localAsymptoticStable_of_lie_neg` (`PowerLib/Dynamics/Lyapunov.lean`): no global
-  sublevel set `{V ≤ c}` has to be compact, so `V` may be a polynomial that is indefinite far from
-  the equilibrium.
-* Polynomials in three real variables. `poly3 l a b c = Σ κ a^i b^j c^k` over a list
-  `l` of terms `(κ, i, j, k)` (additive over concatenation, `poly3_append`), its directional
-  derivative `dpoly3`, the derivative of
-  `z ↦ poly3 l (ℓa z) (ℓb z) (ℓc z)` for continuous linear functionals `ℓa, ℓb, ℓc`
-  (`fderiv_poly3_apply`, `contDiff_poly3`), linearity of the derivative in the
-  direction (`dpoly3_add_smul`) and the bounds of homogeneous polynomials:
-  `|poly3 l a b c| ≤ (Σ |κ|) N^d` for degree `d`, and
-  `|dpoly3 l a b c da db dc| ≤ (Σ |κ| (d + 1)) N^d` for degree `d + 1`, when `|a|, |b|, |c| ≤ N`
-  and `|da|, |db|, |dc| ≤ 1` (`abs_poly3_le`, `abs_dpoly3_le`). Weighted bounds
-  (`isBigO_poly3_weight`): if every monomial `a^i b^j c^k` has weight `i + j + 2k ≥ k₀`, the
-  polynomial is `O(s^{k₀})` when `a, b = O(s)`, `c = O(s²)` and `s → 0` (the weights of a
-  centre-manifold expansion).
-* A Hopf point with one stable real eigenvalue. In coordinates `w = (a, b, c)` the normal form is
-  `ȧ = b`, `ḃ = −H a − G`, `ċ = −λ c − G` (`H, λ > 0`): the linearization has eigenvalues
-  `±i√H` and `−λ`, and one scalar `G = g₂ ξ² + g₃ ξ³ + O(ξ⁴)` of `ξ = (λ a − b + c)/(H + λ²)`
-  forces the oscillator and the stable mode. The explicit cubic and quartic polynomials
-  `W₃ = WeakFocus.hopfW3`, `W₄ = WeakFocus.hopfW4` solve the homological equations
-  (`hopfW3_homological`, `hopfW4_homological`), so that for
-  `W = H a² + b² + c² + W₃ + W₄`, up to order four,
-  `Ẇ = −2λ (c − h₂(a, b))² − κ / (4 H² λ (H + λ²)² (4H + λ²)) · (H a² + b²)²`, where
-  `h₂ = WeakFocus.hopfH2` is the quadratic part of the centre manifold and
-  `κ = 2 g₂² (8H + λ²) − 3 H λ g₃ (4H + λ²)` (`hopfCoeff`). The term `−2λ(c − h₂)²`
-  absorbs the centre manifold; no centre-manifold theorem is used.
-* `localAsymptoticStable_of_hopf_weakFocus`: a `C¹` field conjugate, through an
-  injective linear map `T`, to this normal form with an `O(ξ⁴)` remainder has a locally
-  asymptotically stable origin when `κ > 0`. The linearization is not Hurwitz, so the origin is a
-  weak focus: asymptotically, not exponentially, stable. (`κ > 0` says that the averaged radial
-  rate of the normal form is negative; it is the sign condition `l₁ < 0` on the first Lyapunov
-  coefficient, `NormalForm.LyapunovCoefficient.firstLyapunov_weakFocus`.)
-* Planar sine–Liénard weak focus (`φ̇ = αw + βN(φ)`, `ẇ = −Aφ + N(φ)` with
-  `N(φ) = A(φ − sin φ) + B(1 − cos φ)`, `hopfN`, and its cubic Taylor polynomial `hopfN3`):
-  `hopfN_sub_hopfN3_isBigO` (`N − N₃ = O(φ⁴)`); the polynomial `lyapPoly` (quadratic form plus six
-  cubic / quartic monomials), its partial derivatives `lyapPolyφ`, `lyapPolyw` and its derivative
-  and smoothness in the coordinates `φ = z₀`, `w = z₁ − b z₀` (`hasFDerivAt_lyapPoly`,
-  `contDiff_lyapPoly`); the normal-form Lyapunov polynomial `hopfW` (`hopfWφ`, `hopfWw`) with
-  `hopf_lie_poly`: along the cubic truncation its derivative is `−κ (φ² + (α/A) w²)²` up to eight
-  monomials of degree five and six, `κ = hopfκ A B β = −β(A² + B²)/(16A)` (coefficients from
-  SymPy, checked by `field_simp; ring`). Stability of a `C¹` field `g` in this normal form
-  (`α ≠ 0`, `α/A > 0`): locally asymptotically stable for `κ > 0`
-  (`localAsymptoticStable_of_sineLienard`, `hopfW` a strict Lyapunov function near the origin),
-  unstable for `κ < 0` (`unstable_of_sineLienard`, Chetaev with `hopfW`), and not locally
-  asymptotically stable for `β = 0` (`not_localAsymptoticStable_of_sineLienard_conservative`, the
-  conserved energy `α w²/2 + A(1 − cos φ) − B(φ − sin φ)`); the remainder estimates use the
-  sheared size `|φ| + |w|`.
 -/
 
 noncomputable section

@@ -16,14 +16,8 @@ Scope.
 * The conclusion is the convergence of one orbit to a set (`𝓝ˢ Z`); the ω-limit set is Mathlib's
   `omegaLimit`.
 
-Source: internal notes §1.4 (LaSalle invariance principle);
-H. K. Khalil, *Nonlinear Systems* (3rd ed.), Lemma 4.1 and Theorem 4.4 (a bounded orbit converges
-to its ω-limit set, which is invariant and on which `V` is constant).
-
-Results.
-* `tendsto_nhdsSet_of_antitone`: `x(t) ∈ B` for `t ≥ 0` (`B` compact), `V` continuous and
-  nonincreasing along `x(·)`, and every `p ∈ B` with `V(φ_t p) = V(p)` for all `t ≥ 0` lies in
-  `Z` ⇒ `x(t) → Z` (`Tendsto x atTop (𝓝ˢ Z)`).
+Source: H. K. Khalil, *Nonlinear Systems* (3rd ed.), Lemma 4.1 and Theorem 4.4 (a bounded orbit
+converges to its ω-limit set, which is invariant and on which `V` is constant).
 -/
 
 noncomputable section

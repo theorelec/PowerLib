@@ -25,38 +25,9 @@ Model boundary.
   the three-state (power-filter) model has no Gibbs density in the swing energy and its escape
   rate is not formalized (`PowerLib/GridTiedConverter/GFM/Noise/FilterEscape.lean`).
 
-Source: GFM counterpart study, note t2-noise items 5 and 7 (Gibbs density per channel,
-normalizability on the circle, Langer factor; derived and checked symbolically, scratch notes
-outside the repository); Kramers, Physica 7 (1940) 284; Langer, Ann. Phys. 54 (1969) 258;
-Hänggi, Talkner, Borkovec, Rev. Mod. Phys. 62 (1990) 251, §IV; the GFL counterpart
+Source: Kramers, Physica 7 (1940) 284; Langer, Ann. Phys. 54 (1969) 258; Hänggi, Talkner, Borkovec,
+Rev. Mod. Phys. 62 (1990) 251, §IV; the GFL counterpart
 `PowerLib/GridTiedConverter/GFL/Noise/Escape.lean`.
-
-Results.
-* The reading: `kkDrift_eq_field` (the Klein–Kramers drift with the potential `potential` is the
-  classical-machine field), `gibbs_eq_hamiltonian` (`e^{−H/T}` with the machine Hamiltonian),
-  `diffusion_eq_diag` (the diffusion matrix of `GFM.Noise.Params.diffusion` is
-  `diag(ε², a(θ))`).
-* `gibbs_stationary_iff`: without the frequency channel, `e^{−H/T}` solves the stationary
-  Klein–Kramers equation everywhere iff `σ_d² = σ_q²` and `σ_P² + k² σ_q² = 2 D T` (isotropic
-  voltage noise, temperature `T = (σ_P² + k² σ_v²)/(2D)`; the generic
-  `Stochastic.KleinKramers.kkOp_gibbs_eq_zero_iff`); `gibbs_not_stationary_freq`: the grid-frequency
-  channel alone never has a Gibbs stationary density (`D ≠ 0`), whatever `T`
-  (`Stochastic.KleinKramers.kkOp_gibbs_not_stationary`).
-* `gibbs_periodic_iff`: `e^{−H/T}` is a function on the circle iff `P_ref = c₀ = E²R/|Z|²`;
-  `integrable_gibbs_circle`, `partition_circle`: then it is normalizable with
-  `Z = 2π I₀(A/T) √(2π M T)`; `gibbs_not_integrable_plane`: on the whole plane it is never
-  normalizable (`GFL.Noise.Escape.gibbs2_not_integrable`, the potential being bounded above on a
-  half-line). Otherwise no positive differentiable density on the circle is in generalized
-  detailed balance: a stationary state, if any, carries an irreversible probability current
-  (`GFM.Noise.Params.not_genDetailedBalance_of_periodic` in
-  `PowerLib/GridTiedConverter/GFM/Noise/FilterReversibility.lean`).
-* `linearization_eq`, `langer_eigen`, `langer_factor`: at a saddle (`cos(δ − α) < 0`,
-  `κ_b = −A cos(δ − α)`) the linearization `(J − R)∇²H` is `kkJacobian M D κ_b`, with unstable
-  eigenvalue `λ₊` and `λ₊/ω_b = √(1 + ζ_b²) − ζ_b`, `ω_b = √(κ_b/M)`,
-  `ζ_b = GFL.Noise.zetaA M D κ_b` (momentum damping: Langer's textbook factor, `≤ 1`).
-* `langer_factor_mul_gfl`: it is the reciprocal of `√(1 + ζ_b²) + ζ_b`
-  (`GFL.Noise.Escape.langer_factor_mul_textbook`), hence of the GFL factor
-  `λ_b/ω_b` (`GFL.Noise.Escape.langer_factor`) at a GFL saddle with the same damping ratio.
 -/
 
 noncomputable section

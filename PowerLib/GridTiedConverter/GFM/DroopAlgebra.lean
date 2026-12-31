@@ -17,35 +17,6 @@ Static droop laws, the governor and inertia conversions, multi-unit droop sharin
 virtual-inertia energy, each as an identity in its parameters and signals; the line-power,
 complex-power and matching-control identities are pointers to the modules that hold them.
 
-Source: internal notes §1.0–§1.2; internal notes §1.4, §1.6,
-§2.3, §2.4; internal notes §1.1–§1.8.
-
-Results.
-* Complex power `S̄ = V̄ Ī*` in `dq` components (IN-positive current) and the export-positive
-  translation `P^ext = −P^abs`, `Q^ext = −Q^abs` (T-vsg-control §1.1):
-  `Transform.complexPower_expand` (`PowerLib/Transform/ComplexPower.lean`).
-* Inertia conversions `K_d = J ω_s / S_b`, `H = ½ J ω_s² / S_b`, `M_vsm = 2H/ω_s = K_d`
-  (`M_vsm` is `Frequency.LowInertia.electromechanicalTime`)
-  (T-vsg-control §1.0, §1.2; T-gfm-control §1.4).
-* Line powers (export from the source `E ∠ δ` through `R + jX` into `V ∠ 0`) from `S̄ = Ē Ī*`,
-  their partial derivatives at `δ = 0, E = V`, and the rotation `R(β)`, `β = π/2 − θ_l`,
-  that diagonalizes this Jacobian (T-droop-control §1.2): `Grid.linePower`, `Grid.lineP`,
-  `Grid.lineQ`, `Grid.rotation_diagonalizes` (`PowerLib/Grid/PowerFlow.lean`).
-* Static droop `u = u* − K (y − y*)`: DC gain `−K`; shared `Δu` gives
-  `Δy_k / Δy_l = K_l / K_k` (T-droop-control §1.1).
-* Governor `T_g ΔṖ_m = −ΔP_m − K_R Δω` ⇒ `ΔP_m = −K_R/(1 + T_g s) Δω` (T-droop-control §1.3).
-* Multi-unit droop: `ΔP_k = −K_{R,k} Δω`, system droop `Σ K`, steady deviation
-  `Δω = −ΔP_L/(Σ K + D_eff)` (`steadyState_frequency`; with `D_eff = 0`,
-  `ΔP_k = P_k − P*_k` it is the weighted consensus formula `ω = ω_s − (P_L − Σ P*_k)/Σ K_k`),
-  proportional sharing `⇔ K_{R,k} ∝ S_{N,k}` (T-droop-control §1.6–§1.8; T-gfm-control §2.3).
-* Virtual-inertia energy `∫ K_d ω̇ ω = ½ K_d (ω(t)² − ω(t₀)²)` (T-gfm-control §2.4).
-* Matching control `θ̇ = η u_dc`, `C u̇_dc = i_dc − G u_dc − i_x`: the frequency obeys a swing
-  equation with `M = C/η²`, `D = G/η²`, torque `i_dc/η` (T-gfm-control §1.6 table):
-  `GFM.Matching.matching_swing` (`PowerLib/GridTiedConverter/GFM/Matching/Matching.lean`).
-* Rotated droop limits: inductive line `θ_l = π/2` ⇒ `R(β) = I`; resistive line `θ_l = 0` ⇒
-  `(P̂, Q̂) = (−Q, P)` (T-droop-control §1.5): `Grid.rotation_inductive`,
-  `Grid.rotation_resistive`.
-
 Family and connection conclusions.
 None.  The module has no behavioural content; the model identities are static evidence (M, domain:
 `Mvsm_eq_Kd`, `governor_transfer`, `steadyState_frequency`, `proportionalSharing_iff`), the

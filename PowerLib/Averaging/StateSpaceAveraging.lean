@@ -30,36 +30,6 @@ Model boundary.
   `∀ k : ℕ, IsIntegralCurveOn x (fun _ y => A₁ *ᵥ y) (Icc (k * T) (k * T + d * T)) ∧
   IsIntegralCurveOn x (fun _ y => A₂ *ᵥ y) (Icc (k * T + d * T) ((k + 1) * T))` (behaviour is
   defined only in the semantic layer).
-
-Source: internal notes §1.5 (state-space averaging, `O(ε)` agreement on
-the slow time scale; the intra-period ripple bound completes the `O(T)` comparison at every
-instant).
-
-Results.
-* `norm_exp_smul_le`, `norm_exp_smul_sub_one_le` (Banach algebras with `‖1‖ = 1`) —
-  `‖e^{sX}‖ ≤ e^{‖X‖s}`, `‖e^{sX} − 1‖ ≤ ‖X‖ s e^{‖X‖s}` (Grönwall / mean value).
-* `periodMap_sub_exp_le` — one period of the switched system versus the averaged one,
-  `‖e^{(1−d)TA₂} e^{dTA₁} − e^{TĀ}‖ ≤ c T²` for `0 ≤ T ≤ 1` (first-order agreement).
-* `norm_pow_sub_pow_le` — `‖M^k − P^k‖ ≤ k B^k ‖M − P‖` when `‖M‖, ‖P‖ ≤ B`, `B ≥ 1` (from
-  `LinearAlgebra.norm_pow_sub_pow_le`).
-* `switched_sample` — every switched trajectory satisfies
-  `x(kT) = (e^{(1−d)TA₂} e^{dTA₁})^k x(0)` (uniqueness of linear ODE solutions on each
-  subinterval).
-* `hasDerivAt_exp_mulVec` — `t ↦ e^{(t − a)A} v` solves `ẋ = A x`; at `a = 0`, `A = Ā` it
-  says that `x̄(t) = e^{tĀ} x₀` solves the averaged model.
-* `stateSpaceAveraging_error` — for every horizon `L ≥ 0` there is `C` such that for all
-  `T ∈ (0, 1]`, every switched trajectory with `x(0) = x₀`, and every switching instant
-  `kT ≤ L`: `‖x(kT) − x̄(kT)‖ ≤ C T ‖x₀‖`.
-* `switched_ripple` — intra-period ripple: there is `c`, depending only on `A₁`, `A₂`, such that
-  for every `T ∈ (0, 1]`, every switched trajectory, every period `k` and every
-  `t ∈ [kT, (k + 1)T]`: `‖x(t) − x(kT)‖ ≤ c T ‖x(kT)‖` (from `norm_exp_smul_sub_one_le` on the
-  ON and OFF subintervals).
-* `stateSpaceAveraging_error_uniform` — the averaging error is `O(T)` at **every** instant, not
-  only at the switching instants: for every horizon `L ≥ 0` there is `C` with
-  `‖x(t) − x̄(t)‖ ≤ C T ‖x₀‖` for all `t ∈ [0, L]` (sampled error + ripple + the drift
-  `‖e^{sĀ} − 1‖ = O(s)` of the averaged model within the partial period). Auxiliary:
-  `norm_avgMatrix_le`, `norm_periodMap_le`, `norm_exp_smul_le_of_norm_le`,
-  `norm_exp_smul_sub_one_le_of_norm_le`, `exp_add_smul`.
 -/
 
 noncomputable section

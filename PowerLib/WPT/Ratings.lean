@@ -44,22 +44,6 @@ analysis of resonant converters) with the switch current ratings of the bridges;
 `CurrentLimits.reachable_iff` and the power limit `CurrentLimits.power_le`,
 `CurrentLimits.exists_power_eq` (`PowerLib/WPT/CurrentLimits.lean`), and the flux-limited power
 `ReactiveLimits.isGreatest_power₁` (`PowerLib/WPT/ReactiveLimits.lean`).
-
-Results.
-* `ratedRadius₁` (`ρ₁⋆ = min(ρ₁, |ωM| J₂)`), `ratedRadius₂` (`ρ₂⋆ = min(ρ₂, |ωM| J₁)`).
-* `reachable_current_rated_iff` (with current ratings the reachable currents of the lossless
-  resonant link are exactly the bidisk `‖I₁‖ ≤ min(ρ₂/|ωM|, J₁)`, `‖I₂‖ ≤ min(ρ₁/|ωM|, J₂)`;
-  capacitor voltage ratings are the current ratings `J_k = |ω| V_Ck/S_k` of
-  `CurrentLimits.capacitorRating_iff`).
-* `ratings_iff_ratedRadius` (at an operating point of the lossless resonant link:
-  `‖V₁‖ ≤ ρ₁ ∧ ‖V₂‖ ≤ ρ₂ ∧ ‖I₁‖ ≤ J₁ ∧ ‖I₂‖ ≤ J₂ ↔ ‖V₁‖ ≤ ρ₁⋆ ∧ ‖V₂‖ ≤ ρ₂⋆`), `exists_rated_iff`
-  (for every further condition `C` on the operating point, the operating points admissible under
-  bridges and ratings satisfying `C` exist iff those admissible under the rated radii do).
-* `isGreatest_ratedPower` (bridges and current ratings: the exact largest power is
-  `ρ₁⋆ρ₂⋆/|ωM|`), `isGreatest_ratedPower₁` (with a primary flux bound `‖ψ₁‖² ≤ Ψ₁²` as well,
-  whatever the reactive power: the exact largest power is `√(ReactiveLimits.limit₁)` at the rated
-  radii).
-* `copperLoss_le_iff` (a winding with `R > 0` and `P_max ≥ 0`: `R‖I‖² ≤ P_max ↔ ‖I‖ ≤ √(P_max/R)`).
 -/
 
 noncomputable section

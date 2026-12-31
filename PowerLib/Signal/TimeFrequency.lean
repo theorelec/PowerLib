@@ -37,23 +37,6 @@ scales with frequency"); D. Gabor, "Theory of communication", J. IEE 93 (1946); 
 Heisenberg–Weyl inequality as in G. B. Folland, A. Sitaram, "The uncertainty principle: a
 mathematical survey", J. Fourier Anal. Appl. 3 (1997).
 
-Results.
-* `sq_integral_mul_le` — Cauchy–Schwarz for real integrals (discriminant of `∫ (x a + b)² ≥ 0`).
-* `heisenberg` — for every Schwartz `g` and all `t₀`, `ξ₀`:
-  `(∫ |g|²)² ≤ 16π² (∫ (t − t₀)² |g|²)(∫ (ξ − ξ₀)² |𝓕 g|²)`.
-* `energy`, `timeSpread`, `freqSpread`, `energy_pos`, `energy_fourier` (Plancherel),
-  `heisenberg_gabor` (`σ_t² σ_ω² ≥ 1/(16π²)`), `heisenberg_gabor_sqrt` (`σ_t σ_ω ≥ 1/(4π)`).
-* `timeSpread_comp_sub`, `timeSpread_comp_div` — spreads under translation and dilation.
-* STFT: `modulate`, `norm_modulate`, `timeSpread_modulate`, `fourier_modulate`
-  (`𝓕(g e^{2πiξ₀·})(ξ) = 𝓕 g(ξ − ξ₀)`), `spreads_modulate` (the same time and frequency spreads
-  at every analysis frequency).
-* CWT: `dilate`, `fourier_dilate` (`𝓕(g(·/a))(ξ) = a 𝓕 g(aξ)`), `spreads_dilate`
-  (`σ_t²(g_a) = a² σ_t²(g)`, `σ_ω²(g_a) = σ_ω²(g)/a²`), `cwt_product_and_relative_bandwidth`
-  (constant time–bandwidth product and constant relative bandwidth).
-* `resolution_tradeoff` — a window resolving frequencies `δ` apart (`σ_ω ≤ δ`) gives every STFT
-  window, at every analysis frequency, the time spread `σ_t ≥ 1/(4πδ)`; the CWT windows have time
-  spread `a σ_t(g)`, but at every scale still `σ_t σ_ω ≥ 1/(4π)`.
-
 Correction (§3.8). The CWT does not yield good resolution "in both time and frequency" beyond the
 STFT: at every scale its window obeys the same bound `σ_t σ_ω ≥ 1/(4π)` with the same product as
 the mother window (`cwt_product_and_relative_bandwidth`, `resolution_tradeoff`). What it changes

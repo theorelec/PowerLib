@@ -18,14 +18,14 @@ Model boundary.
   current reference `i_d*`; the closed outer loop with ideal current tracking is
   `VoltageControl.lean`).
 * Frame and directions: PLL-aligned dq frame (`v_q = 0`, no PLL dynamics), stiff PCC voltage
-  `v_d = V_d0`, `i_q ≡ 0`; AC current IN-positive (the project conventions §D1); DC source
+  `v_d = V_d0`, `i_q ≡ 0`; AC current IN-positive; DC source
   current `i_src` injected into the capacitor node, constant. Per-unit (no `3/2` factor),
   continuous time.
 * State order `(i_d, ξ, V_dc)`, `ξ = ∫ (i_d* − i_d) dt`; input `i_d*`; output `V_dc`.
 * Equations (nonlinear, `field`): `L i_d' = −R i_d + Kp (i_d* − i_d) + Ki ξ`, `ξ' = i_d* − i_d`,
   `C V_dc' = i_src + P_bridge / V_dc` (`nodeRate`) with `P_bridge = v^conv_d i_d`,
-  `v^conv_d = V_d0 − (Kp (i_d* − i_d) + Ki ξ)` (T-vsc-dc-voltage-control §1.1 with the bridge
-  power of §1.1.1, i.e. the filter loss `R i²` and the inductor energy `L i i'` are kept:
+  `v^conv_d = V_d0 − (Kp (i_d* − i_d) + Ki ξ)` (i.e. the filter loss `R i²` and the inductor energy
+  `L i i'` are kept:
   `P_bridge = V_d0 i − R i² − L i i'`, `vconv_mul_eq_bridgePower`, cf.
   `Passive.SeriesRLC.dq_power_identity`).
   `G_dc = 0`; no delay, PWM or limits.
@@ -33,20 +33,6 @@ Model boundary.
 * Operating point (`eqState`): `i_d = i_d* = I_d0`, `Ki ξ0 = R I_d0`, `V_dc = V0 > 0`, with the
   source current balancing it, `i_src = −I_dc0`, `I_dc0 = (V_d0 − R I_d0) I_d0 / V0`
   (`> 0` rectifier, `< 0` inverter).
-
-Source: internal notes §1.1, §1.1.1, §1.4, §1.5;
-internal notes §1.4.1.
-
-Results.
-* `jacobian_eq`, `input_hasDerivAt`: the small-signal realization `model` (`A`, `B`) is the
-  Jacobian of the nonlinear field and its derivative in `i_d*`, computed with `fderiv`.
-* `transfer_eq`: `ΔV_dc/Δi_d* = ((V_d0 − 2 R I_d0) − s L I_d0) (Kp s + Ki) /
-  ((L s² + (R + Kp) s + Ki)(C V0 s + I_dc0))`: the bridge-power factor of `PowerBalance.lean`
-  (`bridgeTransfer`, the right-half-plane zero `V_d0/(L I_d0)` of §1.5 in rectifier mode when
-  `R = 0`, `bridgeZero_pos_iff`) times the current loop times the DC node.
-  This is the "完整推导" that §1.5 only sketches (`∝ (V_d0 − s L_f I_d0)/(denominator)`).
-* `det_characteristicMatrix`, `isHurwitz_iff` (static): the realization is Hurwitz iff the
-  current loop is (`R + Kp > 0 ∧ Ki > 0`) and `I_dc0 > 0` (rectifier).
 
 Family and connection conclusions.
 * `linearizedFamily : Family CascadeParams Spectral.Requirement 3 1` reads the parameters as the
@@ -64,8 +50,7 @@ Family and connection conclusions.
   `I_dc0 < 0`. `chain_le_semantics`, exact passivity (`Family.IsPort.exact_passive`);
   `mem_den_locallyExponentiallyStable`: rectifier mode with a stable current loop is locally
   exponentially stable; `mem_den_unstable_of_inverter`: in
-  inverter mode (`I_dc0 < 0`) the plant is unstable, whatever the current-loop gains (the
-  open-loop pole `−I_dc0/(C V0)` of §1.4 survives the inner loop).
+  inverter mode (`I_dc0 < 0`) the plant is unstable, whatever the current-loop gains.
   Within `L, C, V0 > 0` the local exponential translation is exact
   (`mem_den_locallyExponentiallyStable_iff`: locally exponentially stable iff `R + Kp > 0`,
   `Ki > 0`, `I_dc0 > 0`; converse linearization for fields that are `C¹` on `V_dc > 0`,

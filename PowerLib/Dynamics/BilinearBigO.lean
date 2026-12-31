@@ -17,9 +17,6 @@ the period-map reductions (`PowerLib/Periodic/FlipReduction.lean`,
 `PowerLib/Map/DegenerateFlipCoefficients.lean`, `PowerLib/Periodic/NeimarkSackerReduction.lean`,
 `PowerLib/Periodic/NeimarkSackerResolvent.lean`, `PowerLib/Periodic/StrongResonanceReduction.lean`).
 
-Results.
-* `isBigO_bilin` — `α = O(g₁)`, `β = O(g₂)` give `B(α, β) = O(g₁ g₂)`.
-
 Corrections.
 None.
 

@@ -17,22 +17,11 @@ Scope.
   `HopfBautinPSCAngle.lean`, `HopfBautinPSCStable.lean`, `QVDroopBautin.lean` and
   `QVDroopVirtualBautin.lean` (same directory).
 
-Source: library infrastructure (no internal note); Mathlib's `Asymptotics` (`IsBigO.of_bound`,
-`IsBigO.trans`, `IsBigO.const_mul_left`) and `tendsto_norm_zero`; `Dynamics.abs_apply_le_norm`
+Source: library infrastructure; Mathlib's `Asymptotics` (`IsBigO.of_bound`, `IsBigO.trans`,
+`IsBigO.const_mul_left`) and `tendsto_norm_zero`; `Dynamics.abs_apply_le_norm`
 (`PowerLib/Dynamics/Coordinates.lean`), `Dynamics.isBigO_pow_of_tendsto`
 (`PowerLib/Dynamics/Calculus.lean`), `Dynamics.Degenerate.isBigO_poly3_weight` and
 `Dynamics.Degenerate.poly3_append` (`PowerLib/Dynamics/Degenerate/WeakFocus.lean`).
-
-Results.
-* `isBigO_apply_norm`: a coordinate `y ↦ y i` is `O(‖y‖)` (along any filter).
-* `isBigO_linear_two`: a linear form `c₀ y₀ + c₁ y₁` on the plane is `O(‖y‖¹)` (along any
-  filter).
-* `isBigO_norm_pow_of_le`: at `0`, `f = O(‖y‖^a)` and `b ≤ a` give `f = O(‖y‖^b)`.
-* `Degenerate.isBigO_poly3_two`: at `0`, the polynomial `poly3 L y₀ y₁ 0` is `O(‖y‖^k)` when every
-  term `(κ, i, j, m)` of `L` has weight `i + j + 2m ≥ k`.
-* `Degenerate.isBigO_sub_poly3_trunc`: an expansion `G = poly3 (L₂ ++ L₃ ++ L₄ ++ L₅) + O(‖y‖⁶)`
-  with `L₄`, `L₅` of weights four and five gives `G − poly3 (L₂ ++ L₃) = O(‖y‖⁴)` and
-  `G − poly3 (L₂ ++ L₃ ++ L₄) = O(‖y‖⁵)` (the tails of the quintic jet of a chart field).
 
 Family and connection conclusions.
 * None: foundation only.

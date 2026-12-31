@@ -45,27 +45,6 @@ series–series inductive power transfer driven by two active bridges (Steigerwa
 Power Electron.* 3 (1988) 174–182, for the fundamental-harmonic analysis of resonant converters);
 the impedance matrix of `PowerLib/Passive/Coupled.lean` and the two-port equations of
 `PowerLib/Grid/TwoPort.lean`.
-
-Results.
-* `Driven`, `driven_iff` (the two phasor equations written out), `driven_swap` (exchanging the
-  ports is driving the pair with exchanged windings `Passive.Coupled.swap`; the secondary-side
-  laws are the primary-side laws of `w.swap`), `reachable_iff_general` (at every
-  frequency and tuning the reachable currents are exactly those whose required voltages `Z(jω) I`
-  fit the bridges), `power_balance`
-  (`Re(V₁ Ī₁) + Re(V₂ Ī₂) = R₁|I₁|² + R₂|I₂|²`, every frequency and tuning), `loss_le`
-  (the ellipse `R₁‖I₁‖² + R₂‖I₂‖² ≤ ρ₁‖I₁‖ + ρ₂‖I₂‖`).
-* Resonant link: `determinant` (`R₁R₂ + (ωM)²`, `determinant_swap`), `currents_eq`
-  (`I₁ = (R₂V₁ − jωM V₂)/Δ`, `I₂ = (R₁V₂ − jωM V₁)/Δ`), `driven_currents` (these solve the
-  equations),
-  `norm_current₁_le`, `exists_current₁_eq` (the exact supremum of `‖I₁‖` and its attainment),
-  `norm_current₂_le`, `exists_current₂_eq` (the same for `‖I₂‖`, read on `w.swap`).
-* Lossless resonant link: `currents_lossless` (the gyrator law), `reachable_iff` (the reachable
-  current pairs are exactly the bidisk), `power_le`, `exists_power_eq` (the transferred power
-  `Re(V₁ Ī₁) ≤ ρ₁ρ₂/|ωM|`, attained).
-* Stress: `norm_capacitorVoltage` (`‖V_C‖ = S‖I‖/|ω|`), `capacitorRating_iff`
-  (`‖V_C‖ ≤ V_C,max ↔ ‖I‖ ≤ |ω| V_C,max/S`: a capacitor voltage rating is the current rating
-  `J = |ω| V_C,max/S`, so with capacitor ratings the reachable currents of the lossless resonant
-  link are the bidisk with the smaller radii of `Ratings.reachable_current_rated_iff`).
 -/
 
 noncomputable section

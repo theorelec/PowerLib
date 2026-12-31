@@ -43,28 +43,6 @@ data computed in exact rational arithmetic with SymPy (untrusted discovery; ever
 checked here by `norm_num`). The generic laws are
 `PowerLib/Dynamics/HopfDichotomy.lean`.
 
-Results.
-* The field in pieces (`Line.VSMLPF.field_eq_pieces`, `Line.VSMLPF.affinePart`,
-  `Line.VSMLPF.constPart`); the derivatives at any state `Line.VSMLPF.bilinC_field_eq`,
-  `Line.VSMLPF.trilinC_field_eq`; `Line.VSMLPF.Model.jacobianC_field`,
-  `Line.VSMLPF.Model.analyticAt_field`.
-* `Line.VSMLPF.Model.exists_charpoly_factor_of_hopfAt` (the factorization
-  `(s² + ω²)(s³ + a₄ s² + (a₃ − ω²) s + (a₂ − a₄ ω²))`),
-  `Line.VSMLPF.Model.freq_eqs_of_isCriticalPair` (a critical pair puts `iω` on the quintic),
-  `Line.VSMLPF.Model.sign_firstLyapunov_eq_of_hopfAt` (the sign of `ℓ₁` does not depend on the
-  pair; a pair exists at every Hopf point of a balanced physical model,
-  `Line.VSMLPF.Model.isCriticalPair_crit` of
-  `PowerLib/GridTiedConverter/GFM/HopfLineLPFAngle.lean`).
-* Witnesses at zero load: `Line.VSMLPF.hopfWitnessSup` (`E = V = R = L = ω₀ = 1`, `M = 7/50`,
-  `D = 21/50`, `ω_c = 7`; `Line.VSMLPF.hopfWitnessSup_isCriticalPair`,
-  `Line.VSMLPF.hopfWitnessSup_firstLyapunov`: `ℓ₁ = −14341/14450`) and `Line.VSMLPF.hopfWitness`
-  (`R = 1/5`, `ω₀ = 3`, `M = 15000/40501`, `D = 1500/40501`, `ω_c = 20`;
-  `Line.VSMLPF.hopfWitness_isCriticalPair`, `Line.VSMLPF.hopfWitness_firstLyapunov`: `ℓ₁ > 0`);
-  both are physical, balanced and Hopf points at `ω = 1` (`Line.VSMLPF.hopfWitnessSup_physical`,
-  `Line.VSMLPF.hopfWitnessSup_balanced`, `Line.VSMLPF.hopfWitnessSup_hopfAt`,
-  `Line.VSMLPF.hopfWitness_physical`, `Line.VSMLPF.hopfWitness_balanced`,
-  `Line.VSMLPF.hopfWitness_hopfAt`).
-
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSMLPF.family`.
 * `Line.VSMLPF.mem_den_unstable_of_firstLyapunov_pos`,

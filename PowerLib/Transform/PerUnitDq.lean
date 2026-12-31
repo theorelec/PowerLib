@@ -9,29 +9,8 @@ Scope.
 Three-phase signals with zero-sequence-free current, the amplitude- and power-invariant Park
 transforms, and explicitly given dq voltage, current and power bases; no physical model.
 
-Source: internal notes §1.7 and §2.4; the project conventions §8 (dq base default).
-
 (the abc, αβ0 and dq0 representations and the
 power-preserving changes between them).
-
-Results.
-* `parkABC θ = park θ · clarke` is the amplitude-invariant three-phase Park `T^A`
-  (`PowerLib/Transform/Park.lean`); the power-invariant `T^P = parkABCPI θ` is the d and q rows of
-  the power-invariant Park matrix `parkMatrix θ` (`PowerLib/Transform/ParkABC.lean`, zero-sequence
-  row omitted), and `T^P = √(3/2) T^A` (`parkABCPI_eq_smul`). `T^A T^Aᵀ = (2/3) I`.
-* Three-phase instantaneous power `p = v_abc · i_abc` (zero-sequence-free current) equals
-  `(3/2)(v_d i_d + v_q i_q)` for `T^A` and `v_d i_d + v_q i_q` for `T^P`.
-* With dq bases `V_dq`, `I_dq` and power base `S_B`, `p / S_B = κ (v̂_d î_d + v̂_q î_q)` with
-  `κ = (3/2) V_dq I_dq / S_B` (`power_pu_dq`); the factor-free per-unit dq power formula holds
-  iff `S_B = (3/2) V_dq I_dq`.
-* `T^A` with base `√2 V` and `T^P` with base `√3 V` give identical per-unit dq values.
-
-Correction (`T-PU.md` §1.7 and the project conventions §8): the workspace default "dq voltage base =
-RMS phase voltage `V_LN`" with current base `I_B = S_B / (√3 V_LL)` gives `κ = 1/2`, not `1`
-(`power_factor_rms_bases`): the factor-free formula `P̂ = v̂_d î_d + v̂_q î_q` is false with these
-bases. It holds with the peak bases `V_dq = √2 V_LN`, `I_dq = √2 I_B` (`power_factor_peak_bases`),
-under which a balanced signal of RMS value `V_rms` has `v̂_d = (V_rms / V_LN) cos φ`
-(`balanced_pu_peak_base`).
 -/
 
 noncomputable section

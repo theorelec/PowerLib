@@ -18,27 +18,13 @@ Model boundary.
 * Synchronization law `θ̇ = ω₁ + K_p (P* − P)` with constant `P*`; in the grid-angle frame
   `δ = θ − θ_g` this is the one-dimensional autonomous field `δ̇ = K_p (P* − P_max sin δ)`
   (state `δ : Dynamics.State 1`, continuous time).
-* Excluded: active-resistance damping loop and inductor dynamics (the three-pole closed loop of
-  T-power-synchronization-control §1.4), DC-link loop, current limiting / PLL backup, delay, PWM.
+* Excluded: active-resistance damping loop and inductor dynamics, DC-link loop, current limiting /
+  PLL backup, delay, PWM.
 * Power is export-positive (GFM family exception).
 
-Source: internal notes §1.1–§1.3;
-internal notes §1.7; internal notes §1.4. The droop reading of §1.10
-(`Δω = K_p (P* − P)` as droop with `D = 1/K_p`) is the static droop law `GFM.droop_deviation`
-(`PowerLib/GridTiedConverter/GFM/DroopAlgebra.lean`) with gain `K_p`; this module adds nothing to
-it.
-
-Results.
-* Equilibria `⇔ |P*| ≤ P_max`; equilibria with `cos δ₀ > 0` are locally exponentially stable and
-  with `cos δ₀ < 0` unstable (`K_p, P_max > 0`), via the scalar linearization wrappers of
-  `PowerLib/NormalForm/Scalar.lean`; `absoluteAngle_iff` shows that the original law in the
-  absolute angle `θ` is equivalent, pointwise in time, to the `δ`-equation.
-* `rhs_eq_adler`: the field is the Adler equation `θ̇ = B − A sin θ`
-  (`PowerLib/PhasePlane/Adler.lean`) with `A = K_p P_max`, `B = K_p P*`.
-* Algebra (foundation): the steady-state active power, the converter-side reactive power and
-  the grid-side received reactive power from `S̄ = V̄ Ī*` (`Grid.converterSide_power`,
-  `Grid.gridSide_power`, `PowerLib/Grid/PowerFlow.lean`); the active-resistance
-  high-pass `R_a (H(s) − 1) = −R_a s/(s + ω_b)`.
+Source: The droop reading (`Δω = K_p (P* − P)` as droop with `D = 1/K_p`) is the static
+droop law `GFM.droop_deviation` (`PowerLib/GridTiedConverter/GFM/DroopAlgebra.lean`) with gain
+`K_p`; this module adds nothing to it.
 
 Family and connection conclusions.
 `PSC.family`: a complete system (`PSC.Model`) is a parameter
@@ -69,10 +55,6 @@ angle with a negative slope, or a vanishing scalar field (the fold angle is unst
 theorem, `Dynamics.unstable_of_chetaev`).
 
 Corrections.
-* T-power-synchronization-control §1.1 calls `Q₀ = (V V_g cos θ₀ − V_g²)/(ω₁ L)` the reactive
-  power exported by the converter; that expression is the reactive power *received at the grid
-  bus*.  The converter-side output reactive power is `(V² − V V_g cos θ₀)/(ω₁ L)`
-  (`Grid.converterSide_power`, `Grid.gridSide_power`).
 * The same section declares the current IN-positive (into the converter) while the line equation
   `L dĪ/dt = V̄_conv − V̄_g − jω₁ L Ī` makes `Ī` flow from the converter to the grid; here `Ī` is
   the converter-to-grid (export) current.

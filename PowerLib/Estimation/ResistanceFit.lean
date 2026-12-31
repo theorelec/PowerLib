@@ -2,7 +2,7 @@ import PowerLib.TMIO.Relation
 import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Algebra.Field.Basic
 
-/-! # A data analysis instance (v0.3 §7)
+/-! # A data analysis instance
 
 A DC test record is a finite list of samples `(voltage, current)` with entries in a field `K`:
 exact rationals for computation, reals when the record is attached to the RL instance. The
@@ -22,17 +22,7 @@ Scope.
 * A record whose samples carry no nonzero current has zero denominator; Lean's convention
   `x / 0 = 0` then returns `0`, and no theorem below concludes anything about such records.
 
-Source: TMIO v0.3 §7 (data analysis as a deterministic edge); the constructor `preimage` and its
-generated direct image (`PowerLib/TMIO/Relation.lean`).
-
-Results.
-* Records and the analysis: `Sample`, `Record`, `stats`, `fit`, `estimate`.
-* Edges: `estimateEdge`, `statsEdge`, `fitEdge` (the analysis edge is definitionally the
-  composite `statsEdge.comp fitEdge`).
-* Distribution: `stats_append` (merging records adds their statistics), `distributedEdge`,
-  `centralEdge`, `distributedEdge_eq_centralEdge` (the same semantic map),
-  `generate_distributedEdge` (the distributed pipeline computes the central estimates).
-* Evaluation: `estimate_eq_of_exact` (a noiseless record with some nonzero current fits `R`).
+Source: the constructor `preimage` and its generated direct image (`PowerLib/TMIO/Relation.lean`).
 -/
 
 namespace PowerLib.Data.Analysis

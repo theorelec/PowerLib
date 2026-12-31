@@ -31,38 +31,7 @@ Model boundary.
 * Physical range for uniqueness: `M, D, ω_c > 0`, `0 < K < K_H = D ω_c + D²/M` (Hurwitz,
   the VSMLPF stability region).
 
-Source: GFM counterpart study, note t2-noise items 6 and 8 (covariance closed forms of the two- and
-three-state channels, equipartition breaking; derived symbolically and checked against a
-numerical Lyapunov solver, scratch notes outside the repository); internal
-internal notes §1.3 (Lyapunov equation (1.7)); the GFL counterpart
-`PowerLib/GridTiedConverter/GFL/Noise/NoiseLyapunov.lean`.
-
-Results.
-* Two states: `jacobian_eq`; `diffusionOmega_freq` (the grid-frequency port in `(δ, ω)` is
-  `(−ε, κ D ε/M)ᵀ`); `covFreq_solves`, `covFreq_unique`: the frequency-channel solution
-  `Var δ = ε²(D²(1 − κ)² + K M)/(2 D K)`, `Cov = −ε²/2`, `Var ω = ε²(D² κ² + K M)/(2 D M)`
-  (nominal damping `κ = 0`: `Var ω = K ε²/(2D)`; grid-referenced `κ = 1`: `Var δ = M ε²/(2D)`),
-  unique for `M, D, K ≠ 0` (`Stochastic.Lyapunov.solvesCovLyapunov_unique_fin_two`), read from
-  `covFreq_solves_swingA`, `covFreq_unique_swingA` (the mechanical Jacobian
-  `Frequency.FreqCov.swingA M D K` forced by the column `(−ε, κ D ε/M)ᵀ`, any `M, D, K ≠ 0`);
-  `powerRow_cov_unique`: without the frequency channel the solution is the library's
-  `Frequency.FreqCov.swingCov M D K a(θ*)` (`Frequency.FreqCov.swingCov_unique`, `a` the momentum
-  diffusion of the power rows).
-* GFL dictionary `(K_p, K_i, g) = (D, K, 1/M)`, coordinates `(p, δ)` (`dictT`):
-  `linA_dictionary` (the linearizations coincide with `GFL.Noise.linA`), `covW_dictionary` (the
-  GFL frequency-channel solution `GFL.Noise.covW` is the GFM set-point solution),
-  `covV_dictionary` (the GFL voltage-channel solution `GFL.Noise.covV` is the GFM
-  grid-frequency solution with grid-referenced damping): the noise channels exchange roles.
-* Three states (namespace `GFM.Noise.VSM3`): `cov3Pref_solves`, `cov3Freq_solves`,
-  `cov3Volt_solves` (closed forms with the common denominator `2 M (K_H − K)`, `gap`; the Routh
-  bound `K_H = D ω_c + D²/M` is `VSMLPF.fastBound`),
-  `cov3_unique` (uniqueness in the Hurwitz region,
-  `Stochastic.Lyapunov.solvesCovLyapunov_unique`, Hurwitz by the cubic Routh criterion
-  `Criteria.isHurwitz_iff_of_coeffs_cubic`).
-* Equipartition breaking (set-point channel, `T = s²/(2D)`): `cov3Pref_omega`
-  (`Var ω = (T/M) K_H/(K_H − K)`, against `T/M` for two states), `cov3Pref_delta`
-  (`Var δ = (T/K)(K_H + D K/(M ω_c))/(K_H − K)`), `cov3Pref_cross` (`Cov(δ, ω) = 0`),
-  `cov3Pref_omega_ne` (`Var ω ≠ T/M` whenever `K ≠ 0`).
+Source: the GFL counterpart `PowerLib/GridTiedConverter/GFL/Noise/NoiseLyapunov.lean`.
 -/
 
 noncomputable section

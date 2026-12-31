@@ -22,13 +22,6 @@ Model boundary.
 * The selected point `(θ*, ω*)` is free (not necessarily an equilibrium, `ω*` not necessarily
   zero).
 
-Source: internal notes §1.2 (the matched swing equation);
-internal notes §1.2, §1.9; internal notes §1.6.
-
-Results.
-* `family_isAutonomous`: the family reads every model as the autonomous translated field
-  `Model.field`, so its denotations are the generic flow denotations of that field.
-
 Family and connection conclusions.
 * `GeneralSwing.family : Family Model Spectral.Requirement 2 0` reads a model as its field
   translated so that the selected point is the origin (`Spectral.localFamily`). It has no

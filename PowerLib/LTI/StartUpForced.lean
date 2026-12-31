@@ -50,26 +50,6 @@ Corrections and sharpenings.
   `LTI.StartUp.forced_startUp_error` does not decide it (its error `|σ/ω||A₃|e^{σt}` is of the
   order of `Y₁` itself), and it is not derived here; `Y_i > 0` for all `i ≥ 1` iff `Y₁ > 0`
   (`forced_increment_pos`).
-
-Results.
-* `periodPP` — `X_j = peakToPeak x (jT) ((j + 1)T)`.
-* `shift_iterate`, `periodPP_eq` — `x(jT + τ) = w(τ) + q^j(x(τ) − w(τ))`, so
-  `X_j = P(q^j)` with `P(a)` the peak-to-peak value of `w + a(x − w)` over `[0, T]`.
-* `peakToPeak_combo_le`, `abs_peakToPeak_sub_le` — `P` is convex and `2 sup|x − w|`-Lipschitz.
-* `periodPP_increment_ge`, `abs_periodPP_increment_le` — `q (X_{j+1} − X_j) ≤ X_{j+2} − X_{j+1}`
-  and `|X_{j+1} − X_j| ≤ 2|q − 1| q^j sup_{[0,T]}|x − w|`.
-* `olsSlope_add_line`, `olsSlope_nonneg_of_monovary`, `olsSlope_sq_le`, `spread_Icc` — the
-  slope of a line plus data `η` is the line's slope plus that of `η` (`olsSlope_add`,
-  `olsSlope_affine`; with `olsSlope_congr` of `PowerLib/LTI/StartUp.lean`: the slope depends only
-  on the data on `s`); data monovarying with the
-  abscissae have a nonnegative slope (Chebyshev's sum inequality); data in `[lo, hi]` have
-  `slope² ≤ #s ((hi − lo)/2)² / Σ(u − ū)²` (Cauchy–Schwarz); `Σ_{i=1}^{N}(i − ī)² = N(N² − 1)/12`.
-* `forced_shift`, `forced_deviation_le` — the exact forced start-up deviates from its steady state
-  by a factor `e^{σT}` per period, and by at most `|A₃|(1 + |σ/ω|)` for `t ≥ 0`.
-* `forced_increment_ge`, `forced_increment_le`, `forced_increment_pos` — the bounds on `Y_i`
-  above and the propagation of positivity.
-* `forced_slope_bounds`, `classify_forced_exact`, `classify_ne_forced_exact` — Step 3 on the exact
-  start-up.
 -/
 
 noncomputable section

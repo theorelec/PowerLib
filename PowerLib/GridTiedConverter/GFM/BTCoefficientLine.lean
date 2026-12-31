@@ -25,46 +25,9 @@ The unfolding (fold line, Hopf curve, linear versality) is in
 asserted and no family is defined. The Bogdanov–Takens point is decided: Lyapunov instability
 (LeanForControl's `Unstable`) through `Line.VSM.family`.
 
-Source: GFM counterpart study, note t3-bifurcation (b) (the BT point of the dynamic line at
-`D_BT = D_line`, its coefficients and the sign of `a b` computed numerically on 20 random sets,
-script s2b); the closed forms below were derived for this module and checked with exact rational
-arithmetic on 24 parameter sets (scratch notes outside the repository); Kuznetsov, *Elements of
-Applied Bifurcation Theory* (3rd ed., 2004), §8.4 (Lemma 8.7) and §8.7.
-
-Results.
-* `Line.VSM.fderiv_fderiv_field`: the second derivative of the field at every state,
-  `B(u, v) = (0, (P_e u₀v₀ + E sin δ (u₀v₂ + u₂v₀) − E cos δ (u₀v₃ + u₃v₀))/M,
-  −E cos δ u₀v₀/L, −E sin δ u₀v₀/L)`; `Line.VSM.Model.fderiv_fderiv_field_zero`: that of the
-  translated model field at `0` is that of the field at the operating point.
-* `Line.VSM.Model.fold_coords`: at a fold `X cos δ* + R sin δ* = 0`, i.e. `cos δ* = −R k/|Z|²`,
-  `sin δ* = X k/|Z|²` with `k² = |Z|²`.
-* The effective inertia `n = M + E² L² X (3R² − X²)/|Z|⁶` (`Line.VSM.btInertia`), the
-  normalisation of the left null vector.
-* `Line.VSM.Model.coeff_of_bt`: at a fold (`n ≠ 0`), for every normalised chain extending
-  `(q₀, q₁)`, `a = (P(δ*) − c₀)/(2n)` and `b = 2 (P(δ*) − c₀) L² (R² − X²) D_line/(|Z|⁴ n²)`
-  (through the decompositions `B(q₀, q₀) = J y + 2a q₁`, `y + B(q₀, q₁) = J z + b q₁` of
-  `NormalForm.BogdanovTakens.IsBTChain.coeffA_eq`, `IsBTChain.coeffB_eq`). The quasi-static
-  value `a = (P − c₀)/(2M)` of the three-state corner
-  (`PowerLib/GridTiedConverter/GFM/BTCoefficient.lean`) has `M` in place of `n`.
-* `Line.VSM.Model.exists_isBTChain_of_bt`: at `D = D_line` the chain exists, with
-  `p₁ = (D_line, M, L E (X sin δ* − R cos δ*)/|Z|², 0)/n` (`IsBTChain.exists_of_left`).
-* **The centre-manifold reduction at the Bogdanov–Takens point**
-  (`Line.VSM.Model.exists_centerManifold_btNormalForm_of_bt`): a balanced physical model at a
-  fold `K = 0` with `D = D_line` and `n > 0` has an adjoint chain and a Lipschitz, `C¹`, tangent
-  centre manifold satisfying the invariance equation over the plane of `(q₀, q₁)` on which the
-  field, after
-  Kuznetsov's quadratic change of coordinates, is `ẏ₀ = y₁`, `ẏ₁ = a y₀² + b y₀ y₁ + o(‖y‖²)`
-  with the `a`, `b` above (the instance of
-  `NormalForm.BogdanovTakens.IsBTChain.exists_centerManifold_btNormalForm`; the characteristic
-  polynomial is `s²(s² + a₃ s + a₂)` with `a₂ = |Z|² n/(L² M) > 0`, so the other two eigenvalues
-  are stable exactly when `n > 0`).
-* `Line.VSM.Model.coeffA_mul_coeffB_pos_iff`: for `R, X, L > 0`, `E V ≠ 0`, `n > 0`,
-  `a b = (P(δ*) − c₀)² L² (R² − X²) D_line/(|Z|⁴ n³)`, so `a b > 0` iff `X < R` and `a b < 0`
-  iff `R < X`.
-* `Line.VSM.Model.coeff2_of_bt` (`a₂ = |Z|² n/(L² M)` at the Bogdanov–Takens point) and
-  `Line.VSM.Model.qssPower_sub_c0_ne_zero_of_fold` (`P(δ*) − c₀ = ± A ≠ 0` at every physical
-  fold): `a = (P(δ*) − c₀)/(2n)` never vanishes, the Bogdanov–Takens points of `Line.VSM` have no
-  codimension-three degeneracy `a = 0`.
+Source: the closed forms below were derived for this module and checked with exact rational
+arithmetic on 24 parameter sets; Kuznetsov, *Elements of Applied Bifurcation Theory* (3rd ed.,
+2004), §8.4 (Lemma 8.7) and §8.7.
 
 Family and connection conclusions.
 No new family: connection conclusions on `Line.VSM.family`.

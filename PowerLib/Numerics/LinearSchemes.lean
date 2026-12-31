@@ -21,31 +21,6 @@ Model boundary.
   matrices `1 + hA` and `(1 − θhA)⁻¹ (1 + (1 − θ)hA)` (`thetaMatrix`; whenever the implicit
   matrix is invertible).
 * Stability statements are about the discretized recursion, not the continuous system.
-
-Source: internal notes §1.2, §1.3, §1.7, §2.7;
-internal notes §1.3–§1.5 (trapezoidal discretization).
-
-Results.
-* `isThetaTrajectory_iff`, `isForwardEulerTrajectory_iff` — the linear reductions;
-  `theta_existsUnique` — a well-posed θ-step has exactly one trajectory from each initial state.
-* `isUnit_det_one_sub_smul_of_isHurwitz` — for a Hurwitz `A` and any `c > 0`, `1 - cA` is
-  invertible, so every θ-method with `θ > 0` is uniquely solvable for every `h > 0`.
-* `trapezoidal_schurStable_iff_isHurwitz` — when well posed, the trapezoidal recursion is Schur
-  stable exactly when `A` is Hurwitz (A-stability with an exact stability region, through the
-  Cayley map `μ = (1 + hlam/2)/(1 - hlam/2)`; `norm_one_add_div_one_sub_lt_one_iff`).
-* The matrix statements read the eigenvalues of the one-step matrices through the generic
-  Möbius eigenvalue map `Linear.schurStable_mobius_iff` (`PowerLib/Linear/EigenMap.lean`): `1 + hλ`
-  and `(1 + (1 − θ)hλ)/(1 − θhλ)`.
-* `theta_schurStable_of_isHurwitz` — for `θ ≥ ½` (backward Euler, trapezoidal rule) Hurwitz
-  implies Schur stability for every `h > 0` (one direction only: backward Euler also damps some
-  unstable modes).
-* `forwardEuler_schurStable_iff` — forward Euler is Schur stable exactly when every eigenvalue
-  `λ` satisfies `‖1 + hlam‖ < 1`.
-* `trajectory_sub_const_iff`, `affineField_shift_eq_linearField` — the schemes commute with a
-  constant shift of the state; for a constant input `b` about an equilibrium `A x_e + b = 0`
-  the affine schemes are the linear schemes in the deviation `x − x_e`.
-* `theta_exponentiallyStable_of_isHurwitz` — trajectory-level geometric decay of every θ-method
-  trajectory (`θ ≥ ½`).
 -/
 
 noncomputable section

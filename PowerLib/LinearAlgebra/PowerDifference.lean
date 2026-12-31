@@ -17,9 +17,6 @@ analogue (`|aⁿ − bⁿ| ≤ |a − b| n max(|a|, |b|)ⁿ⁻¹`). Read by
 `PowerLib/Map/NeimarkSackerHigher.lean` (on `ℂ`) and by `Averaging.norm_pow_sub_pow_le`
 (`PowerLib/Averaging/StateSpaceAveraging.lean`: `‖Mᵏ − Pᵏ‖ ≤ k Bᵏ ‖M − P‖` for `B ≥ 1`).
 
-Results.
-* `norm_pow_sub_pow_le` — `‖xʲ − yʲ‖ ≤ j Mʲ⁻¹ ‖x − y‖` for `‖x‖, ‖y‖ ≤ M`.
-
 Corrections.
 None.
 

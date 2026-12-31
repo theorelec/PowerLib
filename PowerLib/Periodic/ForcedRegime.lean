@@ -22,9 +22,7 @@ Scope.
   `PowerLib/Periodic/Floquet.lean`.
 * Global solutions are curves with `∀ t, HasDerivAt x (A t *ᵥ x t + f t) t`; forward solutions
   are integral curves on `[s, ∞)`. These solution conditions are written out in the statements.
-* The constant case `A(t) ≡ A` is the LTI forced response
-  (non-public work,
-  non-public work); here `A` is arbitrary periodic, so the
+* The constant case `A(t) ≡ A` is the LTI forced response; here `A` is arbitrary periodic, so the
   system may be a parametrically modulated one.
 * Generic mathematics; no model family.
 
@@ -34,30 +32,6 @@ solution of the forced equation); IEEE PES TR-110 "Forced Oscillations in Power 
 §3.1 (a forced oscillation is the response of a stable system to a periodic input, a natural one
 a poorly damped mode). This module states where that forced regime ends when the parameters of
 the system vary periodically.
-
-Results.
-* `forced_eq_variation`, `forced_eq_of_eq` — variation of constants for the forced equation
-  (`Dynamics.eq_variationOfConstants_of_hasDerivAt` with input matrix `I`) and uniqueness of
-  global solutions through one state.
-* `periodForcing`, `greenInitial`, `periodicResponse`, `hasDerivAt_forcedResponse`,
-  `periodicResponse_zero` — the Floquet–Green initial value and the global solution through it
-  (LeanForControl's `forcedResponse`).
-* `periodicResponse_periodic`, `periodic_eq_periodicResponse` — if `1` is not a Floquet
-  multiplier (`det(I − M) ≠ 0`), the response is `T`-periodic and is the only `T`-periodic
-  global solution.
-* `isUnit_det_one_sub_monodromy` — `ρ(M) < 1` excludes the multiplier `1`
-  (`LTI.isUnit_one_sub_of_spectralRadius_lt_one`).
-* `forced_convergence`, `forced_regime` — for `ρ(M) < 1`: existence, the formula for `x_p(0)`,
-  uniqueness among periodic solutions, and `‖x(t) − x_p(t)‖ ≤ K e^{−β(t − s)} ‖x(s) − x_p(s)‖`
-  for every forward solution, `β > 0`.
-* `transition_add_period_eq_mul`, `transition_mulVec_add_period`, `floquet_mode` —
-  `Φ(t + T, 0) = Φ(t, 0) M` (`t ≥ 0`); an eigenvector of `M` (real or complex) starts a Floquet
-  mode `z(t + T) = μ z(t)`.
-* `floquetUnstable_iff_one_lt_spectralRadius` — `FloquetUnstable A T ↔ 1 < ρ(M)`.
-* `exists_unbounded_of_floquetUnstable` — in the parametric regime some real initial state has
-  `‖Φ(nT, 0) x₀‖` unbounded in `n`.
-* `not_attracting_of_floquetUnstable` — in the parametric regime no curve `p` (in particular no
-  bounded forced response) is approached by every global solution of the forced equation.
 -/
 
 noncomputable section

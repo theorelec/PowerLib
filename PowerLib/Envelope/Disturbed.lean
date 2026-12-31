@@ -43,18 +43,8 @@ Scope.
 Source: Grönwall's inequality for approximate solutions (Mathlib
 `dist_le_of_approx_trajectories_ODE`); finite-time stability over a horizon (Dorato 1961; Amato,
 Ariola and Dorato 2001); the engineering reading of stability as the exceedance of thresholds on a
-few physical quantities (internal notes §1.3, F3); the
-envelope laws (`PowerLib/Envelope/Basic.lean`); implementations
+few physical quantities (F3); the envelope laws (`PowerLib/Envelope/Basic.lean`); implementations
 (`PowerLib/Stack/Implementation.lean`).
-
-Results.
-* `erode A δ` (the states whose closed `δ`-ball lies in `A`); `Port.System.perturb`;
-  `dist_le_gronwall_perturb` (the Grönwall deviation of a perturbed solution);
-  `holds_safe_of_margin` (finite-horizon safety of the perturbed system from the margin).
-* `IsDesign`, `IsDesign.mem_den_safe_iff` (a design is safe at a level below one exactly when its
-  reachable set lies in its safe set).
-* `gaussianSample` (independent standard Gaussian coordinates), `gaussianSample_zero`;
-  `noisyDrift_exceeds` (the drift `ẋ = c`, `c ≠ 0`, leaves the unit ball).
 
 Family and connection conclusions.
 * Template: `Noisy`, `NoiseRequirement` (Lipschitz design, solvable design, margin, small

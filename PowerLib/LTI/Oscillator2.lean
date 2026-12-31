@@ -14,45 +14,6 @@ Scope.
 * Foundation only: `osc2` is an explicit closed form, and `trajectory_eq_osc2` is a generic
   implication about an arbitrary caller-supplied two-state plant (Rules §3). It defines no
   family. No Laplace inversion is imported.
-
-Source: internal notes §1.7 (underdamped frequency response
-`e^{−σt}(cos ω_d t − α sin ω_d t)` and its nadir) and internal notes §1.5–§1.6
-(second-order SFR model and its nadir closed form).
-
-Results.
-* `osc2 A σ ω_d p t = e^{−σ t} (cos(ω_d t) p + (sin(ω_d t)/ω_d) (A + σ I) p)` solves `ẏ = A y`,
-  `y(0) = p` (`hasDerivAt_osc2`, `osc2_zero`). The proof uses only the 2×2 Cayley–Hamilton
-  identity (`Criteria.sq_eq_trace_smul_sub_det_smul_fin_two`) in the form
-  `(A + σ I)² = −ω_d² I` (`shift_sq`). `osc2` is the matrix exponential applied to the initial
-  state, `osc2 p t = e^{tA} p` (`osc2_eq_exp`, by `exp_smul_of_sq_eq`), so the flow law
-  `osc2 p (s + t) = osc2 (osc2 p s) t` (`osc2_add`) is `e^{(s+t)A} = e^{tA} e^{sA}`.
-* `trajectory_eq_osc2` connects this to any two-state linear plant (`Linear.Plant 2 p`) whose
-  state matrix has that trace and determinant: every forward solution from `t = 0` under a
-  constant input `u` with equilibrium `e` is `e + osc2 A σ ω_d (x 0 − e) t` for `t ≥ 0` (explicit
-  candidate + uniqueness of solution segments of the affine linear field,
-  `Linear.trajectory_unique`). This is the time-domain closed form used by the frequency-nadir
-  results.
-* First extremum (nadir) of a damped response, for any such plant: every coordinate of a forward
-  solution is `e_i + dampedResp σ ω_d a r t` with initial deviation `a = (x(0) − e)_i` and
-  initial slope `r = f(x(0))_i`, the plant field under `u` at the initial state
-  (`trajectory_apply_eq_dampedResp`). The scalar response
-  has derivative `−ρ e^{−σt} sin(θ − ω_d t)`, `ρ e^{jθ} = dampedRespPhase σ ω_d a r`
-  (`hasDerivAt_dampedResp`), vanishing at `θ/ω_d + kπ/ω_d` (`hasDerivAt_dampedResp_crit_add`),
-  and the half-period law `g(t + π/ω_d) = −e^{−σπ/ω_d} g(t)` (`dampedResp_add_half_period`).
-  Starting downwards (`r < 0`) it decreases strictly up to `T = dampedRespCrit σ ω_d a r > 0`
-  (`dampedRespCrit_pos`, `dampedResp_strictAntiOn`), `g(T) = −(ω_d ρ/(σ² + ω_d²)) e^{−σT}`
-  (`dampedResp_crit`), and for `σ ≥ 0` `g(T)` is the minimum over `t ≥ 0`
-  (`dampedResp_isMinOn`); `trajectory_nadir_osc2` is the trajectory form. The limit and the
-  initial rate of such trajectories are the any-dimension laws `LTI.tendsto_apply_of_isHurwitz`
-  and `LTI.hasDerivWithinAt_apply_zero` (`PowerLib/LTI/Plant.lean`).
-* `one_add_ratio_sin_le_exp` is the elementary inequality
-  `e^{−σu}(cos(ω_d u) + (σ/ω_d) sin(ω_d u)) ≤ 1` for `σ ≥ 0`, `ω_d > 0`, `u ≥ 0`, which bounds
-  every later excursion of a damped response by its first extremum.
-* Matrix exponential (any size `n`): `exp_smul_eq_of_hasDerivAt` (a differentiable `E` with
-  `Ė = A E`, `E 0 = 1` is `t ↦ e^{tA}`) and `exp_smul_of_sq_eq` (if `B = A + a I` satisfies
-  `B² = −w² I`, `w ≠ 0`, then `e^{tA} = e^{−at} (cos(wt) I + (sin(wt)/w) B)`, the matrix form of
-  `osc2`); used by the lag covariance of the stochastic COI swing
-  (`PowerLib/PowerSystem/Frequency/StochasticCOI.lean`).
 -/
 
 noncomputable section

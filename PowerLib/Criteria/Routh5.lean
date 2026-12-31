@@ -17,40 +17,6 @@ Source: the Routh–Hurwitz criterion (A. Hurwitz, *Math. Ann.* 46 (1895); F. R.
 four (`PowerLib/Criteria/RouthHurwitz.lean`, `PowerLib/Criteria/Routh4.lean`) and Orlando's formula
 for the last Hurwitz determinant (shared criteria interface for the internal formalization).
 
-Results.
-* Hurwitz determinants of the monic quintic `s⁵ + a₄ s⁴ + a₃ s³ + a₂ s² + a₁ s + a₀`: `Δ₁ = a₄`,
-  `Δ₂ = a₄ a₃ − a₂` (`quinticHurwitzDet2`), `Δ₃ = a₂ Δ₂ − a₄ (a₄ a₁ − a₀)` (`quinticHurwitzDet3`),
-  `Δ₄ = a₁ Δ₃ − a₀ (a₃ Δ₂ − a₄ a₁ + a₀)` (`quinticHurwitzDet4`), `Δ₅ = a₀ Δ₄`
-  (`quinticHurwitzDet5`): the leading principal minors of the Hurwitz matrix
-  `[[a₄, a₂, a₀, 0, 0], [1, a₃, a₁, 0, 0], [0, a₄, a₂, a₀, 0], [0, 1, a₃, a₁, 0],
-  [0, 0, a₄, a₂, a₀]]` (`quinticHurwitzDet_eq_det`). `QuinticRouth` is the condition list
-  `Δ₁, …, Δ₅ > 0` and `QuinticRouthViolation` its strict violation (a negative coefficient or a
-  negative `Δ₂`, `Δ₃`, `Δ₄`).
-* **Criterion** (`quintic_hurwitz_iff`): every complex root has negative real part iff
-  `Δ₁, …, Δ₅ > 0`. Sufficient direction: `quintic_roots_re_neg_of`; necessary direction:
-  `(quintic_hurwitz_iff ..).mp`.
-* Routh step (`quintic_eq_routhStep`): for `a₄ ≠ 0`,
-  `p(s) = (s + a₄) u(s) + a₄ v(s)` with `u = s⁴ + (a₂/a₄) s² + a₀/a₄` and
-  `v = (Δ₂/a₄²) s³ + ((a₄ a₁ − a₀)/a₄²) s`, the even and odd parts of the Routh-reduced quartic
-  `u + v`, whose second and third Hurwitz determinants are `Δ₃/a₄³` and `Δ₄/a₄⁴`
-  (`quintic_routhStep_hurwitzDet`).
-* Factorization: every real quintic has a real root (`exists_quintic_real_root`, odd degree) and
-  is `(s + r)(s² + b s + c)(s² + p s + q)` over ℝ (`quintic_factor`, `quintic_eq_mul`); in these
-  factors `Δ₄ = b p (r² + b r + c)(r² + p r + q)((b + p)(b q + c p) + (c − q)²)`
-  (`quinticHurwitzDet4_eq_factors`, the factor form of Orlando's formula `Δ₄ = ∏_{i<j} (z_i + z_j)`
-  over the roots).
-* Instability: if every root has nonpositive real part, every coefficient and `Δ₂`, `Δ₃`, `Δ₄`
-  are nonnegative (`quintic_coeffs_nonneg_of_roots_re_nonpos`), so a strict violation gives a
-  root with positive real part (`exists_quintic_root_re_pos_of_violation`); the Routh conditions
-  exclude their violation (`not_quinticRouthViolation_of_quinticRouth`).
-* Matrix interface for any state dimension: if `det (s • 1 - A)` is identified with the quintic
-  for every `s`, `IsHurwitz A` iff `QuinticRouth`
-  (`isHurwitz_iff_of_det_characteristicMatrix_quintic`, through the generic interface
-  `Criteria.isHurwitz_iff_of_det_characteristicMatrix`), and a strict violation gives an
-  eigenpair with positive real part
-  (`exists_eigenvalue_re_pos_of_det_characteristicMatrix_quintic_violation`, in the shape of
-  `unstable_of_exists_complex_eigenvalue_re_pos`).
-
 Proof of the criterion: one Routh step (`Criteria.hurwitz_iff_routhStep`,
 `PowerLib/Criteria/RouthHurwitz.lean`) reduces the quintic to `a₄` times the quartic
 `s⁴ + c₃ s³ + c₂ s² + c₁ s + c₀` of `quintic_routhStep_hurwitzDet`, decided by

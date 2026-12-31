@@ -24,38 +24,9 @@ Model boundary.
 * Level: static structure of the field and of its Jacobian; no stability statement (those are
   the connection statements of `VSMLPF.family`).
 
-Source: GFM port-structure study note (t1-port, §(c) "pH form", items (i)–(iii): derivation and
-symbolic checks `c2_ph_vsmlpf.py`); van der Schaft and Jeltsema, *Port-Hamiltonian Systems
-Theory: An Introductory Overview* (2014), §2 (input-state-output pH form); internal
-internal notes §1.1, §1.10. The generic obligations are `PowerLib/PH/Realizability.lean`.
-
-Results.
-* No constant structure: for `M > 0`, `D ω_c > 0`, `K₀ ≠ 0` no nonlinear pH model with constant
-  `J`, `R` (any Hamiltonian, bounded or not, any number of ports) has the VSM + filter field as its
-  zero-input field (`not_exists_constPH`): the field's values span `ℝ³`, so `N = J − R` is
-  invertible, the Hessian `N⁻¹ Df(x)` is symmetric at `δ = 0` and `δ = π/2`, and with
-  `vᵀ N⁻¹ v ≤ 0` the last column of `N⁻¹` vanishes. The damping hypothesis is sharp: at `D = 0`
-  (`M > 0`) a constant structure with an indefinite Hamiltonian exists
-  (`exists_constPH_of_D_eq_zero`).
-* Angle-dependent structure: with `H_b = ½ M ω² − P₀ δ − K₀ cos δ + (b/2)(K₀ sin δ − P_f)²`
-  (`phEnergy`, gradient `phGrad`), `κ = (1 + b K₀ cos δ)/(M b)`,
-  `J = [[0, 1/M, 0], [−1/M, 0, −κ/2], [0, κ/2, 0]]` (`phJ`),
-  `R = [[0, 0, 0], [0, D/M², κ/2], [0, κ/2, ω_c/b]]` (`phR`): `(J − R) ∇H_b = f`
-  (`phField_eq`). `R(δ) ⪰ 0 ⇔ (1 + b K₀ cos δ)² ≤ 4 D ω_c b` (`phR_posSemidef_iff`), for all
-  states `⇔ (1 + b |K₀|)² ≤ 4 D ω_c b` (`forall_phR_posSemidef_iff`), and some `b > 0` works
-  `⇔ |K₀| ≤ D ω_c` (`exists_phR_posSemidef_iff`; `b = 1/(D ω_c)`). Then `phModel` is a
-  `PH.NonlinearModel 3 1` with zero-input field the VSM + filter field (`phModel_zeroInputField`),
-  field the model at the shifted set point (`phModel_field`) and output `ω` (`phModel_output`).
-* Linearization: the Jacobian `J(δ)` (`VSMLPF.jacobian`) is `(J − R) Q` with `J` skew, `R ≻ 0`,
-  `Q ≻ 0` iff `0 < K₀ cos δ < D ω_c + D²/M` (`exists_linearPH_jacobian_iff`, the Routh region,
-  through `PH.exists_linearPH_posDef_iff`); a form with `R ⪰ 0` forces
-  `0 ≤ K₀ cos δ ≤ D ω_c + D²/M` (`linearPH_jacobian_bounds`), and conversely both boundary
-  values admit one: a form with `R ⪰ 0` exists iff `0 ≤ K₀ cos δ ≤ D ω_c + D²/M`
-  (`exists_linearPH_posSemidef_jacobian_iff`, through `PH.exists_linearPH_posSemidef_iff` with
-  explicit Lyapunov matrices at the fold `K₀ cos δ = 0` and the Hopf boundary).
-* The two-state swing reduction (no filter) is the library's classical machine
-  `Synchronous.classicalSM` (`P_m = P_ref − c₀`, `b = A`, angle `δ − α`) and its linearization
-  `Synchronous.SwingParams.linearPH`; they are not restated.
+Source: van der Schaft and Jeltsema, *Port-Hamiltonian Systems Theory: An Introductory Overview*
+(2014), §2 (input-state-output pH form); The generic obligations are
+`PowerLib/PH/Realizability.lean`.
 
 Family and connection conclusions.
 * None: static structure. The stability conclusions of the model are the connection statements of

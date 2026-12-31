@@ -25,26 +25,6 @@ the transversality coefficient `Re λ'(0) = Re ⟨p, A'(0) q⟩`); the critical 
 `PowerLib/GridTiedConverter/GFM/HopfCoefficient.lean`; the characteristic polynomial of
 `PowerLib/GridTiedConverter/GFM/Bifurcation.lean`. The transversality coefficient was derived
 with SymPy (untrusted) and is checked by the kernel (`field_simp`, `ring`).
-
-Results.
-* `VSMLPF.dampShift`, `VSMLPF.Model.dampFamily`, `VSMLPF.dampJac` (`∂J/∂D = −(1/M) e₁e₁ᵀ`);
-  `Model.dampFamily_zero_param` (at `μ = 0` the family is the model field),
-  `Model.dampFamily_origin`, `dampShift_jacobian`, `Model.fderiv_dampFamily`,
-  `Model.hasDerivAt_fderiv_dampFamily` (the Jacobian is affine in `μ` with slope `∂J/∂D`).
-* `Model.charpoly_hopf`: on the boundary `det(sI − J) = (s² + ω₀²)(s + D/M + ω_c)`,
-  `ω₀ = √(Dω_c/M)`.
-* `paramTrace_dampJac`: the transversality coefficient along the damping,
-  `τ = −M ω₀² (2D² + M²ω₀²)/(D⁴ + 3D²M²ω₀² + M⁴ω₀⁴) < 0`.
-* Private evidence `Model.exists_hopfCycle_damping`: since `ℓ₁ < 0` (supercritical) and
-  `τ < 0`, for every small `μ < 0` (damping just below the Hopf value, where the operating
-  point is unstable) the model has a nonconstant periodic orbit around the operating point with
-  `κ|μ|/8 ≤ ‖critπ p z(t)‖² ≤ 8κ|μ|`, `κ = τ/(ω₀ ℓ₁) > 0`; with it the private evidence
-  `Model.contDiff_augField_dampFamily` (the augmented field is smooth, hence analytic) and the
-  private helper `Model.hopfData_damping` (critical pair, factorized characteristic polynomial,
-  `τ < 0`, `ℓ₁ < 0`).
-* Private evidence `Model.periodic_amplitude_damping`: for every `η > 0`, every small
-  nonconstant periodic orbit around the operating point has `μ < 0` (none at or above the Hopf
-  damping) and `(1 − η) κ|μ| ≤ ‖critπ p z(t)‖² ≤ (1 + η) κ|μ|`.
 -/
 
 noncomputable section

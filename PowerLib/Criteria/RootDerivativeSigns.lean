@@ -12,12 +12,6 @@ Scope.
 
 Source: factor theorem (Mathlib `Polynomial.mul_divByMonic_eq_iff_isRoot`, `Polynomial.roots_mul`)
 and the intermediate value theorem (Mathlib `intermediate_value_Icc'`).
-
-Results.
-* `derivative_eval_neg_pos_of_two_roots`: if `p(0) > 0`, `p` has at most two positive roots
-  counted with multiplicity and vanishes at `0 < a < b`, then `p'(a) < 0 < p'(b)`:
-  `p = (X − a)(X − b) g` with `g` free of positive roots and `g(0) = p(0)/(ab) > 0`, so `g > 0` on
-  `[0, ∞)`, `p'(a) = (a − b) g(a)` and `p'(b) = (b − a) g(b)`.
 -/
 
 noncomputable section

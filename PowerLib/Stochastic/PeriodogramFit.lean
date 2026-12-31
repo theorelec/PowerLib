@@ -51,24 +51,6 @@ Corrections and sharpenings.
   `diagnose_exact_forced`). With the relaxed constraint `σ₂ < ε` an exact fit of limit-cycle data
   still has `σ₂ = 0`; with the DC constraint of (3-42) (read as `σ₂²/β² = P̂(0)`,
   `Periodogram.psdX_zero_forced`) an exact fit has `V_PS = 1`.
-
-Results.
-* `fitLoss`, `fitLoss_eq_ofReal_integral`, `fitLoss_self`, `fitLoss_lt_top`,
-  `eqOn_of_fitLoss_eq_zero`, `fitLoss_pos_of_exists_ne` — the loss, finite for continuous
-  functions, zero exactly for an exact fit on the band.
-* `lowerSemicontinuousOn_fitLoss`, `exists_isMinOn_fitLoss` — lower semicontinuity and existence
-  of minimizers for any model continuous in the parameters for almost every frequency.
-* `ofTuple`, `measurable_modelPSD`, `vps_eq_div_modelPSD` (the model density
-  `Periodogram.modelPSD` and its forced form `Periodogram.modelPSD_forced` are in
-  `PowerLib/Stochastic/SpectralDensity.lean`),
-  `continuousAt_modelPSD`, `exists_isMinOn_modelFit` — best fits of the report's model exist on
-  every compact box with `λ, β ≠ 0`; `tendsto_psdQ_atPeak` — the discontinuity at `σ₁ = 0`.
-* `analyticAt_modelPSD`, `continuous_modelPSD`, `tendsto_psdQ_atTop`, `tendsto_sq_mul_modelPSD`,
-  `modelPSD_eq_of_eqOn`, `exists_ne_modelPSD_limitCycle_forced`,
-  `exists_ne_modelPSD_forced_limitCycle` — identifiability of the two exact classes.
-* `diagnose_exact_limitCycle`, `diagnose_exact_forced` — the decision on exact spectra.
-* `classify_of_fitLoss_eq_zero_limitCycle`, `classify_of_fitLoss_eq_zero_dc` — the relaxed
-  constraints of (3-41)/(3-42).
 -/
 
 noncomputable section

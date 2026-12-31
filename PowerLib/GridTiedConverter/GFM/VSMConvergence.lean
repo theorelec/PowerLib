@@ -24,41 +24,10 @@ Model boundary.
   forward solution (ω-limit level), the basin statements the region of attraction
   `Flow.regionOfAttraction` (every forward solution from the set exists and converges).
 
-Source: internal notes §1.2, §1.4 (VSM swing law, power filter),
-internal notes §1.4 (LaSalle); E. A. Barbashin, *Lyapunov Functions*
-(Nauka, 1970), the function `V = a H(x) + h(x) y + (b/2) y² + ½(a y + z)²` of
-`x⃛ + a ẍ + b ẋ + h(x) = 0` with `V̇ = −(a b − h'(x)) ẋ²`; derivation of the scaled form and of
-its well potential by exact symbolic computation (sympy, symbolic parameters; batch N8 log).
-
-Results.
-* Barbashin's function of the VSM + power filter, scaled by `M²/ω_c`:
-  `B = (M ω_c + D)(−K₀ cos δ − P₀ δ) + M (K₀ sin δ − P₀) ω + (M D/2) ω²`
-  `+ (ω_c M ω + P₀ − P_f)²/(2 ω_c)` (`VSMLPF.barbashin`), its derivative
-  (`VSMLPF.hasFDerivAt_barbashin`) and the exact rate `Ḃ = −(D² + D M ω_c − K₀ M cos δ) ω²`
-  (`VSMLPF.barbashin_lie`); the margin `D² + D M ω_c − K₀ M cos δ` (`VSMLPF.barbashinMargin`) is
-  positive at every angle under the global fast-filter condition `|K₀| < D ω_c + D²/M`
-  (`VSMLPF.barbashinMargin_pos`; at `K₀ cos δ` it is `M` times the Routh margin of
-  `VSMLPF.Meets .fastFilter`).
-* The well form `B = W(δ) + (M D/2)(ω + (K₀ sin δ − P₀)/D)² + (ω_c M ω + P₀ − P_f)²/(2 ω_c)`
-  (`VSMLPF.barbashin_eq_well`) with the well potential
-  `W(δ) = (M ω_c + D)(−K₀ cos δ − P₀ δ) − M (K₀ sin δ − P₀)²/(2D)` (`VSMLPF.wellPotential`,
-  `W' = (K₀ sin δ − P₀)(D² + D M ω_c − K₀ M cos δ)/D`, `VSMLPF.hasDerivAt_wellPotential`: under the
-  margin its critical points are exactly the balanced angles, minima at `δ₀ + 2kπ`, maxima at
-  `π − δ₀ + 2kπ`), so `W(δ) ≤ B` (`VSMLPF.wellPotential_le_barbashin`).
-* Well geometry: the window `−π − δ₀ < δ < π − δ₀` (`VSMLPF.wellWindow`, open), the only balanced
-  angle in it is `δ₀ = arcsin(P₀/K₀)` (`VSMLPF.eq_δ0_of_balanced`, `|P₀| < K₀`), and the sublevel
-  sets of `B` in the window below both saddle levels `W(π − δ₀)`, `W(−π − δ₀)` are compact
-  (`VSMLPF.isCompact_wellSublevel`).
-* Implementation evidence (private, trajectory level): `DroopVSM.vsm_exists_tendsto_of_bounded`
-  (every bounded forward solution of a VSM with a `C¹` power map and isolated balance points
-  converges to a balanced state `(θ*, 0)`, through `Dynamics.conservative_exists_tendsto_of_bounded`
-  and `VSMModel.vector_eq_conservative`); `VSMLPF.exists_tendsto_of_bounded` (under
-  `|K₀| < D ω_c + D²/M`, `K₀ ≠ 0`, every bounded forward solution converges to an equilibrium
-  `(δ*, 0, P₀)`, `K₀ sin δ* = P₀`, through `Dynamics.exists_tendsto_of_bounded` with the function
-  `B`); `VSMLPF.regionOfAttraction_well` (under the same condition, `0 < K₀`, `|P₀| < K₀`: every
-  sublevel set `{−π − δ₀ < δ < π − δ₀, B ≤ c}` with `c` below both saddle levels lies in the
-  region of attraction of `(δ₀, 0, P₀)`, LaSalle
-  `Dynamics.LaSalle.regionOfAttraction_of_lasalle_sublevel`).
+Source: E. A. Barbashin, *Lyapunov Functions* (Nauka, 1970), the function
+`V = a H(x) + h(x) y + (b/2) y² + ½(a y + z)²` of `x⃛ + a ẍ + b ẋ + h(x) = 0` with
+`V̇ = −(a b − h'(x)) ẋ²`; derivation of the scaled form and of its well potential by exact symbolic
+computation (sympy, symbolic parameters; batch N8 log).
 
 Family and connection conclusions.
 No family and no connection conclusion: convergence of one bounded solution and region-of-

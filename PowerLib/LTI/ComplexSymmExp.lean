@@ -15,12 +15,6 @@ Scope.
 Source: the complex exponential in real form (any linear-systems text, e.g. Hespanha, *Linear
 Systems Theory*, Ch. 6, the `2 × 2` real Jordan block of a complex eigenvalue pair).
 
-Results.
-* `exp_smul_complexSymm`: `e^{t [[a, −b], [b, a]]} = e^{at} [[cos bt, −sin bt], [sin bt, cos bt]]`
-  (uniqueness of the matrix exponential, `exp_smul_eq_of_hasDerivAt`). Used by
-  `PowerLib/Stochastic/RotatingOU.lean` for the drift `RotatingOU.rotMat γ ω₀ =
-  complexSymm (−γ) ω₀` of the rotating OU process.
-
 Corrections.
 * None.
 

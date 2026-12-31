@@ -49,43 +49,6 @@ constant flux, compares its denotations
 with `Swing.Linearized.family` on `K₂K₄ = 0` and, at a balanced angle, with the hub's local
 exponential stability.
 
-Source: internal notes §1.2, §1.10; internal notes §1.9;
-internal notes §1.3, §1.4, §1.7;
-internal notes §1–§3
-(overdamping threshold).
-
-Results (static evidence on the model).
-* `exists_equilibrium_iff`, `field_eq_zero_iff_branches` — equilibria exist iff the power-angle
-  curve reaches `P_m`; the equilibrium set is `ω = 0`, `δ ∈ {δ_s + 2nπ} ∪ {δ_u + 2nπ}`, with
-  `syncCoeff_deltaS_pos`, `syncCoeff_deltaU_neg` on the two branches (`syncCoeff_deltaS`:
-  `K(δ_s) = k₂ √(1 − a²)`); `hasDerivAt_Pe` — the synchronizing coefficient
-  `K(δ) = k₂ cos(δ − k₃)` is the slope `P_e'(δ)`.
-* `sinusoid M D P_m K` — the pure sine curve `P_e = K sin δ` (`k₁ = k₃ = 0`) that every lossless
-  instance reads, with its simp lemmas (`sinusoid_Pe`, `sinusoid_syncCoeff`, `sinusoid_deltaS`:
-  `δ_s = arcsin(P_m / K)`, `sinusoid_deltaU`).
-* `characteristic_polynomial`, `isHurwitz_jacobian_iff`, `dampingRatio_jacobian`,
-  `eigenvalues_real_iff` — the mechanical-Jacobian laws of `PhasePlane.Conservative` at the
-  stiffness `K = k₂ cos(δ₀ − k₃)`: the linearization has `M det(sI − J) = M s² + D s + K`; it is
-  Hurwitz iff `D > 0` and `K > 0`; its damping ratio (`Criteria.dampingRatio`) is
-  `D / (2 √(M K))`; exact overdamping threshold.
-* `field_eq_conservative`, `energy` — the swing field is the conservative phase-plane field and
-  the energy `W = ½ M ω² + U(δ)` is the conservative energy `PhasePlane.Conservative.energy`
-  (`PowerLib/PhasePlane/Conservative.lean`) with mass `M`, damping `D` and potential
-  `U(δ) = ∫_{δ₀}^{δ} (P_e − P_m)` (`hasDerivAt_potential`); the energy balance `Ẇ = −D ω²`,
-  conservation and monotone decay are the conservative ones (`PhasePlane.Conservative.energy_lie`,
-  `energy_lie_nonpos`, `energy_conserved`, `energy_antitone`). `potential_pos`: the potential is
-  positive on a punctured neighbourhood of an equilibrium angle where the synchronizing
-  coefficient stays positive.
-* `lipschitzWith_field` — the field is globally Lipschitz.
-* Downstream, for every `SwingParams` with `M ≠ 0` and `k₂ > 0` (the reduced grid-forming model,
-  `PowerLib/GridTiedConverter/GFM/Equilibria.lean`): the equilibria with angle in a period window
-  `[a, a + 2π)` and their number, two for `|P_m − k₁| < k₂`, one at the fold `|P_m − k₁| = k₂`,
-  none for `|P_m − k₁| > k₂` (`GFM.Reduced.equilibria_window`,
-  `GFM.Reduced.ncard_equilibria_window`, `GFM.Reduced.two_equilibria_per_period`,
-  `GFM.Reduced.fold_equilibrium_per_period`, `GFM.Reduced.no_equilibrium_per_period`). For
-  `M ≠ 0` the eigenvalue `0` of the Jacobian is double iff `D = 0` and `K = 0`
-  (`GFM.swing_two_le_rootMultiplicity_zero_iff`, `PowerLib/GridTiedConverter/GFM/Bifurcation.lean`).
-
 Family and connection conclusions.
 * A complete system (`Swing.Model`) is a parameter set `p : SwingParams` together with a selected
   angle `δ*`; the system map reads it as the autonomous swing field translated so that the

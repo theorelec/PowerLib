@@ -8,22 +8,13 @@ The real part and the squared norm of `−a − b j` and the squared norm of `c 
 (the conductance and susceptance of an admittance `a/Z` with real `a` and `Z = x + y j`, as in a
 reflected impedance `(ωM)²/Z`). The first three are the arithmetic of the first-order Floquet
 threshold of a pumped critical pair, where the eigenvalue shift is `λ₁ = −a − b j` (damping
-`Re λ₁ = −a`) and the pump coefficient is `g = c j/2` or `c j/4`; the squared norm of `c j/2` is
-non-public work.
+`Re λ₁ = −a`) and the pump coefficient is `g = c j/2` or `c j/4`.
 
 Scope.
 * Generic complex arithmetic of real parameters; no model family.
 
 Source: elementary algebra, `‖x + y j‖² = x² + y²` (`Complex.sq_norm`, `Complex.normSq_apply`),
 `Re(z/w) = Re(z w̄)/|w|²` (`Complex.div_re`, `Complex.div_im`).
-
-Results.
-* `re_neg_ofReal_sub_ofReal_mul_I` — `Re(−a − b j) = −a`.
-* `norm_neg_ofReal_sub_ofReal_mul_I_sq` — `‖−a − b j‖² = a² + b²`.
-* `norm_ofReal_mul_I_div_two_div_two_sq` — `‖c j/4‖² = c²/16`.
-* `re_ofReal_div_ofReal_add_ofReal_mul_I`, `im_ofReal_div_ofReal_add_ofReal_mul_I` —
-  `Re(a/(x + y j)) = a x/(x² + y²)`, `Im(a/(x + y j)) = −a y/(x² + y²)`.
-* `neg_ofReal_mul_div_parts` — `Re` and `‖·‖²` of `−c(νj + a)/(2(νj + σ))`, `σ ≠ 0`.
 
 Corrections.
 None.

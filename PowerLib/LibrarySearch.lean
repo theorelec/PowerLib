@@ -18,14 +18,6 @@ Scope.
 
 Source: Lean's library search (`Lean.Meta.Tactic.LibrarySearch`) and axiom collector
 (`Lean.Util.CollectAxioms`); the classification registry of `PowerLib/Attributes.lean`.
-
-Results.
-* Entries: `TheoremEntry`, `describe` (module, universe parameters, statement, classification and
-  axioms of a theorem), `allowedAxiom`, `declarationAxioms`, `eligible`.
-* `axiomViolation?`: a root of a batch whose transitive type and value dependencies reach an axiom
-  outside the allowlist, with that axiom.
-* Search: `candidates` (the library search candidates restricted to eligible theorems),
-  `checkProof`, `solve`, and the tactic `powerlib_search`.
 -/
 namespace PowerLib.Search
 open Lean Meta

@@ -11,18 +11,17 @@ Model boundary.
   inductance `L` and resistance `R` (any signs; the engineering range is `L > 0`), closed by a
   PI controller. Continuous time, linear.
 * State order `(i, ξ) ∈ ℝ² = EuclideanSpace ℝ (Fin 2)`: `i` the branch current, IN-positive
-  (current flowing into the converter, the project conventions §D1), in the PLL-aligned dq
+  (current flowing into the converter), in the PLL-aligned dq
   frame (`d` or `q` axis); `ξ = ∫ (i* − i) dt` the PI integrator state.
 * Plant: `L di/dt = −R i + u`. `u` is the net voltage across the branch in the direction of
-  `i`; in the notation of T-gfl-control §1.4, `u = V − V^conv` with ideal PCC-voltage
+  `i`; `u = V − V^conv` with ideal PCC-voltage
   feedforward (`V^ff = V`) and ideal cross-decoupling (the `±ωL i` terms cancelled exactly), so
   `u = −V^PI`.
-* Controller: `u = Kp (i* − i) + Ki ξ`, `dξ/dt = i* − i`. T-gfl-control §1.4.4 and
-  T-gfl-reduced-order-dynamics §1.2.6 write the integrator as `∫ (i − i*)`, which is `−ξ`; the
+* Controller: `u = Kp (i* − i) + Ki ξ`, `dξ/dt = i* − i`.
+  Write the integrator as `∫ (i − i*)`, which is `−ξ`; the
   closed loop is the same.
 * Input: the current reference `i*` (one port; the output is the current `i`). Held constant
-  in the tracking statement (outer P/Q/DC loops frozen, as in internal notes
-  `reduction-pipeline.md` §2 premise 2).
+  in the tracking statement (outer P/Q/DC loops frozen).
 * Excluded: PLL dynamics, the other axis (perfect decoupling), the feedforward low-pass
   (`Feedforward.lean`), decoupling mismatch (`Mismatch.lean`), computation/PWM delay, PWM
   switching, current or modulation limits, DC-link dynamics.
@@ -30,41 +29,6 @@ Model boundary.
   in a machine drive, `Drives.CascadeControl.IMCLoop` (`PowerLib/Drives/CascadeControl.lean`), is
   read through this family by its parameter map `IMCLoop.toPIParams`, and so is the drive speed
   loop (`Drives.CascadeControl.speedLoopModel`).
-
-Source: internal notes §1.4.1, §1.4.4; internal notes §1.4
-(scalar sanity check); internal notes §1.3 (`A_ci`);
-internal notes §2;
-internal notes (PI 环 `O(ω_cc⁻²)` vs
-一阶滞后 `O(ω_cc⁻¹)`, current-loop order).
-
-Results.
-* With `L > 0` the closed-loop state matrix is Hurwitz iff `R + Kp > 0 ∧ Ki > 0` (`mem_den_iff`;
-  equivalently `(R + Kp)/L > 0 ∧ Ki/L > 0`, `isHurwitz_iff_div` for every `L`, the quadratic
-  Routh law in the monic coefficients `Criteria.isHurwitz_iff_of_coeffs_quadratic`).
-* `equilibrium_current`: every equilibrium for a constant reference has `i = i*`.
-* `det_model_A`: the state-matrix determinant is `Ki/L` (a real saddle mode when it is
-  negative; `exists_root_of_unstable`).
-* `transfer_eq`: `I/I* = (Kp s + Ki)/(L s² + (R + Kp) s + Ki)` via `Linear.transfer`.
-* `stable_iff`: with `L > 0` the monic coefficient condition `Stable` is `R + Kp > 0 ∧ Ki > 0`.
-* `withGain`: the duty-cycle plant `L di/dt = −R i + V_dc d` with `d` the PI output is the
-  parameter instance `Kp ↦ V_dc Kp`, `Ki ↦ V_dc Ki` (T-gfl-impedance §1.4 sanity check,
-  characteristic polynomial `L s² + (R + V_dc Kp) s + V_dc Ki`; the duty plant itself is
-  `PIParams.signedField` at `σ = −1`, `signedField_correct` in `IMC.lean`).
-* Reference feedback (T-gfl-reduced-order-dynamics §1.3 premise): the note treats `i_q*` as
-  frozen, but `i_q* = −2/(3|v_g|)·[k_p^Q (Q* − Q) + k_i^Q ξ_Q]` depends on the actual current
-  through `Q`. `qReference_eq` shows that, with `v_q = 0`, `|v_g| = v_d ≠ 0` and `ξ_Q` frozen,
-  this is `i_q* = r − k_p^Q i_q`; `refFeedback_mem_den_iff` folds such a proportional
-  reference feedback `i* = r + κ i` into the state matrix: Hurwitz iff
-  `R + Kp (1 − κ) > 0 ∧ Ki (1 − κ) > 0`. With `κ = −k_p^Q` the A_ci condition of the note becomes
-  `R + Kp (1 + k_p^Q) > 0 ∧ Ki (1 + k_p^Q) > 0`; the frozen reference is the case `κ = 0`.
-* Current-loop order (`Dynamics.tendsto_mul_one_sub_lagTransfer`, `piLoop_error`): with
-  `G₁(s) = ω/(ω + s)` (`Dynamics.lagTransfer`) and the PI closed loop
-  `G_PI(s) = (2ζωs + ω²)/(s² + 2ζωs + ω²)` (`piLoop`; `k_pc = 2ζωL`, `k_ic = ω²L`: the PI loop's
-  transfer, `PIParams.transfer_eq_piLoop`; `G₁` is the IMC loop's, `imc_transfer_eq`),
-  `1 − G₁ = s/(ω + s)` and `1 − G_PI = s²/(s² + 2ζωs + ω²)`
-  (`Dynamics.one_sub_lagTransfer`, `one_sub_piLoop`); at any fixed `s`, `ω (1 − G₁(s)) → s` and
-  `ω² (1 − G_PI(s)) → s²` as `ω → ∞`: the low-frequency error is of exact order `ω⁻¹` for the lag
-  and `ω⁻²` for the PI loop.
 
 Family and connection conclusions.
 * `family : Family PIParams Spectral.Requirement 2 1` reads a parameter set as the port system

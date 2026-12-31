@@ -49,27 +49,6 @@ principle in the theory of stability of motion" (1964); Kuznetsov, *Elements of 
 Bifurcation Theory* (3rd ed.), §5.1 (the reduction principle for maps); total stability of an
 asymptotically stable fixed point: Hahn, *Stability of Motion* (1967).
 
-Results.
-* Pseudo-orbits of a locally asymptotically stable map on `ℝᶜ`:
-  `Map.LocalAsymptoticStable.exists_uniform` (uniform attraction on a closed ball),
-  `Map.norm_pseudoOrbit_sub_iterate_le` (finite-step shadowing: `σ j (1 + L)^j`),
-  `Map.LocalAsymptoticStable.pseudoOrbit_stable` (total stability: small defects keep
-  pseudo-orbits small), `Map.LocalAsymptoticStable.pseudoOrbit_tendsto` (vanishing defects drive
-  them to `0`).
-* Orbits: `splitMap_iterate_graph` (on the graph `Fᵏ(x, h x) = (rᵏ x, h(rᵏ x))`),
-  `lipschitzWith_reducedMap`, `norm_iterate_succ_sub_reducedMap_le` (the centre coordinate is a
-  pseudo-orbit of `r` with defect `ε (b + 2ε)ᵏ ‖y₀ − h x₀‖`), `iterate_conj_of_norm_lt`,
-  `iterate_conj_of_norm_lt'` (orbits of `G` that stay in the ball are read through `Φ` as orbits
-  of `F`).
-* **Reduction principle**: `lyapunovStable_reduced` (`G` Lyapunov stable ⇒ `r` Lyapunov stable),
-  `unstable_of_reduced` (`r` unstable ⇒ `G` unstable), `localAsymptoticStable_of_reduced`
-  (`r` locally asymptotically stable ⇒ `G` locally asymptotically stable),
-  `localAsymptoticStable_reduced` (the converse), `localAsymptoticStable_iff`.
-* **Approximation**: `norm_sub_le_of_defect` (global form: `‖h x − φ x‖ ≤ C ‖x‖^q / ((a − ε)^q −
-  κ)`), `isBigO_sub_of_defect` (local form, for a candidate with strict derivative `0` at `0`
-  and a defect `O(‖x‖^q)` near `0`, `q ≥ 1`), `isBigO_centreGraph` (tangency: `h = O(‖x‖^q)` when
-  `g(x, 0) = O(‖x‖^q)`).
-
 Corrections.
 None: an extension (the reduction principle and the approximation theorem for maps).
 

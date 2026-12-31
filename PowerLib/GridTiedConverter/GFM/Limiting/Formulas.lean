@@ -7,8 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-! # Closed-form current-limiting design formulas
 
-All statements are algebraic or trigonometric facts about the formulas of internal
-T-current-limiting / T-gfm-control §1.10; none asserts stability of a converter.
+All statements are algebraic or trigonometric facts about the current-limiting formulas; none
+asserts stability of a converter.
 
 Model boundary.
 Static formulas only: a voltage source `E∠δ` behind a series RLC branch `Z : Passive.SeriesRLC`
@@ -18,40 +18,7 @@ factor, each as a function of its arguments; no converter dynamics, mode switchi
 loop.
 
 Source: `PowerLib/SpecialFunctions/Elementary.lean` (`normSq_affine_exp`, the law of cosines
-`|a e^{jδ} + b|² = a² + b² + 2ab cos δ`); internal notes §1.4–§1.7;
-internal notes §1.10.
-
-Results.
-* Exit angle of the current-limiting mode (T-current-limiting §1.6, Lyu et al. 2024). A voltage
-  source `E∠δ` behind `R + jX` against the grid `V∠0` carries the current magnitude
-  `|E e^{jδ} − V|/|R + jX|` (`currentMag`), and `currentMag_sq`:
-  `|E e^{jδ} − V|² = E² + V² − 2 E V cos δ` (law of cosines).
-  `deltaExit_current`: at `δ_exit = arccos((E² + V² − I_max²(R² + X²))/(2 E V))` the current
-  equals `I_max`; `current_lt_iff`: on `[0, π]` the current is below `I_max` iff `δ < δ_exit`;
-  `deltaExit_domain_iff`, `current_lt_of_large_limit`: the domain of the exit angle (Correction
-  below).
-* The current magnitude as a function of the angle: `currentMag_eq`
-  (`√(E² + V² − 2 E V cos δ)/√(R² + X²)`), `currentMag_hasDerivAt`
-  (`d|I|/dδ = E V sin δ/(|Z|² |I|)`), `currentMag_strictMonoOn` (strictly increasing on `[0, π]`
-  for `E, V > 0`), `currentMag_worstCase`, `currentMag_at_worstCase`, `currentMag_isLeast`
-  (`E sin δ/|Z|` is the minimum over the grid voltage, attained at `V = E cos δ`).
-* Grid-code power-reference rewrite (§1.5): `qStar` (`Q* = S_new` for `V_pu ≤ 0.5`,
-  `2 S_new (1 − V_pu)` above; the grid code uses it for `V_pu ≤ 0.9`) satisfies `Q* ≤ S_new`
-  always (`qStar_le`) and `Q* ≥ 0` exactly for `V_pu ≤ 1` (`qStar_nonneg`, `qStar_nonneg_iff`);
-  `P* = √(S_new² − Q*²)` is real with `P*² + Q*² = S_new²` exactly for `V_pu ≤ 3/2`
-  (`snew_circle`, `snew_circle_iff`), in particular on the whole grid-code segment; the two
-  segments agree at `V_pu = 0.5` (`qStar_half`). For the droop segment `V_pu > 0.9` the same
-  holds under the premise `|Q_droop| ≤ S_new` (`pq_circle`).
-* Adaptive virtual resistance (§1.4): `R_v = k (I_o − I_th)` above the threshold, `0` below,
-  equals `k · max(I_o − I_th, 0)`; it is continuous (in particular at the threshold), and
-  nonnegative and monotone for `k ≥ 0`.
-* HAC barrier factor (§1.7): `Δ_μ = (1 − D_min) e^{β(‖i‖ − i_th)} /
-  (1 + (1 − D_min)(e^{β(‖i‖ − i_th)} − 1))` takes values in `(0, 1)` for `0 < D_min < 1`,
-  is strictly increasing in `‖i‖` for `β > 0`, and equals `1 − D_min` at `‖i‖ = i_th`.
-
-Correction (T-current-limiting §1.6, exit angle): the note omits the domain premise of
-`arccos`; it is `|E − V| ≤ I_max |Z| ≤ E + V` (`deltaExit_domain_iff`). Outside it there is no
-exit angle: `current_lt_of_large_limit` (`I_max |Z| > E + V`: the limit is never reached).
+`|a e^{jδ} + b|² = a² + b² + 2ab cos δ`).
 -/
 
 noncomputable section

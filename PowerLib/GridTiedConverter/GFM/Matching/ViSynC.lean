@@ -5,7 +5,7 @@ import PowerLib.PowerSystem.Synchronous.GeneralSwing
 /-! # ViSynC: virtual synchronous control through the DC-link capacitor, read as VSM + power filter
 
 Model boundary.
-* ViSynC (internal T-dc-voltage-gfm §1.3, Huang et al. 2017): the converter angle follows the
+* ViSynC (Huang et al. 2017): the converter angle follows the
   DC-link voltage through a virtual rotor, `θ̇ = ω`, `K_J ω̇ = −K_D (ω − ω_s) + (v − v*)`, and the
   DC node is `C v̇ = i_dc − i_x − G v` (directions as in `Matching.lean`: `i_dc` into the node,
   `i_x` drawn to the AC side, export-positive `P = v i_x`).
@@ -16,20 +16,11 @@ Model boundary.
   grid `V`, so `P = v μ V sin δ / X` and the drawn current `i_x = b sin δ`, `b = μ V / X`, does not
   depend on `v` (no line dynamics, no inner loops, no current limits, no PWM or delay).
 * DC side: source current with proportional DC-voltage feedback `i_dc = i₀ − K_p (v − v*)`
-  (`K_p = 0`: a constant source current); conductance `G`. The note's source controller with a
+  (`K_p = 0`: a constant source current); conductance `G`. A source controller with a
   `v̇` term (`K_J C_dc (v̇* − v̇)`) is not modelled.
 * Parameters: `K_J, K_D, C > 0`, `G + K_p > 0` (the physical range of the reading); otherwise free.
 
-Source: internal notes §1.3 (internal notes, the
-loop as quoted there); internal notes §1.6; the hub is
-`PowerLib/GridTiedConverter/GFM/VSMLPF.lean`.
-
-Results.
-* `vsmlpf_field_eq_transport` (static): in the coordinates `(δ, ω, P₀ − u)` the ViSynC field is
-  the VSM + power-filter field `VSMLPF.field` of `toVSMLPF = ⟨K_J, K_D, (G + K_p)/C,
-  (i₀ − G v*)/(G + K_p), b/(G + K_p)⟩`: the virtual rotor gives inertia `K_J` and damping `K_D`,
-  the DC link is the power filter with bandwidth `ω_c = (G + K_p)/C`, and the drawn current gives
-  the synchronizing amplitude `K₀ = b/(G + K_p)`.
+Source: the hub is `PowerLib/GridTiedConverter/GFM/VSMLPF.lean`.
 
 Family and connection conclusions.
 * `family : Family Model Spectral.Requirement 3 0` reads a ViSynC model with a selected angle
@@ -44,16 +35,6 @@ Family and connection conclusions.
   `mem_den_locallyAsymptoticallyStable_iff` (the Hopf boundary
   `b cos δ* = (G + K_p)(K_D (G + K_p)/C + K_D²/K_J)` included,
   `VSMLPF.mem_den_locallyAsymptoticallyStable_iff_of_physical`).
-
-Correction (T-dc-voltage-gfm §1.3). The note states that the ViSynC loop is "equivalent to an SM
-swing" `M ω̇ + D ω = P* − P` with `M = K_J C/2`, `D = K_D C/2`. The loop is third order: it is the
-swing with a first-order power filter whose bandwidth is the DC-link pole `(G + K_p)/C`, with
-inertia `K_J` and damping `K_D` (`vsmlpf_field_eq_transport`), and it has a Hopf boundary that a
-damped swing does not have. Witness (`slowLink`, `K_J = K_D = C = G = v* = i₀ = 1`, `K_p = 0`,
-`b = 4`, `δ* = 0`): the balanced, synchronizing operating point is unstable
-(`slowLink_mem_den_unstable`), while the note's swing with `M = K_J C/2 = 1/2`,
-`D = K_D C/2 = 1/2` and the same power curve `v* b sin δ` is locally exponentially stable
-(`slowLink_noteSwing_mem_den_locallyExponentiallyStable`).
 -/
 
 noncomputable section
@@ -282,7 +263,7 @@ is a weak stable focus (`VSMLPF.mem_den_locallyAsymptoticallyStable_iff_of_physi
   rw [div_mul_eq_mul_div, div_left_inj' hG.ne', div_mul_eq_mul_div, div_pos_iff_of_pos_right hG,
     div_le_iff₀ hG, mul_comm _ m.p.Geff]
 
-/-! ## The note's swing equivalence fails -/
+/-! ## The claimed swing equivalence fails -/
 
 /-- A slow DC link: `K_J = K_D = C = G = v* = i₀ = 1`, `K_p = 0`, `b = 4`, `δ* = 0`. -/
 def slowLink : Model := ⟨⟨1, 1, 1, 1, 0, 1, 1, 4⟩, 0⟩
@@ -300,11 +281,13 @@ unstable. -/
   refine ⟨⟨one_pos, one_pos, one_pos, by norm_num [Params.Geff, slowLink]⟩, ?_, ?_⟩ <;>
     norm_num [slowLink, Model.bound, Params.Geff]
 
-/-- The note's swing for `slowLink`: `M = K_J C/2 = 1/2`, `D = K_D C/2 = 1/2`, driving power
+/-- The claimed equivalent swing for `slowLink`: `M = K_J C/2 = 1/2`, `D = K_D C/2 = 1/2`, driving
+power
 `v* i₀ − G v*² = 0` and the power curve `P = v* b sin δ = 4 sin δ` (`Synchronous.GeneralSwing`). -/
 def noteSwing : Synchronous.GeneralSwing.Model := ⟨1 / 2, 1 / 2, 0, fun δ _ => 4 * Real.sin δ, 0, 0⟩
 
-/-- The note's swing for `slowLink` is locally exponentially stable, while ViSynC is unstable
+/-- The claimed equivalent swing for `slowLink` is locally exponentially stable, while ViSynC is
+unstable
 (`slowLink_mem_den_unstable`): the claimed equivalence does not hold. -/
 @[tmio TM, powerlib_domain] theorem slowLink_noteSwing_mem_den_locallyExponentiallyStable :
     connection% (noteSwing ∈

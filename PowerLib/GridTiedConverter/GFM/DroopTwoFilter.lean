@@ -22,28 +22,6 @@ Model boundary.
 * Excluded: Q–V droop and voltage loop, inner current and voltage loops, current limiting, PLL,
   delay, PWM, network electromagnetic dynamics.
 
-Source: technical report `GFM_five_unified_A0A1_Gamma` (2026-11-07, "五类构网型变流器参数振荡的
-统一元素级比较：A₀、A₁ 与 Γ") §3 (droop and VSG cores, the correspondence (8)
-`ω₁ ↔ D/2H`, `ω_m ↔ ω_c`, `m_p ↔ ω₀/D`), Table 2 (`D_droop`), Table 3 (droop row of `κ_H`).
-
-Results.
-* `DroopCore.coordMatrix` — the linear part `L(y) = (y₀, −m_p y₂, y₁)` of the droop–VSG
-  coordinates (its inverse for `m_p ≠ 0` is `VoltageModulation.Droop.Li`,
-  `VoltageModulation.Droop.coordMatrix_mul_Li`).
-* `field_coord` — with `T(δ, p_m, p_f) = (δ, m_p (P* − p_f), p_m)` (`coord`, the angle, the droop
-  frequency and the measured power), `VSMLPF.field (T x) = L (field x)` for every state `x`, where
-  `field` is the infinite-bus core (`core.field 0`) and the VSM parameters are
-  `M = 1/(m_p ω₁)`, `D = 1/m_p`, `ω_c = ω_m`, `P₀ = P*`, `K₀` (`toVSM`). Hence `T` maps
-  solutions of the droop core to solutions of `VSMLPF` and back (`T` is invertible for
-  `m_p ≠ 0`, `coord_injective`).
-* `toVSM_vsg` — in the source's VSG parameters (`2H Δω̇ = P* − P_f − D Δω`, `θ̇ = ω₀ Δω`, so
-  `M = 2H/ω₀`, `D_VSM = D/ω₀`), `m_p = ω₀/D`, `ω₁ = D/(2H)` give exactly `toVSM`: the
-  correspondence (8) is an exact change of coordinates.
-* `charPoly_toVSM` — `m_p ω₁ [(s + ω_c)(M s² + D s) + ω_c K] = s(s + ω₁)(s + ω_m) + m_p ω₁ ω_m K`,
-  the droop characteristic polynomial `D_droop` of Table 2 (`K = K_s`).
-* `routh_iff_hopfMargin_pos` — the fast-filter Routh condition of `VSMLPF`,
-  `K < D ω_c + D²/M`, is `κ_H = 1 − m_p K/(ω₁ + ω_m) > 0` (Table 3, droop row).
-
 Family and connection conclusions.
 None: the module states static evidence about the droop core (a field identity and parameter
 identities). Its stability is not published as a connection; the stability conclusions of

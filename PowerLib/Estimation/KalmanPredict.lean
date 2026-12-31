@@ -17,13 +17,6 @@ Scope.
   `P(t) = Φ(t, t₀) P₀ Φ(t, t₀)ᵀ + ∫_{t₀}^t Φ(t, τ) Q(τ) Φ(t, τ)ᵀ dτ` for time-varying `A(t)` (and
   constant `A` without `P∞`) is in `PowerLib/LinearAlgebra/LyapunovODE.lean`; the Riccati
   integral representation is in `PowerLib/Estimation/KalmanLTV.lean`.
-
-Source: internal notes §1.2 (discrete prediction
-`P_{k|k−1} = Φ_k P Φ_kᵀ + Q_k`).
-
-Results.
-* `predict_posSemidef` — `P ⪰ 0`, `Q ⪰ 0` ⇒ `Φ P Φᵀ + Q ⪰ 0` (discrete prediction keeps PSD; with
-  `Φ = I − K H`, `Q = K R Kᵀ` it is the Joseph form, `joseph_posSemidef`).
 -/
 
 noncomputable section

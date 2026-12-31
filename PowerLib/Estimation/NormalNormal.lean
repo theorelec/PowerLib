@@ -3,21 +3,12 @@ import PowerLib.Estimation.Conjugate
 /-! # Normal–Normal conjugacy (known observation variance)
 
 A Gaussian prior on a mean with Gaussian observations of known variance gives a Gaussian
-posterior with the boxed precision and mean formulas of the note.
+posterior with the standard precision and mean formulas.
 
 Scope.
 * General probability, not an engineering result.
-* Mean `θ ∈ ℝ` with prior `N(μ₀, τ)` (`τ ≠ 0` is the prior *variance*, the note's `τ₀²`);
-  observations `dᵢ ~ N(θ, v)` i.i.d. with known variance `v ≠ 0` (the note's `σ²`).
-
-Source: internal notes §1.4.3.
-
-Results.
-* `bayesPosterior_normal_normal` — density level, any `N`: the posterior is `N(μ_N, τ_N)` with
-  precision `1/τ_N = 1/τ + N/v` and `μ_N = τ_N (μ₀/τ + ∑ dᵢ / v)` (`∑ dᵢ = N d̄`), exactly the
-  boxed formula of the note.
-* `posterior_gaussianKernel_gaussianReal` — Mathlib posterior kernel: one observation, a.e. in
-  the data.
+* Mean `θ ∈ ℝ` with prior `N(μ₀, τ)` (`τ ≠ 0` is the prior *variance*);
+  observations `dᵢ ~ N(θ, v)` i.i.d. with known variance `v ≠ 0`.
 -/
 
 noncomputable section

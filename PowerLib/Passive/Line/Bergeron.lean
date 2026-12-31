@@ -19,37 +19,10 @@ Model boundary.
   (`IsTelegrapherSolution`).
 * Port current convention: **both ends use the inflow (node-injection) convention**,
   `i₁(t) = i(0, t)` flows into the line at end 1 and `i₂(t) = -i(ℓ, t)` flows into the
-  line at end 2. (T-telegrapher-bergeron uses the through convention for `i₂` and
-  T-pde-systems §1.6.5 mixes the two; here one convention is used throughout, and the
+  line at end 2. (here one convention is used throughout, and the
   through-convention statements follow by unfolding `v₁`, `v₂`, `i₁`, `i₂`.)
 * `c = 1/√(L'C')`, `Z_c = √(L'/C')`, `τ = ℓ/c`. The identities `c Z_c C' = 1` and
   `c L' = Z_c` (`c_mul_Zc_mul_C`, `c_mul_L`) are what make `v ± Z_c i` invariant.
-
-Source: internal notes §1.1, §1.1.1, §1.4, §1.4.1;
-internal notes §1.4.4 (transport equation), §1.4.5, §1.6.5.
-
-Results.
-* Riemann invariants (`forward_invariant`, `backward_invariant`): for every C¹ solution of the
-  lossless equations, `v + Z_c i` is constant along `x - ct = const` and `v - Z_c i` along
-  `x + ct = const`.
-* Bergeron relations (`bergeron_forward`, `bergeron_backward`, `bergeron_companion`; any C¹
-  solution, no d'Alembert ansatz):
-  `v₂(t) - Z_c i₂(t) = v₁(t-τ) + Z_c i₁(t-τ)` and `v₁(t) - Z_c i₁(t) = v₂(t-τ) + Z_c i₂(t-τ)`,
-  i.e. the EMTP companion `iₖ(t) = (vₖ(t) - eₖ(t))/Z_c` with history source
-  `eₖ(t) = v_{k'}(t-τ) + Z_c i_{k'}(t-τ)`.
-* d'Alembert: `v = f(x-ct) + g(x+ct)`, `i = (f(x-ct) - g(x+ct))/Z_c` solves the lossless
-  system for differentiable `f, g` (`travelling_isSolution`); conversely every C¹ solution on
-  the whole plane has this form (`eq_travelling`).
-* The partial-derivative predicate `PDE.HasPartialsWithin`, the strip `PDE.strip` and
-  `PDE.const_along_segment` are in `PowerLib/PDE/Partial.lean`; the transport equation
-  `u_t + a u_x = 0` is in `PowerLib/PDE/Transport.lean` (each travelling wave solves it,
-  `PDE.transport_solution`).
-* `UnitLength`: a unit length of line (series branch `R'`, `L'` and shunt `G'`, `C'`,
-  `L', C' > 0`), extended by `LosslessLine` (`R' = G' = 0`) and by the ladder parameters of
-  `PowerLib/Passive/Line/RLCGLadder.lean`.
-* `IsTelegrapherSolution.reflect`: the mirror image `x ↦ a + b − x` of a solution on `[a, b]`,
-  with the current reversed, is a solution; the backward invariant is the forward invariant of
-  the reflected solution.
 -/
 
 noncomputable section

@@ -20,29 +20,8 @@ Scope.
   no dynamics. Closed-loop stability from exclusion at every frequency (generalized Nyquist) is
   not formalized.
 
-Source: the specification note "分散式阻抗稳定性规范：问题表述与形式化规格" (2026-12-27), §2
-(template theorems M, M′), §3 (methods as instances), §4.1 (theorem C), §4.2 (counterexample),
-§5.2 (multiplier form), reorganizing Stojanović et al., "Decentralized Impedance Specifications
-for Grid-Connected Converters", IEEE JESTPE 2026, DOI 10.1109/JESTPE.2026.3765798, (7), (11),
-(12), (15), (19), (20), (27); exclusion lemmas of `PowerLib/LinearAlgebra/ForbiddenRay.lean`;
-the sequence frame `Transform.toSeq` of `PowerLib/Transform/ComplexImpedance.lean`.
-
-Results.
-* Template: `budget_sum`, `rayExcluded_sum_of_budget` (budgets in any additive monoid with an
-  order; no nonemptiness and no sign condition on the budgets), `rayExcluded_sum_of_superadditive`
-  (scalar margin, theorem M), `rayExcluded_sum_of_superadditive_vec` (one budget per component,
-  theorem M′).
-* Instances: `rayExcluded_sum_of_multiplier` (`He(R Z_g Y_k) + M_k He(R) ≻ 0`),
-  `rayExcluded_sum_of_passive_grid` (`He(R Y_k) + M_k He(R Y_g) ≻ 0`, matrix budget),
-  `rayExcluded_sum_of_norm_lt` (`σ̄(Y_k) < M_k / σ̄(Z_g)`), `gershgorinMargin`,
-  `gershgorinMargin_add_le`, `simMap`, `rayExcluded_sum_of_gershgorin` (fixed similarity `S`,
-  row budgets), `rayExcluded_sum_of_gershgorin_seq` (modified sequence frame).
-* Combination: `rayExcluded_sum_of_bandwise` (one class per frequency, any choice function),
-  `rayExcluded_sum_of_norm_lt_or_multiplier` (small gain and identity multiplier mix).
-* Refutation: `oneByOne`, `oneByOne_mulVec`, `rayExcluded_oneByOne_iff`,
-  `exists_mixed_classes_not_rayExcluded` (two converters, one in the net-damping class and one in
-  the small-gain class with budgets `1/2`, each excluding the ray alone, whose sum gives
-  `L = −3/2`).
+Source: exclusion lemmas of `PowerLib/LinearAlgebra/ForbiddenRay.lean`; the sequence frame
+`Transform.toSeq` of `PowerLib/Transform/ComplexImpedance.lean`.
 -/
 
 namespace PowerLib.LinearAlgebra

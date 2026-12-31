@@ -35,11 +35,6 @@ RCA Review 29 (1968); IEEE PES TR-110 "Forced Oscillations in Power Systems" (20
 ENTSO-E/WindEurope Technical Group on Forced Oscillations, Report (2026) (detection of
 oscillations from ambient records).
 
-Results.
-* `cfarRatio`, `cfarRatio_invariant`, `eq_of_cfarRatio_eq` — the maximal invariant.
-* `measurable_cfarRatio`, `integral_comp_cfarRatio`, `cfar_ump_invariant` — UMP-invariance of the
-  CFAR test under a monotone likelihood ratio of `T`.
-
 Corrections.
 * `NeymanPearsonNecessity` ("the UMP-invariant optimality of the unknown-variance CFAR test
   needs the invariance reduction"): the invariance reduction holds; the non-central `F`

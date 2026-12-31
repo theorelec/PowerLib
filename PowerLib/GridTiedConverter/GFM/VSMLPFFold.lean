@@ -12,26 +12,9 @@ voltage loop, inner loops, limiting, PLL, delay, PWM or line dynamics. `K = K₀
 (`VSMLPFLossy.family`, `PowerLib/GridTiedConverter/GFM/VSMLPFLossy.lean`) is read through
 `VSMLPFLossy.den_eq_preimage`.
 
-Source: GFM counterpart study, note t3-bifurcation (d) (`F2`, `F3`: the fold is a nondegenerate
-saddle-node; fold function `U = −σ S + zᵀ S_q z`, checked numerically there; scratch notes outside
-the repository); Khalil, *Nonlinear Systems* (3rd ed.), Theorem 4.3 (Chetaev). The fold function
-here keeps only the stable-mode quadratic form (it solves the singular Lyapunov equation with the
-angle term absorbed by `S`), so no Taylor remainder is needed.
-
-Results.
-At a fold of the power curve (`K = K₀ cos δ* = 0`, `K₀ ≠ 0`, a balanced angle, so
-`P₀ = ±K₀ ≠ 0`) the Jacobian has the simple eigenvalue `0` and `−D/M`, `−ω_c`
-(`VSMLPF.rootMultiplicity_zero_le_one`), so the linearization decides nothing. With
-`S = D ω_c (δ − δ*) + M ω_c ω − (P_f − P₀)` (`Ṡ = ω_c P₀ (1 − cos(δ − δ*))`, the left null vector)
-and the quadratic form `V = a ω² + b ω (P_f − P₀) + c (P_f − P₀)²`, `a = M/(2D)`,
-`b = −M/(D(D + M ω_c))`, `c = (D(D + M ω_c) + 1)/(2 ω_c D (D + M ω_c))` (`V̇ = −ω² − (P_f − P₀)²`
-along the linear part), the fold function `U = −P₀ S + V` (`VSMLPF.foldU`) has, exactly,
-`U̇ = −ω_c P₀² (1 − cos x) − ω² − p² − ω_c P₀ (1 − cos x)(b ω + 2c p)` (`x = δ − δ*`,
-`p = P_f − P₀`), negative on a punctured neighbourhood, and `U < 0` along `t (P₀, 0, 0)`, `t > 0`:
-the operating point is unstable (`Dynamics.unstable_of_eventually_lie_neg`). With a vanishing
-power curve (`K₀ = 0`, so `P₀ = 0`) the angle is a conserved direction and the point is Lyapunov
-stable: `|S|² + ω² + β² p²`, `β = 1 + 1/(D M ω_c)`, does not increase
-(`Dynamics.lyapunovStable_of_inner_nonpos`).
+Source: Khalil, *Nonlinear Systems* (3rd ed.), Theorem 4.3 (Chetaev). The fold function here keeps
+only the stable-mode quadratic form (it solves the singular Lyapunov equation with the angle term
+absorbed by `S`), so no Taylor remainder is needed.
 
 Family and connection conclusions.
 No new family: connection conclusions on `VSMLPF.family` and `VSMLPFLossy.family`.

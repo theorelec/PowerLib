@@ -30,36 +30,6 @@ by the Lyapunov–Perron integral equation rather than Carr's contraction on a s
 graphs); Vanderbauwhede, "Centre manifolds, normal forms and elementary bifurcations" (1989), §2
 (the Lyapunov–Perron construction with exponentially weighted norms); Kelley, "The stable,
 center-stable, center, center-unstable and unstable manifolds" (1967).
-
-Results.
-* Splitting tools: `IsCommutingProjection.commute`, `proj_stableInit`, `compl_stableInit`,
-  `lpMap_proj`, `lpMap_zero`.
-* The globally Lipschitz case (`exists_graph_of_lipschitz`): for a `δ`-Lipschitz `g`, `g 0 = 0`,
-  `Kδκ < 1` (`κ = LyapunovPerron.gapConst`), the map `h(u) = (1 − P) x_u(0)`, `x_u` the fixed point
-  of the Lyapunov–Perron transform (`PowerLib/Dynamics/LyapunovPerron.lean`), is a Lipschitz graph
-  map, and through every graph point passes a whole-line solution of `ẋ = A x + g(x)` that stays on
-  the graph (the shift of `x_u` is the fixed point of its own centre datum, by
-  `LyapunovPerron.eq_lpMap_of_hasDerivAt` and `fixedPoint_unique`).
-* Local invariance (`mem_graph_of_isIntegralCurveOn`): where `f = g`, solution segments of the
-  original field starting on the graph coincide with these solutions (uniqueness for the Lipschitz
-  field, LeanForControl `eqOn_of_isIntegralCurveOn_Icc`).
-* The cutoff is `Map.CenterManifold.exists_lipschitz_cutoff` (`PowerLib/Map/CenterManifold.lean`):
-  `g = f ∘ (radial retraction onto a small ball)` is `δ`-Lipschitz, vanishes at `0` and equals
-  `f` on the ball. The smooth cutoffs of LeanForControl
-  (`Stability/LyapunovIndirect/Chetaev.lean`) and `Flow.exists_lipschitz_cutoff` give a Lipschitz
-  constant without a bound, which the contraction cannot use.
-* Tangency (`tangent_of_stableInit`): `h(u) = o(‖P u‖)` from `g(y) = o(‖y‖)`; a tangent graph
-  map is differentiable at `0` with `Dh(0) = 0` (`IsGraphMap.hasFDerivAt_zero`). A `C¹` centre
-  manifold is `exists_centerManifold_contDiff`
-  (`PowerLib/Dynamics/CenterManifoldSmooth.lean`): a separately constructed `h`, built with a
-  `C¹` cutoff of `f` instead of the piecewise linear one used here.
-* The construction with its parameters (`exists_centerManifold_data`: weight `η`, Lipschitz
-  bound `δ`, the cutoff field and the whole-line solutions on the graph), used by the
-  approximation theorem.
-* **The theorem**: `exists_centerManifold_of_hasStrictFDerivAt` (Banach space) and
-  `exists_centerManifold` (`ℝⁿ`, `C¹`, in the canonical local-invariance form with
-  `IsTrajectoryOn`): `ρ > 0`, a Lipschitz graph map `h` with `IsLittleOrder P h 1`, and local
-  invariance of its graph in the ball of radius `ρ`.
 -/
 
 noncomputable section

@@ -35,24 +35,6 @@ Source: the coil pair of `PowerLib/Passive/Coupled.lean`, the two-port equations
 `PowerLib/WPT/CurrentLimits.lean`, the gyrator law (`CurrentLimits.currents_lossless`), the
 realization of `PowerLib/WPT/Gyrator.lean` (`Gyrator.exists_realization`) and the optimum of
 `PowerLib/SpecialFunctions/ReactiveProduct.lean`.
-
-Results.
-* `power₁_eq_flux` (`Re(V₁ Ī₁) = Re(jω ψ₁ Ī₁)` with a lossless primary, every tuning),
-  `power₂_eq_flux` (the same on the secondary), `abs_power₁_le_flux`, `abs_power₂_le_flux`
-  (`|Re(V_k Ī_k)| ≤ |ω| ‖ψ_k‖ ‖I_k‖`).
-* `abs_power_le_flux₁`, `abs_power_le_flux₂` (lossless resonant link, bridges `‖V_k‖ ≤ ρ_k`, any
-  reactive power: `|P| ≤ Ψ₁ ρ₂/|M|` under `‖ψ₁‖ ≤ Ψ₁`, `|P| ≤ Ψ₂ ρ₁/|M|` under `‖ψ₂‖ ≤ Ψ₂`).
-* One flux bound, exact: `limit₁`, `arg₁`, `power_sq_le_limit₁`, `isGreatest_power₁` (primary);
-  `limit₂`, `arg₂`, `power_sq_le_limit₂`, `isGreatest_power₂` (secondary). The secondary laws are
-  the primary laws of the exchanged windings `Passive.Coupled.swap` (`limit₂_eq_swap`,
-  `arg₂_eq_swap`) at the mirror operating point `Gyrator.driven_mirror`; so are
-  `power₂_eq_flux`, `abs_power₂_le_flux`, `abs_power_le_flux₂` and `isGreatest_power_both₂`.
-* Both flux bounds: `power_sq_le_both` (`P² ≤ min(limit₁, limit₂)`), `isGreatest_power_both₁`,
-  `isGreatest_power_both₂` (exact when the optimizer of one bound meets the other).
-* Not covered here: both bounds binding at once (neither optimizer meets the other bound), which
-  is in `PowerLib/WPT/EnvelopeLimits.lean` for coupling `k < 1`, and lossy windings with flux
-  bounds (their flux-limited output and the regimes where one bound dominates are in
-  `PowerLib/WPT/LossyFlux.lean`).
 -/
 
 noncomputable section

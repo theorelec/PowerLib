@@ -11,7 +11,7 @@ Model boundary.
 Deadbeat tracking (`deadbeat_tracks_next_sample`, `deadbeat_delayCompensated_tracks`):
 * Plant: PMSM stator currents in the rotor dq frame, state order `(i_d, i_q)`, motor
   convention, `L_d di_d/dt = v_d − r_s i_d + ω_e L_q i_q`,
-  `L_q di_q/dt = v_q − r_s i_q − ω_e L_d i_d − ω_e ψ_f` (FOC note §1.6): the electrical model
+  `L_q di_q/dt = v_q − r_s i_q − ω_e L_d i_d − ω_e ψ_f`: the electrical model
   `PMSM.Params`, `PMSM.VoltageEquation`, `PMSM.currentDeriv` of
   `PowerLib/Drives/PMSM.lean`. Parameters `r_s`, `L_d ≠ 0`, `L_q ≠ 0`, `ψ_f`, exact and constant.
 * **Discrete time**: the plant is the **forward-Euler** discretization with sampling period
@@ -25,34 +25,11 @@ Deadbeat tracking (`deadbeat_tracks_next_sample`, `deadbeat_delayCompensated_tra
   no parameter mismatch. Conclusion: trajectory-level exact tracking of an arbitrary
   reference sequence after one (resp. two) samples.
 
-Source: internal notes §1.1–§1.4.
-
-Results (foundation).
-* `eulerStep_eq_note` / `eulerStep_eq_affine`: the note's discrete model is exactly the
-  forward-Euler step `x⁺ = A_d x + B_d u + d_0`.
-* `Bd_mulVec_deadbeat`, `eulerStep_deadbeat`: the explicit deadbeat law satisfies
-  `B_d u = i* − A_d i − d_0`, and one deadbeat step reaches the reference exactly on the Euler
-  model.
-* `LTI.prediction_closedForm` (`PowerLib/LTI/Discrete.lean`): multi-step prediction
-  `x[k+j] = A^j x[k] + Σ A^{j−1−i}(B u[k+i] + d)`.
-* FCS-MPC well-posedness is Mathlib's `Finset.exists_min_image`: every finite nonempty candidate
-  set (e.g. the 7 distinct two-level vectors, or `7^{N_p}` sequences) has a cost minimiser.
-* `Dynamics.zoh_exact` (`PowerLib/Dynamics/VariationOfConstants.lean`): exact zero-order-hold
-  sampling of `ẋ = A x + c` with constant `c` over one period,
-  `x(T) = e^{TA} x(0) + ∫₀ᵀ e^{σA} c dσ`.
-
 Family and connection conclusions.
 * None: the two sampled-data tracking results (`deadbeat_tracks_next_sample`,
   `deadbeat_delayCompensated_tracks`) are discrete-time behaviour, outside the continuous-time
   sentence language of Rules §3a. They are kept as private implementation evidence; the public
   results of this module are static foundation.
-
-Corrections.
-* §1.1 labels the discrete model "zero-order hold or trapezoidal"; the displayed formulas are
-  exactly the forward-Euler step (`eulerStep_eq_note`). The exact ZOH model uses the matrix
-  exponential (`Dynamics.zoh_exact`).
-* §1.5 calls the CCS-MPC problem with `|u| ≤ V_dc/√3` a QP; that constraint is a second-order
-  cone (`u_d² + u_q² ≤ V_dc²/3`), so the problem is an SOCP (not formalized here).
 -/
 
 noncomputable section
@@ -65,12 +42,12 @@ open PMSM (Params VoltageEquation currentDeriv)
 def eulerStep (p : Params) (Ts ω : ℝ) (x u : Fin 2 → ℝ) : Fin 2 → ℝ :=
   x + Ts • currentDeriv p ω x u
 
-/-- The note's §1.1 discrete model, written componentwise exactly as in the note. -/
+/-- The uncorrected discrete model, written componentwise. -/
 def noteStep (p : Params) (Ts ω : ℝ) (x u : Fin 2 → ℝ) : Fin 2 → ℝ :=
   ![(1 - p.rs * Ts / p.Ld) * x 0 + Ts / p.Ld * (u 0 + ω * p.Lq * x 1),
     (1 - p.rs * Ts / p.Lq) * x 1 + Ts / p.Lq * (u 1 - ω * p.Ld * x 0 - ω * p.ψf)]
 
-/-- **Correction**: the note's "ZOH or trapezoidal" discrete model is the forward-Euler step. -/
+/-- **Correction**: the "ZOH or trapezoidal" discrete model above is the forward-Euler step. -/
 @[tmio M, powerlib_domain] theorem eulerStep_eq_note (p : Params) (hd : p.Ld ≠ 0) (hq : p.Lq ≠ 0)
     (Ts ω : ℝ) (x u : Fin 2 → ℝ) : eulerStep p Ts ω x u = noteStep p Ts ω x u := by
   ext j

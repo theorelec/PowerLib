@@ -25,17 +25,6 @@ Source: J. Neyman, E. S. Pearson, Phil. Trans. R. Soc. A 231 (1933); E. L. Lehma
 likelihood ratio); S. M. Kay, *Fundamentals of Statistical Signal Processing, Vol. II* (1998),
 §3.3; detection of oscillations from records as in IEEE PES TR-110 "Forced Oscillations in Power
 Systems" (2023) §3.
-
-Results.
-* `lrTest` — the likelihood-ratio test `1{f₁ > c f₀}`.
-* `integral_np_identity`, `integral_mul_le_of_pointwise` — `∫ (ψ − φ)(f₁ − c f₀) =
-  (∫ ψ f₁ − ∫ φ f₁) − c (∫ ψ f₀ − ∫ φ f₀)`; a test `0 ≤ ψ ≤ 1` with `(ψ − φ)(f₁ − c f₀) ≥ 0`
-  pointwise is at least as powerful as every `φ` of no larger size.
-* `integral_mul_le_lrTest` — **the Neyman–Pearson lemma**.
-* `integral_mul_le_threshold` — threshold tests on a statistic with a monotone likelihood ratio
-  are most powerful at their level.
-* `setOf_lt_eq_lrRegion_gaussian` — `N(0, v)` against `N(a, v)`, `a > 0`: `{x > t}` is a
-  likelihood-ratio region.
 -/
 
 noncomputable section

@@ -52,15 +52,7 @@ Scope.
 Source: Hirsch, Smale and Devaney, *Differential Equations, Dynamical Systems, and an Introduction
 to Chaos*, §17.3 (Grönwall's inequality) and Ch. 10 (Poincaré maps); Mathlib
 `dist_le_of_trajectories_ODE`; the open item of `PowerLib/Periodic/NeimarkSackerRateReduction.lean`
-(Scope: "converting it to continuous time (the return times tend to the period) is not done
-here"); wave-14 briefs H5c, item 2, and H5f, item 1 (geometric returns).
-
-Results.
-* `norm_sub_le_exp_of_hasDerivAt` — the two-sided Grönwall bound.
-* **`rate_between_returns`** — the algebraic rate of the returns in continuous time.
-* **`geom_between_returns`** — geometric convergence of the returns in continuous time.
-* **`tendsto_threshold_between_returns`** — the threshold of a continuous-time lower rate tends
-  to infinity as the start tends to the orbit.
+(Scope: "converting it to continuous time (the return times tend to the period) is not done here").
 
 Corrections.
 None: closes the open item named above.

@@ -23,21 +23,8 @@ Model boundary.
 * Level: equilibria and the sentences of a selected point `(δ*, 0, P_ref)`, read through the
   lossless family.
 
-Source: GFM counterpart study, note t3-bifurcation (a) (lossy translation `L4`, derived and
-checked symbolically; scratch notes outside the repository); Kundur, *Power System Stability and
-Control* (1994), Ch. 6 (power transfer through a series impedance, `P = E²R/|Z|² +
-(E V/|Z|) sin(δ − α)`).
-
-Results.
-* `field_eq`: the lossy field is the lossless field of `toVSMLPF = ⟨M, D, ω_c, P_ref − c₀, A⟩` in
-  the coordinates `(δ − α, ω, P_f − c₀)` (`offset`): the load offset `c₀` and the angle `α` are
-  absorbed by a translation, so a lossy line changes no law of the lossless model, only the
-  set-point `P₀ = P_ref − c₀` and the angle reference. Static evidence on the model.
-* Equilibria (`field_eq_zero_iff`, `exists_equilibrium_iff`): `ω = 0`, `P_f = P_ref`,
-  `P(δ) = P_ref`; one exists iff `|P_ref − c₀| ≤ A` (`A > 0`).
-* `Model.field_eq_toVSMLPF`: about a selected angle `δ*` the translated field is the translated
-  field of the lossless model `⟨toVSMLPF, δ* − α⟩` (`Model.toVSMLPF`), with the same
-  synchronizing coefficient `K = A cos(δ* − α) = P'(δ*)` (`Model.toVSMLPF_K`).
+Source: Kundur, *Power System Stability and Control* (1994), Ch. 6 (power transfer through a series
+impedance, `P = E²R/|Z|² + (E V/|Z|) sin(δ − α)`).
 
 Family and connection conclusions.
 * `VSMLPFLossy.family`: a complete system (`VSMLPFLossy.Model`) is a parameter set with a selected

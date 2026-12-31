@@ -36,19 +36,6 @@ respect to the supplied energy `T u · y`); the continuous counterpart
 systems", Arch. Rational Mech. Anal. 45 (1972) (storage functions, periodic inputs); Brogliato,
 Lozano, Maschke and Egeland, *Dissipative Systems Analysis and Control* (2007), §3 (positive real
 discrete-time transfer functions).
-
-Results.
-* `Map.System.PassiveWith.sub_le_sum`: along an orbit the storage grows by at most the
-  supplied energy.
-* `Map.System.not_passive_of_cycle`: a closed orbit with negative total supply refutes
-  passivity.
-* `Map.System.not_passive_of_geometric_input`: a geometrically growing input `r^k U`, `|r| ≥ 1`,
-  whose real phasor has a negative supplied power, refutes passivity.
-* `Map.System.not_passive_of_periodic_input`: a periodic input at a frequency `θ` with
-  `cos(N θ) = 1`, `sin θ ≠ 0`, whose phasor has a negative mean supplied power, refutes
-  passivity.
-* `Numerics.exists_periodic_frequency`: a function continuous at `0` and negative there is
-  negative at some `θ = 2π/N` with `N > 0`, `cos(N θ) = 1` and `sin θ > 0`.
 -/
 
 noncomputable section

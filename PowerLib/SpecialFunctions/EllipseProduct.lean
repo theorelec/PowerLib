@@ -41,27 +41,6 @@ constraints (the Lagrange multipliers of the crossing point), and Helly's theore
 form `nonempty_iInter_of_drop_one` of `PowerLib/SpecialFunctions/Helly.lean`, applied to the
 box–ellipse optimum `isGreatest_productMax` of `PowerLib/SpecialFunctions/ProductBound.lean`; no
 paper.
-
-Results.
-* `ellipseFeasible p₁ q₁ K₁ p₂ q₂ K₂`: the feasible set
-  `{(a, b) | 0 ≤ a, 0 ≤ b, p₁² a² + q₁² b² ≤ K₁, p₂² a² + q₂² b² ≤ K₂}`.
-* `ellipseMax p₁ q₁ K₁ p₂ q₂ K₂`: the piecewise maximum of `a · b` over it (definition).
-* `mul_le_ellipseMax`: for `p_k, q_k > 0`, every real `(a, b)` with
-  `p_k² a² + q_k² b² ≤ K_k` (`k = 1, 2`) has `a · b ≤ ellipseMax p₁ q₁ K₁ p₂ q₂ K₂`.
-* `exists_mul_eq_ellipseMax`: for `p_k, q_k > 0`, `K_k ≥ 0`, some point of `ellipseFeasible`
-  attains `ellipseMax`.
-* `isGreatest_ellipseMax`: for `p_k, q_k > 0`, `K_k ≥ 0`, `ellipseMax` is the greatest element of
-  the image of `ellipseFeasible` under `(a, b) ↦ a · b`.
-* `boxEllipseFeasible p₁ q₁ K₁ p₂ q₂ K₂ A B`: the box `[0, A] × [0, B]` cut by both ellipses.
-* `boxEllipseMax p₁ q₁ K₁ p₂ q₂ K₂ A B`: the smallest of `productMax p₁ q₁ K₁ A B`,
-  `productMax p₂ q₂ K₂ A B` and `ellipseMax p₁ q₁ K₁ p₂ q₂ K₂` (definition).
-* `mul_le_boxEllipseMax`: for `p_k, q_k > 0`, every point of `boxEllipseFeasible` has
-  `a · b ≤ boxEllipseMax`.
-* `exists_mul_eq_boxEllipseMax`: for `p_k, q_k > 0`, `K_k, A, B ≥ 0`, some point of
-  `boxEllipseFeasible` attains `boxEllipseMax`.
-* `isGreatest_boxEllipseMax`: for `p_k, q_k > 0`, `K_k, A, B ≥ 0`, `boxEllipseMax` is the greatest
-  element of the image of `boxEllipseFeasible` under `(a, b) ↦ a · b`.
-* `boxEllipseMax_nonneg`: for `p_k, q_k > 0`, `K_k, A, B ≥ 0`, `0 ≤ boxEllipseMax`.
 -/
 
 noncomputable section

@@ -11,25 +11,6 @@ modules, and the Fréchet derivative of a map of two real variables from its par
 
 Scope.
 * Generic calculus; nothing here describes a physical system and no model family is defined.
-
-Source: internal notes §1.4.4–§1.4.5, internal notes
-§1.1 (the partial-derivative notation of the telegrapher equations).
-
-Results.
-* `HasPartialsWithin U Ux Ut S q`: `U` has partial derivatives `Ux`, `Ut` (in `x` and `t`) within
-  `S` at `q` (a Fréchet derivative within `S`, so C¹ up to the boundary of a strip);
-  `strip a b = [a, b] × ℝ`.
-* `const_along_segment`: a function with partial derivatives is constant along a segment on
-  which its directional derivative vanishes (characteristics).
-* `dx F`, `dt F` are the partial derivatives `fderiv ℝ F p (1,0)`, `fderiv ℝ F p (0,1)`;
-  `hasFDerivAt_fderiv_apply`, `differentiable_dx`, `differentiable_dt` (for `C²` functions),
-  `clm_pair` (a linear form through its two partials), `hasDerivAt_dx`, `hasDerivAt_dt`,
-  `hasDerivAt_graph` (along `s ↦ (s, φ s)`), `contDiff_dx`, `contDiff_dt`,
-  `hasDerivAt_dx_line` (`s ↦ P((v + s y)₀, t)` has the derivative `y₀ ∂ₓP`), `dx_dt_comm`
-  (mixed partials commute, Mathlib `ContDiffAt.isSymmSndFDerivAt`), `fderiv_combo` (the
-  directional derivative of `a·F − b·G`, on any real normed space).
-* `hasFDerivAt_of_partials`: a map of `ℝ × ℝ` into any normed space, differentiable at `0`, has
-  the Fréchet derivative `v ↦ v₁ a + v₂ b` built from its partial derivatives `a`, `b` there.
 -/
 
 noncomputable section

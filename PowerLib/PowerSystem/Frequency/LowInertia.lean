@@ -14,53 +14,11 @@ Model boundary.
 * Continuous-time, linear, single-area, Kundur per-unit; no turbine, PLL, delay,
   voltage–frequency coupling.
 * Stochastic statements are about the stationary variance integral
-  `σ² = ∫₀^∞ |H(jω)|² S(ω) dω` of the note, not about a stochastic differential equation.
+  `σ² = ∫₀^∞ |H(jω)|² S(ω) dω`, not about a stochastic differential equation.
 * The first-order plant `SwingGovernor.firstOrderModel` is a `Linear.Plant 1 1` (state, input
   and output `Δω`, `ΔP_L`, `Δω`). The only trajectory-level statement,
   `rocof_le_iff_criticalInertia`, reads the critical-inertia condition off the initial slope of a
   forward solution of the `Frequency.SwingGovernor` plant.
-
-Source: internal notes §1.1 (time scales), §1.3 (dq network
-equations), §1.5 (critical inertia), §1.7 (frequency variance under stochastic load).
-
-Results.
-* `dq_firstOrder`, `dq_firstOrder_re`, `dq_firstOrder_im` (§1.3):
-  for a stationary-frame element `X ẋ_αβ = s_αβ − Y x_αβ` (series `R–L` line: `X = L`, `Y = R`,
-  `s = v_i − v_j`; node capacitor: `X = C`, `Y = 0`, `s` = net injected current), the
-  rotating-frame quantity `x_dq = e^{−j ω_s t} x_αβ` obeys
-  `X ẋ_dq = s_dq − Y x_dq − j ω_s X x_dq`, i.e. `X ẋ_d = s_d − Y x_d + ω_s X x_q`,
-  `X ẋ_q = s_q − Y x_q − ω_s X x_d` (the product rule `Transform.hasDerivAt_mul_cexp` at the
-  angle `θ = −ω_s t`).
-* `criticalInertia`, `rocof_bound_iff`, `rocof_le_iff_criticalInertia` (§1.5): with the
-  two-state model's initial RoCoF `|ḟ(0⁺)| = |ΔP_L| f₀/(2H)`,
-  `|ḟ(0⁺)| ≤ ḟ_max ⇔ H ≥ H_crit = |ΔP_L| f₀/(2 ḟ_max)`; `criticalInertia_example`:
-  `1 Hz/s`, `0.1 pu`, `50 Hz` give `2.5 s`.
-* `firstOrder_normSq_transfer` (§1.7): the swing + droop model
-  (`SwingGovernor.firstOrderModel`, transfer function `SwingGovernor.firstOrder_transfer`)
-  `M Δω̇ = −ΔP_L − (K_R + D) Δω` has `H(s) = −1/(M s + β)`,
-  `β = K_R + D`, and `|H(jω)|² = 1/(β² + M² ω²)`; `normSq_tendsto_zero`,
-  `mul_normSq_tendsto_atTop`: low-frequency limit `1/β²` (independent of `M`), high-frequency
-  asymptote `|H|² ω² → 1/M²`.
-* `whiteNoise_variance` (§1.7): `∫₀^∞ dω/(β² + M² ω²) = π/(2βM)`, so for a white PSD `S₀` the
-  variance is `S₀ π/(2βM)` and `M σ²` is independent of `M` (exponent `p = 1`).
-* `variance_antitone`, `variance_le_sq_mul` (§1.7): for **any** nonnegative PSD `S`,
-  `M ↦ σ²(M)` is nonincreasing and `M ↦ M² σ²(M)` is nondecreasing; hence a power law
-  `σ² = c M^{−p}` fitted at two inertia levels has `0 ≤ p ≤ 2` (`powerLaw_exponent_mem`).
-  `nordel_not_explained`: the note's Nordel data (`M` 250 → 100 GW·s, `σ_Δf` 6 → 18 mHz,
-  variance ratio 9 > 2.5² = 6.25, `p ≈ 2.4`) **cannot** be produced by this first-order model
-  with any nonnegative PSD; the note's explanation "noise concentrated above `ω_c`" can give at
-  most `p = 2`.
-* `variance_tendsto_zero`, `twoPointExponent_tendsto_zero` (§1.7, `p = 0` end): for an
-  integrable nonnegative PSD with `∫ S > 0`, `σ²(M) → (∫ S)/β²` as `M → 0` (all noise below the
-  corner `ω_c = β/M`), so the two-point exponent `p(M, κM) = ln(σ²(M)/σ²(κM))/ln κ` tends to
-  `0`. `mul_variance_tendsto_atTop`, `twoPointExponent_tendsto_two` (`p = 2` end): if `S(ω)/ω²`
-  is integrable with positive integral, `M² σ²(M) → ∫ S/ω²` as `M → ∞` (all noise above the
-  corner), so `p(M, κM) → 2`. Both by dominated convergence. Together with
-  `powerLaw_exponent_mem` this makes `[0, 2]` the exact range of the exponent: both ends are
-  attained asymptotically, low-frequency noise at small inertia and high-frequency noise at
-  large inertia (the note's "low-frequency OU noise ⇒ `p = 0`, high-frequency noise ⇒ `p = 2`";
-  the note's band statements are regimes of `M` relative to the noise band, not exact power
-  laws).
 
 Family and connection conclusions.
 * None: this module defines no family; its results are identities, transfer functions,
@@ -69,11 +27,6 @@ Family and connection conclusions.
 * `rocof_le_iff_criticalInertia` quantifies over a forward solution and its initial slope,
   outside the sentence language: it is private implementation evidence (Rules §3a), derived
   from the generic `LTI.hasDerivWithinAt_apply_zero` and the static `SwingGovernor.field_zero`.
-
-Correction (§1.1).
-* The electromechanical time constant `T_em = 2H/ω_s` is about 25 ms for `H = 4 s` at 50 Hz
-  (`electromechanicalTime_example`), not "几秒"; the seconds-scale constant is `M = 2H` itself
-  (the time constant of the per-unit swing equation).
 -/
 
 noncomputable section
@@ -81,7 +34,7 @@ namespace PowerLib.Frequency.LowInertia
 open Set Filter Matrix MeasureTheory
 open scoped Topology
 
-/-! ## dq network equations (§1.3) -/
+/-! ## dq network equations -/
 
 /-- Park rotation `e^{−j ω t}`. -/
 def rot (ω t : ℝ) : ℂ := Complex.exp (-((ω : ℂ) * Complex.I) * (t : ℂ))
@@ -132,7 +85,7 @@ def rot (ω t : ℝ) : ℂ := Complex.exp (-((ω : ℂ) * Complex.I) * (t : ℂ)
   field_simp
   ring
 
-/-! ## Critical inertia (§1.5) -/
+/-! ## Critical inertia -/
 
 /-- `H_crit = |ΔP_L| f₀ / (2 ḟ_max)`. -/
 def criticalInertia (ΔPL f₀ rocofMax : ℝ) : ℝ := |ΔPL| * f₀ / (2 * rocofMax)
@@ -145,7 +98,7 @@ def criticalInertia (ΔPL f₀ rocofMax : ℝ) : ℝ := |ΔPL| * f₀ / (2 * roc
   constructor <;> intro h <;> linarith
 
 /-- Implementation evidence: trajectory-level result outside the sentence language (Rules §3a).
-§1.5 at trajectory level: for the two-state swing + governor plant with `M = 2H`, from rest, the
+For the two-state swing + governor plant with `M = 2H`, from rest, the
 initial RoCoF `ḟ(0⁺)` (Hz/s, `f = f₀(1 + Δω)`) satisfies `|ḟ(0⁺)| ≤ ḟ_max` iff `H ≥ H_crit`. -/
 @[tmio TM, powerlib_domain] private theorem rocof_le_iff_criticalInertia {H D K Tg ΔPL f₀ r ρ : ℝ}
     (hH : 0 < H) (hf : 0 < f₀) (hr : 0 < r) {x : ℝ → EuclideanSpace ℝ (Fin 2)}
@@ -165,12 +118,12 @@ initial RoCoF `ḟ(0⁺)` (Hz/s, `f = f₀(1 + Δω)`) satisfies `|ḟ(0⁺)| �
   rw [hρ', abs_div, abs_neg, abs_mul, abs_of_pos hf, abs_of_pos (by positivity : 0 < 2 * H)]
   exact rocof_bound_iff hH hr
 
-/-- Worked example of §1.5: `ḟ_max = 1 Hz/s`, `ΔP_L = 0.1 pu`, `f₀ = 50 Hz` ⇒ `H_crit = 2.5 s`. -/
+/-- Worked example: `ḟ_max = 1 Hz/s`, `ΔP_L = 0.1 pu`, `f₀ = 50 Hz` ⇒ `H_crit = 2.5 s`. -/
 @[tmio M, powerlib_domain] theorem criticalInertia_example :
     criticalInertia 0.1 50 1 = 2.5 := by
   norm_num [criticalInertia, abs_of_pos]
 
-/-! ## First-order swing + droop model and its frequency response (§1.7) -/
+/-! ## First-order swing + droop model and its frequency response -/
 
 /-- `|H(jω)|² = 1/(β² + M² ω²)`. -/
 @[tmio M, powerlib_domain] theorem firstOrder_normSq_transfer {M β : ℝ} (hM : M ≠ 0)
@@ -207,7 +160,7 @@ initial RoCoF `ḟ(0⁺)` (Hz/s, `f = f₀(1 + Δω)`) satisfies `|ḟ(0⁺)| �
   have : ω ^ 2 ≠ 0 := by positivity
   field_simp
 
-/-! ## Frequency variance (§1.7) -/
+/-! ## Frequency variance -/
 
 /-- `∫₀^∞ dω/(β² + M² ω²) = π/(2 β M)` for `β, M > 0`. -/
 @[tmio T, powerlib_foundation] theorem whiteNoise_variance {M β : ℝ} (hM : 0 < M) (hβ : 0 < β) :
@@ -327,7 +280,7 @@ has exponent `0 ≤ p ≤ 2`. -/
       linarith
     exact (Real.rpow_le_rpow_left_iff hbase).1 h2
 
-/-- The note's Nordel data (`M`: 250 → 100 GW·s, `σ_Δf`: 6 → 18 mHz, i.e. variance ratio 9)
+/-- The quoted Nordel data (`M`: 250 → 100 GW·s, `σ_Δf`: 6 → 18 mHz, i.e. variance ratio 9)
 cannot come from the first-order model with any nonnegative PSD: the model allows at most
 `(250/100)² = 6.25`. -/
 @[tmio M, powerlib_domain] theorem nordel_not_explained (hβ : β ≠ 0) (hS : ∀ ω, 0 ≤ S ω)
@@ -341,7 +294,7 @@ cannot come from the first-order model with any nonnegative PSD: the model allow
 
 end Elasticity
 
-/-! ## The two ends of the exponent range (§1.7) -/
+/-! ## The two ends of the exponent range -/
 
 section Asymptotics
 
@@ -479,7 +432,7 @@ two-point exponent between `M` and `κ M` (`κ > 1` fixed) tends to `2` as `M �
 
 end Asymptotics
 
-/-! ## Time scales (§1.1) -/
+/-! ## Time scales -/
 
 /-- Electromechanical time constant `T_em = 2H/ω_s`: the inertia coefficient of the swing
 equation with the speed in rad/s (form 1 of `Transform.PerUnit.swingPowerSI_iff_swingPowerPU`, the
@@ -487,7 +440,7 @@ equation with the speed in rad/s (form 1 of `Transform.PerUnit.swingPowerSI_iff_
 inertia of the frequency models (`SwingGovernor.plant (2 * H)`). -/
 def electromechanicalTime (H ωs : ℝ) : ℝ := 2 * H / ωs
 
-/-- Correction (§1.1): `T_em` is about 25 ms (`H = 4 s`, 50 Hz), not "several seconds". -/
+/-- Correction: `T_em` is about 25 ms (`H = 4 s`, 50 Hz), not "several seconds". -/
 @[tmio M, powerlib_domain] theorem electromechanicalTime_example :
     0.025 < electromechanicalTime 4 (2 * Real.pi * 50) ∧
       electromechanicalTime 4 (2 * Real.pi * 50) < 0.026 := by

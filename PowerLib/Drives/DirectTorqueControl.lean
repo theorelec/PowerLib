@@ -16,29 +16,7 @@ Model boundary.
   `PowerLib/Drives/PMSM.lean`.
 * Excluded: the DTC hysteresis loops (not formalized), PWM and sampling.
 
-Source: internal notes §1.1–§1.6.
-
-Results.
-* `fluxVoltageModel`: `ψ_s(t) = ψ_s(0) + ∫₀ᵗ (v_s − r_s i_s)` (needs only `r_s`).
-* `normSq_flux_hasDerivAt`: `d|ψ_s|²/dt = 2 Re(conj ψ_s · (v_s − r_s i_s))` — only the radial
-  component of the applied voltage changes the flux magnitude.
-* `torque_loadAngle_IM`: `T_e = (3/2) np (L_m/(σ L_s L_r)) |ψ_s||ψ_r| sin(θ_s − θ_r)`, with the
-  load angle `δ_sr = θ_s − θ_r` (stator flux leading the rotor flux is motoring); `cross_polar`
-  is the polar cross-product identity behind it.
-* `torque_loadAngle_PMSM`: `T_e = (3/2) np (ψ_f |ψ_s| sin δ / L_d + |ψ_s|² (L_d − L_q) sin 2δ /
-  (2 L_d L_q))`, `δ` the stator-flux angle in the rotor frame (the note's "reluctance term"
-  made explicit).
-* `radial_tangential`: components of `v_k = (2/3)V_dc e^{jα}` along / across the flux
-  direction `e^{jθ}` are `(2/3)V_dc cos(α − θ)` and `(2/3)V_dc sin(α − θ)`.
-* `sector_signs_add_one`, `sector_signs_add_two`, `sector_signs_sub_one`,
-  `sector_signs_sub_two`, `sector_boundary_radial_zero`: geometric basis of the Takahashi–Noguchi
-  table. With the flux at relative angle `φ ∈ [−π/6, π/6]` from the centre of sector `k`:
-  `v_{k+1}` has radial `≥ 0`, tangential `> 0`; `v_{k+2}` radial `≤ 0`, tangential `> 0`;
-  `v_{k−1}` radial `≥ 0`, tangential `< 0`; `v_{k−2}` radial `≤ 0`, tangential `< 0`; the
-  radial component of `v_{k+1}` vanishes exactly at the lower boundary `φ = −π/6` and that of
-  `v_{k+2}` exactly at the upper boundary `φ = π/6`.
-
-Correction (§1.2).
+Correction.
 * With `p` = pole pairs the torque is `T_e = (3/2) p Im{conj ψ_s · i_s}`
   (`Transform.SpaceVector.torque`, `Transform.SpaceVector.torque_coefficient_unique`), not
   `(3/2)(p/2)…`.

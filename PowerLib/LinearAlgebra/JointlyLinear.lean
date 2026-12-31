@@ -16,12 +16,6 @@ Scope.
 Source: the standard matrix of a linear map (Mathlib `LinearMap.toMatrix'`,
 `LinearMap.toMatrix'_mulVec`).
 
-Results.
-* `eq_mulVec_add_mulVec` — `L x u = A x + B u` with `A = of (i j ↦ L e_j 0 i)` and
-  `B = of (i j ↦ L 0 e_j i)`.
-* `eq_map_mulVec_add_map_mulVec` — the same with the real matrices of `L₀` mapped into `K` when
-  `algebraMap ℝ K (L₀ x u i) = L (map x) (map u) i`.
-
 Family and connection conclusions.
 * None: static linear algebra. Instances: the small-signal block equations of the grid-following
   admittance (`GFL.GFLParams.lin_eq_mulVec`,

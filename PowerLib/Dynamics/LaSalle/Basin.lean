@@ -26,35 +26,8 @@ Scope.
   model families that use it keep their conclusions as connection statements on the sentences
   it implies, or as private implementation evidence.
 
-Source: internal notes §1.4 (LaSalle invariance principle);
-interface for later internal formalizations (PLL potential-well basins, equal-area estimates);
-LaSalle from LeanForControl (Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.4).
-
-Results.
-* `isIntegralCurveOn_shift_Ici`: a forward solution on `[t₀, ∞)` shifted by `t₀` is one on
-  `[0, ∞)` (time invariance of autonomous fields on a forward ray).
-* Region-of-attraction estimate. "**`S` is contained in the region of attraction** of `x_eq`"
-  is `S ⊆ Flow.regionOfAttraction f x_eq` (`PowerLib/Flow/Defs.lean`): from every initial state
-  in `S` a forward solution on `[0, ∞)` exists, and *every* forward solution from such an
-  initial state converges to `x_eq`. No stability (in the sense of Lyapunov) and no equilibrium
-  property of `x_eq` is part of this condition. `RegionOfAttraction.tendsto`: time invariance, a
-  forward solution on `[t₀, ∞)` starting in `S` converges.
-* `lasalle_invariance_principle_of_contDiff`: LaSalle's principle for a `C¹` field **without**
-  the global Lipschitz hypothesis of the upstream theorem; the field is globalized by a smooth
-  cutoff that agrees with it near the compact set `Ω`.
-* `regionOfAttraction_of_lasalle`: `Ω` compact and positively invariant, `V̇ ≤ 0` on `Ω`, and
-  every positively invariant subset of `{x ∈ Ω | V̇ x = 0}` contained in `{x_eq}` ⇒
-  `Ω` lies in the region of attraction of `x_eq`.
-* `regionOfAttraction_of_lasalle_sublevel`: the usual "potential-well" form. If `W` is open,
-  `V̇ ≤ 0` on `W` and `Ω = {x ∈ W | V x ≤ c}` is compact, then `Ω` is automatically positively
-  invariant (`isPositivelyInvariant_sublevel_of_isOpen`), so only the LaSalle condition remains.
-* `lasalle_condition_of_trajectories_mem`, `lasalle_condition_of_lieDeriv_mem`: practical ways
-  to discharge the LaSalle condition (solution segments staying in `E` start in `M`, e.g. no
-  solution can stay in `E` except at `x_eq`; or `E` lies in the zero set of a `C¹` function `h`
-  whose derivative along `f` vanishes on `E` only in `M`, e.g. `M = {x_eq}`).
-* Links: `LocalAsymptoticStable` plus forward completeness gives a ball inside the region of
-  attraction; `GloballyAsymptoticallyStable` puts the whole space `univ` in the region of
-  attraction.
+Source: interface for later internal formalizations (PLL potential-well basins, equal-area
+estimates); LaSalle from LeanForControl (Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.4).
 -/
 
 noncomputable section

@@ -39,52 +39,9 @@ Model boundary.
   terminal-measured variant is `PowerLib/GridTiedConverter/GFM/QVDroopVirtualImpedance.lean`),
   current limiting, PLL, delay, PWM.
 
-Source: study note GFM equilibrium counting (topic t6 (b): the elimination, the droop quartic and
-its sign pattern, the parity, `det J`, the descending branch and the one maximum and one minimum
-of `P̃` per period; checked numerically there, derived here); Descartes' rule of signs (Mathlib
-`Polynomial.roots_countP_pos_le_signVariations`, read through
-`PowerLib/SpecialFunctions/PolynomialSigns.lean`); injectivity of `θ ↦ e^{jθ}` on a window
+Source: Descartes' rule of signs (Mathlib `Polynomial.roots_countP_pos_le_signVariations`, read
+through `PowerLib/SpecialFunctions/PolynomialSigns.lean`); injectivity of `θ ↦ e^{jθ}` on a window
 (`SpecialFunctions.injOn_cexp_mul_I_Ico`, `PowerLib/SpecialFunctions/TrigZeros.lean`).
-
-Results.
-* Elimination (`balance_iff`): with `u = E V cos δ`, `w = E V sin δ` both `P` and `Q` are affine
-  in `(u, w)`; the power balance `P = P_ref` and the droop `Q = Q_ref + (E₀ − E)/n_q` (`qOf`) hold
-  iff `E V cos δ = u(E) = E² + β E − γ` and `E V sin δ = w(E) = ρ E + κ` (`u`, `w`), with
-  `β = X/n_q`, `ρ = R/n_q`, `q₀ = E₀/n_q + Q_ref`, `γ = R P_ref + X q₀`, `κ = X P_ref − R q₀`.
-* The droop quartic `f(E) = u(E)² + w(E)² − V² E²` (`quartic`, `eval_quartic`) has the
-  coefficients `(1, 2β, β² − 2γ + ρ² − V², 2(ρκ − βγ), γ² + κ²)` (`quartic_eq`), degree four
-  (`natDegree_quartic`) and `f(0) = γ² + κ² = |Z|² (P_ref² + q₀²)` (`eval_zero_quartic`).
-* Equilibria and roots: the EMF of every equilibrium is a root of `f`
-  (`quartic_isRoot_of_field_eq_zero`); at a nonzero EMF the balance fixes the angle in a window
-  (`eq_of_balance`); in every window the equilibria whose EMF lies in a set `T ∌ 0` are as many as
-  the roots of `f` in `T` (`ncard_equilibriaWindow`, a bijection through the EMF, `V ≠ 0`).
-* At most two physical equilibria per window (`ncard_physical_le_two`): the coefficients of `f`
-  have the sign pattern `(+, +, ?, ?, ≥ 0)` (`countP_pos_roots_le_two`, through
-  `SpecialFunctions.countP_pos_roots_le_two_of_quartic`). Parity: in the physical range
-  `f(0) > 0` (`eval_zero_quartic_pos`) and the positive roots counted with multiplicity are even
-  (`even_countP_pos_roots`, `SpecialFunctions.even_countP_pos_roots_iff`), so `0` or `2`
-  (`countP_pos_roots_eq_zero_or_two`); a single physical equilibrium in a window has a double
-  root of `f` as its EMF, the fold of the physical branch
-  (`rootMultiplicity_eq_two_of_ncard_eq_one`).
-* Linearization, derived by `fderiv` (`hasFDerivAt_field`): the Jacobian `jacobian δ E` at a point
-  with angle `δ` and EMF `E` has the entries `P_δ, P_E, Q_δ, Q_E` (`Pδ`, `PE`, `Qδ`, `QE`), the
-  pointwise partial derivatives of `P` and `Q` (`hasDerivAt_Pδ`, `hasDerivAt_PE`, `hasDerivAt_Qδ`,
-  `hasDerivAt_QE`), and `det J = −(ω_q/M) ((1 + n_q Q_E) P_δ − n_q P_E Q_δ)` (`det_jacobian`);
-  at the operating point of a model it is `Model.jacobian` (`Model.fderiv_field_point`).
-* The physical droop branch: for `n_q X > 0` and `E₀ + n_q Q_ref > 0` the droop equation
-  `E = E₀ − n_q (Q(δ, E) − Q_ref)` is the quadratic `a₂ E² + a₁(δ) E + a₀ = 0` (`droop_eq`) with
-  exactly one positive root `E₊(δ)` (`Eplus`, `droop_Eplus`, `Eplus_pos`, `eq_Eplus`), every
-  physical equilibrium has this EMF (`emf_eq_Eplus`), and along the branch
-  `1 + n_q Q_E = √disc > 0` (`one_add_nq_QE_Eplus`). The quasi-static characteristic
-  `P̃(δ) = P(δ, E₊(δ))` (`Ptilde`) has the slope `P̃' = P_δ − P_E n_q Q_δ / (1 + n_q Q_E)`
-  (`hasDerivAt_Ptilde`, implicit differentiation of the droop) and on the branch
-  `det J = −(ω_q/M) (1 + n_q Q_E) P̃'` (`det_jacobian_eq_slope`).
-* The shape of `P̃` (physical range, `V ≠ 0`): continuous and `2π`-periodic (`continuous_Ptilde`,
-  `Ptilde_periodic`), no level is met three times within one period (`Ptilde_not_three`: three
-  such angles would be three physical equilibria at `P_ref` equal to that level, `Q_Eplus`), hence
-  exactly one local maximum and exactly one local minimum per window
-  (`existsUnique_isLocalMax_Ptilde`, `existsUnique_isLocalMin_Ptilde`, through
-  `SpecialFunctions.existsUnique_isLocalMax_of_levels`).
 
 Family and connection conclusions.
 * `QVDroop.family`: a complete system (`QVDroop.Model`) is a parameter set with a selected point
@@ -105,7 +62,7 @@ Family and connection conclusions.
   equilibria, local asymptotic and Lyapunov stability off the fold and Hopf surfaces) is proved in
   `PowerLib/GridTiedConverter/GFM/QVDroopStability.lean` on this family.
 
-Corrections and limits (study note, topic t6 (b)).
+Corrections and limits.
 * The bound of four zeros per period of a second-order trigonometric polynomial
   (`PowerLib/SpecialFunctions/TrigZeros.lean`, used by `PowerLib/GridTiedConverter/PLL/TrigPD.lean`)
   is not the physical count here: the Q–V droop GFM has at most two physical equilibria per period

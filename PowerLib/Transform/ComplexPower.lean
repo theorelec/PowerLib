@@ -9,35 +9,9 @@ the chosen transform are domain (Rules §3): `pq` with its sign convention, the 
 `3/2`, the PLL-aligned current references and the P/Q Jacobians.
 
 Scope.
-Derivation method of the project conventions §D0: start from `S̄ = V̄ Ī*` with
-`V̄ = v_d + j v_q`, `Ī = i_d + j i_q`, `i` IN-positive (§D1), load convention (§D3): `P > 0`
+Derivation method: start from `S̄ = V̄ Ī*` with
+`V̄ = v_d + j v_q`, `Ī = i_d + j i_q`, `i` IN-positive, load convention: `P > 0`
 absorbed by the converter.
-
-Source: internal notes §1.5; internal notes §1.5;
-internal notes §1.1 (same expansion); internal notes §1.1;
-the project conventions §D0–§D3.
-
-Results.
-* `complexPower_expand`: `V̄ Ī* = (v_d i_d + v_q i_q) + j (v_q i_d − v_d i_q)` (in `x + y j`
-  notation through `Complex.mk_eq_add_mul_I`); the export-positive translation
-  `S̄^ext = −S̄^abs` negates both parts, `P^ext = −P^abs`, `Q^ext = −Q^abs` (T-vsg-control §1.1);
-  `pq_eq_complexPower`: the per-unit `pq v i` is `(Re, Im)(V̄ Ī*)`; the SI powers are
-  `activePower = (3/2) pq₀`, `reactivePower = (3/2) pq₁` (amplitude-invariant Park), so
-  `activePower_eq_re`, `reactivePower_eq_im`: `P = (3/2) Re S̄`, `Q = (3/2) Im S̄`.
-* `currentRef_iff`: in the PLL-aligned frame (`v_q = 0`, `v_d ≠ 0`) the references
-  `i_d* = 2 P*/(3 v_d)`, `i_q* = −2 Q*/(3 v_d)` give exactly `P = P*`, `Q = Q*`, and they are
-  the only currents that do (T-gfl-control §1.5 boxed); at `(−P*_exp, −Q*_exp)` this
-  is the export-positive dispatch form `i_d* = −2 P*_exp/(3 v_d)`, `i_q* = 2 Q*_exp/(3 v_d)`.
-  `currentRef_sign`: for `v_d > 0`, absorbing reactive power (`Q* > 0`) means `i_q* < 0`.
-* `pq_mulVec_current`, `pq_mulVec_voltage`, `pq_expansion`: per-unit `(P, Q)` is bilinear in
-  `(v, i)`; its Jacobians are `∂(P,Q)/∂(i_d,i_q) = [[v_d0, v_q0], [v_q0, −v_d0]]` and
-  `∂(P,Q)/∂(v_d,v_q) = [[i_d0, i_q0], [−i_q0, i_d0]]`, with the exact expansion
-  `Δ(P,Q) = G_i Δi + G_v Δv + (P,Q)(Δv, Δi)` (T-gfl-control §1.5, T-gfl-impedance §1.5).
-  `pq_hasFDerivAt`: the same Jacobian as a Fréchet derivative.
-* `hasFDerivAt_harmonicPower` (foundation): the single-harmonic power
-  `a E² + b + E (c cos δ + d sin δ)` along two differentiable coordinates `δ = u`, `E = w` has the
-  partials `E (d cos δ − c sin δ)` and `2aE + c cos δ + d sin δ` (the quasi-steady powers of
-  `PowerLib/GridTiedConverter/GFM/FullModel/`).
 -/
 
 noncomputable section

@@ -35,41 +35,6 @@ Source: ENTSO-E/WindEurope Technical Group on Forced Oscillations Report (2 July
 "168 · 0.05 ≈ 8"), §4.2 (exclusions), §5.6 and Table 9 (minimum durations), §5.1 Fig. 11
 (set-point steps through the band-pass filter).
 
-Results.
-* Envelopes: `IsEnvelope`, `envelopes`, `mem_envelopes`; every exceeding peak lies in an envelope
-  (`exists_envelope`), envelopes are disjoint (`IsEnvelope.eq_of_mem`), a smaller pattern has
-  finer envelopes (`IsEnvelope.exists_superset`), no exceedance means no envelope
-  (`envelopes_eq_empty`, `envelopes_peakExceeds_eq_empty`: a record within its limit at every
-  sample has no envelope).
-* Peaks of a record: `IsLocalMaxAbs`, `numPeaks`, `peakIndex`, `PeakExceeds`,
-  `finite_isLocalMaxAbs`, `peakIndex_spec`, `peakIndex_lt`, `timesMono_peaks` (per-unit
-  normalization of a record is in `PowerLib/Signal/Interpolation.lean`).
-* Events: `duration`, `events`, `eventCount`, `eventTime`, `mem_events`; `duration_eq_sum` and
-  `eventTime_eq_sum_links` (total time is a sum over links of consecutive peaks);
-  `exists_event_superset`, `eventTime_mono` (total exceedance time is monotone in the pattern),
-  `events_eq_empty_of_le`, `duration_le_of_le` (duration bounds), `late_peaks_of_le` (bounds on
-  peaks late in an envelope), `eventCount_mono_class`, `eventTime_mono_class` (a longer minimum
-  duration counts fewer events and less time: Table 9's monotone trend).
-* Event counts are not monotone in the pattern (`eventCount_split`: removing the middle
-  exceedance of five splits one event into two). Exact counts of a block of exceedances
-  (`eventCount_block`) and of a block with every third peak removed (`eventCount_comb`).
-* Exponential decay: `duration_lt_of_window`, `lt_mul_exp_neg_iff` (`a < A e^{−σt} ↔
-  t < log (A/a)/σ`), `lt_of_abs_le_mul_exp`, `duration_lt_of_exp_bound`; Hurwitz filters:
-  `exists_output_bound`, `exists_exceedance_time_bound` (a set-point step seen through a stable
-  zero-DC-gain filter exceeds a level only for a bounded time).
-* Frequency blindness (§3.7): `envelopes_eq_singleton` (all peaks exceeding: one envelope from the
-  first to the last peak, whatever their spacing), `tone_crests_envelope` (tones of different
-  frequency over the same window give the same output), `modeGainSq`, `modeGainSq_eq_normSq`,
-  `modeGainSq_lt_resonance` (the same amplitude at the mode frequency is amplified `1/(2ζ)`,
-  strictly more than above it).
-* Aggregation: `abs_sum_le_mul_sum` (capacity-proportional limits survive aggregation),
-  `exists_sum_div_le` (mediant inequality).
-* Quantiles: `quantileRank`, `countLe`, `nearestRank`, `nearestRank_le_iff_rank`,
-  `nearestRank_le_iff` (`Q ≤ c ↔ #{h | n_h > c} ≤ H − ⌈q H⌉`), `nearestRank_spec` (it is the
-  `⌈q H⌉`-th smallest count), `nearestRank_mono`, `nearestRank_zero`, `sub_quantileRank`
-  (`H − ⌈q H⌉ = ⌊(1 − q) H⌋`); the one-week instance (`H = 168`, `q = 0.95`: at most `8` hours)
-  is `ForcedOscillation.clauseC2_week_iff`.
-
 Correction (§3.3–§3.4, Tables 3–9). Monotonicity of the verdicts in the limits holds for
 durations, total time, late peaks and the presence of events, but not for event counts: a
 stricter limit can merge exceedances (`eventCount_split`). Clause c(ii), which counts events per

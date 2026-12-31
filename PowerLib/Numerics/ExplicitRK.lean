@@ -13,16 +13,6 @@ Model boundary.
   which yields the stability polynomial `R(z) = 1 + z Σ bᵢ pᵢ(z)` with `R(0) = 1` and
   `R'(0) = Σ bᵢ`.
 
-Source: internal notes §1.4, §1.7 ("显式 RK 的稳定域有限——没有
-显式 A-stable 单步法"), §2.4.
-
-Results.
-* `ExplicitRK.trajectory_testEquation` — every RK trajectory of `ẋ = λ x` satisfies
-  `x_{n+1} = R(hλ) x_n`.
-* `ExplicitRK.not_aStable` — if `Σ bᵢ = 1`, `R` is not A-stable.
-* `ExplicitRK.exists_stable_mode_divergent` — there is a decaying test mode (`Re λ < 0`) for
-  which every nonzero numerical trajectory with `h = 1` diverges.
-
 Not formalized.
 * Dahlquist and Butcher order barriers.
 -/

@@ -17,36 +17,20 @@ Model boundary.
   balanced grid of amplitude `V`, PI loop filter, VCO; no pre-filter, delay, PWM, saturation),
   continuous time, state `x = (θ_e, η)` in this order (`θ_e = θ̂ − θ_g`, `η = ∫ V_q dt`), with the
   frequency offset `δω_g = ω_g − ω_s` as the single port input `u` (constant or time-varying).
-* Port-Hamiltonian structure (T-pll-ph (1.2)–(1.4)), `PowerLib.PH.NonlinearModel 2 1`: the pH
+* Port-Hamiltonian structure, `PowerLib.PH.NonlinearModel 2 1`: the pH
   model of the general PI-PLL (`gflPHModel`, `PowerLib/GridTiedConverter/PLL/PIPLLPH.lean`) with the
   SRF detector `h = srfPD V = −V sin` and its potential `srfPotential V = V(1 − cos)`:
   `J = [[0, 1], [−1, 0]]`, `R = diag(K_p, 0)` (needs `K_p ≥ 0`), input matrix `B = (−1, 0)ᵀ`,
-  Hamiltonian `H(θ, η) = V(1 − cos θ) + ½ K_i (η − η*)²` (`pllHamiltonian`, `η* = 0` is
-  T-pll-ph (1.2); a shifted `η* = δω/K_i` is used for a constant offset), gradient
+  Hamiltonian `H(θ, η) = V(1 − cos θ) + ½ K_i (η − η*)²` (`pllHamiltonian`, a shifted `η* = δω/K_i`
+  is used for a constant offset), gradient
   `(V sin θ, K_i (η − η*))`, output `y = Bᵀ∇H = −V sin θ = h(θ)`. Power sign: `u y` is power into
-  the system (IN-positive, the project conventions §D6).
+  the system (IN-positive).
 * The field `(J − R)∇H + B u` is literally `srfField V K_p K_i (K_i η* + u)` (`gflPH_field`).
 * Level: power balance and passivity (trajectory / dissipation level), Lyapunov function and
   Lyapunov stability of the locked equilibrium, local exponential stability / instability of
   `(2kπ, 0)` / `(π + 2kπ, 0)` under zero input (equilibrium level, via `Model.lean`).
 * The reduced 2-state GFL-PLL (`pHModel` of `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`,
   detector `h(θ) = c₀ − A sin(θ + φ)`) is the same general model with another detector.
-
-
-
-Source: internal notes §1.0–§1.2.
-
-Results.
-* `Ḣ = u·h(θ) − K_p h(θ)²` (T-pll-ph §1.2: `PLL.piPLL_energy_rate` at `η* = 0`); `H ≥ 0` for
-  `V, K_i ≥ 0` (`pllHamiltonian_nonneg`), hence passivity (`PLLPH.mem_den_passive`).
-* Constant offset `δω`: the unshifted `H` is not a Lyapunov function; after the shift
-  `η* = δω/K_i` the closed loop is the zero-input pH system with `H_s`, and
-  `Ḣ_s = −K_p h² ≤ 0`, `H_s ≥ 0`, `H_s(0, δω/K_i) = 0`; the equilibrium `(0, δω/K_i)` is a strict
-  local minimum of `H_s`, hence Lyapunov stable.
-* Zero input: `(2kπ, 0)` locally exponentially stable (`V K_p > 0`, `V K_i > 0`);
-  `(π + 2kπ, 0)` unstable (`V K_i > 0`).
-* PLL-specific structure (T-pll-ph §1.2 (a), (b)): `rank R = 1` (`K_p ≠ 0`); `B` does not depend
-  on the state.
 
 Family and connection conclusions.
 `PLLPH.family` follows the pattern of `PowerLib/PH/Nonlinear.lean`: a complete system
@@ -90,9 +74,8 @@ the first integral of the lossless loop along solution segments (`pllPH_lossless
 is private implementation evidence (a trajectory statement; the shifted energy is periodic in
 `θ`, so it is not a conservation sentence with a strict global minimum).
 
-Sign note: T-pll-ph writes the integrator equilibrium as `η_eq = Δω/K_i`; with its input
-`δω_g` entering through `B = (−1, 0)ᵀ` this is `δω_g/K_i`, `δω_g = ω_g − ω_s`
-(the opposite sign of the `Δω = ω_s − ω_g` of T-invariant-coordinates).
+Sign note: the integrator equilibrium is `η_eq = Δω/K_i`; with the input
+`δω_g` entering through `B = (−1, 0)ᵀ` this is `δω_g/K_i`, `δω_g = ω_g − ω_s`.
 -/
 
 noncomputable section
@@ -161,8 +144,7 @@ local minimum at `(θ*, η*)`: `θ*` is a strict local minimum of the potential 
   exact mul_pos hV (sub_pos.mpr (lt_of_le_of_ne (Real.cos_le_one _) hne1))
 
 /-- Lossless loop (`K_p = 0`, constant offset, `K_i ≠ 0`): the shifted Hamiltonian is a first
-integral, constant along every solution segment (T-invariant-coordinates §1.1 / §1.4: a strict
-invariant exactly when the dissipation vanishes).
+integral, constant along every solution segment.
 Implementation evidence: trajectory-level result outside the sentence language (Rules §3a). -/
 @[tmio TM, powerlib_domain] private theorem pllPH_lossless_firstIntegral {V Ki : ℝ} (hKi : Ki ≠ 0) (δω : ℝ)
     {φ : ℝ → State 2} {a b : ℝ} (hφ : IsTrajectoryOn φ (srfField V 0 Ki δω) a b) :

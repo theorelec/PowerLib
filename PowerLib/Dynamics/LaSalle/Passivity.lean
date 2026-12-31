@@ -16,29 +16,7 @@ Scope.
 * These are generic implications about arbitrary fields, hence foundation results (no model
   family).
 
-Source: Khalil, *Nonlinear Systems*, 3rd ed., Lemma 6.7 with zero-state detectability; internal
-internal notes Part 2, "Passivity 不等于稳定".
-
-Results.
-* `tendsto_zero_of_lasalle_detectable`: LaSalle's principle (via
-  `lasalle_invariance_principle_of_contDiff`) with detectability on `{V̇ = 0}` — every forward
-  solution from a compact positively invariant set converges to `0` (a positively invariant subset
-  of `{V̇ = 0}` carries a forward solution along which `V` is constant and which converges to `0`,
-  so `V = 0` on it).
-* `globallyAsymptoticallyStable_of_lasalle_detectable` (`V` radially unbounded) and
-  `localAsymptoticStable_of_lasalle_detectable` (one compact sublevel `{V ≤ c₀}`): with
-  `V̇ ≤ 0` and detectability on `{V̇ = 0}`, global resp. local asymptotic stability of `0`; the
-  passivity results below and model detectors (cubic PLL detector) are their instances.
-* `output_eq_zero_of_passive` (`H(0) = 0`), `lieDeriv_feedback_le` (`V̇ ≤ −⟪ψ(y), y⟫ ≤ 0`),
-  `output_eq_zero_of_lieDeriv_feedback_eq_zero` (`V̇ = 0` only on `{y = 0}`, where the closed
-  loop is the unforced system).
-* `globallyAsymptoticallyStable_of_passive_detectable`: with `V` radially unbounded, `0` is a
-  globally asymptotically stable equilibrium of the closed loop (Flow semantics: equilibrium,
-  forward completeness, LeanForControl's `GlobalAsymptoticStable`).
-* `localAsymptoticStable_of_passive_detectable`: with one compact sublevel set `{V ≤ c₀}`,
-  `c₀ > 0`, local asymptotic stability.
-* `detectable_of_observable`, `globallyAsymptoticallyStable_of_passive_observable`: the
-  zero-state-observable special case.
+Source: Khalil, *Nonlinear Systems*, 3rd ed., Lemma 6.7 with zero-state detectability.
 
 The linear port-Hamiltonian counterexample (passive and observable but not asymptotically stable
 without output feedback) and the spectral proof for linear pH plants are in

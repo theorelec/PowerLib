@@ -37,48 +37,10 @@ Model boundary.
   here concerns the law of the exit time.
 * Excluded as in `GFM.Noise.FilterEmbedding`.
 
-Source: GFM counterpart study, note t2-noise item 7 (escape of the three-state model; its
-minimum-action numerics, scratch notes outside the repository, are observations only and are not
-used);
-M. I. Freidlin, A. D. Wentzell, *Random Perturbations of Dynamical Systems* (1984), Ch. 4
-(quasi-potential, Hamilton–Jacobi characterization); W. H. Fleming,
-R. W. Rishel, *Deterministic and Stochastic Optimal Control* (1975), Ch. IV (verification
-theorem); the two-state Gibbs density `PowerLib/GridTiedConverter/GFM/Noise/Escape.lean`.
-
-Results.
-* Two-state: `Params.hj_swing` (the swing energy scaled by `2D/σ_P²` solves the Hamilton–Jacobi
-  equation exactly), `Params.swingQP_ge` (`V₂(x_A, x) ≥ (2D/σ_P²)(H(x) − H(x_A))`),
-  `Params.swingQP_rest_ge` (between zero-speed points `(δ_s, 0)`, `(δ_u, 0)`:
-  `V₂ ≥ 2D (U(δ_u) − U(δ_s))/σ_P²`,
-  `U(δ) = Params.potential (δ − α)`; at the stable equilibrium and the saddle, the two-state
-  value `2D ΔU/σ_P²`); `Params.potential_lt_potential` (the potential rises from `δ_s` up to the
-  saddle angle), `Params.escBarrier` (`ΔU = U(π − arcsin s) − U(arcsin s)`),
-  `Params.escBarrier_pos`; `Params.xs`, `Params.xu` (the stable equilibrium `(arcsin s + α, 0)`
-  and the saddle `(π − arcsin s + α, 0)`).
-* Three-state: `Params3.hj_filter` (the Hamilton–Jacobi Hamiltonian of
-  `c (M ω²/2 + U(δ) + (P_f − P(δ))²/(2A))`, `c = 2(D − A/ω_c)/σ_P²`, is
-  `−c [(A/ω_c) ω² + (1 + cos(δ − α)) ω (P_f − P(δ)) + (ω_c/A)(P_f − P(δ))²] ≤ 0`),
-  `Params3.setPointQP_ge`, `Params3.setPointQP_rest_ge` (`A ≤ D ω_c`:
-  `V₃(x_s, x_u) ≥ 2(D − A/ω_c) ΔU/σ_P²`, the two-state value with `D` replaced by
-  `D − A/ω_c`), `Params.liminf_setPointQP_ge` (`liminf_{ω_c → ∞} V₃ ≥ 2D ΔU/σ_P²`, the lower half
-  of the limit).
-* `Params3.hj_swingEnergy`: the exact two-state certificate read on three states has the
-  Hamilton–Jacobi residual `−(2D/σ_P²) ω (P_f − P(δ))`, of either sign: it is not a subsolution.
-* `Params3.hj_separable_const`: every solution of the Hamilton–Jacobi equation of the form
-  `c M ω²/2 + G(δ, P_f)` (`G` with partial derivatives) is constant (`c = 0`, `G` constant): the
-  two-state solution has no three-state extension by a function of the filter state.
-* Upper bounds and limits are in `PowerLib/GridTiedConverter/GFM/Noise/EscapeExponent.lean`:
-  `GFM.Noise.Params.swingQP_saddle_eq` (the two-state exponent equals `2D ΔU/σ_P²`) and
-  `GFM.Noise.Params.tendsto_setPointQP` (`V₃ → 2D ΔU/σ_P²` as `ω_c → ∞`),
-  `GFM.Noise.Params.setPointQP_lt_swingQP` (`V₃ < V₂` for every `ω_c` above the explicit
-  threshold `escThreshold`), `GFM.Noise.Params.setPointQP_lt_swingQP_slow` (`V₃ < V₂` below an
-  explicit small bandwidth), for the balanced set point `P_ref = c₀` at every bandwidth
-  `GFM.Noise.Params.setPointQP_lt_swingQP_balanced`, at every set point for a fast filter
-  `(M ω_c + D) ω_c ≥ 12 A` `GFM.Noise.Params.setPointQP_lt_swingQP_fastFilter`
-  and in a non-explicit window of set points above `c₀` at every bandwidth
-  `GFM.Noise.Params3.exists_setPointQP_lt_swingQP_withPref`
-  (`PowerLib/GridTiedConverter/GFM/Noise/BalancedEscape.lean`). Not formalized: `V₃ < V₂` for the
-  other `P_ref ≠ c₀` with `(M ω_c + D) ω_c < 12 A` above the explicit small bandwidth.
+Source: M. I. Freidlin, A. D. Wentzell, *Random Perturbations of Dynamical Systems* (1984), Ch. 4
+(quasi-potential, Hamilton–Jacobi characterization); W. H. Fleming, R. W. Rishel, *Deterministic and
+Stochastic Optimal Control* (1975), Ch. IV (verification theorem); the two-state Gibbs density
+`PowerLib/GridTiedConverter/GFM/Noise/Escape.lean`.
 -/
 
 noncomputable section

@@ -18,20 +18,7 @@ Scope.
 * These are calculus utilities only; no model is fixed here (no model family, all results
   public foundation support).
 
-Source: library infrastructure (no internal note).
-
-Results.
-* `mk a b` is the state with `x 0 = a`, `x 1 = b` (`mk_apply_zero`, `mk_apply_one`, `mk_coords`,
-  `ext_iff'`, `mk_eq_iff`, `mk_sub`); norms `norm_sq_eq`, `norm_mk_sq`, `norm_mk`,
-  `norm_mk_sub_mk_le` (`‖mk a b − mk c d‖ ≤ |a − c| + |b − d|`).
-* `toEuclideanCLM_apply_zero`, `toEuclideanCLM_apply_one` read off the two components of a
-  `2 × 2` matrix acting on a planar state (instances of `Dynamics.toEuclideanCLM_apply`);
-  `hasDerivWithinAt_iff_components` differentiates a planar curve componentwise.
-* The complex form: `complexIso : ℂ ≃ₗᵢ[ℝ] State 2`, `z ↦ (Re z, Im z)`, a real linear isometry
-  (`complexIso_apply_zero`, `complexIso_apply_one`, `complexIso_apply`, `complexIso_symm_apply`);
-  `isIntegralCurveOn_complexIso_iff` (transport): when `F (complexIso z) = complexIso (G z)`, the
-  curves `complexIso ∘ φ` solving `ẋ = F x` are exactly the images of the solutions `φ` of
-  `ż = G z`, on every time set.
+Source: library infrastructure.
 -/
 
 noncomputable section

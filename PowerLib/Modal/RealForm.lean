@@ -28,25 +28,6 @@ its modal matrix; here they are derived (`ModalBasis.conjBasis`, `vecMulVec_conj
 (2-11) sums over conjugate pairs only ("ignoring the non-oscillatory modes"); `free_response_real`
 is the exact real form over all modes, real ones included, and `free_response_pair` is the pair
 term of (2-11) with `p = φ_ir z_r0`.
-
-Results.
-* `mulVec_conj_of_eigvec`, `vecMul_conj_of_left_eigvec` — `A v = λ v ⇒ A v̄ = λ̄ v̄` and
-  `wᵀA = λwᵀ ⇒ w̄ᵀA = λ̄w̄ᵀ` for real `A` (eq. (2-7)).
-* `complexify_map_conj` — a complexified real matrix is its own conjugate;
-  `ModalBasis.conjBasis` — the entrywise conjugate of a modal basis of a real matrix is a modal basis
-  with eigenvalues `λ̄_i`; `spectralProj_conj` — `E_{μ̄} = conj E_μ` (entrywise);
-  `spectralProj_of_simple` — for a simple `λ_r`, `E_{λ_r} = v_r ψ_rᵀ` (basis independent);
-  `residue_eq_spectralProj` — the modal residue of a simple eigenvalue is `C E_{λ_r} B`.
-* `vecMulVec_conj_pair` — for simple `λ_r`, `λ_{r'} = λ̄_r`: `v_{r'} ψ_{r'}ᵀ = conj(v_r ψ_rᵀ)`;
-  `residue_conj_pair` — the modal residues of real `(C, B)` satisfy `R^{(r')} = conj R^{(r)}`
-  (the report's `A_r`, `B_r` of (2-19) are real); `modalWeight_conj_pair` — the same for the
-  weight `p_{kr} = v_{kr} (ψ_rᵀ x₀)` of a real initial state.
-* `re_mul_exp` — `Re(p e^{λt}) = |p| e^{Re λ t} cos(Im λ t + arg p)` (the polar form
-  `SpecialFunctions.re_mul_exp_mul_I`, scaled by `e^{Re λ t}`).
-* `free_response_real` — every global solution of `ẋ = A x` satisfies
-  `x_k(t) = Σ_i |p_{ki}| e^{Re λ_i t} cos(Im λ_i t + arg p_{ki})`, `p_{ki} = v_{ki}(ψ_iᵀ x(0))`.
-* `free_response_pair` — for a simple conjugate pair `r ≠ r'`, the two terms of the modal free
-  response sum to `2|p_{kr}| e^{σ_r t} cos(ω_dr t + arg p_{kr})` (eq. (2-11)).
 -/
 
 noncomputable section

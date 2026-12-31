@@ -17,25 +17,6 @@ Model boundary.
   principal argument in `(-π, π]`.
 * Relative phase error: `relPhaseError G τ ω = (arg e^{-jωτ} - arg G(jω)) / arg e^{-jωτ}`, i.e.
   the phase deficit of the approximant relative to the exact linear phase lag `ωτ`.
-
-Source: internal notes §1.2 (`|G_del(jω)| = 1`, `∠G_del = -ωτ`),
-§1.3 (adaptation-band table: Padé(1,1) `< 5 %` for `ωτ < 0.5`, Padé(2,2) `< 5 %` for
-`ωτ < 1.5`); internal notes §1.2 (the same 5 % band).
-
-Results.
-* `arg_pureDelay_jω` — pure delay: `arg (e^{-jωτ}) = -τω` whenever `-π ≤ τω < π`.
-* `arg_pade11_jω` — Padé(1,1): `arg (pade11 τ (jω)) = -2 arctan (τω/2)` for every `ω`.
-* `arg_pade22_jω` — Padé(2,2): `arg (pade22 τ (jω)) = -2 arctan ((τω/2) / (1 - (τω)²/12))`
-  whenever `(τω)² < 12`.
-* `relPhaseError_pade11_le` — `0 < τω < π` ⇒ `0 ≤ relPhaseError pade11 ≤ (τω)²/12`;
-  it uses `u - u³/3 ≤ arctan u` (`sub_cube_div_three_le_arctan`, proved by monotonicity).
-  `relPhaseError_pade11_lt_of`: a tolerance `tol` is met once `(τω)² < 12 tol`.
-* `relPhaseError_pade22_le` — `0 < τω < π` ⇒ `0 ≤ relPhaseError pade22 ≤ (τω)⁴/720`;
-  it uses `1 − d/dx [2 arctan (6x/(12 - x²))] = x⁴/(144 + 12x² + x⁴)`.
-  `relPhaseError_pade22_lt_of`: a tolerance `tol` is met once `(τω)⁴ < 720 tol`.
-* The source's 5 % bands follow: `τω < 1/2` gives `e₁₁ ≤ 1/48`, `τω < 3/2` gives
-  `e₂₂ ≤ 81/11520 < 1/100`; the band for Padé(2,2) is conservative (the bound reaches 5 % only
-  at `τω = 36^{1/4} ≈ 2.45`).
 -/
 
 noncomputable section

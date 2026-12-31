@@ -29,15 +29,6 @@ Hassard–Kazarinoff–Wan, *Theory and Applications of Hopf Bifurcation* (1981)
 equilibrium law `Dynamics.HopfCycle.exists_hopfCycle` and the translation invariance
 `NormalForm.LyapunovCoefficient.isCriticalPair_comp_add`, `jacobianC_comp_add`,
 `firstLyapunov_comp_add` (`PowerLib/NormalForm/LyapunovCoefficient.lean`).
-
-Results.
-* `augField_recentre`: the augmented field of `F̃` is that of `F` composed with the shift
-  `w ↦ w + (x*(μ), 0)`; hence `contDiff_augField_recentre`, `analyticAt_augField_recentre`.
-* `paramTrace_comp_add_smul`: the transversality coefficient is linear in the parameter derivative
-  (`τ` of a direction `(a, b)` of a two-parameter plane is `a τ₁ + b τ₂`).
-* **`exists_hopfCycle_of_branch`**: for every small `μ` with `μ τ ℓ₁ < 0`, a nonconstant periodic
-  orbit of `F(·, μ)`, period at most `4π/ω`, with `ν/8 ≤ ‖critπ p (x(t) − x*(μ))‖² ≤ 8ν`,
-  `ν = −μτ/(ω ℓ₁)`: the cycles of `exists_hopfCycle` around the moving equilibrium.
 -/
 
 noncomputable section

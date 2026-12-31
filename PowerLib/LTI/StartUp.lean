@@ -31,49 +31,6 @@ Corrections and sharpenings.
 * Step 2: the increment `Y_i = X_i − X_{i−1}` of the peak-to-peak values of a natural start-up is
   exactly `X₀ (e^{σT} − 1) e^{(i−1)σT}` with `X₀` the peak-to-peak value of the first period
   (`natural_increment`), the form `A(e^{σT} − 1)e^{(i−1)σT}` of the report.
-
-Results.
-* `peakToPeak`, `peakToPeak_shift_of_ge`, `peakToPeak_shift`, `peakToPeak_period` — if
-  `x(t + T) = q x(t)` for `t ≥ t₀`, the peak-to-peak value over a window `[a, b]`, `a ≥ t₀`,
-  shifted by `T` is `|q|` times the original (a natural start-up and a Floquet mode are
-  instances); for `q ≥ 0` on all of `ℝ`, over the `i`-th period it is `qⁱ X₀`.
-* Floquet signals `x(t + T) = q x(t)` (`t ≥ 0`, `q` of either sign, `T ≥ 0`):
-  `peakToPeak_floquet_period` (`X_i = |q|ⁱ X₀`), `peakToPeak_floquet_pos` (`X₀ > 0` for a
-  continuous signal with `q ≠ 1`, not identically zero on `[0, T]`),
-  `peakToPeak_floquet_eq_envelope` (`X_i = E(iT)`, the natural envelope (3-3) with `A = X₀`,
-  `B = 0`, `σ = ln |q|/T`); `exists_ne_zero_of_peakToPeak_pos`.
-* `natural_eq_dampedResp`, `natural_eq_amplitude_phase`, `natural_shift` — every natural
-  solution is the damped response `LTI.dampedResp` (uniqueness of solutions of the 2×2 companion
-  system, `LTI.hasDerivAt_osc2`), i.e. `A e^{σt} sin(ω_d t + φ)` (3-2), and satisfies the exact
-  period law `x(t + T) = e^{σT} x(t)`, `T = 2π/ω_d` (`LTI.dampedResp_add_half_period` twice).
-* `natural_peakToPeak`, `natural_peakToPeak_pos`, `natural_increment`, `natural_increment_pos`,
-  `natural_log_increment` — Step 1: `X_{i+1} = e^{σT} X_i` exactly (`peakToPeak_shift` with
-  `natural_shift`), so `X_i = e^{iσT} X₀ = E(iT)` (the natural envelope (3-3) with `A = X₀`,
-  `B = 0`); `X₀ > 0` for a nonzero solution;
-  `Y_i = X₀(e^{σT} − 1)e^{(i−1)σT}`, and for `σ > 0`: `Y_i > 0`,
-  `ln Y_i = ln(X₀(e^{σT} − 1)) + (i − 1)σT`.
-* `exists_steadyState`, `forced_startUp`, `forced_startUp_of_sin`, `forced_startUp_error` — a
-  sinusoidal input `μ sin(ωt + θ)` has a sinusoidal steady state `A₃ sin(ωt + φ₃)`
-  (`k − mω² + jcω ≠ 0`); the exact start-up from rest at `ω = ω_d` (above), its special case
-  `σ sin φ₃ = 0`, and the remainder bound.
-* `envelope`, `envelope_increment`, `envelope_increment_pos`, `log_envelope_increment` — for
-  `E(t) = A e^{σt} + B`: `E(iT) − E((i−1)T) = A(e^{σT} − 1)e^{(i−1)σT}`; positive, with logarithm
-  affine in `i` of slope `σT`, both for the natural envelope (3-3) (`A > 0`, `B = 0`, `σ > 0`) and
-  the forced envelope (3-5) (`A = −A₃ < 0`, `B = A₃`, `σ < 0`).
-* `olsSlope`, `olsSlope_affine`, `olsSlope_congr`, `olsSlope_add`, `sum_sq_sub_expect_pos` — the
-  least-squares slope `Σ(uᵢ − ū)(zᵢ − z̄)/Σ(uᵢ − ū)²` (means `Finset.expect`) of data
-  `zᵢ = z₀ + S uᵢ` is `S`; it depends only on the data on `s` and is additive in the data; the
-  abscissae `1, …, N` (`N ≥ 2`) have positive spread.
-* `slope_floquet`, `slope_natural`, `slope_envelope` — Step 3: the slope of `(i, ln Y_i)`,
-  `i = 1..N`, is `ln |q|` for a Floquet start-up with `|q| > 1` (TR-110 cannot tell a parametric
-  start-up from a natural one), hence `S = σT` for every nonzero natural start-up with `σ > 0`
-  (`q = e^{σT}`), and `S = σT` for every envelope of either kind.
-* `Verdict`, `classify`, `classify_ne_forced`, `classify_eq_natural_iff`,
-  `classify_ne_natural`, `classify_eq_forced_iff`, `classify_floquet`, `classify_natural` (its
-  instance), `classify_forced` — the
-  threshold rule (`S > ε` natural, `S < −ε` forced, `ε ≥ 0`) never calls a natural start-up
-  (`σ > 0`) forced nor a forced one at positive intrinsic damping (`σ < 0`) natural, and decides
-  each as soon as `|σT| > ε` (always for `ε = 0`).
 -/
 
 noncomputable section

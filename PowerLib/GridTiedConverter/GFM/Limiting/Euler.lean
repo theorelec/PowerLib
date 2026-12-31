@@ -25,12 +25,7 @@ Model boundary.
 Source: `PowerLib/Numerics/EulerRealization.lean` (`euler_sound_small_step_local`,
 `not_eulerStep_realizationSoundUnder`, `contDiff_shift`),
 `PowerLib/GridTiedConverter/GFM/Limiting/Saturation.lean` (`satParams`,
-`saturated_stable_equilibrium`); internal notes §1.2, §2.7.
-
-Results.
-* The smoothness hypothesis of the generic laws: the translated field is `C¹`
-  (`Numerics.contDiff_shift` at `Synchronous.SwingParams.contDiff_field` of `satParams`); the module
-  states only the connection conclusions below.
+`saturated_stable_equilibrium`).
 
 Family and connection conclusions.
 * `Limiting.eulerFamily : Family Limiting.Euler Spectral.Requirement 2 0`: every integration read

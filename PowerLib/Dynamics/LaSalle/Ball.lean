@@ -19,17 +19,6 @@ Scope.
 
 Source: LaSalle's invariance principle (Khalil, *Nonlinear Systems*, 3rd ed., Theorem 4.4 and
 Corollary 4.1) and Lyapunov's stability theorem (Theorem 4.1).
-
-Results.
-* `localAsymptoticStable_of_lasalle_ball`: a `C¹` function `W` with `W(x*) = 0`, `W > 0` on a
-  punctured ball, `Ẇ ≤ 0` on the ball, and every solution segment of positive length that stays
-  in the ball inside `{Ẇ = 0}` starts at `x*` ⇒ local asymptotic stability (no equilibrium
-  hypothesis: these make `x*` Lyapunov stable, hence an equilibrium of the `C¹` field). Lyapunov
-  stability comes from LeanForControl's `lyapunov_stable` on the ball; attraction from LaSalle's
-  principle for `C¹` fields (`regionOfAttraction_of_lasalle_sublevel`,
-  `lasalle_condition_of_trajectories_mem`, `PowerLib/Dynamics/LaSalle/Basin.lean`) on a sublevel set
-  inside the ball built from the minimum of `W` on a compact annulus. No global compact sublevel
-  set and no global Lipschitz bound are required.
 -/
 
 noncomputable section

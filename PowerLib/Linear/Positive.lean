@@ -15,15 +15,6 @@ Scope.
 
 Source: Mathlib's positive definite matrices (`Mathlib.LinearAlgebra.Matrix.PosDef`); completing
 the square at the first pivot.
-
-Results.
-* The check: `schur`, `check`, `real`, `schurReal`, `schur_real`, `schur_symmetric`.
-* Elimination: `quadratic_split` (completing the square is the invariant of one elimination
-  step), `posDef_schur_iff` (positive pivots and a positive Schur complement are equivalent to a
-  positive form).
-* `posDef_of_minors_fin_three`: Sylvester's criterion for symmetric `3 × 3` matrices (positive
-  leading principal minors).
-* `check_iff`: the executable rational check recognizes precisely the positive real forms.
 -/
 
 namespace PowerLib.Linear.Positive

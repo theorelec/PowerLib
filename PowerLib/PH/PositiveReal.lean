@@ -11,27 +11,9 @@ Model boundary.
   `y = gᵀ Q x`, as the linear plant `linearLTIModel J R g Q` (`A = (J − R) Q`, `B = g`,
   `C = gᵀ Q`, `D = 0`; a `Linear.Plant`), with `J` skew, `R ⪰ 0`, `Q ≻ 0`, all real.
 * Transfer matrix `G(s) = C (sI − A)⁻¹ B` (`Linear.transfer`), the collocated port admittance
-  (effort in, flow out) of T-ph (1.16).
-* Excluded: strict positive realness (`R ≻ 0`, note §1.10 last paragraph), behaviour on the
+  (effort in, flow out).
+* Excluded: strict positive realness (`R ≻ 0`), behaviour on the
   imaginary axis, Nyquist arguments, nonlinear pH systems.
-
-Source: internal notes §1.10 ((1.15), (1.16), "正实 … 导纳正实 ⇔ 阻抗也正实").
-
-Results.
-* Spectrum (T-ph §1.10): every complex eigenvalue of `A_ph = (J − R) Q` has `Re λ ≤ 0`
-  (`phSpectral_re_nonpos`, for any finite index type, from the dissipation inequality
-  `wᵀ Q A w = −(Q w)ᵀ R (Q w) ≤ 0`, the quadratic form of the Lyapunov identity
-  `Aᵀ Q + Q A = −2 Q R Q` (`linearStateMatrix_lyapunov` of `PowerLib/PH/Linear.lean`), read at an
-  eigenvector by `Criteria.re_nonpos_of_lyapunov`), hence `sI − A` is invertible for `Re s > 0`
-  (`phSpectral_det_ne_zero`, `Criteria.det_characteristicMatrix_ne_zero_of_re_lt`).
-* Positive realness: `IsPositiveReal m` means: no pole and `Re uᴴ (G(s) + G(s)ᴴ) u ≥ 0` for
-  every `s` with `Re s > 0` and every complex `u`. For the linear pH system the key identity is
-  `Re uᴴ G(s) u = Re(s) xᴴ Q x + xᴴ Q R Q x` with `x = (sI − A)⁻¹ g u`
-  (`linearLTIModel_transfer_re`), so `uᴴ (G + Gᴴ) u = 2 Re(s) xᴴ Q x + 2 xᴴ Q R Q x ≥ 0`:
-  `R ⪰ 0 ⇒ G` positive real (`linearLTIModel_isPositiveReal`).
-* Admittance / impedance: at a fixed `s`, an invertible `G` is positive real iff `G⁻¹` is
-  (`positiveRealAt_inv_iff`). Hence the port impedance `Z(s) = G(s)⁻¹` is positive real
-  wherever `G(s)` is invertible (`linearLTIModel_impedance_positiveRealAt`).
 
 Family and connection conclusions.
 * None: every result here is static (spectral bounds, transfer matrix identities, positive
@@ -106,7 +88,7 @@ section Spectrum
 
 variable {J R Q : Matrix (Fin n) (Fin n) ℝ}
 
-/-- T-ph §1.10: every complex eigenvalue of `(J − R) Q` (`J` skew, `R ⪰ 0`, `Q ≻ 0`; any finite
+/-- Every complex eigenvalue of `(J − R) Q` (`J` skew, `R ⪰ 0`, `Q ≻ 0`; any finite
 index type) has nonpositive real part. -/
 @[tmio T, powerlib_foundation] theorem phSpectral_re_nonpos {ι : Type*} [Fintype ι]
     {J R Q : Matrix ι ι ℝ} (hJ : Jᵀ = -J) (hR : R.PosSemidef)
@@ -225,7 +207,7 @@ variable {J R Q : Matrix (Fin n) (Fin n) ℝ} {g : Matrix (Fin n) (Fin m) ℝ}
     hSim]
   linarith
 
-/-- T-ph §1.10: the port admittance `G(s) = gᵀ Q (sI − (J − R) Q)⁻¹ g` of a linear pH system
+/-- The port admittance `G(s) = gᵀ Q (sI − (J − R) Q)⁻¹ g` of a linear pH system
 with `R ⪰ 0`, `Q ≻ 0` is positive real (no right-half-plane pole and
 `Re uᴴ (G + Gᴴ) u = 2 Re(s) xᴴQx + 2 xᴴQRQx ≥ 0`). -/
 @[tmio T, powerlib_foundation] theorem linearLTIModel_isPositiveReal (hJ : Jᵀ = -J)

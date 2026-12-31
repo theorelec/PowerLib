@@ -8,9 +8,9 @@ offsets.
 
 Model boundary.
 * Structural (occurrence/order pattern) analysis only. No claim is made that the number of
-  differentiations equals the differentiation index (the note's "key lemma"
-  `ν_S = max differentiations + 1`, and its structural-regularity premise), that the output
-  system has index 1, about Hopcroft–Karp complexity, or about dummy derivatives (§1.4). The
+  differentiations equals the differentiation index (and its structural-regularity premise), that
+  the output
+  system has index 1, about Hopcroft–Karp complexity, or about dummy derivatives. The
   augmentation step is the abstract "some augmenting matching" rather than one specific path
   search.
 * The algorithm state is static combinatorial data (no time, no solution notion).
@@ -40,59 +40,14 @@ Model boundary.
       (`c ← c + 1`) and every coloured variable — the highest-derivative neighbours of coloured
       equations — receives its next derivative (`d ← d + 1`); assignments are carried to the
       derivatives (`ASSIGN(A(j)) := B(ASSIGN(j))`). By `differentiate_d_eq_max`, this is the
-      same as the note's formulation "add `dF_k/dt` for every equation on the path and
+      same as the common formulation "add `dF_k/dt` for every equation on the path and
       `dz_j/dt` for every variable in it": the new highest derivative of `x_j` is the maximum
       of the old one and the orders occurring in the differentiated coloured equations.
     The equation `i` processed at each step is arbitrary, so the results cover Pantelides'
     sequential order (process `F_1, F_2, …` and keep working on `F_i` until it is assigned).
   * Terminal state (`PantelidesState.IsFinal`): every equation is assigned.
 
-Source: internal notes §1.3 (Pantelides algorithm,
-bipartite matching, augmenting paths, differentiation of the equations on the path), §1.5
-(offsets, HVT, relation of Pantelides' counts to Pryce's offsets); Pantelides, SIAM J. Sci.
-Stat. Comput. 9 (1988) 213–231; Pryce, BIT 41 (2001) 364–394, §5.
-
-Results.
-* `Valid`, `Step.valid` — invariant: the offsets are dual feasible
-  (`order i j + c i ≤ d j` wherever `occurs i j`, Pryce's `IsDualFeasible`) and `assign` is a
-  matching of the highest-derivative graph.
-* `potential`, `Step.potential_lt` — measure (`potential σ`, for a transversal `σ`): number of
-  unassigned equations plus `Σ d - (Σ c + value σ)`, which is a natural number by weak duality
-  (`value_add_le`). An augmentation assigns one more equation; a failed search colours one more
-  equation than variables (`card_coloured_lt`: every coloured variable is assigned to a coloured
-  equation other than `i`), so a differentiation lowers `Σ d - Σ c`.
-* `exists_step` — progress: every valid state with an unassigned equation has a step.
-* **`pantelides_terminates`**, `pantelides_exists_final` — termination: if the occurrence
-  pattern has a transversal (structural nonsingularity), every run from the initial state has at
-  most `|ι| + Σ_j d⁰_j` steps, and some run reaches a terminal state; its assignment is a
-  transversal `σ` on which the final offsets are dual feasible and tight — Pryce's conditions —
-  so `σ` is a highest-value transversal and `Σ d - Σ c = value σ`.
-* `exists_infinite_run`, `pantelides_terminates_iff` — necessity: if no transversal exists,
-  there is an infinite run; hence "every run terminates" is equivalent to structural
-  nonsingularity (`StructurallyNonsingular`, a nonsingular real matrix with the occurrence
-  pattern).
-* Relation to Pryce — **equality, for every run** (§1.5 of the note). At a reachable state with
-  assignment `σ`, Pryce's least offsets for `σ` are componentwise at most Pantelides' counts
-  `(c, d)`, which are dual feasible and tight on `σ`. Conversely (`differentiate_le`,
-  `le_of_reaches`), along every run the counts stay below every pair of offsets that is dual
-  feasible and tight on some transversal (every optimal dual solution of the assignment
-  problem): a failed search can only colour equations and variables whose optimal offsets are
-  strictly above the current counts.
-  Hence `pryce_eq_pantelides`: Pryce's offsets on the final assignment *equal* `(c, d)`;
-  `pryce_eq_pantelides_of_highestValue`: the same holds for Pryce's offsets on any
-  highest-value transversal. Uniqueness question: the step relation is nondeterministic (choice
-  of the processed equation, choice of the augmenting matching) and different runs may end with
-  different assignments, but `pantelides_offsets_unique` shows that all terminating runs end
-  with the same counts `(c, d)` — the componentwise least optimal dual offsets (Pryce's
-  canonical offsets). So the correct form of the note's claim is "all runs give Pryce's
-  offsets", not merely "some run does" (`pantelides_eq_of_least` computes the counts from least
-  offsets).
-* Examples: termination on the pendulum and on the index-formula counterexample of
-  `PowerLib/DAE/Pryce.lean` (`pendulum_pantelides_terminates`, `example_pantelides_terminates`);
-  every terminating run on the pendulum ends with `c = (1,1,0,0,2)`, `d = (2,2,1,1,0)`
-  (`pendulum_offsets_least`, `pendulum_pantelides_counts`); on the counterexample no run ever
-  differentiates (`example_pantelides_counts`); an infinite run on a structurally singular
-  pattern (`singular_pantelides_nonterminating`).
+Source: Pantelides, SIAM J. Sci. Stat. Comput. 9 (1988) 213–231; Pryce, BIT 41 (2001) 364–394, §5.
 -/
 
 noncomputable section
@@ -482,7 +437,7 @@ if the alternating search succeeds, a differentiation if it fails). -/
 
 omit [DecidableEq ι] in
 open Classical in
-/-- The note's formulation of the failure branch ("add `dF_k/dt` for each equation on the path
+/-- The common formulation of the failure branch ("add `dF_k/dt` for each equation on the path
 and `dz_j/dt` for each variable in it") gives the same new highest derivatives: `d j` becomes the
 larger of the old value and the orders `order l j + c l + 1` in the differentiated coloured
 equations. -/
@@ -803,7 +758,7 @@ optimal solution of the dual of the assignment problem). -/
   | refl => exact S.initial_le hf
   | tail hr' hs ih => exact hs.le_of_le S (S.valid_of_reaches hr') hτ hf ht ih
 
-/-- **Pryce's offsets equal Pantelides' counts** (T-pantelides-index-reduction §1.5), for every
+/-- **Pryce's offsets equal Pantelides' counts**, for every
 run: at a reachable state assigning each equation `i` to `σ i` (in particular at the terminal
 state of any run), Pryce's fixed-point iteration on `σ` stops exactly at the differentiation
 counts `c` and highest derivative orders `d` produced by Pantelides' algorithm. The `≤` half is

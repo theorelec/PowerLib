@@ -21,10 +21,6 @@ Scope.
 Source: Helly's theorem (E. Helly, 1923), in the form of `Convex.helly_theorem'` of Mathlib
 (`Mathlib/Analysis/Convex/Radon.lean`), specialized to `d + 2` sets: every subfamily of at most
 `d + 1` sets misses some index, so it contains the subfamily dropping that index.
-
-Results.
-* `nonempty_iInter_of_drop_one`: if `finrank ℝ E = d`, the `d + 2` sets `F i` are convex and, for
-  every `j`, the sets `F i` with `i ≠ j` have a common point, then all `F i` have a common point.
 -/
 
 namespace PowerLib.SpecialFunctions

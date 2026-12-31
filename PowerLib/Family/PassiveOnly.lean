@@ -16,10 +16,6 @@ Scope.
 Source: the framework of `PowerLib/Family/Basic.lean` (`exact_of_translate_eq_empty`,
 `exact_of_translate_eq_univ`, `chain_le_semantics_iff`).
 
-Results.
-* `PassiveOnly.Requirement` (the single requirement `impossible`), `PassiveOnly.Meets` (never
-  met), `PassiveOnly.translate`, `Family.passiveOnly sys` (the family of the system map `sys`).
-
 Family and connection conclusions.
 * `PassiveOnly.realize_univ`: the whole requirement language is inconsistent.
 * Laws for every family `F` with this language (`F.meets = Meets`, `F.translate = translate`;

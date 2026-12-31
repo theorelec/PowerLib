@@ -20,44 +20,10 @@ stable branch is treated elsewhere: its stability transfers under time-scale sep
 (`PowerLib/GridTiedConverter/GFM/FullModel/TimeScale.lean`) and fails to transfer at fixed
 parameters (`PowerLib/GridTiedConverter/GFM/FullModel/Counterexample.lean`).
 
-Source: GFM counterpart study, full-order model note (t5: "det of the fast block =
-K_ic²K_iv²|Z_g+Z_v|²/(L_fC_fL_g)² > 0"; "reduced Jacobian = Schur complement; det J = det J_ff ·
-det J_red, det J_ff > 0 ⇒ reduced saddle branch unstable in full model for any gains") and
-equilibria note (t6 §b, Q–V droop: "det J = −(ω_q/M)(1 + n_q Q_E) P̃′, P̃′ < 0 ⇒ unstable", and
-§c); the reduced Q–V droop model and its descending branch,
-`PowerLib/GridTiedConverter/GFM/QVDroop.lean`; Schur determinant identity (Horn–Johnson,
-*Matrix Analysis*, §0.8.5); determinant of a complex matrix read over `ℝ` (Silvester,
-"Determinants of block matrices", Math. Gazette 84 (2000)).
-
-Results.
-* `component`, `axisUnit`: the real and imaginary parts of a phasor and their units;
-  `hasDerivAt_component`: the components of a complex curve differentiable at `0` are
-  differentiable there, with the components of its derivative.
-* `fastRows_add`: the ten fast rows are affine in the fast states, with the complex `5 × 5`
-  coefficient matrix `fastMatrix δ` (rows and columns `i, v_c, i_g, ξ, ζ`) that depends on the
-  angle only; `hasDerivAt_fast`: the fast–fast partial derivatives of the field are the real
-  `10 × 10` block `fastBlock δ`, the real form `SingularPerturbation.realify` of `fastMatrix δ`
-  (`fastBlock_apply`).
-* `det_fastMatrix`: `det fastMatrix δ = −K_ic K_iv Z_t/(L_f C_f L_g)`, `Z_t = Z_g + Z_v`;
-  `det_fastBlock`: `det fastBlock δ = K_ic² K_iv² |Z_t|²/(L_f C_f L_g)²`
-  (`SingularPerturbation.det_realify`), so
-  `det_fastBlock_pos`: it is positive under the nondegeneracy hypotheses, for every gain — no
-  LC–line resonance condition enters.
-* `det_jacobian_qssState`: at every quasi-steady point, with or without droop, the Jacobian of the
-  13-state field has `det J = det fastBlock · det J_red` — the generic law
-  `LinearAlgebra.det_eq_det_fast_mul_det_reduced` — where `J_red = reducedJacobian δ Q_f` is the
-  Jacobian of the reduced field (`hasFDerivAt_reducedField`; its `Q_f` column carries the
-  `E`-partials `powerSlopeE`, `reactiveSlopeE` of the quasi-steady powers through
-  `∂E/∂Q_f = −n_q`, from `hasFDerivAt_Pq_comp`, `hasFDerivAt_Qq_comp`); `det_reducedJacobian`:
-  `det J_red = −ω_q droopSlope/M`, with the droop-corrected slope
-  `droopSlope = P_δ (1 + n_q Q_E) − n_q P_E Q_δ` (minus the Jacobian determinant of the static
-  balance in `(δ, Q_f)`; `droopSlope_eq_powerSlope`: `P_δ` without droop).
-* `powerSlope_eq_syncCoeff` (`Z_v = 0`): the slope `∂P/∂δ` of the quasi-steady power–angle curve
-  is the synchronizing coefficient of the reduced swing machine `Params.swingParams`;
-  `reducedField_eq_qvDroop` (`Z_v = 0`, any droop): the reduced field is the field of the reduced
-  Q–V droop model `Params.qvDroop` (`PowerLib/GridTiedConverter/GFM/QVDroop.lean`), its powers
-  being those of the droop model (`Pq_eq_qvDroop`, `Qq_eq_qvDroop`).
-* `contDiff_field`, `contDiff_graph`: the field and the quasi-steady graph `graph` are `C¹`.
+Source: the reduced Q–V droop model and its descending branch,
+`PowerLib/GridTiedConverter/GFM/QVDroop.lean`; Schur determinant identity (Horn–Johnson, *Matrix
+Analysis*, §0.8.5); determinant of a complex matrix read over `ℝ` (Silvester, "Determinants of block
+matrices", Math. Gazette 84 (2000)).
 
 Family and connection conclusions.
 * `family : Family Model Spectral.Requirement 13 0`: a complete system is a parameter set with a

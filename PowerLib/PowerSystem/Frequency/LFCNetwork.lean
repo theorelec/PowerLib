@@ -20,47 +20,6 @@ Model boundary.
 * Equations: `M_a Δω̇_a = ΔP_C,a − K_R,a Δω_a − ΔP_L,a − D_a Δω_a − (𝓑 ΔP_tie)_a`;
   `ΔṖ_tie,ℓ = ω_s T_ℓ (𝓑ᵀ Δω)_ℓ`; `ΔṖ_C,a = −K_I,a ((𝓑 ΔP_tie)_a + B_a Δω_a)`.
 
-Source: internal notes §1.1–§1.6 and the last paragraph of §1.7
-("进一步推广到 `N_a` 区 … `(3 N_a + N_t)` 维").
-
-Results.
-* `netModel_card` (foundation): the state dimension is `2 N_a + N_t`.
-* `netField x u = netA x + netB u` is the field under the constant loads `u`.
-* `netModel_isEquilibrium_iff` (foundation, static, §1.6 for `N_a` areas): if the tie-line graph
-  is connected (`ker 𝓑ᵀ` = constants), every column of `𝓑` sums to zero, `Σ_a B_a ≠ 0`,
-  `K_I,a ≠ 0`, `ω_s T_ℓ ≠ 0`, `M_a ≠ 0`, then the equilibria are exactly
-  `Δω = 0`, net tie exports `𝓑 ΔP_tie = 0`, `ΔP_C,a = ΔP_L,a` (non-interactive control).
-  `signedIncidence_isEquilibrium_iff` instantiates this for the signed incidence matrix of a
-  connected graph (`TieConnected`); `isEquilibrium_iff_of_ker` gives the unique equilibrium
-  `(0, 0, ΔP_L)` when `𝓑` has trivial kernel (radial tie-line graph).
-* `netModel_not_spectrallyStable` (foundation): if `𝓑` has a nonzero kernel vector (a loop in
-  the tie-line graph, e.g. three areas in a ring, `triangle_circulation`) the line-flow state
-  matrix is singular (a circulating flow is a zero mode), so the model is **never**
-  asymptotically stable, for any gains (`triangle_not_mem_den_attractive`).
-* `LTI.tendsto_of_spectrallyStable` (foundation, any matrices on a finite index type, by
-  transport to `Fin N`; `PowerLib/LTI/Decay.lean`) and `netModel_tendsto` (private): on a radial
-  tie-line graph, a spectrally stable state matrix (explicit premise) makes every trajectory
-  under constant loads converge to `(0, 0, ΔP_L)`.
-* Gain condition (foundation, static; a sufficient condition in place of the missing parametric
-  Routh–Hurwitz condition, holding for every tie-line strength and every radial topology):
-  `netA_spectrallyStable_of_gain` — if `𝓑` has trivial kernel (radial graph), every area has
-  `M_a, K_I,a, B_a > 0` and **`K_I,a M_a ≤ D_a + K_R,a`**, and every line has `ω_s T_ℓ > 0`, the
-  state matrix is spectrally stable. Proof: in the coordinates `ξ_a = ΔP_C,a − K_I,a M_a Δω_a`
-  the tie-line flows drop out of the AGC rows (`netXi_mulVec`: `ξ̇ = K_I (g − B) Δω − K_I ξ`,
-  `g = D + K_R − K_I M ≥ 0`); the storage
-  `E = Σ M Δω² + Σ ΔP_tie²/(ω_s T) + Σ ξ²/(K_I (g + B))` (`netEnergy`) is the quadratic form of
-  the symmetric matrix `netP` (`netEnergy_eq_dotProduct`, `netP_transpose`) and has
-  `E(z, A z) = −Σ ((ξ − g Δω)² + g B Δω²)/(g + B)` for every state `z` (`netEnergy_mulVec`, the
-  tie-line terms cancel by `𝓑`/`𝓑ᵀ` duality); by the semidefinite-dissipation law
-  `Criteria.re_neg_of_lyapunov_observable` a real eigen-pair with nonnegative real part
-  dissipates nothing, so it has `ξ = 0`, `Δω = 0` (AGC rows), zero net exports (frequency rows)
-  and zero line flows (trivial kernel). `plant_A_eq_reindex`:
-  the five-state two-area matrix of `Frequency.LFC` is this matrix for two areas and one line
-  (`𝓑 = (1, −1)ᵀ`), relabelled, so the same condition makes it Hurwitz (`mem_den_of_gain`).
-  Only sufficiency is claimed (the exact two-area condition would be the fifth-order
-  Hurwitz-determinant list, not formalized); the condition involves neither the tie-line
-  coefficients nor the size of the frequency bias.
-
 Family and connection conclusions.
 * System map: an `N`-area model (`NetModel α β`: areas, `ω_s`, line coefficients, coupling
   matrix) is read as the port system of its plant, the line-flow realization transported to
@@ -82,13 +41,10 @@ Family and connection conclusions.
   `LFC.mem_den_globallyExponentiallyStable`).
 * The equilibrium characterizations and spectral statements are static evidence
   (`@[powerlib_foundation]`); `LTI.tendsto_of_spectrallyStable` is a generic implication about
-  arbitrary matrices (foundation). Private implementation evidence (trajectory level, Rules
-  §3a): `netModel_tendsto`.
+  arbitrary matrices (foundation). Private implementation evidence (trajectory level):
+  `netModel_tendsto`.
 
 Corrections.
-* §1.7 dimension: with `T_g → 0` (the simplification used for §1.7) the state dimension is
-  `2 N_a + N_t` (`netModel_card`); the note's `3 N_a + N_t` counts one governor state per area
-  that the §1.7 model has eliminated.
 * Meshed graphs: line flows are not independent states on a meshed graph
   (`netModel_not_spectrallyStable`); a stable realization must use area angles or a spanning
   tree.
@@ -208,7 +164,7 @@ variable {area : α → Area} {ωs : ℝ} {T : β → ℝ} {𝓑 : Matrix α β 
   · exact Finset.sum_congr rfl fun ℓ _ => by ring
   · ring
 
-/-- §1.6 for `N` areas (non-interactive control) under connectivity of the tie-line graph.
+/-- For `N` areas (non-interactive control) under connectivity of the tie-line graph.
 Static evidence on the model, not a connection conclusion. -/
 @[tmio M, powerlib_domain] theorem netModel_isEquilibrium_iff (hM : ∀ a, (area a).M ≠ 0)
     (hKI : ∀ a, (area a).KI ≠ 0) (hT : ∀ ℓ, ωs * T ℓ ≠ 0) (hB : ∑ a, (area a).B ≠ 0)
@@ -322,7 +278,7 @@ omit [Fintype β] in
     · rw [ih, ← h1, ← h2, hedge ℓ]
     · rw [ih, ← h1, ← h2, hedge ℓ]
 
-/-- §1.6 for `N` areas on a connected tie-line graph with signed incidence matrix. Static
+/-- For `N` areas on a connected tie-line graph with signed incidence matrix. Static
 evidence on the model, not a connection conclusion. -/
 @[tmio M, powerlib_domain] theorem signedIncidence_isEquilibrium_iff {tail head : β → α}
     (hconn : TieConnected tail head) (hM : ∀ a, (area a).M ≠ 0)

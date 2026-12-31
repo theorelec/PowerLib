@@ -15,9 +15,6 @@ Model boundary.
 
 Source: RL branch: impedance parameters ↔ state-space
 parameters.
-
-Results.
-* `convert` and its endpoint contract `convert_spec`.
 -/
 
 namespace PowerLib.Generated

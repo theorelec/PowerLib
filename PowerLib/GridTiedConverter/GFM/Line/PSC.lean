@@ -20,17 +20,7 @@ Model boundary.
 * Level: local exponential stability / instability of the operating point by linearization
   (Routh–Hurwitz, degree three) and its converse.
 
-Source: study note internal notes ((c) mechanism 2) and its script
-`t4_05_psc_boundary.py` (discovery evidence only); the cubic Routh–Hurwitz criterion
-(`PowerLib/Criteria/Routh3.lean`).
-
-Results.
-* `PSC.det_characteristicMatrix`: at every state `det(sI − J) = s³ + a₂ s² + a₁ s + a₀` with the
-  coefficients `PSC.coeff2`, `PSC.coeff1`, `PSC.coeff0` at the reactive power `Q_e` there, i.e.
-  `(s − K_p Q_e)(s² + 2σ s + ρ) + K_p E² X/L²`; at the operating point the constant term is
-  `K_p ρ K` (`Model.coeff0_eq`).
-* `Network.KpCrit = 2σ/κ`, `Network.KpCrit_eq`: `K_p,crit = 2 R ω₀ (1 + (R/X)²)/E²`, i.e. the
-  critical droop gain `m_p,crit = 2 R (1 + (R/X)²)/E²`.
+Source: the cubic Routh–Hurwitz criterion (`PowerLib/Criteria/Routh3.lean`).
 
 Family and connection conclusions.
 * `Line.PSC.family`: requirements `balanced`, `physical` (`Network.Physical`, `K_p > 0`),

@@ -43,22 +43,6 @@ Source: the conduction-loss model of power semiconductor switches as an on-state
 link driven by two active bridges; the two-port equations `CurrentLimits.driven_iff` and the
 determinant `CurrentLimits.determinant` (`PowerLib/WPT/CurrentLimits.lean`), and the exact output
 limit `LossyLimits.isGreatest_outputPower` (`PowerLib/WPT/LossyLimits.lean`).
-
-Results.
-* `withBridgeResistance` (the coil pair with the winding resistances `R_k + r_k`, inductances,
-  elastances and `M` unchanged), `terminalVoltage` (`V − r I`, the voltage a bridge applies to its
-  coil).
-* `withBridgeResistance_R` (`R_k + r_k`), `withBridgeResistance_reactance` (the reactances
-  `X_k(ω)` are unchanged), `determinant_withBridgeResistance`
-  (`Δ = (R₁ + r₁)(R₂ + r₂) + (ωM)²`).
-* `power_eq_add_conductionLoss` (`Re(V Ī) = Re((V − rI) Ī) + r‖I‖²`: the ideal source delivers the
-  power into the coil plus the conduction loss).
-* `driven_withBridgeResistance_iff` (the coil pair driven by the terminal voltages
-  `V_k − r_k I_k` **iff** the pair `withBridgeResistance w r₁ r₂` driven by the ideal voltages
-  `V_k`).
-* `isGreatest_outputPower` (resonant tuning, `R₁ + r₁ > 0`, `R₂ + r₂ ≥ 0`, `ωM ≠ 0`: the exact
-  largest power absorbed by the ideal source of the secondary bridge is
-  `LossyLimits.outputLimit (withBridgeResistance w r₁ r₂) ω ρ₁ ρ₂`).
 -/
 
 noncomputable section

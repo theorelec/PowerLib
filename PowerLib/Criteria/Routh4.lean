@@ -17,56 +17,6 @@ Source: standard Routh–Hurwitz criterion for degree four, through the Routh st
 degree (`PowerLib/Criteria/RouthHurwitz.lean`; shared criteria interface for the internal
 formalization).
 
-Results.
-* Monic real quartic `s ^ 4 + a3 * s ^ 3 + a2 * s ^ 2 + a1 * s + a0`. Every complex root has
-  negative real part **iff** `0 < a3`, `0 < a1`, `0 < a0` and
-  `a1 ^ 2 + a3 ^ 2 * a0 < a3 * a2 * a1` (`quartic_hurwitz_iff`). These are the Routh-array
-  conditions, named `QuarticRouth` (strict violation `QuarticRouthViolation`, the hypothesis of
-  `exists_quartic_root_re_pos_of_violation`); the remaining classical conditions `0 < a2` and
-  `a1 < a3 * a2` follow from them
-  (`quartic_routh_a2_pos`, `quartic_routh_a1_lt`). Sufficient direction:
-  `quartic_roots_re_neg_of`; necessary direction: `(quartic_hurwitz_iff ..).mp`. Any
-  positive leading coefficient: `quartic_hurwitz`.
-* Hopf surface: `a₁ = a₃Ω²`, `a₀ = (a₂ − Ω²)Ω²`, `a₂ > Ω²` for some `Ω > 0` iff
-  `0 < a₁ < a₃a₂` and `a₁² + a₃²a₀ = a₃a₂a₁` (`quartic_hopf_iff`), with `Ω = √(a₁/a₃)`
-  (`quartic_hopf_freq`); there the quartic is `(s² + Ω²)(s² + a₃s + a₂ − Ω²)` and, for `a₃ > 0`,
-  every root other than `±jΩ` has negative real part (`quartic_hopf_re_neg`).
-* Factorization: every monic real quartic is a product of two monic real quadratics
-  (`quartic_factor_quadratics`, from the fundamental theorem of algebra `Complex.exists_root`
-  and the real cubic root `exists_cubic_real_root`), and the third Hurwitz determinant of such
-  a product is `b p ((b + p)(b q + c p) + (c − q)²)` (`quartic_hurwitzDet_eq`).
-* Instability: if every root has nonpositive real part, all coefficients and the third Hurwitz
-  determinant are nonnegative (`quartic_coeffs_nonneg_of_roots_re_nonpos`, from its degree-two
-  case `quadratic_coeffs_nonneg_of_roots_re_nonpos` on the two quadratic factors); hence a negative
-  coefficient or a negative third Hurwitz determinant gives a root with positive real part
-  (`exists_quartic_root_re_pos_of_violation`; for `a3 < 0` this is the Vieta statement that the
-  roots sum to `-a3`); `a0 < 0` gives a positive real root by the generic
-  `Criteria.exists_pos_root_of_coeff_zero_neg`.
-* Matrix interface for any state dimension: if `det (s • 1 - A)` is identified with the
-  quartic for every `s`, `IsHurwitz A` iff the Routh conditions hold
-  (`isHurwitz_iff_of_det_characteristicMatrix_quartic`, through the generic interface
-  `Criteria.isHurwitz_iff_of_det_characteristicMatrix`), and a strict sign violation gives an
-  eigenpair with positive real part (shape of `unstable_of_exists_complex_eigenvalue_re_pos`).
-  `det_characteristicMatrix_fin_four` computes the coefficients of a general 4×4 matrix
-  (`invariants_of_blockTriangular_fin_four`: those of a block-triangular matrix from its two
-  diagonal 2×2 blocks);
-  `isHurwitz_fin_four_iff` is the 4×4 iff in trace / principal-minor / determinant form.
-  `RouthFin4 J` is that condition list and
-  `RouthViolationFin4 J` its strict violation (each disjunct places a characteristic root in the
-  open right half plane, `exists_eigenvalue_re_pos_of_violation_fin_four`). For a matrix whose
-  characteristic determinant is a given monic quartic, its trace, principal-minor sums and
-  determinant are the quartic's coefficients (`coeffs_of_det_characteristicMatrix_quartic`), so
-  `RouthFin4` and `RouthViolationFin4` are the quartic Routh conditions and their strict violation
-  (`routhFin4_iff_of_det_characteristicMatrix_quartic`,
-  `routhViolationFin4_iff_of_det_characteristicMatrix_quartic`).
-* Semantic corollaries: linearization at an equilibrium of a caller-supplied `ContDiff ℝ 1`
-  field on `EuclideanSpace ℝ (Fin 4)` (`locallyExponentiallyStable_of_jacobian_fin_four`,
-  `unstable_of_jacobian_violation_fin_four`, whose disjunct `A.det < 0` is the saddle case). They
-  only repackage `hurwitz_linearization_locally_exponentially_stable` and
-  `unstable_of_exists_complex_eigenvalue_re_pos`; the attractive sentences of a linear field
-  `x' = A (x - e)` are the linear hub `Linear.holds_iff_isHurwitz` with
-  `isHurwitz_iff_of_det_characteristicMatrix_quartic` or `isHurwitz_fin_four_iff`.
-
 Proof of the criterion: one Routh step (`Criteria.hurwitz_iff_routhStep`,
 `PowerLib/Criteria/RouthHurwitz.lean`) reduces the quartic to `a3 s³ + (a2 − a1/a3) s² + a1 s + a0`,
 decided by the cubic criterion `cubic_roots_re_neg_iff`; the cubic conditions are the quartic ones

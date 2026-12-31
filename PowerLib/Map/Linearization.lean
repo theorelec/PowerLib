@@ -13,24 +13,8 @@ instability side (one Jacobian eigenvalue outside the closed unit disk) is
 Scope. Maps `F : ℝⁿ → ℝⁿ` differentiable at a fixed point; Schur stability of a real matrix as in
 `PowerLib/LTI/Discrete.lean`; operator norms on `ℝⁿ = EuclideanSpace ℝ (Fin n)`; no model.
 
-Source: the map semantics (`PowerLib/Map/Defs.lean`); internal notes
-§2.7 (the discrete recursion `x_{k+1} = R(hA) x_k`).
-
-Results.
-* `pow_bound_toEuclideanCLM`, `exists_pow_norm_toEuclideanCLM_lt_one`: Schur stability of `A`
-  gives `‖A^k‖ ≤ C ρ^k` as operators on `ℝⁿ` (`LTI.SchurStable.exists_pow_bound`), hence a power
-  of norm below one.
-* `locallyExponentiallyStable_of_pow_norm_lt_one`: a map differentiable at a fixed point whose
-  derivative has a contractive power is locally exponentially stable (abstract form; the
-  contraction of one block of steps is spread over the steps by `LTI.exp_neg_pow_div_le`).
-* `locallyExponentiallyStable_of_schurStable` (main): `HasFDerivAt F A x`, `F x = x`, `A` Schur
-  ⇒ `Map.LocallyExponentiallyStable F x`; for the zero-input map of a discrete system this is
-  the sentence `(Sentence.flow .locallyExponentiallyStable).holds (Behaviour.discrete s)`, by
-  definition.
-* `globallyExponentiallyStable_of_schurStable`: the linear map of a Schur matrix is globally
-  exponentially stable at the origin.
-* `eventually_norm_sub_ge`: near a fixed point a map differentiable there is bounded below by its
-  derivative minus `ε`. -/
+Source: the map semantics (`PowerLib/Map/Defs.lean`).
+-/
 
 noncomputable section
 

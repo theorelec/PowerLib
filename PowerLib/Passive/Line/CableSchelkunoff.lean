@@ -23,53 +23,11 @@ Model boundary.
   proximity effect, no earth return, no insulation; the Wedepohl–Wilcox comparisons use
   `Cable.tubeZin`, `tubeZout`, `tubeZmut` of `PowerLib/Passive/Line/Cable.lean`.
 
-Source: internal notes §1.2.2 ("管状导体（屏蔽层）的三个阻抗" — the note states
-the Wedepohl–Wilcox `coth`/`csch` forms and their limits: "低频 → 管的直流电阻（无屏蔽），高频
-`csch(mt) ∼ e^{−mt} → 0`（完全屏蔽）"); §1.2 heading "Schelkunoff / Wedepohl–Wilcox"; ref. 1
-(Schelkunoff 1934, the exact Bessel-function solution).
-
-Results (cable impedance and static special-function analysis).
-Limits are proved along any filter (`m → 0` with `Re m > 0`, in a sector `‖m‖ ≤ K Re m` where
-needed; or `Re m → ∞` in a sector), and at high frequency also specialized to the physical ray
-`m = (1 + j)s`, `s = √(ωμ/(2ρ)) → ∞` (so `ω → ∞`).
-* Low frequency, DC resistance `ρ/(π(b² − a²))`: `tendsto_tubeDet_zero`
-  (`D → (b² − a²)/(2ab)`), `tendsto_exactZmut_dc`, `tendsto_exactZin_dc`,
-  `tendsto_exactZout_dc` (e.g. along the ray `m = (1 + j)s`, `s → 0⁺`).
-* High frequency: normalized forms `tubeDet_eq_norm`, `numIn_eq_norm`, `numOut_eq_norm`,
-  `exactZin_eq_norm`, `exactZout_eq_norm`, `exactZmut_eq_norm`, all over the normalized
-  determinant `tubeDetNorm` (`D' → 1` in a sector, `tendsto_tubeDetNorm`) (from
-  `I_ν(z) = e^z G(z) Î_ν(z)/π`, `K_ν(z) = e^{−z} G(z) K̂_ν(z)`, `Î, K̂ → 1`,
-  `G(ma)G(mb) = π/(2m√(ab))`, `gaussHalf_mul_gaussHalf`); `tendsto_exactZin_surface`,
-  `tendsto_exactZout_surface` (`Z_in/(ρm/(2πa)) → 1`, `Z_out/(ρm/(2πb)) → 1`: surface
-  impedances), `tendsto_exactZmut_zero` (`Z_mut → 0`: complete screening, `Z_mut ∼
-  (ρ m/(π√(ab))) e^{−m t}`); ray `s → ∞`: `exactZin_tendsto_surface`,
-  `exactZout_tendsto_surface`.
-* High-frequency rates: `besselI0Norm_sub_one_isBigO`, `besselI1Norm_sub_one_isBigO`,
-  `besselK0Norm_sub_one_isBigO`, `besselK1Norm_sub_one_isBigO` (`Î_ν − 1`, `K̂_ν − 1` are
-  `O(1/Re m)`),
-  `innerRatio_sub_one_isBigO`, `outerRatio_sub_one_isBigO`; `exactZin_sub_surface_isBigO_of`,
-  `exactZout_sub_surface_isBigO_of` and along the ray `exactZin_sub_surface_isBigO`,
-  `exactZout_sub_surface_isBigO` (`Z_in = ρm/(2πa) + O(1)`, `Z_out = ρm/(2πb) + O(1)`);
-  `tendsto_exactZmut_div_asymptotic`, `exactZmut_div_asymptotic_tendsto`
-  (`Z_mut ∼ (ρ m/(π√(ab))) e^{−m(b−a)}`).
-* Relation with the Wedepohl–Wilcox formulas: low frequency, all three ratios `→ 1`
-  (`tendsto_exactZin_div_tubeZin_dc`, `tendsto_exactZout_div_tubeZout_dc`,
-  `tendsto_exactZmut_div_tubeZmut_dc`); high frequency along the ray,
-  `exactZin_div_tubeZin_tendsto_hf`, `exactZout_div_tubeZout_tendsto_hf` (`→ 1`), but
-  `tendsto_exactZmut_div_tubeZmut`, `exactZmut_div_tubeZmut_tendsto_hf`:
-  `Z_mut/Z_mut^{WW} → (a + b)/(2√(ab))`, with `one_lt_wwMutFactor` (`> 1` for `a < b`).
+Source: S. A. Schelkunoff (1934), the exact Bessel-function solution; the Wedepohl–Wilcox
+tubular-conductor forms.
 
 Family and connection conclusions.
 * None: static special-function analysis; no model family.
-
-Correction (to reading the §1.2.2 boxed formulas as the tube's impedances).
-* The Wedepohl–Wilcox transfer impedance `(ρ m/(π(a + b))) csch(mt)` is not asymptotically
-  equivalent to the exact one at high frequency: both decay like `e^{−mt}` (so the note's
-  "→ 0, 完全屏蔽" holds for both), but their ratio tends to `(a + b)/(2√(ab)) > 1`
-  (`exactZmut_div_tubeZmut_tendsto_hf`, `one_lt_wwMutFactor`); the `csch` formula replaces the
-  geometric mean `√(ab)` of the radii by the arithmetic mean `(a + b)/2` and is asymptotically
-  exact only in the thin-wall limit. The inner and outer impedances are asymptotically
-  equivalent at both ends (ratios `→ 1`).
 -/
 
 noncomputable section

@@ -31,22 +31,6 @@ Source: the library rules (`Rules.md` §3a, generated connections and public con
 connection grammar of
 `PowerLib/TMIO/Claim.lean` and `PowerLib/TMIO/ClaimElab.lean`; the classification registry
 (`PowerLib/Attributes.lean`) and the axiom audit (`PowerLib/LibrarySearch.lean`).
-
-Results.
-* The semantic audit (`SemanticAudit`): `semanticLayer`, `moduleOf?`, `inLibrary`,
-  `inSemantics`, `Ctx`, `isTime`, `isPredicateType`, `isTypeFamily`, `isSpace`, `anyField`,
-  `containsSpace`, `isStep`, `carriesSignalAux`, `evolvesDiscretely`, `isTimeFunction`,
-  `carriesSignal`, `Rules`, `isEliminator`, `visit`, `scanDecl`, `behavioural`, `classify`,
-  `outside`, `pattern`, `readSemantics`, `libraryDecls`.
-* Admission (`PowerLib.Architecture`): `conclusionOnConnection`, `statement?` (published claims
-  carry the certificate in their type, independently of attributes), `context`, `rejection`,
-  `audit`, `modelTypes`, `publicTypeRejection`, `declarationRejection`.
-* `auditModules`: whole-package admission of the actual Lake module inventory, run by the build
-  (`lakefile.lean`); it reconstructs range-derived provenance from every actual module source,
-  does not infer source ownership from the classification registry, and rejects axioms outside
-  the allowlist.
-* `moduleLinter`, registered with `addModuleLinter`: earlier feedback for published connection
-  statements at each module boundary.
 -/
 
 open Lean Meta Elab Command

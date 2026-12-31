@@ -16,35 +16,6 @@ Scope.
   (`Σⱼ Lᵢⱼ = 0`, e.g. a weighted Laplacian), coupling strength `σ`; continuous time, autonomous,
   deterministic. No delay, sampling or heterogeneity.
 
-Source: internal notes §1.1 (network
-`ẋᵢ = f(xᵢ) − σ Σⱼ Lᵢⱼ H(xⱼ)`, `L𝟙 = 0`), §1.2 (invariance of `M_sync`), §1.3 (variational
-equation decoupled by the Laplacian spectrum), §1.5 (linear-node threshold `σ μ₂ > a`), §1.6
-(cluster synchronization under an equitable partition).
-
-Results.
-* The unweighted Laplacian `SimpleGraph.lapMatrix` (Mathlib): `L𝟙 = 0`, positive semidefinite,
-  kernel = vectors constant on connected components, `dim ker L = #components`
-  (`SimpleGraph.lapMatrix_mulVec_one_eq_zero`, `SimpleGraph.posSemidef_lapMatrix`,
-  `SimpleGraph.lapMatrix_mulVec_eq_zero_iff_forall_reachable`,
-  `SimpleGraph.card_connectedComponent_eq_finrank_ker_toLin'_lapMatrix`); bridge
-  `G.lapMatrix ℝ = Network.laplacian (G.adjMatrix ℝ)` (`lapMatrix_eq_laplacian`).
-* `variational_decouple`: for `δẊᵢ = A(t) δXᵢ − σ Σⱼ Lᵢⱼ Γ(t) δXⱼ` and any matrix `W` of left
-  eigenvectors (`W L = diag(μ) W`; for symmetric `L`, `W = Vᵀ` with `L = VΛVᵀ`), the modal
-  coordinates `ξ_k = Σᵢ W_{ki} δXᵢ` obey `ξ̇_k = (A(t) − σ μ_k Γ(t)) ξ_k`.
-* `transverse_isHurwitz_of_threshold` (through `LTI.isHurwitz_sub_smul_one`): with `H = Γ = I`,
-  every transverse block `A − σμ_k I` (`k ≥ 2`) is Hurwitz as soon as `σ μ_k > a` where `a`
-  bounds the real parts of the spectrum of `A` — in particular for all `k` once `σ μ₂ > a`,
-  `σ ≥ 0`.  For linear nodes the equivalence of exponential synchronization with these Hurwitz
-  blocks is `Network.Sync.expSync_iff` (`PowerLib/PowerSystem/Network/LinearSync.lean`).
-* Cluster synchronization (`EquitablePartition`, `cluster_field`, `cluster_lift`,
-  `cluster_invariant`): if every node of cluster `c` receives the same total coupling `Q c c'`
-  from cluster `c'`, the cluster manifold `{X = Y ∘ π}` is invariant (globally Lipschitz
-  network field; Mathlib `ODE_solution_unique_univ`) and carries the quotient dynamics
-  `Ẏ_c = f(Y_c) − σ Σ_{c'} Q_{cc'} H(Y_{c'})`, the network field `netField f H Q σ` of the
-  clusters.  Complete synchronization `M_sync` (tangency, lift of a node solution to
-  `(s, …, s)`, invariance) is the one-cluster case: zero row sums make the trivial partition
-  equitable with `Q = 0` (`equitable_trivial`).
-
 Family and connection conclusions.
 * None: generic implications (no family, no connection statement).
 

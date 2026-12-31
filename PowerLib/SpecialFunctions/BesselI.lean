@@ -18,41 +18,6 @@ Scope.
 * Static special-function analysis; nothing here describes a physical system and no model family
   is defined.
 
-Source: internal notes §1.2.1 (the Bessel ratio `I₀(m r_c)/I₁(m r_c)` of the
-solid-conductor surface impedance).
-
-Results.
-* `hasSum_exp_tail`, `norm_tsum_sub_two_le`: a series dominated termwise by the exponential series
-  differs from its first two terms by at most `‖w‖²` (`‖w‖ ≤ 1`).
-* `besselSeries0_sub_le`, `besselSeries1_sub_le`: `‖f₀(w) − 1 − w‖, ‖f₁(w) − 1 − w/2‖ ≤ ‖w‖²`;
-  `besselRatio_sub_le`: `‖f₀(w)/f₁(w) − 1 − w/2‖ ≤ 6‖w‖²` for `‖w‖ ≤ 1/4`.
-* Integral representation: Wallis integrals `integral_cos_pow_even` (`∫₀^π cos^{2k} =
-  π(2k)!/(4^k(k!)²)`), `integral_cos_pow_odd` (`= 0`), termwise integration of the exponential
-  series (`hasSum_integral_cexp_mul_cos`), hence `integral_cexp_cos` (`∫₀^π e^{z cos θ} dθ =
-  π I₀(z)`) and `integral_cexp_cos_mul_cos` (`∫₀^π e^{z cos θ} cos θ dθ = π I₁(z)`), for every
-  complex `z`.
-* Laplace estimate (`x = Re z > 0`): `integral_cexp_neg_mul_one_sub_cos(_mul)` write
-  `e^{−z}π I₀` and `e^{−z}π(I₀ − I₁)` as `∫₀^π e^{−z(1−cos θ)}(1, 1 − cos θ) dθ`;
-  `norm_integral_cexp_one_sub_cos_mul_le` (the second is `O(x^{−3/2})`),
-  `norm_integral_cexp_one_sub_cos_sub_gaussian_le` (the first differs from the half-line Gaussian
-  `gaussHalf z = ∫₀^∞ e^{−zθ²/2} = (2π/z)^{1/2}/2` by `O(‖z‖ x^{−5/2} + e^{−xπ²/4} x^{−1/2})`),
-  `norm_gaussHalf`; elementary bounds `norm_cexp_sub_one_le_of_re_nonpos`,
-  `norm_cexp_sub_cexp_le`, `sq_div_two_sub_one_sub_cos_le`, `sq_mul_exp_le`,
-  `pow_four_mul_exp_le` (`∫₀^π e^{−βθ²} ≤ √(π/β)/2` is
-  `Asymptotics.integral_exp_neg_mul_sq_interval_bounds`).
-* **Laplace bounds in a sector**: `besselI_laplace_le` (for every `K > 0` there is `C ≥ 0` with
-  `‖e^{−z}π I₀(z) − G(z)‖ ≤ (C/x)‖G(z)‖` and `‖e^{−z}π(I₀(z) − I₁(z))‖ ≤ (C/x)‖G(z)‖`,
-  `G = gaussHalf`, whenever `x = Re z > 0`, `‖z‖ ≤ K x`).
-* **Large argument**: `besselI0_div_besselI1_sub_one_le` (for every `K > 0` there are `C`, `x₀`
-  with `‖I₀(z)/I₁(z) − 1‖ ≤ C/Re z` whenever `Re z ≥ x₀`, `‖z‖ ≤ K Re z`),
-  `besselI_ne_zero_of_sector` (`I₀(z), I₁(z) ≠ 0` there),
-  `tendsto_besselI0_div_besselI1` (`I₀/I₁ → 1` as `z → ∞` in a sector).
-* The physical ray `m = (1 + i)s` (`s = 1/δ`) of the conductor models: `one_add_I_mul_re`,
-  `norm_one_add_I_mul_le`, `ray_re_tendsto`, `ray_mul_re_tendsto` (`Re((1 + i)s t) → ∞`),
-  `ray_sector` (`‖m‖ ≤ 2 Re m`); the decay `tendsto_mul_cexp_neg` (`m e^{−mt} → 0` as
-  `Re m → ∞` in a sector); the angular-frequency parametrization `m(ω) = (1 + i)√(ωμ/(2ρ))`
-  (`one_add_I_mul_sqrt_sq`: `m² = jωμ/ρ`).
-
 The second-kind functions `K₀`, `K₁` are in `PowerLib/SpecialFunctions/BesselK.lean`; the solid
 conductor surface impedance built on `I₀/I₁` is in `PowerLib/Passive/Line/CableBessel.lean`.
 -/

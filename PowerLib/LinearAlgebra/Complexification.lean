@@ -35,18 +35,6 @@ Source: the complexification of a real vector space and of real multilinear maps
 (3rd ed.), §3.5 and §5.4, where the multilinear terms `B`, `C` of a real map are evaluated at
 complex eigenvectors).
 
-Results.
-* The space: `Cx`, `Cx.toProd`, `Cx.toProd_injective`, the instances, the component lemmas
-  `zero_re`, `zero_im`, `add_re`, `add_im`, `neg_re`, `neg_im`, `sub_re`, `sub_im`, `smul_re`,
-  `smul_im`.
-* Real vectors and conjugation: `ofReal`, `ofReal_re`, `ofReal_im`, `ofReal_add`, `ofReal_sub`,
-  `ofReal_smul`, `ofReal_injective`; the instances `StarAddMonoid (Cx E)`, `StarModule ℂ (Cx E)`
-  (`star (x + i y) = x − i y`), `star_re`, `star_im`, `star_ofReal`, `add_star`,
-  `smul_add_star`.
-* Extensions: `cxLin`, `cxLin_re`, `cxLin_im`, `cxLin_ofReal`, `cxLin_star`; `cxFun`,
-  `cxFun_apply`, `cxFun_ofReal`; `cxBil`, `cxBil_re`, `cxBil_im`, `cxBil_ofReal`, `cxBil_star`;
-  `cxTri`, `cxTri_apply`, `cxTri_ofReal`, `cxTri_star`.
-
 Corrections.
 None: infrastructure.
 -/

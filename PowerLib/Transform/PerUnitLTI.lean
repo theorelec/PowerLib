@@ -14,30 +14,8 @@ The per-unit matrices are `Â = ω_B⁻¹ D_x⁻¹ A D_x`, `B̂ = ω_B⁻¹ D_x�
 bases (state coordinates `D_x⁻¹` with inverse `D_x`, input `D_u`, output `D_y⁻¹`, time base
 `ω_B`): its laws are the general ones, applied at these bases.
 
-Source: internal notes §1.2 / §1.6 (state and time bases, conventions (A) and (B)),
-§1.11 (per-unit impedance and loop gain), §2.8 (SI and p.u. implementations must agree);
-`codes/README.md` "three-mode consistency" (SI / PU + SI time / PU + PU time) is the numerical
-counterpart of these theorems.
-
-Results.
-* Every law of the per-unit transformation is the general law of `PowerLib/Transform/Rebase.lean`
-  at the diagonal bases, used directly: `puMatrix b ω_B A` is
-  `rebaseMatrix (diagonal b⁻¹) (diagonal b) ω_B A`, `puIO` is `Rebase.plant` and
-  `perUnit ic b₁ b₂ vb ib ω_B` is `interconnection ic (perUnitBases b₁ b₂ vb ib ω_B)`; the
-  invertibility obligations are `diagonal_inv_mul hb` and `diagonal_mul_inv hb`. So solutions
-  correspond (`Rebase.solves_rebaseMatrix_iff`, for curves given by their derivative at every
-  time); spectral stability and every attractive sentence of the zero-input linear field are
-  invariant for `ω_B > 0` (`Rebase.spectrallyStable_rebaseMatrix_iff`,
-  `Rebase.holds_rebaseMatrix_iff`); the per-unit transfer matrix is `Ĝ(ŝ) = D_y⁻¹ G(ω_B ŝ) D_u`
-  (`Rebase.transfer_rebase`). For a source–load interconnection (`Grid.Interconnection`) with
-  voltage/current port bases, the return difference is only re-parametrised
-  (`Rebase.returnDifference_rebase`), so `ImpedanceStable` is invariant
-  (`Rebase.impedanceStable_rebase_iff`).
-* `source_perUnit`, `load_perUnit`: the per-unit source and load are the per-unit transforms of
-  the SI ones; `closedLoopBlocks_perUnit`: the per-unit closed loop is the per-unit transform of
-  the SI one, with the stacked state bases.
-* The diagonal helpers `diagonal_inv_mul`, `diagonal_mul_inv` supply the invertibility of the
-  bases.
+Source: `codes/README.md` "three-mode consistency" (SI / PU + SI time / PU + PU time) is the
+numerical counterpart of these theorems.
 
 Family and connection conclusions. (per-unit bases are
 one of its changes of bases). On the interconnection family `Grid.Interconnection.family`, the

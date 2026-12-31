@@ -33,39 +33,6 @@ Corrections and sharpenings.
 * The report's threshold "0.11, the harmonic content index of a triangle wave" is exactly
   `h = 1/9` (`harmonicContent_triangleWave`); the square and sawtooth waves have `h = 1/3` and
   `h = 5/6` (above it), the pure sinusoid `h = 0` (`threshold_separates`).
-
-Results.
-* `coeff_eq_integral`, `coeff_eq_cos_sin`, `amp_eq_sqrt` — the coefficient as an interval
-  integral with the kernel `e^{κ_n t}`, `κ_n = −2πin/T` (`kernelExp`); `c_n = (a_n − j b_n)/2`
-  (`fourierCoeffOn_natCast` of `PowerLib/SpecialFunctions/Parseval.lean`),
-  `m_n = √(a_n² + b_n²)`; `coeff_congr_Icc` — the coefficients read only the values on `[0, T]`;
-  `fract_div_eq` — the wave phase `frac(t/T) = t/T` on `[0, T)`.
-* `cosCoeff_eq_harmonicCos`, `sinCoeff_eq_harmonicSin` — the cosine and sine coefficients are
-  the harmonic coefficients `harmonicCos f T n`, `harmonicSin f T n` of
-  `PowerLib/SpecialFunctions/Fundamental.lean`.
-* `coeff_squareWave`, `amp_squareWave_of_odd`, `amp_squareWave_of_even` —
-  `c_n = −jV(1 − (−1)ⁿ)/(nπ)`, `m_n = 4|V|/(nπ)` for odd `n`, `0` for even `n`.
-* `coeff_triangleWave`, `amp_triangleWave_of_odd`, `amp_triangleWave_of_even` —
-  `c_n = 2V(1 − (−1)ⁿ)/(π²n²)`, `m_n = 8|V|/(π²n²)` for odd `n`, `0` for even `n`.
-* `coeff_sawtoothWave`, `amp_sawtoothWave` — `c_n = −jV/(nπ)`, `m_n = 2|V|/(nπ)`.
-* `coeff_const` — a constant `c` has `c₀ = c` and no other coefficient.
-* `coeff_cosineWave`, `amp_cosineWave` — `c_{±1} = (V/2)e^{±jφ}`, every other coefficient
-  vanishes; `m₁ = |V|`, `m_n = 0` for `n ≥ 2`.
-* `harmonicContent`, `harmonicContent_cosineWave`, `harmonicContent_triangleWave`,
-  `harmonicContent_squareWave`, `harmonicContent_sawtoothWave`, `threshold_separates` —
-  `h = 0, 1/9, 1/3, 5/6` for the sinusoid, triangle, square and sawtooth waves (`V ≠ 0`).
-* `integral_harm` — orthogonality of the harmonics: `∫₀^{2π/ω} e^{jmωs} ds` is `2π/ω` for
-  `m = 0` and `0` otherwise.
-* `coeff_mul_cos`, `coeff_mul_sin` — modulation over `[0, L]`: multiplying by `cos(2πst/L)`,
-  `sin(2πst/L)` shifts the coefficients by `±s`.
-* `coeff_const_mul`, `amp_const_mul`, `harmonicContent_const_mul` — `m_n(Vf) = |V| m_n(f)`, so
-  `h` is invariant under amplitude scaling `V ≠ 0`.
-* `coeff_shift`, `amp_shift`, `harmonicContent_shift`, `squareWave_periodic`,
-  `triangleWave_periodic`, `sawtoothWave_periodic` — for a `T`-periodic signal a time shift
-  multiplies `c_n` by `e^{2πinτ/T}`, so `m_n` and `h` are shift invariant; the three waves are
-  `T`-periodic.
-* `norm_cexp_neg_ofReal_mul_I` — `‖e^{−jx}‖ = 1` for real `x` (the unit phasor used by the
-  coefficient and record bounds of the signature modules).
 -/
 
 noncomputable section

@@ -27,16 +27,6 @@ Source: TMIO relational calculus (`Family.seed`, certification and prediction,
 data analysis of `PowerLib/Estimation/ResistanceFit.lean`; the generated conversion of
 `PowerLib/Passive/RL.lean` for the state-space representation.
 
-Results.
-* Model compatibility: `rl` (fields by `Impedance.resistance_ofParams`,
-  `Impedance.inductance_ofParams`), `reading`, `seed`.
-* Windows: `window` (the resistances all of whose models satisfy a sentence),
-  `kernImage_resistance`, `kernImage_decayRate`, `kernImage_den` (the window of every sentence is
-  the resistance kernel of its denotation).
-* Record interface: `recordEdge` (the deterministic analysis relation).
-* The state-space representation: `stateSpaceIso`, `stateSpaceSeed`, `stateSpace_whole`
-  (certified values do not depend on the model representation).
-
 Family and connection conclusions.
 * No new family: the module constrains candidate models of `Passive.RL.family` through `seed ε`.
   This is a model-side compatibility construction; it does not establish an I–O relation.

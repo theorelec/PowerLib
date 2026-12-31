@@ -22,26 +22,7 @@ Model boundary.
   networks are `PowerLib/Grid/`.
 
 Source: the node equation `C v' = i − G v − Γ φ` of a parallel RLC circuit and its phasor
-admittance (internal notes §1.4).
-
-Results.
-* `ParallelRLC` (`G`, `C`, `Γ = 1/L`), `admittance` (`G + C s + Γ/s`), `decay` (`G/C`),
-  `susceptance` (`ωC − Γ/ω`), the energies `capacitorEnergy` (`C v²/2`), `inductorEnergy`
-  (`Γ φ²/2`), `energy`, and the parallel connection `parallel`.
-* `toSeries`: the dual series element `(G, C, Γ)`; `admittance_eq_impedance`,
-  `toSeries_parallel`: the admittance is its impedance and a parallel connection is the series
-  connection of the duals. Every law of the series element holds for the parallel one through
-  `toSeries`, with `G, C, Γ, v, i, φ` for `R, L, S, i, v, q` (definitional): the sign of the decay
-  rate (`SeriesRLC.decay_pos_iff`, `SeriesRLC.decay_neg_iff`), the admittance without an inductor
-  (`SeriesRLC.impedance_of_noCap`, `SeriesRLC.impedance_eq`), `Y(jω) = G + jB`
-  (`SeriesRLC.impedance_jω`), resonance `Y(jω) = 0 ↔ G = 0 ∧ B = 0`
-  (`SeriesRLC.impedance_jω_eq_zero_iff`), the complex power `V conj(Y(jω) V) = (G − jB)|V|²`
-  (`SeriesRLC.mul_conj_impedance_jω_mul`), additivity (`SeriesRLC.series_impedance`,
-  `SeriesRLC.series_reactance`), the energy bounds (`SeriesRLC.inductorEnergy_nonneg`,
-  `SeriesRLC.inductorEnergy_pos`, `SeriesRLC.capacitorEnergy_nonneg`, `SeriesRLC.energy_nonneg`)
-  and the energy balance along the node equation, `i v − G v²` (`SeriesRLC.power_balance`,
-  `SeriesRLC.hasDerivAt_energy`); in the dq frame `ParallelRLC.dqAdmittance` is the dq impedance
-  of the dual (`PowerLib/Passive/Dq.lean`).
+admittance.
 -/
 
 noncomputable section

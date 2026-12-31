@@ -28,14 +28,6 @@ Source: Parseval's identity for the Fourier series on an interval, Mathlib's
 `hasSum_sq_fourierCoeffOn` (`Mathlib/Analysis/Fourier/AddCircle.lean`), with
 `e^{jθ} = cos θ + j sin θ` (`Complex.exp_mul_I`) and the folding of the sum over `ℤ` into a sum
 over `ℕ` (`HasSum.nat_add_neg`).
-
-Results.
-* `fourierCoeffOn_natCast`: for `v` interval integrable on `[0, T]`, `T > 0`, `n : ℕ`,
-  `fourierCoeffOn _ v n = (aₙ − j bₙ)/2`; `fourierCoeffOn_neg_natCast`:
-  `fourierCoeffOn _ v (−n) = (aₙ + j bₙ)/2`.
-* `hasSum_harmonic_sq` (Parseval): for `v` square integrable on `(0, T]`, `T > 0`, the series
-  `Σ_{n ≥ 1} (aₙ² + bₙ²)/2` converges to `(1/T) ∫₀ᵀ v² − a₀²/4`; `mean_sq_eq_tsum`: the same as
-  `(1/T) ∫₀ᵀ v² = a₀²/4 + Σ_{n ≥ 1} (aₙ² + bₙ²)/2`.
 -/
 
 noncomputable section

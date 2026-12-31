@@ -21,27 +21,9 @@ condition (BT.3) for the unfolding in `(P_ref, D)`, determinant `ω_c³ρ³(P(δ
 `Line.VSMLPF.Model.bijective_fderiv_btMap`); no bifurcation diagram, homoclinic curve or phase
 portrait is asserted for this model.
 
-Source: GFM counterpart study, note t3-bifurcation (b) (the BT point of the dynamic line, five
-states, at the same damping as without filter; scripts s2b, s2c; scratch notes outside the
-repository); the characteristic polynomial `Line.VSMLPF.det_characteristicMatrix`
+Source: the characteristic polynomial `Line.VSMLPF.det_characteristicMatrix`
 (`PowerLib/GridTiedConverter/GFM/Line/VSMLPF.lean`); Kuznetsov, *Elements of Applied Bifurcation
 Theory* (3rd ed., 2004), §8.4.
-
-Results.
-* `Line.VSMLPF.Model.charpoly_jac`: the characteristic polynomial of the Jacobian at the
-  operating point, `(s³ + (D/M + ω_c) s² + (D ω_c/M) s − ω_c Q/M)(s² + 2σ s + ρ) + ω_c E² X/(L² M)`;
-  its two lowest coefficients are `ω_c` times those of the four-state model
-  (`Line.VSM.Model.coeff0_eq`, `Line.VSM.Model.coeff1_eq`).
-* `Line.VSMLPF.Model.two_le_rootMultiplicity_zero_iff`: for `ω_c ≠ 0` the eigenvalue `0` is (at
-  least) double exactly at a fold `K = 0` with `D = D_line`, the same damping as without the
-  filter: the filter does not move the Bogdanov–Takens point (the two-lowest-coefficients law
-  `SpecialFunctions.two_le_rootMultiplicity_zero_iff`).
-* Jordan structure (`Line.VSMLPF.Model.btTangent` `q₀ = (1, 0, 0, i_s'(δ*))`,
-  `Line.VSMLPF.Model.btChain` `q₁ = (0, 1, −D, w)` with the line part `w` of
-  `Line.VSM.Model.chain`): `J q₀ = ω_c K e_P` (`Line.VSMLPF.Model.jac_mulVec_btTangent`),
-  `J q₁ = q₀ + ω_c (D − D_line) e_P` (`Line.VSMLPF.Model.jac_mulVec_btChain`), every null vector is
-  a multiple of `q₀` (`Line.VSMLPF.Model.eq_smul_btTangent_of_mulVec_eq_zero`); at `K = 0`,
-  `D = D_line` a single Jordan block (`Line.VSMLPF.Model.jordan_chain_of_bt`).
 -/
 
 noncomputable section

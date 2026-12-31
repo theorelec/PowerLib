@@ -25,30 +25,6 @@ is the phase. The quantity maximized at (2-24) is the amplitude (2-22); this mod
 (2-24) is its exact maximizer: `ν_r² = √(1 + 2(1 − 2ζ_r²)c² + c⁴) − c²`, `c = a/(bω_nr)`, is the
 global maximum of the amplitude over `ν ≥ 0` whenever it is positive, it is a stationary point,
 it equals `1` at `ζ_r = 0` and tends to `1` as `ζ_r → 0` (the report's "`ζ_r ≈ 0` ⇒ `v_r ≈ 1`").
-
-Results.
-* `resonanceDen`, `resonanceResp` — `D(ν) = (1 − ν²) + j2ζν` and `H(ν) = (a + jνb)/D(ν)`;
-  `resonanceDen_scale` (`(ω_n² − ω²) + j2ζω_nω = ω_n² D(ω/ω_n)`, `ω_n ≠ 0`: every unnormalized
-  second-order denominator is a scaled `D`), `normSq_resonanceDen`, `resonanceDen_eq_zero_iff`
-  (`D = 0 ↔ ν² = 1 ∧ ζ = 0`),
-  `sq_norm_resonanceResp` (eq. (2-22): `|H|² = (a² + (νb)²)/((1 − ν²)² + (2ζν)²)`),
-  `sq_norm_resonanceResp_eq` (`|H(ν)|² = b² f(ν²)`, `c = a/b`).
-* `peakSq` — `u* = √(1 + 2(1 − 2ζ²)c² + c⁴) − c²` (eq. (2-24)); `ampSq_le_peak` (for `ζ ≠ 0`,
-  `u* > 0`: `f(u) ≤ f(u*)` for every `u ≥ 0`), `hasDerivAt_ampSq_peak` (`f'(u*) = 0`),
-  `ampSq_peak` (peak value `f(u*) = 1/(2u* − 2 + 4ζ²)`), `norm_resonanceResp_le_peak`
-  (amplitude form: `|H(ν)| ≤ |H(√u*)|` for every `ν`).
-* `peakSq_zero` (`u* = 1` at `ζ = 0`), `tendsto_peakSq` (`u* → 1` as `ζ → 0`).
-* Auxiliary: `resonance_q_pos` (`(1 − u)² + 4ζ²u > 0` for `u ≥ 0`, `ζ ≠ 0`), `peakSq_eq` (the
-  stationarity equation `u*² + 2c²u* = 1 + 2c²(1 − 2ζ²)`), `peak_identity`
-  (`(c² + u*)q(u) − (c² + u)q(u*) = (c² + u*)(u − u*)²`), `norm_resonanceDen_eq`
-  (`|D| = √((1 − ν²)² + (2ζν)²)`), `lowpass_lower_bound` (`|D(ν)| ≥ 2ζ√(1 − ζ²)`).
-* Low-pass channel `1/D`: `norm_inv_resonanceDen_le_one_iff` (`|1/D(ν)| ≤ 1` for all `ν` iff
-  `ζ² ≥ 1/2`), `norm_inv_resonanceDen_le` (`|1/D(ν)| ≤ 1/(2ζ√(1 − ζ²))` for `0 < ζ < 1`),
-  `norm_inv_resonanceDen_peak` (equality at `ν = √(1 − 2ζ²)` when `ζ² ≤ 1/2`).
-* Band-pass channel `jν/D`: `norm_bandpass_le` (`|jν/D(ν)| ≤ 1/(2ζ)`, `ζ > 0`),
-  `norm_bandpass_one` (equality at `ν = 1`).
-* Unbounded peaks: `tendsto_lowpass_peak`, `tendsto_bandpass_peak` — both peak values tend to
-  `+∞` as `ζ → 0⁺` (the report's "the smaller the damping ratio the larger the amplitude").
 -/
 
 noncomputable section

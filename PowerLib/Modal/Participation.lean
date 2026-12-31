@@ -14,34 +14,6 @@ Scope.
   statement here (defective matrices are excluded).
 * Matrix-level statements with no model family. A real LTI system enters through its
   complexified matrices `A B C` (state index `n`), as in `Linear.transferOf`.
-
-Source: internal notes §1.1–§1.6, §1.10, §2.4–§2.5;
-internal notes §1.5, §1.7, §1.9; the project conventions §2.
-
-Results.
-* `pf`, `sum_pf_modes`, `sum_pf_states` — `pf k i = v_{ki} ψ_{ki}` (Pérez-Arriaga). Row and
-  column sums are `1` (§1.2).
-* `resolvent_eq`, `pf_eq_residue`, `io_expansion` — resolvent partial
-  fractions: `(sI − A)⁻¹ = Σ_i (s − λ_i)⁻¹ v_i ψ_iᵀ`; the `(k,k)` entry is
-  `Σ_i p_{ki} / (s − λ_i)`, i.e. `p_{ki}` is the residue of the `(k,k)` channel (§1.1).
-  Input/output residues `R^{(i)}_{ℓj} = (C v_i)_ℓ (ψ_iᵀ B)_j` and the expansion
-  `C (sI − A)⁻¹ B = Σ_i R^{(i)} / (s − λ_i)`; for a real LTI model with complexified `A, B, C`
-  this is the strictly proper part `G(s) − D` of `G = Linear.transferOf A B C D`
-  (§1.5, small-signal §1.9).
-* `scale_pf`, `sum_groupPF` — diagonal state scaling `x̃ = T x` gives a modal basis of `T A T⁻¹`
-  (`scale`) with the same participation factors (§1.6). The "weighted PF"
-  `w_k v_{ki} (W⁻¹ ψ_i)_k` of §1.4 with nonzero diagonal weights `W = diag w` is the PF of the
-  scaled basis `scale w`, hence identically the original PF (as the note itself observes); grouped
-  PFs sum to `1` over a partition of the states.
-* `norm_pf_eq`, `geomPF_nonneg`, `geomPF_le_one` — geometric PF (§1.10):
-  `|p_{ki}| = ‖v_i‖ ‖ψ_i‖ g_{ki}` with `0 ≤ g_{ki} ≤ 1`.
-* `modal_eig`, `eigvec_eq_of_modal` — for `L A R = diag λ` with `L R = I`, `R L = I`, the rows
-  of `L` and columns of `R` are left and right eigenvectors with `L_m ⬝ R_m = 1`, and for a
-  simple `λ_m` every eigenvector is a multiple of them (`R L = I` suffices); `Wt_mul_mul_V`,
-  `left_eigvec_eq`, `right_eigvec_eq` — the `ModalBasis` instance (`L = Wᵀ`, `R = V`).
-* `residue_eq_zero_iff` — for a simple eigenvalue, the SISO residue `(c v_i)(ψ_iᵀ b)` vanishes
-  iff the mode is uncontrollable from `b` or unobservable from `c` in the PBH (Hautus)
-  eigenvector sense (§2.5).
 -/
 
 noncomputable section
@@ -193,7 +165,7 @@ def pf (k i : n) : ℂ := mb.V k i * mb.W k i
   have := mb.ψ_dot_v i i
   simp [h] at this
 
-/-! ## Normalisation (§1.2) -/
+/-! ## Normalisation -/
 
 /-- Each state is shared by all modes: `Σ_i p_{ki} = 1`. -/
 @[tmio T, powerlib_foundation] theorem sum_pf_modes (k : n) : ∑ i, mb.pf k i = 1 := by
@@ -205,7 +177,7 @@ def pf (k i : n) : ℂ := mb.V k i * mb.W k i
   have h := congrFun (congrFun mb.biorth i) i
   simpa [Matrix.mul_apply, pf, mul_comm] using h
 
-/-! ## Resolvent partial fractions and residues (§1.1, §1.5) -/
+/-! ## Resolvent partial fractions and residues -/
 
 @[tmio T, powerlib_foundation] theorem sub_eq_conj (s : ℂ) :
     s • (1 : Matrix n n ℂ) - A = mb.V * diagonal (fun i => s - mb.eig i) * mb.Wᵀ := by
@@ -264,7 +236,7 @@ def residue {κ κ' : Type*} (C : Matrix κ n ℂ) (B : Matrix n κ' ℂ) (i : n
   simp only [residue]
   ring
 
-/-! ## Scaling invariance, weighted and grouped PF (§1.4, §1.6) -/
+/-! ## Scaling invariance, weighted and grouped PF -/
 
 /-- Modal basis of the diagonally scaled matrix `T A T⁻¹`, `T = diag t`. -/
 def scale (t : n → ℂ) (ht : ∀ i, t i ≠ 0) : ModalBasis (diagonal t * A * diagonal t⁻¹) where
@@ -284,8 +256,8 @@ def scale (t : n → ℂ) (ht : ∀ i, t i ≠ 0) : ModalBasis (diagonal t * A *
     rw [transpose_mul, diagonal_transpose, Matrix.mul_assoc, ← Matrix.mul_assoc (diagonal t⁻¹),
       hinv, Matrix.one_mul, mb.biorth]
 
-/-- Participation factors are invariant under diagonal state scaling (§1.6); the PF of the scaled
-basis is the "weighted PF" `w_k v_{ki} (W⁻¹ ψ_i)_k` of §1.4 (`W = diag w`). -/
+/-- Participation factors are invariant under diagonal state scaling; the PF of the scaled
+basis is the "weighted PF" `w_k v_{ki} (W⁻¹ ψ_i)_k` (`W = diag w`). -/
 @[tmio T, powerlib_foundation] theorem scale_pf (t : n → ℂ) (ht : ∀ i, t i ≠ 0) (k i : n) :
     (mb.scale t ht).pf k i = mb.pf k i := by
   simp only [pf, scale, diagonal_mul, Pi.inv_apply]
@@ -297,7 +269,7 @@ basis is the "weighted PF" `w_k v_{ki} (W⁻¹ ψ_i)_k` of §1.4 (`W = diag w`).
   rw [Finset.sum_fiberwise Finset.univ g (fun k => mb.pf k i)]
   exact mb.sum_pf_states i
 
-/-! ## Geometric participation factor (§1.10) -/
+/-! ## Geometric participation factor -/
 
 /-- Euclidean norm of a complex vector. -/
 def enorm2 (x : n → ℂ) : ℝ := ‖(WithLp.equiv 2 (n → ℂ)).symm x‖
@@ -338,7 +310,7 @@ omit [DecidableEq n] in
   exact mul_le_mul (norm_apply_le_enorm2 (mb.v i) k) (norm_apply_le_enorm2 (mb.ψ i) k)
     (norm_nonneg _) h1.le
 
-/-! ## Residue zero ⇔ uncontrollable or unobservable mode (§2.5) -/
+/-! ## Residue zero ⇔ uncontrollable or unobservable mode -/
 
 /-- `Wᵀ A V = diag λ`: the modal data as a decomposition `L A R = diag λ`. -/
 @[tmio T, powerlib_foundation] theorem Wt_mul_mul_V : mb.Wᵀ * A * mb.V = diagonal mb.eig := by

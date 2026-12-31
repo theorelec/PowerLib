@@ -4,7 +4,8 @@ import PowerLib.Dynamics.Calculus
 
 /-! # Tikhonov's theorem: corrections of the uniform `O(ε)` claim and of the boundary layer
 
-Two counterexamples to statements of the Tikhonov note, with the corrected statements proved on
+Two counterexamples to uncorrected statements of Tikhonov's theorem, with the corrected statements
+proved on
 a scalar test system.
 
 Model boundary.
@@ -16,32 +17,6 @@ Model boundary.
 * Scalar linear test systems that exhibit the logical errors; no general Tikhonov theorem is
   claimed here (the linear stability theorem is in `PowerLib/SingularPerturbation/Linear.lean`,
   the regular `O(ε)` estimate in `PowerLib/SingularPerturbation/Regular.lean`).
-
-Source: internal notes §1.1 (main statement, boundary-layer system),
-§1.3 (initial-layer correction); internal notes §1.5.
-
-Results.
-* `fastSolution_exp`, `fastSolution_eq` — every fast solution is `y(t) = y(0) e^{-t/ε}`.
-* `tikhonov_uniform_claim_false` — the uniform `O(ε)` claim fails at `t = 0` (Correction 1).
-* `fastSolution_le_after_layer` — for `t ≥ t_b > 0`, `|y(t) - h| ≤ (|y(0)| / t_b) ε`.
-* `mixed_boundary_layer_tendsto`, `mixed_boundary_layer_not_tendsto_zero` — the note's mixed
-  boundary-layer equation converges to `x̄`, not to `0` (Correction 2).
-* `shifted_boundary_layer`, `shifted_boundary_layer_tendsto_zero` — `ỹ = y - h(x̄)` solves
-  `dỹ/dτ = g(x̄, ỹ + h(x̄))`, and for `g(x̄, y) = x̄ - y` it decays to `0`.
-
-Corrections.
-* Correction 1 (T-tikhonov §1.1 main statement, also T-singular-perturbation §1.5):
-  "`‖y(t) - h(x_s(t))‖ = O(ε)` on all of `[0, t_f]`" is false whenever `y(0) ≠ h(x(0))`: it
-  already fails at `t = 0` (`tikhonov_uniform_claim_false`). Correct statement (formalized for
-  the test system): every solution is `y(t) = y(0) e^{-t/ε}` and for `t ≥ t_b > 0`,
-  `|y(t) - h| ≤ (|y(0)| / t_b) ε`, i.e. `O(ε)` uniformly only away from the initial layer;
-  on the whole interval the boundary-layer term `y_b(t/ε)` must be added (here exactly).
-* Correction 2 (T-tikhonov §1.1, boundary-layer system): the note writes
-  `dy_b/dτ = g(x̄, y_b)` with `y_b(0) = y₀ - h(x₀)` and matching condition `y_b → 0`, mixing
-  the original coordinate `y` (in `g`) with the shifted one `y - h` (in the initial value and
-  limit). For `g(x̄, y) = x̄ - y` (`h(x̄) = x̄`), solutions of the written equation converge to
-  `x̄`, not to `0` (`mixed_boundary_layer_tendsto`). Correct form: `ỹ = y - h(x̄)` satisfies
-  `dỹ/dτ = g(x̄, ỹ + h(x̄))`, `ỹ(0) = y₀ - h(x₀)`, and then `ỹ → 0`.
 -/
 
 noncomputable section
@@ -114,7 +89,7 @@ initial value `y(0) = 1` (here `h ≡ 0`): `y` ranges over the fast solutions of
 
 /-! ## Correction 2: boundary-layer coordinates -/
 
-/-- The boundary-layer equation as written in the note, `dy_b/dτ = g(x̄, y_b)` with
+/-- The uncorrected boundary-layer equation, `dy_b/dτ = g(x̄, y_b)` with
 `g(x̄, y) = x̄ - y`: every solution converges to `x̄` (the original-coordinate equilibrium
 `h(x̄) = x̄`), not to `0`. -/
 @[tmio T, powerlib_foundation] theorem mixed_boundary_layer_tendsto {xbar : ℝ} {yb : ℝ → ℝ}

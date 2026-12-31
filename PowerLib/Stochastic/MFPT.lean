@@ -5,7 +5,7 @@ import PowerLib.Stochastic.FokkerPlanck
 /-! # Mean first-passage time of an overdamped 1D diffusion: the Kramers double integral
 
 The Kramers double integral solves the backward boundary-value problem of the mean first-passage
-time, uniquely; the Kramers prefactor algebra; the adjoint form of the note is wrong.
+time, uniquely; the Kramers prefactor algebra; an uncorrected adjoint form is wrong.
 
 Model boundary.
 * Overdamped scalar Smoluchowski dynamics `γ dθ = −V'(θ) dt + √(2Dγ) dW` (washboard / well
@@ -26,36 +26,8 @@ Model boundary.
   the solution with the mean exit time: `Ito.lintegral_exitTime_eq_of_isCompact`
   (`PowerLib/Stochastic/ExitTimeDynkin.lean`), e.g. `Ito.lintegral_exitTime_Icc_brownian` for
   `mfpt_free_diffusion`; the reflecting point `θ_r` needs a reflected diffusion.
-  The high-barrier Laplace asymptotics of §1.4 are not formalized either; only the algebra that
+  The high-barrier Laplace asymptotics are not formalized either; only the algebra that
   combines the two Gaussian factors into the prefactor.
-
-Source: internal notes §1.1 (first-passage time `τ_c`), §1.2 (backward
-equation for the MFPT, reflecting / absorbing boundary conditions), §1.3 (double-integral
-solution), §1.4 (prefactor algebra `(γ/D)·√(2πD/|V''_b|)·√(2πD/V''_a) = 2πγ/√(V''_a |V''_b|)`);
-internal notes (`L m = −1`, `m = 0` on the absorbing boundary;
-hit probability `h = 1 − s`).
-
-Results.
-* `kramersT_hasDerivAt`, `outerG_hasDerivAt`, `kramersT_ode`, `kramersT_absorbing`,
-  `kramersT_reflecting` — the Kramers double integral `kramersT`,
-  `T(θ) = (γ/D) ∫_θ^{θ_c} e^{V(y)/D} ∫_{θ_r}^{y} e^{−V(z)/D} dz dy`, has `T' = −(γ/D) g`,
-  `T'' = −(γ/D) g'` with `g' = (V'/D) g + 1`, and solves `D T'' − V' T' = −γ` with `T(θ_c) = 0`,
-  `T'(θ_r) = 0`; pointwise, under local integrability of `e^{−V/D}` (with `innerI_hasDerivAt`,
-  `innerI_continuous`, `outerG_continuousAt`).
-* `kramersT_unique` — any twice-differentiable solution of that boundary-value problem is the
-  Kramers double integral; `kramersT_pos`: `T(θ) > 0` for `θ_r ≤ θ < θ_c` (`γ, D > 0`).
-* `kramers_prefactor` — `(γ/D) √(2πD/κ_b) √(2πD/κ_a) = 2πγ/√(κ_a κ_b)`; `D` cancels.
-* `mfpt_free_diffusion` — pure diffusion between two absorbing points: `m(θ) = (θ − a)(b − θ)/(2D)`
-  solves `D m'' = −1`, `m(a) = m(b) = 0`.
-* `hit_eq_one_sub_survival` — the hit probability before `T` is `h = 1 − s`.
-
-Corrections.
-* §1.2: the note writes the MFPT equation in the **adjoint** form
-  `−1 = −(1/γ)(V' T)' + (D/γ) T''`. The correct backward equation is
-  `−(V'/γ) T' + (D/γ) T'' = −1` (generator applied to `T`). The two differ by `−V'' T/γ`
-  (`adjointForm_residual`), so the adjoint form fails wherever `V'' T ≠ 0`, e.g. inside the well
-  (`adjointForm_ne`). The double integral of §1.3 is the solution of the correct (backward) form
-  (`kramersT_ode`).
 -/
 
 noncomputable section
@@ -69,7 +41,7 @@ def innerI (V : ℝ → ℝ) (D θr y : ℝ) : ℝ := ∫ z in θr..y, FP.gibbs 
 /-- Integrand of the outer integral, `g(y) = e^{V(y)/D} I(y)`. -/
 def outerG (V : ℝ → ℝ) (D θr y : ℝ) : ℝ := exp (V y / D) * innerI V D θr y
 
-/-- **Kramers MFPT double integral (§1.3)**:
+/-- **Kramers MFPT double integral**:
 `T(θ) = (γ/D) ∫_θ^{θ_c} e^{V(y)/D} ∫_{θ_r}^{y} e^{−V(z)/D} dz dy`. -/
 def kramersT (V : ℝ → ℝ) (D γ θr θc θ : ℝ) : ℝ := γ / D * ∫ y in θ..θc, outerG V D θr y
 
@@ -124,7 +96,7 @@ weight is assumed, so `V` may diverge elsewhere (e.g. at the reflecting point). 
   rw [e]
   exact h.const_mul _
 
-/-- **Backward MFPT equation (§1.3)**: `D T'' − V' T' = −γ`, written with the explicit first
+/-- **Backward MFPT equation**: `D T'' − V' T' = −γ`, written with the explicit first
 derivative `T' = −(γ/D) g` (`kramersT_hasDerivAt`) and second derivative `T'' = −(γ/D) g'`,
 `g' = (V'/D) g + 1` (`outerG_hasDerivAt`). -/
 @[tmio T, powerlib_foundation] theorem kramersT_ode (hD : D ≠ 0) (θ : ℝ) :
@@ -204,7 +176,7 @@ integrable Gibbs weight and outer integrand integrable on `[θ, θ_c]` (`θ = θ
     mul_pos (exp_pos _) (hI y (lt_of_le_of_lt h1 hy.1))
   exact intervalIntegral.intervalIntegral_pos_of_pos_on hg hpos h2
 
-/-! ## Correction: backward vs adjoint form (§1.2) -/
+/-! ## Correction: backward vs adjoint form -/
 
 /-- For any `C²` function `T`, the adjoint-form expression `−(1/γ)(V' T)' + (D/γ) T''` equals the
 backward expression `−(V'/γ) T' + (D/γ) T''` minus `V'' T/γ`. -/
@@ -241,7 +213,7 @@ backward equation, and its adjoint-form value is `−1 − V'' T/γ ≠ −1` wh
 
 /-! ## Prefactor algebra and explicit cases -/
 
-/-- **Kramers prefactor (§1.4)**: the two Gaussian factors combine as
+/-- **Kramers prefactor**: the two Gaussian factors combine as
 `(γ/D) √(2πD/κ_b) √(2πD/κ_a) = 2πγ/√(κ_a κ_b)` (`κ_a = V''(θ_a)`, `κ_b = |V''(θ_b)|`); `D`
 cancels. -/
 @[tmio T, powerlib_foundation] theorem kramers_prefactor {κa κb : ℝ} (hD : 0 < D) (ha : 0 < κa)

@@ -15,17 +15,6 @@ Scope.
   `cond A = ‖A‖ ‖A⁻¹‖` (`= σ_max/σ_min` for invertible `A`).
 * Exact arithmetic: these are the mathematical sensitivity bounds, not floating-point error
   analysis.
-
-Source: internal notes §1.1 (`‖Δx‖/‖x‖ ≤ κ(A)‖Δb‖/‖b‖` and the bound
-with a perturbed matrix, valid for `‖ΔA‖/‖A‖ < 1/κ(A)`).
-
-Results.
-* `one_le_cond` — `κ(A) ≥ 1` for invertible `A` (nonempty index type).
-* `isUnit_add_of_norm_lt` — Neumann series, Mathlib `Units.add`: `‖A⁻¹‖ ‖ΔA‖ < 1` ⇒ `A + ΔA` is
-  invertible, so the perturbed system has a unique solution.
-* `matrix_perturbation` — `A x = b`, `(A + ΔA)(x + Δx) = b + Δb`, `b ≠ 0` and
-  `κ ‖ΔA‖/‖A‖ < 1` ⇒ `‖Δx‖/‖x‖ ≤ κ/(1 − κ‖ΔA‖/‖A‖) · (‖ΔA‖/‖A‖ + ‖Δb‖/‖b‖)`; at `ΔA = 0` this
-  is the right-hand-side bound `‖Δx‖/‖x‖ ≤ κ(A) ‖Δb‖/‖b‖`.
 -/
 
 noncomputable section

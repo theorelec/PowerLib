@@ -14,7 +14,7 @@ Model boundary.
   `ż = (μ + iω₀) z + c z |z|²` (`field_complex`), i.e.
   `ẋ₀ = μx₀ − ω₀x₁ + (l₁x₀ − κx₁)ρ`, `ẋ₁ = ω₀x₀ + μx₁ + (κx₀ + l₁x₁)ρ`, `ρ = x₀² + x₁²`,
   with no `O(|z|⁴)` remainder, continuous time, no input or noise. The `O(|z|⁴)` / `O(r⁵)`
-  remainder bookkeeping of §1.2 of the source is not formalized (truncated system only).
+  remainder bookkeeping of the source is not formalized (truncated system only).
 * Periodic orbits and attracting limit cycles are written out in the statements (behaviour is
   defined only in the semantic layer). A *periodic orbit* of `ẋ = f x` with period `T` is a curve
   `γ : ℝ → State n` with `0 < T`, `∀ t, HasDerivAt γ (f (γ t)) t` (a solution defined for all
@@ -25,44 +25,6 @@ Model boundary.
 * A truncated normal form, not an engineering model, so no model family is defined; all results
   remain public foundation support. Behaviour is LeanForControl's predicates and the
   linearization theorems of `PowerLib.Criteria` / `PowerLib.Flow`.
-
-Source: internal notes §1.1–1.4, internal notes §1.4
-(Hopf normal form), internal notes §2.4 (Hopf linear rate);
-internal notes (幅值坐标声明: GH vs Kuznetsov
-"精确差因子 4", `r_c` 差因子 2); internal notes (`ℓ₁ ∝ ‖q‖²`).
-
-Results.
-* The Jacobian at every point (`jac`, `hasFDerivAt_field`, `fderiv_field`). Linearization at the
-  origin `!![μ, −ω₀; ω₀, μ]` (`hasFDerivAt_field_zero`, `fderiv_field_zero`, `linPart`), the
-  complex-symmetric matrix `Transform.complexSymm μ ω₀` of multiplication by `μ + iω₀` (trace `2μ`,
-  determinant `μ² + ω₀²`: `Transform.trace_complexSymm`, `Transform.det_complexSymm`,
-  `PowerLib/Transform/Planar.lean`): every eigenvalue has real part `μ`, and `μ + iω₀` is one
-  (`eigenvalue_re`, `exists_eigenpair`); for the linear part (`c = 0`) every solution has
-  `‖x(t)‖ = e^{μ(t−a)}‖x(a)‖` (`linear_norm_eq`), so the linear decay rate is exactly `|μ|` when
-  `μ < 0`. The origin of the nonlinear field is locally exponentially stable for `μ < 0` and
-  unstable for `μ > 0` (`origin_stable`, `origin_unstable`).
-* Polar form: along every solution `ρ̇ = 2μρ + 2l₁ρ²`, `ṙ = μr + l₁r³` (`r > 0`) and
-  `x₀ẋ₁ − x₁ẋ₀ = (ω₀ + κρ)ρ`, i.e. `θ̇ = ω₀ + κr²` (`radial_identity`, `angular_identity`,
-  `normSq_isIntegralCurveOn`, `radius_hasDerivWithinAt`).
-* If `R² = −μ/l₁ > 0` the circle `|z| = R` is invariant (`circle_invariant`) and carries the
-  periodic solution `R (cos Ωt, sin Ωt)`, `Ω = ω₀ + κR²` (`Ω ≠ 0`; `cycle`,
-  `cycle_isPeriodicOrbit`); its range is the whole circle (`range_cycle`).
-* Supercritical (`μ > 0 > l₁`, `R = √(μ/|l₁|)`): the cycle is an attracting limit cycle; every
-  forward-complete solution with `x(a) ≠ 0` has `|z| → R` and distance to the cycle `→ 0`
-  (`supercritical_norm_tendsto`, `supercritical_isAttractingLimitCycle`).
-* Subcritical (`μ < 0 < l₁`, `R = √(−μ/l₁)`): the cycle is repelling,
-  `|1/|z|² − 1/R²|` grows like `e^{2|μ|(t−a)}` (`subcritical_repelling`), and solutions starting
-  inside converge to `0` (`subcritical_inside_tendsto_zero`).
-* Normal-form scaling (`normalForm_rescale`): if `z` solves `ż = λz + c z|z|²`, then `w = κ z`
-  (`κ > 0`) solves `ẇ = λw + (c/κ²) w|w|²`. The Guckenheimer–Holmes planar coordinate
-  `x − x* = T[Re w, −Im w]ᵀ = Re(v w)` and Kuznetsov's `x − x* = z q + z̄ q̄ = 2 Re(z q)` agree
-  for `q = v` when `w = 2z` (`gh_coordinate`), so the GH cubic coefficient is exactly `Re c₁/4`
-  and the GH cycle radius is exactly twice Kuznetsov's (`radius_factor_two`).
-* First Lyapunov coefficient normalization (`lyap1_scale`): in Kuznetsov's projection formula
-  `ℓ₁ = Re[⟨p, C(q,q,q̄)⟩ − 2⟨p, B(q, A⁻¹B(q,q̄))⟩ + ⟨p, B(q̄, (2jω₀ − A)⁻¹B(q,q))⟩]/(2ω₀)`
-  (`lyap1`), rescaling the eigenvector `q ↦ s q` (with `p` rescaled to keep `⟨p, q⟩ = 1`)
-  multiplies `ℓ₁` by `|s|²`: `ℓ₁ ∝ ‖q‖²`, so values computed with different eigenvector
-  normalizations are not comparable without renormalization.
 -/
 
 noncomputable section

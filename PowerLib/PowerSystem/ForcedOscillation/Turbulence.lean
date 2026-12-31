@@ -35,22 +35,6 @@ Appendix C ("turbulence based on the Kaimal spectral and exponential coherence m
 "normal turbulence contributes to short time oscillations in the frequency band of 0.1 Hz to
 2 Hz above the allowed limits") and §5.1 ("even normal turbulence levels can lead to exceedances
 of default limits").
-
-Results.
-* `kaimal`, `base_pos`, `kaimal_pos`, `continuousOn_kaimal` — the spectrum, positive and
-  continuous for `f ≥ 0`.
-* `kaimalPrimitive`, `hasDerivAt_kaimalPrimitive` — `G(f) = −σ²(1 + 6fL/U)^{−2/3}` is an
-  antiderivative of `S`.
-* `integral_kaimal_band` — `∫_{f₁}^{f₂} S = σ²[(1 + 6f₁L/U)^{−2/3} − (1 + 6f₂L/U)^{−2/3}]`
-  (`bandVar`) for `0 ≤ f₁ ≤ f₂`.
-* `integral_kaimal_total` — `∫₀^∞ S = σ²`: the spectrum carries exactly the variance `σ²`.
-* `bandVar_pos`, `bandVar_lt_total` — for `0 ≤ f₁ < f₂` the band variance lies strictly between
-  `0` and `σ²`.
-* `integral_kaimal_rfgBand` — the 0.1–2 Hz band: `∫_{1/10}^{2} S = σ²[(1 + 3L/(5U))^{−2/3} −
-  (1 + 12L/U)^{−2/3}]` (exact instance).
-* `turbulence_exceedance_pos` — a band component with this one-time law exceeds every threshold
-  `a ≥ 0` during a positive expected time on every interval `[0, T]`, `T > 0`
-  (`Stochastic.Exceedance.expected_exceedance_time` gives the value `2T(1 − Φ(a/√bandVar))`).
 -/
 
 noncomputable section

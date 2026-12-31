@@ -11,25 +11,10 @@ nuisance-parameter bound, and the cancellation of the sampling bandwidth.
 
 Scope.
 * Linear algebra / real analysis, not an engineering result.
-* The lifetime sensitivity of §1.6 (`Asymptotics.Guard.lifetime_ratio`,
+* The lifetime sensitivity (`Asymptotics.Guard.lifetime_ratio`,
   `Asymptotics.Guard.lifetime_ratio_num_gt`, `lifetime_ratio_num_lt`: the closed-form ratio and
-  its value `6.74 < … < 6.76` at `X = 10`, `ε = 0.1`, the note's `6.75`) is in
+  its value `6.74 < … < 6.76` at `X = 10`, `ε = 0.1`) is in
   `PowerLib/Asymptotics/Guard/Potential.lean`.
-
-Source: internal notes §1.3 (bandwidth cancellation
-`σ_n² = S_n² f_s/2`), §1.5 (conditional vs nuisance bound: the honest bound is the
-`(α, ω₀)` block of the inverse full Fisher matrix), §1.6 (lifetime sensitivity
-`T(α(1+ε))/T(α) = e^{X[(1+ε)²−1]}/(1+ε)²`, `X = 10`, `ε = 0.1` gives `6.7…`, the exponential
-factor alone `8.17`); internal notes §2–§4.
-
-Results.
-* `inv_sub_inv_posSemidef` — Loewner antitonicity of the inverse, `S ⪯ A` (both `≻ 0`) ⇒
-  `A⁻¹ ⪯ S⁻¹`.
-* `nuisance_block_inv`, `nuisance_bound` — for a positive definite Fisher matrix in block form
-  `I = [[I_θθ, I_θφ], [I_φθ, I_φφ]]`, `(I⁻¹)_θθ = (I_θθ − I_θφ I_φφ⁻¹ I_φθ)⁻¹ ⪰ I_θθ⁻¹`: the
-  bound with nuisance parameters is never smaller than the conditional bound.
-* `bandwidth_cancel` — with `σ_n² = S_n² f_s/2`, the CRB prefactor `σ_n²/(f_s g_s²)` equals
-  `S_n²/(2 g_s²)`, independent of `f_s`.
 -/
 
 noncomputable section
@@ -92,7 +77,7 @@ variable {m k : Type*} [Fintype m] [DecidableEq m] [Fintype k] [DecidableEq k]
   rw [← invOf_eq_nonsing_inv, invOf_fromBlocks₂₂_eq, toBlocks_fromBlocks₁₁,
     invOf_eq_nonsing_inv, invOf_eq_nonsing_inv]
 
-/-- **Nuisance bound (§1.5)**: for a positive definite Fisher matrix
+/-- **Nuisance bound**: for a positive definite Fisher matrix
 `I = [[I_θθ, I_θφ], [I_θφᵀ, I_φφ]]`, the honest bound `(I⁻¹)_θθ` dominates the conditional bound
 `I_θθ⁻¹` in the Loewner order. -/
 @[tmio T, powerlib_foundation] theorem nuisance_bound {A : Matrix m m ℝ} {B : Matrix m k ℝ}
@@ -130,7 +115,7 @@ variable {m k : Type*} [Fintype m] [DecidableEq m] [Fintype k] [DecidableEq k]
 
 /-! ## Bandwidth cancellation -/
 
-/-- **Bandwidth cancellation (§1.3)**: with fixed one-sided noise density `S_n`, the per-sample
+/-- **Bandwidth cancellation**: with fixed one-sided noise density `S_n`, the per-sample
 variance is `σ_n² = S_n² f_s/2` and the CRB prefactor `σ_n²/(f_s g_s²) = S_n²/(2 g_s²)` does not
 depend on the sampling rate. -/
 @[tmio T, powerlib_foundation] theorem bandwidth_cancel {Sn fs gs : ℝ} (hfs : fs ≠ 0) :

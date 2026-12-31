@@ -44,33 +44,6 @@ Source: mesh analysis of magnetically coupled resonant coils with the reflected 
 `PowerLib/Passive/Coupled.lean`; relay (domino) resonators (Zhong, Lee and Hui, *IEEE Trans. Ind.
 Electron.* 60 (2013) 261–270); simultaneous transfer to several receivers (Kurs, Moffatt and
 Soljačić, *Appl. Phys. Lett.* 96 (2010) 044102).
-
-Results.
-* The relay chain: `Relay` (`R₁`, `R₂`, `R₃`, `load`, `a`, `b`), `Relay.Solves` (the mesh
-  equations), `Relay.reflected₃` (`Z₃ = b²/(R₃ + R_L)`, the receiver reflected into the relay),
-  `Relay.reflected₂` (`Z₂ = a²/(R₂ + Z₃)`, relay and receiver reflected into the transmitter),
-  `Relay.inputResistance` (`R₁ + Z₂`), `Relay.outputPower` (`R_L |I₃|²`), `Relay.efficiency`
-  (load power over real input power).
-* Relay currents: `Relay.receiverCurrent_eq` (`I₃ = −j b I₂/(R₃ + R_L)` for `R₃ + R_L ≠ 0`),
-  `Relay.relayCurrent_eq` (`I₂ = −j a I₁/(R₂ + Z₃)` for `R₃ + R_L ≠ 0`, `R₂ + Z₃ ≠ 0`).
-* Relay input and power: `Relay.input_eq` (`V = (R₁ + Z₂) I₁` for `R₃ + R_L ≠ 0`,
-  `R₂ + Z₃ ≠ 0`: a real input impedance),
-  `Relay.inputPower_eq` (power balance, for every solution:
-  `Re(V Ī₁) = R₁|I₁|² + R₂|I₂|² + (R₃ + R_L)|I₃|²`), `Relay.efficiency_eq` (with `R₂ > 0`,
-  `R₃ + R_L > 0` and `I₁ ≠ 0` the efficiency is the product of the stage ratios
-  `[Z₂/(R₁ + Z₂)]·[Z₃/(R₂ + Z₃)]·[R_L/(R₃ + R_L)]`).
-* Multiple receivers: `MultiReceiver` (`R₁`, `R`, `load`, `m`), `MultiReceiver.Solves` (the mesh
-  equations), `MultiReceiver.reflected` (`m i²/(R i + RL i)`), `MultiReceiver.inputResistance`
-  (`R₁ + Σ i, m i²/(R i + RL i)`), `MultiReceiver.loadPower` (`RL i |J i|²`).
-* Receiver currents and powers: `MultiReceiver.current_eq` (`J i = −j m i I₁/(R i + RL i)` for
-  `R i + RL i ≠ 0`), `MultiReceiver.input_eq` (the reflected resistances add:
-  `V = (R₁ + Σ i, m i²/(R i + RL i)) I₁` when every receiver loop resistance is nonzero),
-  `MultiReceiver.loadPower_eq` (the power to load `i` is `RL i m i² |I₁|²/(R i + RL i)²` for
-  `R i + RL i ≠ 0`), `MultiReceiver.loadPower_div_eq` (with `I₁ ≠ 0` and nonzero loop resistances
-  of receivers `i` and `k`, the ratio of the powers to loads `i` and `k` is
-  `[RL i m i²/(R i + RL i)²]/[RL k m k²/(R k + RL k)²]`), `MultiReceiver.loadPower_div_independent`
-  (under the same conditions that ratio is the same for any two solutions: it does not depend on
-  the source).
 -/
 
 noncomputable section

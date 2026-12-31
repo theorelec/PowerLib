@@ -13,27 +13,6 @@ Scope.
 * Pure trigonometry; no model family. It is used for the reduced GFL-PLL model whose
   phase-detector characteristic is exactly of this form
   (`PowerLib/GridTiedConverter/GFL/LCLine/Reduction.lean`, `h_eq_polar`).
-
-Source: internal notes
-§2 (number of equilibria per period).
-
-Results.
-* `zerosIco f a T`: the zeros of a function `f` in a window `[a, a + T)`, the zero set counted in
-  this module (`sinusoidZeros`), in `PowerLib/SpecialFunctions/TrigZeros.lean` and for the PI-PLL
-  equilibria (`PLL.piPLL_ncard_equilibria_window`).
-* `|c| < A`: exactly two zeros (`ncard_sinusoidZeros_of_lt`), `stableRoot` (where the derivative
-  `−A cos(θ + φ)` is negative) and `saddleRoot` (where it is positive), and they differ
-  (`stableRoot_ne_saddleRoot`).
-* `|c| = A`: exactly one zero, where the derivative vanishes (`ncard_sinusoidZeros_of_eq`).
-* `|c| > A`: no zero (`sinusoidZeros_eq_empty`). For any amplitude a zero exists iff
-  `|c| ≤ |A|` (`exists_sinusoid_zero_iff_abs`; `exists_sinusoid_zero_iff` for `A > 0`).
-* Explicitly `stableRoot ≡ arcsin(c/A) − φ` and `saddleRoot ≡ π − arcsin(c/A) − φ (mod 2π)`.
-* The power-angle law: `X i = −V sin θ` gives `V cos θ · i = −(V²/(2X)) sin 2θ`
-  (`mul_cos_mul_eq_neg_sin_two_mul`); `K sin 2θ = c` is solvable iff `|c| ≤ K`
-  (`exists_mul_sin_two_mul_eq_iff`, `K > 0`); at its extremes `|sin 2θ| = 1` one has
-  `sin² θ = 1/2` (`sin_sq_eq_half_of_abs_sin_two_mul`). Used by the quasi-static GFL power loop
-  and the PLL–DC model (`PowerLib/GridTiedConverter/GFL/PowerLoop/QuasiStatic.lean`,
-  `PowerLib/GridTiedConverter/GFL/DCLink/PLLDC/Basic.lean`).
 -/
 
 noncomputable section

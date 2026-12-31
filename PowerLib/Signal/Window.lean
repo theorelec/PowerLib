@@ -36,56 +36,6 @@ difference function, the choice of the DFT bin at the oscillation frequency); J.
 "Nonrecursive digital filter design using the I₀-sinh window function", IEEE ISCAS 1974 (window
 definition).
 
-Results.
-* The windowed DFT `CrossSpectrum.wdft`, the windowed `S` `CrossSpectrum.wcsd`, their linearity
-  (`CrossSpectrum.wdft_add`, `CrossSpectrum.wdft_const_mul`), `CrossSpectrum.crossDiff_geom` and
-  the cross terms `CrossSpectrum.crossTerms`, `CrossSpectrum.crossDiff_add` are in
-  `PowerLib/Signal/CrossSpectrum.lean`, where the scaled DFT (3-20) and (3-21) are their
-  rectangular-window instances (`w ≡ 1/N`).
-* `winTF` — the window transform `W(ν) = Σ_{k<N} w[k] e^{jνk}`.
-* `wdft_cexp`, `norm_wdft_cexp`, `wdft_cexp_shift` — the DFT of `a e^{jΩk}` is
-  `a W(Ω − Ω_b) e^{j(Ω−Ω_b)k₀}`, of modulus `|a| |W(Ω − Ω_b)|` on every window, and the window
-  `k₀ + mΔk` gives `C ρ^m` with `ρ = e^{j(Ω−Ω_b)Δk}`.
-* `wcsd_cexp` — `S(C, Cρ, Cρ²) = 0` for `|ρ| = 1` (`CrossSpectrum.crossDiff_geom`), hence
-  `S = 0` for one exponential at any frequency and with any window.
-* `wcsd_add`, `norm_crossTerms_le` — `S` of a sum is the sum of the two `S` plus the cross terms
-  `P̄₁Q₂ + Q̄₁P₂ − P̄₂Q₃ − Q̄₂P₃`, of modulus at most `4 p q` when `|P_m| = p`, `|Q_m| = q`.
-* `wcsd_two_cexp`, `norm_wcsd_two_cexp_le` — two exponentials: `S` equals the cross terms, and
-  `|S| ≤ 4 |a₁||a₂| |W(Ω₁ − Ω_b)| |W(Ω₂ − Ω_b)|`.
-* `re_cexp_eq`, `wcsd_realSin`, `norm_wcsd_realSin_le`, `wcsd_realSin_eq_zero` — a real
-  sinusoid `Re(a e^{jΩk})`: `S` is the cross term between the exponential and its image,
-  `|S| ≤ |a|² |W(Ω − Ω_b)| |W(−Ω − Ω_b)|`, and `S = 0` when the window transform vanishes at the
-  image offset; `winTF_neg`, `norm_winTF_neg` (`|W(−ν)| = |W(ν)|` for a real window).
-* Rectangular window: `winTF_rect` (`W(ν) = maResp N (−ν)`), `norm_winTF_rect_le_one`,
-  `norm_winTF_rect_le` (`|W(ν)| ≤ 1/(N |sin(ν/2)|)`), `norm_crossSpectrumDiff_realSin_le`
-  (off-bin leakage of (3-21): `|S| ≤ |a|² / (N |sin((Ω + Ω_b)/2)|)`), `two_div_pi_mul_abs_le`,
-  `norm_winTF_rect_ge` (`|W(ν)| ≥ 2/π` for `|ν| ≤ π/N`).
-* General windows: `norm_cexp_sub_one` (`|e^{jν} − 1| = 2|sin(ν/2)|`),
-  `norm_winTF_le_variation` (summation by parts:
-  `|W(ν)| ≤ (|w[N−1]| + Σ_k |w[k+1] − w[k]|)/|sin(ν/2)|`).
-* Bin choice: `exists_bin_near` (some bin `2πℓ/N` has `|Ω − 2πℓ/N| ≤ π/N`),
-  `exists_bin_norm_dft_ge` (at that bin the scaled DFT keeps at least `2/π` of `|a|` on every
-  window).
-* Kaiser window: `realI0`, `summable_realI0`, `besselI0_ofReal`, `realI0_zero`, `one_le_realI0`,
-  `realI0_pos`, `realI0_le_realI0`, `realI0_lt_realI0` (`I₀` on the reals: `≥ 1`, increasing in
-  `x²`); `kaiserShape`, `kaiser`, `kaiserShape_neg`, `kaiserShape_zero`, `kaiserShape_pos`,
-  `kaiserShape_le_one`, `kaiserShape_strictAntiOn`, `kaiserShape_antitoneOn`,
-  `kaiserShape_rect`, `kaiser_symm`, `kaiser_pos`, `kaiser_le_one`, `kaiser_center`,
-  `kaiser_lt_of_lt_left`, `kaiser_lt_of_lt_right` (`β ≠ 0`), `kaiser_le_of_le_left`,
-  `kaiser_le_of_le_right` (any `β`); leakage: `kaiser_variation` (total
-  variation `2 − 2w[0]` for length `2M + 1`), `norm_winTF_kaiser_le`
-  (`|W(ν)| ≤ (2 − 1/I₀(β))/|sin(ν/2)|`, independent of `N`), `one_div_le_kaiser`,
-  `norm_winTF_kaiser_zero` (main lobe `|W(0)| ≥ N/I₀(β)`), `norm_wcsd_kaiser_le` (the
-  cross-spectrum residual of an off-bin real sinusoid under the Kaiser window).
-
-Sharpening (§3.5). The exact cancellation of the deterministic part of `S` holds for one complex
-exponential at every frequency and with every window (`wcsd_cexp`); what an off-bin real
-sinusoid leaves is only the cross term with its image, controlled by the window's leakage at
-`Ω + Ω_b` (`norm_wcsd_realSin_le`), which for the rectangular window is `O(1/N)`
-(`norm_crossSpectrumDiff_realSin_le`), and for the Kaiser window is bounded independently of
-`N` while the main lobe grows like `N` (`norm_wcsd_kaiser_le`). The wave-1 on-bin cancellation
-(`CrossSpectrum.crossSpectrumDiff_onBin`) is the case where this leakage vanishes.
-
 Family and connection conclusions.
 * None: this module defines no family; every result is an identity or inequality of explicit
   finite sums and power series.

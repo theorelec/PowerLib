@@ -20,27 +20,9 @@ Scope.
   explicit hypothesis as in `PowerLib/Stochastic/Brownian.lean`).
 * Bounded coefficients only (`|aᵢ| ≤ C`), which is what the applications use.
 
-Source: I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed. (1991),
-§3.2 (the isometry for simple integrands, Lemma 3.2.4 / eq. (3.2.12)) and §3.3 (proof of Itô's
-formula: the weighted quadratic variation, eq. (3.3.7)); internal notes §1.2
-(`[W]_t = t`).
-
-Results.
-* `integral_sq_sum_mul` (**isometry of martingale transforms**): `E(∑_{i<n} aᵢ ξᵢ)² =
-  ∑ E aᵢ² E ξᵢ²`; `memLp_sum_mul`, `measurable_sum_mul` (the sums are square integrable and known
-  at time `n`).
-* `indep_incr_natural`: the increment `B_t − B_s` is independent of `𝓕_s` (natural filtration);
-  `indep_comp_incr_natural`, `measurable_incr_natural`.
-* `integral_sq_sum_mul_incr` (`E(∑ aᵢ ΔBᵢ)² = ∑ E aᵢ² Δtᵢ`), `integral_sum_mul_incr`
-  (`E ∑ aᵢ ΔBᵢ = 0`), `integral_sq_sum_mul_incr_le` (`≤ C² (t_n − t_0)`);
-  `integral_sq_sum_mul_qv` (`E(∑ aᵢ (ΔBᵢ² − Δtᵢ))² = 2 ∑ E aᵢ² Δtᵢ²`),
-  `integral_sq_sum_mul_qv_le` (`≤ 2 C² δ (t_n − t_0)` when every step is `≤ δ`).
-* `integral_sq_le_of_abs_le`, `memLp_mul_of_bound`, `indepFun_of_le` (helpers).
-* `tendsto_integral_of_tendstoInMeasure` (convergence in probability with bounded second moments
-  gives convergence of the means), `tendstoInMeasure_of_div_one_add` (`|Yₘ|/(1 + Vₘ) → 0`
-  pointwise, `Vₘ ≥ 0`, `E Vₘ ≤ C`: `Yₘ → 0` in probability), `tendstoInMeasure_of_integral_sq`
-  (`E Xₘ² → 0` gives `Xₘ → 0` in probability), `tendstoInMeasure_add_zero`,
-  `tendstoInMeasure_of_sub_of_tendsto`.
+Source: I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed. (1991), §3.2
+(the isometry for simple integrands, Lemma 3.2.4 / eq. (3.2.12)) and §3.3 (proof of Itô's formula:
+the weighted quadratic variation, eq. (3.3.7)).
 -/
 
 noncomputable section

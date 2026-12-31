@@ -24,40 +24,6 @@ Model boundary.
   field in the momentum coordinates `(δ, M ω)`
   (`Synchronous.classicalSM_zeroInputField_eq_transport`).
 
-Source: internal notes
-§1–§3; `sn-critical-scaling.md` §1.
-
-Results.
-* The class-A pH model is the classical machine `Synchronous.classicalSM`
-  (`PowerLib/PowerSystem/Synchronous/PH.lean`, `b = P_max`): its field is the swing field
-  (`Synchronous.classicalSM_field`), its energy balance `Ḣ = u ω − D ω²`
-  (`PH.NonlinearModel.power_balance` with `Synchronous.classicalSM_dampingPower`, `Ḣ = −D (p/M)²`
-  at `u = 0`) and its dissipation matrix
-  `R_A` (`swingPH_R`).
-* Port inversion (`damping-class-dichotomy.md` §2): grid-frequency noise enters the class-B
-  dissipation port exactly, `B Bᵀ = 2 (ε²/2K_p) R_B` (`Embed.freqNoise_fdt`,
-  `PowerLib/GridTiedConverter/GFL/Noise/Embedding.lean`, `R_B = PLL.pllR K_p`), while for class A it
-  is orthogonal to `R_A` and never proportional to it (`classA_frequency_orthogonal`,
-  `classA_frequency_not_fdt`); mechanical-power noise is exactly in the class-A port
-  (`classA_torque_fdt`), and the class-B voltage channel is not (`classB_voltage_not_fdt`).
-* Linearization (`§2b`): class-B Jacobian has `tr/det = −K_p/K_i` at every non-fold point
-  (`PLL.piPLLJacobian_trace_det_relation`: `K_i tr + K_p det = 0`, at every slope) and is nonzero
-  nilpotent at a fold (`Params.reduced_jacobian_nilpotent`,
-  `PowerLib/GridTiedConverter/GFL/LCLine/Reduced2D.lean`); the class-A Jacobian
-  `[[0, 1/M], [−g, −D/M]]` (`classAJacobian`, the mechanical Jacobian
-  `PhasePlane.Conservative.jacobian M D g` (the swing Jacobian at synchronizing coefficient `g`) in
-  momentum coordinates, the classical machine's `Synchronous.classicalSM_linearization`) has
-  constant trace `−D/M` (`classA_trace`), so at a fold it is never nilpotent
-  (`classA_not_nilpotent`).
-* Damping ratio (`§3`, `Criteria.dampingRatio`): `ζ_B` is the PI-PLL damping ratio `PLL.zeta` at the
-  slope `g` (`classB_zeta_eq`), `ζ_B = (K_p/2)√(g/K_i)` for `g > 0` (`zetaB_eq`),
-  `ζ_A = D/(2√(M g))` (`classA_zeta_eq`: the mechanical damping ratio
-  `PhasePlane.Conservative.dampingRatio_jacobian`, invariant under `Criteria.dampingRatio_conj`);
-  `ζ_B(λ g) = √λ ζ_B(g)`, `ζ_A(λ g) = ζ_A(g)/√λ`; `ζ_B → 0`,
-  `ζ_A → ∞` as `g → 0⁺`; near the fold the class-A eigenvalues are real
-  (`classA_eigenvalues_real_of_le`) and the class-B eigenvalues are non-real
-  (`classB_eigenvalue_nonreal_of_lt`).
-
 Family and connection conclusions.
 No family and no connection conclusion: the module contains
 pH constructions, energy-rate identities, matrix identities of the noise ports and linearization

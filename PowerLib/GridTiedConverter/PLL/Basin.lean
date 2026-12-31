@@ -15,22 +15,6 @@ Model boundary.
   `PowerLib/Dynamics/LaSalle/Basin.lean` (no global Lipschitz bound is needed). Positive invariance
   of the estimates is proved, not assumed.
 
-Source: internal notes §1.1–§1.2; internal notes Part 2
-"与 LaSalle / Lyapunov 分析的衔接"; internal notes §1.8.
-
-Results.
-1. Port-Hamiltonian energy (T-pll-ph): coordinates `(θ, η)`, field `srfField V K_p K_i δω`,
-   `V, K_p, K_i > 0`, equilibrium `(0, δω/K_i)`, shifted Hamiltonian
-   `H_s = V(1 − cos θ) + ½K_i(η − δω/K_i)²` with `Ḣ_s = −K_p V² sin²θ ≤ 0` everywhere.
-   For `c < 2V` the potential-well piece `{|θ| < π, H_s ≤ c}` lies in the region of
-   attraction; hence so does `{|θ| < π, H_s < 2V}` (T-pll-ph: "{H < 2V_g, |θ| < π}").
-2. Pendulum energy (T-invariant-coordinates §2, T-gfl-multiscale §1.8): coordinates
-   `(θ, ξ)`, field `xiField a b Δω` (`a = V K_p > 0`, `b = V K_i > 0`), equilibrium
-   `(0, −Δω/b)`, `E = ½ θ̇² + b(1 − cos θ)` with `θ̇ = Δω − a sin θ + b ξ` written as a function
-   of the state, `Ė = −a cos θ · θ̇²` (nonpositive only where `cos θ ≥ 0`). For `c < b` the
-   well piece `{|θ| < π/2, E ≤ c}` lies in the region of attraction; hence so does
-   `{|θ| < π/2, E < b}`.
-
 The sublevel sets are `2π`-periodic in `θ`; each estimate uses the single potential well
 around `θ = 0` (for `c` below the stated bounds the sublevel set splits into disjoint copies of
 this piece around `2kπ`, and the piece used here is the one containing the equilibrium).
@@ -46,13 +30,6 @@ implementation evidence. Their models are the SRF members of the PI-PLL family
 sentences about these equilibria are connection statements in
 `PowerLib/GridTiedConverter/PLL/Model.lean`, `PowerLib/GridTiedConverter/PLL/Invariant.lean` and
 `PowerLib/GridTiedConverter/PLL/PH.lean`. The pendulum-energy identities are domain model evidence.
-
-Correction (T-invariant-coordinates, LaSalle paragraph): the note says that `V̇ ≤ 0` on
-`|θ_err| < π/2` "gives a hard lower bound of the global basin". A sign condition on a strip is
-not a basin estimate (the strip is not positively invariant) and "global" contradicts it. The
-correct statement is the sublevel estimate above, which needs the level bound `c < V_g K_i`
-(so that the well piece stays inside `|θ| < π/2` and is compact); with it the well piece of
-`{E ≤ c}` lies in the region of attraction.
 -/
 
 noncomputable section
@@ -165,7 +142,7 @@ Implementation evidence: trajectory-level result outside the sentence language (
     field_simp
     linarith
 
-/-- T-pll-ph basin: every state with `|θ| < π` and `H_s < 2V` (below the saddle level) is in
+/-- Basin: every state with `|θ| < π` and `H_s < 2V` (below the saddle level) is in
 the region of attraction of the locked equilibrium.
 Implementation evidence: trajectory-level result outside the sentence language (Rules §3a). -/
 @[tmio TM, powerlib_domain] private theorem srf_regionOfAttraction_hamiltonian_lt {V Kp Ki : ℝ} (hV : 0 < V)

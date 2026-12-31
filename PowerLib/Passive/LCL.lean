@@ -31,29 +31,6 @@ parameters, its generated conversion `PowerLib/Generated/LCLConversion.lean`; th
 Routh–Hurwitz criterion; the linear port-Hamiltonian plants (`PowerLib/Port/PortHamiltonian.lean`,
 `PowerLib/PH/Composition.lean`).
 
-Results.
-* Representations: `Circuit`, `StateSpace`, `toStateSpace`, `toCircuit`, `circuit_roundtrip`,
-  `state_roundtrip`, `modelEquiv`, `StateSpace.plant`, `Circuit.plant`, `plant_toCircuit`.
-* Poles: the coefficients `Circuit.a3`, `Circuit.a2`, `Circuit.a1`, `Circuit.a0`, the pole
-  polynomial `Circuit.frequency`, `Circuit.Stable`, `a3_pos`, `det_characteristicMatrix`,
-  `isHurwitz_plant_iff` (static: the state matrix is Hurwitz iff the circuit is pole-stable) and
-  its family reading `isHurwitz_iff_stable`.
-* Routh–Hurwitz and passivity: `Circuit.Passive`, `Circuit.Damped`, `hurwitz_gap`,
-  `Circuit.RouthHurwitz`, `stable_of_routhHurwitz` (from the cubic criterion
-  `Criteria.cubic_hurwitz`, `PowerLib/Criteria/Routh3.lean`), `routhHurwitz_of_passive`,
-  `passive_stable_iff` (with passive resistances, pole stability is exactly damping).
-* Energy: `toStateSpace_first`, `toStateSpace_second`, `toStateSpace_capacitorGain`,
-  `energyMatrix` (`diag(L₁, C, L₂)`); a passive circuit is a linear port-Hamiltonian plant in
-  its own coordinates (`Circuit.toPH`, energy matrix `diag(L₁, C, L₂)`, `plant_toPH`), so its
-  passivity, Lyapunov stability and, without resistance, conservation of the physical energy
-  are the generic port-Hamiltonian laws (`Port.PortHamiltonian.mem_den_passive`,
-  `mem_den_lyapunovStable`, `PH.mem_den_conservative_of_lossless`); `kyp` is its energy matrix
-  as a KYP certificate of the circuit's plant.
-* Static evidence: `family_isLinear`, `not_stable_of_conservative`,
-  `hasDerivAt_three`, `integral_cycle`; the circuits `negativeCircuit`, `balancedCircuit`,
-  `balancedEnergy`, `jordanCircuit` with `negativeCircuit_routhHurwitz`,
-  `balancedEnergy_conserved`, `balancedEnergy_pos`, `jordanCircuit_frequency`.
-
 Family and connection conclusions.
 * `Passive.LCL.family : Family Circuit Requirement 3 2`: requirements `poleStable`,
   `routhHurwitz`, `passive`, `damped`, `lossless`, `rightHalfPlanePole` and `rate a`. Lyapunov

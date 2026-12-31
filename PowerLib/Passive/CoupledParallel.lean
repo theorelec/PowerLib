@@ -33,18 +33,6 @@ Source: the Maxwell capacitance matrix of a two-conductor-pair system and the du
 networks (exchange of series and parallel elements, voltages and currents, impedances and
 admittances) of standard circuit theory; the reflected impedance of
 `PowerLib/Passive/Coupled.lean`, read through that duality.
-
-Results.
-* `CoupledParallel` (`port₁`, `port₂`, `Cm`), `admittanceMatrix`
-  (`[[Y₁(s), −Cm s], [−Cm s, Y₂(s)]]`), `inputAdmittance` (port 2 loaded by the admittance
-  `Y_L`), `coupling` (`k = Cm/√(C₁ C₂)`).
-* Duality: `toCoupled` (the dual coupled windings `(port₁.toSeries, port₂.toSeries, −Cm)`),
-  `admittanceMatrix_eq_impedanceMatrix` (the admittance matrix is the impedance matrix of
-  `toCoupled`), `inputAdmittance_eq` (the input admittance is the input impedance of `toCoupled`),
-  `toCoupled_coupling` (the coupling coefficient of `toCoupled` is `−k`).
-* `inputAdmittance_jω`: the reflected admittance, with port 2 loaded by `Y_L`,
-  `Y_in(jω) = Y₁(jω) + (ωCm)²/(Y₂(jω) + Y_L)`, from `Passive.Coupled.inputImpedance_jω` through
-  the duality.
 -/
 
 noncomputable section

@@ -26,16 +26,6 @@ Scope.
 
 Source: IEEE PES TR-110 "Forced Oscillations in Power Systems" (2023) §3.6.1, eq. (3-29) and
 the Laplace argument following it (`x̂(s) = β/(β+s) N̂(s) + x(0)/(β+s)`).
-
-Results.
-* The solution `x(t) = e^{−βt} x₀ + β ∫₀ᵗ e^{−β(t−s)} N(s) ds` of (3-29) is
-  `Dynamics.lagFilter β x₀ N` (`Dynamics.lagFilter_eq_integral`).
-* `lagIntegral_subst` — the substitution `u = β(t − s)`:
-  `β∫₀ᵗ e^{−β(t−s)} N(s) ds = ∫₀^{βt} e^{−u} N(t − u/β) du`.
-* `tendsto_lagFilter` — **(3-29) with `β → ∞`**: for every `t > 0`, `x₀` and continuous `N`,
-  `Dynamics.lagFilter β x₀ N t → N(t)` as `β → ∞`.
-* `tendsto_lagTransfer`, `tendsto_lagInitial` — for every complex `s`, the transfer
-  `Dynamics.lagTransfer β s = β/(β + s) → 1` and `1/(β + s) → 0` as `β → ∞`.
 -/
 
 noncomputable section

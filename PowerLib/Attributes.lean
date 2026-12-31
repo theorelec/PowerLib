@@ -23,17 +23,6 @@ Scope.
 Source: Lean's `EnumAttributes` and `ModuleLinter` interfaces; the library rules (`Rules.md` §3,
 foundation and domain results). The admission audit (`PowerLib/Architecture.lean`) reads the
 registry through `kindOf?`, `isFirstPartyModule`, `isIntegrationSource` and `authoredTheorems`.
-
-Results.
-* `TheoremKind` (`foundation`, `domain`), `TheoremKind.label`, the attribute registry
-  `theoremKinds`.
-* Queries: `kindOf?` (the explicit classification of a declaration), `theoremNames` (every
-  explicitly classified theorem, optionally of one kind).
-* Source ownership: `isFirstPartyModule`, `isIntegrationSource`.
-* Authored theorems: `authoredTheorems` (the theorems of the current module authored in a list of
-  commands, matched by name and selection range, without generated auxiliaries),
-  `auditAuthoredTheorems` (each needs exactly one classification), and the module linter
-  `classificationLinter` running that audit on first-party sources.
 -/
 
 namespace PowerLib.Registry

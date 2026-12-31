@@ -28,13 +28,6 @@ semisimple minimal polynomial (Horn and Johnson, *Matrix Analysis*, §3.3);
 `LTI.exp_smul_eq_of_hasDerivAt`, `Periodic.transition_const`, `Periodic.transition_bounded_iff`,
 `Periodic.monodromy_const_mulVec_eigen`.
 
-Results.
-* `cubicProj` — the projection `E = (A² + w²I)/(c² + w²)`.
-* `exp_smul_of_cubic` — the closed form of `e^{tA}`.
-* `norm_exp_smul_le_of_cubic` — `‖e^{tA}‖ ≤ ‖E‖ + ‖I − E‖ + ‖A(I − E)‖/|w|` for `t ≥ 0`, `c ≥ 0`.
-* `powerBoundedSpectrum_monodromy_of_cubic` — the monodromy matrix has a power-bounded spectrum.
-* `unimodular_multiplier_of_eigen` — `A v = jw v` gives the multiplier `e^{jwT}`, `|e^{jwT}| = 1`.
-
 Corrections.
 None: an extension (the marginal constant case of the Floquet reading).
 

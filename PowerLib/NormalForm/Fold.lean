@@ -14,24 +14,6 @@ Model boundary.
   foundation support. Behaviour is LeanForControl's predicates (`LocallyExponentiallyStable`,
   `Unstable`, `unstable_of_fixed_escape`).
 
-Source: internal notes §1.1–1.4, internal notes §1.4,
-internal notes §1.1–1.4, internal notes §1.2.
-
-Results.
-* Equilibria: `μ − x² = 0 ↔ 0 ≤ μ ∧ (x = √μ ∨ x = −√μ)` (`field_eq_zero_iff`); there are
-  `2 / 1 / 0` equilibria for `μ > 0 / μ = 0 / μ < 0` (`equilibria_ncard`).
-* `μ > 0`: `√μ` is locally exponentially stable and `−√μ` is unstable (scalar linearization,
-  `f_x = −2x`; `upper_locallyExponentiallyStable`, `lower_unstable`).
-* `μ = 0`: the merged equilibrium is unstable (`critical_unstable`); solutions are
-  `x₀ / (1 + x₀ (t − t₀))`, so every solution starting at `x₀ > 0` decays to `0` (attraction from
-  the right, `critical_tendsto_zero_of_pos`) and every solution starting at `x₀ < 0` cannot exist
-  for a time `1 / |x₀|` (finite-time escape on the left, `critical_escape_of_neg`): the
-  equilibrium is semistable.
-* Slopes `f_x(±√μ) = ∓2√μ` (`slopes`; the recovery rate on the stable branch is `2√μ`); with
-  the potential `V(x) = −μx + x³/3` (`V' = −f`), the barrier is
-  `V(−√μ) − V(√μ) = (4/3) μ^{3/2}` (`barrier`).
-* One-dimensional `Σ_SN` (`f = f_x = 0`) holds exactly at `μ = 0` (`saddleNodeCondition_iff`).
-
 Potential shapes: the barrier `(4/3) μ^{3/2}` is the local fold form of the tilted-washboard
 barrier `ΔV ∝ δ^{3/2}` (`PowerLib/Potential/Barrier.lean`); the pitchfork potential
 `−μx²/2 + x⁴/4` is in `PowerLib/NormalForm/Pitchfork.lean` and the general single / double well and
