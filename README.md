@@ -23,7 +23,7 @@ PowerLib is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attri
 
 ## Dependencies
 
-Lake resolves pinned Mathlib and LeanForControl checkouts as repository siblings:
+Every dependency is pinned to an exact revision: `lean-toolchain` fixes Lean, `lakefile.lean` requires Mathlib and LeanForControl at full commit hashes, and the committed `lake-manifest.json` records every resolved package. Lake resolves the pinned Mathlib and LeanForControl checkouts as repository siblings:
 
 ```text
 <parent>/
@@ -42,3 +42,14 @@ lake exe cache get
 lake build
 (cd integrations/leanforcontrol && lake build)
 ```
+
+The patch is a recorded transition (Rules §16): the pinned LeanForControl revision targets an older Lean and Mathlib, and the patch is its compatibility diff. It is removed once PowerLib pins a revision that builds unchanged.
+
+### Upgrading
+
+Upgrades are manual (Rules §16). LeanForControl sets the versions:
+
+1. Choose the new LeanForControl revision and read its `lean-toolchain` and Mathlib revision.
+2. Set `lean-toolchain` to that Lean version, set the `require` lines in `lakefile.lean` to the full commit hashes, and run `lake update` to rewrite `lake-manifest.json`. Do the same in `integrations/leanforcontrol/`, whose pins must stay identical.
+3. Run `lake exe cache get`, rebuild, and adapt `PowerLib/Upstream/` and its users to upstream renames and statement changes.
+4. Commit the upgrade only after the full default `lake build` and the integration profile pass.

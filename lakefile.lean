@@ -4,6 +4,8 @@ open Lake DSL System Lean
 package powerlib where
   packagesDir := ".."
   version := v!"0.1.0"
+  description := "Theorems for power systems and power electronics in Lean 4 and Agda"
+  keywords := #["power-systems", "power-electronics", "control", "stability", "theorem-proving"]
   license := "Apache-2.0"
   licenseFiles := #["LICENSE", "NOTICE"]
   leanOptions := #[⟨`autoImplicit, false⟩]

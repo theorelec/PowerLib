@@ -583,19 +583,38 @@ First-party adapters, wrappers, and new or modified theorem proofs belong in
 `PowerLib/`; importing upstream theorems does not copy their proofs. Preserve
 the actual upstream theorem, defining module, assumptions, version, and
 transitive axioms. Do not copy upstream proofs
-into PowerLib or replace their import with a local reimplementation. Lake resolves
-dependency package sources from the pinned manifest. Full upstream checkouts
-live beside the repository as `../mathlib/` and `../LeanForControl/`. Keep them
-outside the repository; they must not be committed or promoted. The project
-commits its portable Lake configuration and fixed dependency versions.
+into PowerLib or replace their import with a local reimplementation.
 
-A demonstrated upstream version mismatch may require a minimal exact
-compatibility diff in `dependencies/`. Keep the actual upstream revision pinned,
-preserve theorem statements and direct imported theorem reuse, and audit the
-effective source diff before compiling it. Record the original pin, compatibility
-diff identity, and checked effective source identity in provenance. Do not vendor
-full upstream proofs. Kernel, semantic, automatic-reuse, rejection, and transitive
-axiom checks still apply to every reused result.
+Every dependency is pinned to an exact revision. `lean-toolchain` fixes the Lean
+version, `lakefile.lean` requires each direct dependency at a full commit hash, and
+the committed `lake-manifest.json` records the resolved revision of every package,
+transitive ones included. A build uses only those revisions; a fetched package is
+never edited in place. Full upstream checkouts live beside the repository as
+`../mathlib/` and `../LeanForControl/`. Keep them outside the repository; they must
+not be committed or promoted.
+
+The pinned set is consistent: each dependency builds unchanged at its pinned
+revision with the shared Lean version and Mathlib revision. LeanForControl sets
+them: PowerLib uses the Lean version and Mathlib revision that its pinned
+LeanForControl revision requires.
+
+Upgrades are manual. Choose the new LeanForControl revision, take its Lean version
+and Mathlib revision, and change `lean-toolchain`, the `require` lines and
+`lake-manifest.json` together, in the root package and in every integration
+profile. Rebuild, adapt PowerLib to upstream renames and statement changes, and
+pass the full default build before committing the upgrade.
+Upstream names and statements are taken as they are; PowerLib adapts its own
+wrappers and never the upstream source.
+
+If no upstream revision is compatible, pin a fork commit whose difference from a
+named upstream revision is minimal and recorded, and propose the change upstream.
+A compatibility diff in `dependencies/` is allowed only as a recorded transition
+until such a revision exists. It keeps the upstream revision pinned, preserves
+theorem statements and direct imported theorem reuse, and its effective source
+diff is audited before it is compiled. Record the original pin, compatibility diff identity,
+and checked effective source identity in provenance. Do not vendor full upstream
+proofs. Kernel, semantic, automatic-reuse, rejection, and transitive axiom checks
+still apply to every reused result.
 
 Necessary formal verification consumers belong in `PowerLibTest/`.
 They check the public interface, kernel and transitive axiom audit, registered
