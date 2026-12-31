@@ -9,7 +9,7 @@ Development takes place first in the private repository with the maintainer and 
 - **ATP (Automated Theorem Proving):** prove given propositions, with certificate synthesis as the default target.
 - **ATD (Automated Theorem Discovery):** generate conjectures, prove or refute them, and admit the verified results.
 
-PowerLib follows the direct-reuse principles of [Mathlib](https://github.com/leanprover-community/mathlib4) and [LeanForControl](https://github.com/AnandGokhale/LeanForControl).
+PowerLib follows the direct-reuse principles of [Mathlib](https://github.com/leanprover-community/mathlib4) and [ControlLib](https://github.com/AnandGokhale/ControlLib) (formerly LeanForControl).
 
 ## Structure
 
@@ -23,27 +23,17 @@ PowerLib is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attri
 
 ## Dependencies
 
-Every dependency is pinned to an exact revision: `lean-toolchain` fixes Lean, `lakefile.lean` requires Mathlib and LeanForControl at full commit hashes, and the committed `lake-manifest.json` records every resolved package. Lake resolves the pinned Mathlib and LeanForControl checkouts as repository siblings:
+Every dependency is pinned to an exact revision: `lean-toolchain` fixes Lean, `lakefile.lean` requires Mathlib and LeanForControl at full commit hashes, and the committed `lake-manifest.json` records every resolved package. Lake fetches them into `.lake/packages`.
 
-```text
-<parent>/
-  powerlib/
-  mathlib/
-  LeanForControl/
-```
+LeanForControl is required from the fork [theorelec/ControlLib](https://github.com/theorelec/ControlLib), branch `powerlib-v4.34.1`: one commit on top of upstream `7507ed0` that makes it build with Lean and Mathlib v4.34.1 (proof-local changes, no statement changes). It is replaced by an upstream revision once one builds unchanged with the pinned versions (Rules §16).
 
-The import interfaces are in `PowerLib/Upstream/`; first-party proofs remain in `PowerLib/`. The LeanForControl compatibility patch is in `dependencies/`. Upstream sources and caches remain outside this repository. From the repository root, prepare the pinned clean LeanForControl checkout, download Mathlib's precompiled cache, and build serially:
+The import interfaces are in `PowerLib/Upstream/`; first-party proofs remain in `PowerLib/`. From the repository root:
 
 ```sh
-patch="$PWD/dependencies/LeanForControl-4.34.1.patch"
-git -C ../LeanForControl apply --check "$patch"
-git -C ../LeanForControl apply "$patch"
 lake exe cache get
 lake build
 (cd integrations/leanforcontrol && lake build)
 ```
-
-The patch is a recorded transition (Rules §16): the pinned LeanForControl revision targets an older Lean and Mathlib, and the patch is its compatibility diff. It is removed once PowerLib pins a revision that builds unchanged.
 
 ### Upgrading
 

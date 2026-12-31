@@ -50,7 +50,7 @@ The library has one LTV transition matrix: `Periodic.transition A t s`
 abbreviation of the Peano–Baker `LinearSystems.stateTransitionMatrix A t s` used here.
 
 Dependency note: LeanForControl's `LinearSystems/Solutions/CtsLTV.lean` did not build against the
-pinned Mathlib; `dependencies/LeanForControl-4.34.1.patch` contains the minimal compatibility diff
+pinned Mathlib; PowerLib pins a fork commit with the minimal compatibility diff
 (three proof-local changes, no statement changes) and `PowerLib/Upstream/LeanForControl.lean`
 imports the module.
 -/

@@ -548,9 +548,8 @@ Every dependency is pinned to an exact revision. `lean-toolchain` fixes the Lean
 version, `lakefile.lean` requires each direct dependency at a full commit hash, and
 the committed `lake-manifest.json` records the resolved revision of every package,
 transitive ones included. A build uses only those revisions; a fetched package is
-never edited in place. Full upstream checkouts live beside the repository as
-`../mathlib/` and `../LeanForControl/`. Keep them outside the repository; they must
-not be committed or promoted.
+never edited in place. Lake fetches them into `.lake/packages`; they are never committed or
+promoted.
 
 The pinned set is consistent: each dependency builds unchanged at its pinned
 revision with the shared Lean version and Mathlib revision. LeanForControl sets

@@ -2,14 +2,14 @@ import Lake
 open Lake DSL System Lean
 
 package powerlib_leanforcontrol where
-  packagesDir := "../../.."
+  packagesDir := "../../.lake/packages"
   version := v!"0.1.0"
   license := "Apache-2.0"
   licenseFiles := #["../../LICENSE", "../../NOTICE"]
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "d13f23b723b8a846827a245b89c10fc7d3f11612"
-require LeanForControl from git "https://github.com/AnandGokhale/LeanForControl.git" @ "7507ed04d94068fe3e7d4624b3383433a861bea7"
+require LeanForControl from git "https://github.com/theorelec/ControlLib.git" @ "5d24bf0005456dde79eca4d0d89fe1642607ac81"
 
 lean_lib PowerLibUpstream where
   srcDir := "../.."

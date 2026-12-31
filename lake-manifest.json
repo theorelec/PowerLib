@@ -1,16 +1,16 @@
 {
   "version": "1.2.0",
-  "packagesDir": "..",
+  "packagesDir": ".lake/packages",
   "packages": [
     {
-      "url": "https://github.com/AnandGokhale/LeanForControl.git",
+      "url": "https://github.com/theorelec/ControlLib.git",
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "7507ed04d94068fe3e7d4624b3383433a861bea7",
+      "rev": "5d24bf0005456dde79eca4d0d89fe1642607ac81",
       "name": "LeanForControl",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "7507ed04d94068fe3e7d4624b3383433a861bea7",
+      "inputRev": "5d24bf0005456dde79eca4d0d89fe1642607ac81",
       "inherited": false,
       "configFile": "lakefile.toml"
     },
