@@ -15,6 +15,7 @@ authors:
     family-names: "Cheng"
     orcid: "https://orcid.org/0000-0002-3374-9646"
   - name: "The PowerLib Contributors"
+doi: 10.5281/zenodo.25853654
 repository-code: "https://github.com/theorelec/powerlib"
 license: Apache-2.0
 keywords:
